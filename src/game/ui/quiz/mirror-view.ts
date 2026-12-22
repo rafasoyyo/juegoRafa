@@ -128,7 +128,7 @@ export class MirrorView extends ViewBase implements QuizView {
   async hint(_kind: HintKind, _ctx: HintContext): Promise<void> {
     const s = this.scn;
     const sc = this.scene;
-    const fold = sc.add.container(this.cx, 0);
+    const fold = this.temp(sc.add.container(this.cx, 0));
     if (s.mode === 'picture') {
       const v = this.question.prompt.items[0];
       const g = sc.add.graphics();
@@ -145,7 +145,7 @@ export class MirrorView extends ViewBase implements QuizView {
     await this.tween({ targets: fold, scaleX: -1, duration: 900, ease: 'Sine.easeInOut' });
     await this.sleep(1500);
     if (!this.alive) return;
-    this.scene.tweens.add({ targets: fold, alpha: 0, duration: 300, onComplete: () => fold.destroy() });
+    void this.tween({ targets: fold, alpha: 0, duration: 300 }).then(() => fold.destroy());
     await this.sleep(320);
   }
 }
