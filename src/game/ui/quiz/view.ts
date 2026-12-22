@@ -7,6 +7,7 @@
 import Phaser from 'phaser';
 import type { HintKind, QuizKind, Question } from '../../../learning/quiz/types';
 import type { RoundButton } from '../round-button';
+import { HelpTrack } from './help-track';
 
 export interface Point {
   x: number;
@@ -80,8 +81,15 @@ export interface QuizView {
   onWrong?(id: number): boolean;
   /** Pregunta acertada, antes de pasar a la siguiente. */
   onCorrect?(id: number): Promise<void>;
-  /** La pista propia (2.º fallo). */
+  /** La pista propia (2.º fallo). Lo que anima o dibuja pasa por `tween`, `sleep`, `glow` y `temp` para poder cortarse. */
   hint(kind: HintKind, ctx: HintContext): Promise<void>;
+  /** La escena avisa de que empieza y de que acaba una pista. */
+  startHelp(): void;
+  endHelp(): void;
+  /** Corta la pista en curso y deja el dibujo como estaba; la promesa de `hint` ya no se resuelve. */
+  stopHelp(): void;
+  /** `true` mientras se ve algo que no deja responder todavía (las cartas boca arriba): un toque no corta la ayuda. */
+  helpLocked(): boolean;
   /** Tras el 3.er fallo: muestra la respuesta. Devuelve `true` si ya lo hace la vista. */
   showAnswer?(ids: number[]): boolean;
   destroy(): void;
@@ -92,6 +100,8 @@ export abstract class ViewBase {
   protected alive = true;
   protected buttons: ReadonlyMap<number, RoundButton> = new Map();
   protected question!: Question;
+  /** Lo que ha puesto en marcha la pista en curso. */
+  private help: HelpTrack | null = null;
 
   constructor(protected readonly host: ViewHost) {}
 
@@ -111,17 +121,47 @@ export abstract class ViewBase {
     this.alive = false;
   }
 
+  startHelp(): void {
+    this.help = new HelpTrack(this.scene);
+  }
+
+  endHelp(): void {
+    this.help = null;
+  }
+
+  stopHelp(): void {
+    if (!this.help) return;
+    this.help.stop();
+    this.help = null;
+    this.restoreHelp();
+  }
+
+  helpLocked(): boolean {
+    return false;
+  }
+
+  /** Al cortar la pista: devuelve a su sitio lo que la pista había movido o apagado. */
+  protected restoreHelp(): void {}
+
+  /** Un dibujo que se borra si se corta la pista. */
+  protected temp<T extends Phaser.GameObjects.GameObject>(object: T): T {
+    return this.help ? this.help.temp(object) : object;
+  }
+
   /** Espera `ms` milisegundos; no resuelve si la escena se ha reconstruido. */
   protected sleep(ms: number): Promise<void> {
     return new Promise((resolve) => {
-      this.scene.time.delayedCall(ms, () => resolve());
+      if (this.help) this.help.later(ms, resolve);
+      else this.scene.time.delayedCall(ms, () => resolve());
     });
   }
 
   /** Un tween que se resuelve al acabar. */
   protected tween(config: Phaser.Types.Tweens.TweenBuilderConfig): Promise<void> {
     return new Promise((resolve) => {
-      this.scene.tweens.add({ ...config, onComplete: () => resolve() });
+      const full = { ...config, onComplete: () => resolve() };
+      if (this.help) this.help.tween(full);
+      else this.scene.tweens.add(full);
     });
   }
 
@@ -141,10 +181,10 @@ export abstract class ViewBase {
 
   /** Halo amarillo que aparece y se desvanece; para iluminar objetos o casillas. */
   protected glow(x: number, y: number, radius: number, holdMs = 900): void {
-    const halo = this.scene.add.circle(x, y, radius, 0xffd23f, 0.7).setScale(0);
+    const halo = this.temp(this.scene.add.circle(x, y, radius, 0xffd23f, 0.7).setScale(0));
     this.host.top.add(halo);
-    this.scene.tweens.add({ targets: halo, scale: 1, duration: 220, ease: 'Back.easeOut' });
-    this.scene.tweens.add({ targets: halo, alpha: 0, delay: holdMs, duration: 400, onComplete: () => halo.destroy() });
+    void this.tween({ targets: halo, scale: 1, duration: 220, ease: 'Back.easeOut' });
+    void this.tween({ targets: halo, alpha: 0, delay: holdMs, duration: 400 }).then(() => halo.destroy());
   }
 }
 
