@@ -97,6 +97,7 @@ export { GUIDE_MAX_WORDS, GUIDE_TEXT, guideWordCount, type GuideText } from './g
 export { answersDuringHelp, HELP_SHIELD_MS } from './help';
 export { createRng, type Rng } from './rng';
 export * from './run';
+export { revealQuestion, skillProblems, type QuizSkills } from './skills';
 export * from './types';
 export { castleQuizKinds } from './castle-quiz';
 

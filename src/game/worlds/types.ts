@@ -5,7 +5,7 @@
  * TypeScript puro (sin Phaser).
  */
 
-import type { QuizKind } from '../../learning/quiz';
+import type { QuizKind, QuizSkills } from '../../learning/quiz';
 import type { CastleDef } from '../castle/castle';
 import type { EnemyRules } from '../enemies/enemy-layout';
 import type { DurationLimits } from '../levels/duration';
@@ -92,6 +92,8 @@ export interface WorldDef extends WorldShape {
   levels: readonly LevelData[];
   /** Tipo de prueba de la bandera de cada nivel (siempre el mismo). */
   quizFor(level: number): QuizKind;
+  /** Cuentas y lectura que admite la tercera pregunta de sus pruebas. Sin él, ninguna. */
+  quizSkills?: QuizSkills;
   enemies: EnemyRules;
   course: CourseRules;
   /** Arcoíris del horizonte que crece de nivel en nivel (`horizon-rainbow.ts`). */
