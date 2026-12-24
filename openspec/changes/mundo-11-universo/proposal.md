@@ -15,7 +15,7 @@ Rufo devuelve al cielo una estrellita caída. Aquí el niño aprende a pensar po
 
 Habilidad educativa: ver «La idea» en `docs/MUNDO-11.md`.
 
-**Aviso:** el diseño de `docs/MUNDO-11.md` sigue pendiente de aprobar (PR #37). Si cambia, este cambio se actualiza antes de programar.
+Rafael aprobó el diseño de `docs/MUNDO-11.md` el 24 de diciembre de 2026. Si cambia, este cambio se actualiza antes de programar.
 
 **Fuera de alcance:** la voz grabada, los demás mundos y las piezas comunes, que tienen sus propios cambios.
 
