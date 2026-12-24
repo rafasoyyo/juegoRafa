@@ -51,12 +51,12 @@ describe('registro de mundos', () => {
     expect(WORLDS.length + UPCOMING.length).toBe(4);
   });
 
-  it('selector: 123, el río, formas (la isla) y Aa', () => {
+  it('selector: 123, el río, formas (la isla) y la hoguera (la prehistoria)', () => {
     expect(WORLDS.map((w) => w.id)).toEqual(['arcoiris', 'rio', 'isla']);
     expect(WORLDS[0]!.selector.label).toBe('123');
     expect(WORLDS[1]!.selector.icon).toBe('icon-ten-frame');
     expect(WORLDS[2]!.selector.icon).toBe('icon-shapes');
-    expect(UPCOMING.map((b) => b.icon ?? b.label)).toEqual(['Aa']);
+    expect(UPCOMING.map((b) => b.icon ?? b.label)).toEqual(['icon-campfire']);
   });
 
   it('el río se abre con 6 años o al llegar al nivel 12 del mundo 1, sin interruptor de desarrollo', () => {
