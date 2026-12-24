@@ -45,4 +45,4 @@ Mientras `inventos` no esté en la rama, el mundo se abre en desarrollo sin cand
 
 - [Gravedad baja] → Los retos con hueco se miden con el salto largo: el lago y el puente de este mundo son más anchos y las puertas más altas.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 4 años entiende que la flecha mueve al robot?
-- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.

@@ -10,22 +10,22 @@ Cada grupo es una rama y una PR contra `mundo11`. Los que dicen «en paralelo» 
 ## 2. Reto A: el robot de las flechas (rama `mundo11-reto-arrow-robot`, en paralelo)
 
 - [ ] 2.1 `src/learning/challenges/arrow-robot.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/arrow-robot.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 2.2 Vista sobre la pieza `pared` y alta en los archivos `mundo-11.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 2.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-11/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 3. Reto B: las luces de la nave (rama `mundo11-reto-ship-lights`, en paralelo)
 
 - [ ] 3.1 `src/learning/challenges/ship-lights.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/ship-lights.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 3.2 Vista sobre la pieza `pared` y alta en los archivos `mundo-11.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 3.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-11/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 4. Reto C: la lanzadera (rama `mundo11-reto-shuttle`, en paralelo)
 
 - [ ] 4.1 `src/learning/challenges/shuttle.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/shuttle.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 4.2 Vista sobre la pieza `transporte` y alta en los archivos `mundo-11.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 4.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-11/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 5. Reto D: saltos entre asteroides (rama `mundo11-reto-asteroids`, en paralelo)
 
 - [ ] 5.1 `src/learning/challenges/asteroids.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/asteroids.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 5.2 Vista sobre la pieza `piedras` y alta en los archivos `mundo-11.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 5.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-11/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 6. Novedad: gravedad baja (rama `mundo11-gravedad`, en paralelo)
 

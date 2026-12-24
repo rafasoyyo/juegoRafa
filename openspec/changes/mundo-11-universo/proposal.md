@@ -41,7 +41,7 @@ Ninguna.
 
 **Propio del mundo** (nadie más lo toca): `src/game/worlds/universo/`, `content/levels/universo/`, y los archivos nuevos con su prefijo en `src/learning/`, `src/game/challenges/`, `src/game/enemies/` y `public/assets/svg/`.
 
-**Compartido** (spec `world-isolation`): solo sus archivos de altas (`mundo-11.ts` en retos, enemigos, pruebas, ambientes y efectos, que `altas-por-mundo` deja creados y vacíos), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
+**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-11/` y `src/learning/quiz/worlds/mundo-11/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con gravedad baja.
 
