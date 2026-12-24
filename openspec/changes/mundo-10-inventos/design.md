@@ -1,0 +1,48 @@
+# Design
+
+## Context
+
+Rumbo en `docs/MUNDO-10.md` y reglas de trabajo en `docs/MUNDOS-EN-PARALELO.md`. El mundo se monta con piezas comunes ya hechas; aquí solo se decide qué pieza usa cada cosa y qué es propio.
+
+## Goals / Non-Goals
+
+**Goals:** un mundo completo que se pueda programar por partes, sin esperar a otros mundos y sin tocar sus archivos.
+
+**Non-Goals:** ampliar el motor. Si una pieza común no llega, se amplía en su propio cambio.
+
+## Decisions
+
+### Cada reto es una pieza común con otra cara
+
+| Reto | Nombre | Tipo | Pieza | Modo |
+|---|---|---|---|---|
+| A | Los engranajes | `gears` | `pared` | elegir uno |
+| B | El puente de la luz | `light-bridge` | `hueco` | elegir uno |
+| C | El tren de vapor | `steam-train` | `transporte` | elegir uno |
+| D | La cinta de la fábrica | `factory-belt` | `piedras` | piedras |
+
+La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vista solo dibuja la muestra, las opciones y las dos pistas; la pieza pone el cuerpo, el hueco, el viaje y la escalera de fallos. *Alternativa descartada:* una vista entera por reto, como en los mundos 2 y 3, que repite la física en cada uno.
+
+### La novedad es un dato del nivel
+
+`cintas` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. La plataforma de la rueda se mueve en curva: se reutiliza el arrastre de la barca en los dos ejes y se prueba a 60 y 120 Hz.
+
+### Enemigos con movimientos del catálogo
+
+- `steam-cart`: movimiento «patrulla». Va de un lado a otro con un silbido al girar.
+- `valve`: movimiento «asoma». Suelta un chorro de vapor hacia arriba siempre en el mismo sitio; antes tiembla y silba.
+- `drop-hammer`: movimiento «cae». Baja en su columna después de que su sombra crezca, y sube despacio: entonces se pasa.
+
+### Nombres reservados
+
+Ambientes: `molino-agua`, `mina`, `via-tren`, `estacion`, `fabrica-telas`, `altos-hornos`, `esclusas`, `puente-hierro`, `invernadero-cristal`, `central-electrica`, `ciudad-iluminada`, `taller-cohete`. Pruebas: `what-moves`, `gear-size`, `day-night`, `oclock`, `before-after`, `circuit`, `spin-way`, `assembly`, `cause-effect`, `train-times`, `levers` y `clock-review`. Meta: `clock`. Texturas, SVG y efectos llevan el prefijo `inventos-`. Nadie más usa estos nombres.
+
+### El mundo anterior no hace falta para programar
+
+Mientras `renacimiento` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.
+
+## Risks / Trade-offs
+
+- [Cintas y ruedas en marcha] → La plataforma de la rueda se mueve en curva: se reutiliza el arrastre de la barca en los dos ejes y se prueba a 60 y 120 Hz.
+- [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 5 años entiende que un engranaje mueve al siguiente?
+- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.

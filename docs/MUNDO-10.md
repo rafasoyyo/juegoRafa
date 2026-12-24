@@ -1,0 +1,191 @@
+# Mundo 10: El gran reloj
+
+Borrador del 24 de diciembre de 2026, pendiente de aprobar. Desarrolla el mundo 10 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-10-inventos/`.
+
+Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 10. Si algo discrepa, se pregunta antes de cambiarlo.
+
+## La idea
+
+El **gran reloj** de la ciudad se ha parado y, con él, los trenes y las fábricas. Rufo recupera las 12 horas de la esfera, una por nivel. Aquí el niño aprende **causa y efecto**: en una máquina cada pieza mueve a la siguiente, una luz se enciende si el camino está completo y cada cosa pasa a su hora.
+
+- 12 niveles y un castillo, como parada propia del mapa después del nivel 12.
+- 4 retos en el recorrido: A, B y C se resuelven golpeando bloques desde abajo; D, saltando.
+- Novedad de juego: **cintas y ruedas en marcha**.
+- 3 franjas de edad: 3-4, 5-6 y 7-8.
+
+## Cómo empieza y cómo acaba
+
+**Empieza.** Los engranajes del cuaderno llevan hasta una plaza con un reloj parado y sin números. La maquinista enseña a Rufo el tren quieto en la vía.
+
+**Meta en el mapa.** Gran reloj de 12 horas: cada nivel terminado devuelve su hora a la esfera, de la una a las doce.
+
+**Acaba.** Se ve una vez por perfil, al volver al mapa tras el nivel 12, y se salta tocando:
+
+1. Vuelve la última hora y las agujas echan a andar.
+2. Dan las doce: los trenes silban, las fábricas arrancan y se encienden las farolas.
+3. La torre del reloj abre un taller escondido. Dentro está el primer cohete y, por el tejado abierto, cae una estrellita que apenas brilla. Así se abre el mundo 11, el universo.
+
+Si el mundo 11 todavía no existe en esa versión, el final se queda en el paso 2.
+
+## El mapa
+
+El camino va del molino al taller: molino de agua, mina, vía del tren, estación, fábrica de telas, altos hornos de noche, canal con esclusas, puente de hierro, invernadero de cristal, central eléctrica, ciudad iluminada y taller del cohete; después, la torre del reloj, que es el castillo. Es tan ancho como los de los otros mundos y se desplaza. Arriba está la meta: gran reloj de 12 horas. El juego no muestra los nombres de los sitios.
+
+## Decisiones
+
+De Rafael (24 de diciembre de 2026):
+
+- El tema, lo que se aprende y su lugar en el orden de los mundos.
+- **Sin atajo por edad**: se abre al terminar el nivel 12 del Renacimiento, para todas las edades.
+- **Dibujo para 7-8 años**: proporciones reales y sin caras sonrientes en objetos ni animales.
+
+Propuestas de este borrador, a confirmar al aprobarlo:
+
+- **Nombre**: «El gran reloj».
+- **Oficios, no inventores reales**: la maquinista, el relojero y la electricista.
+- **Nadie trabaja en peligro**: no salen niños trabajando, humo negro ni accidentes. Las máquinas llevan sus partes móviles a la vista.
+- **Las horas se leen en la esfera**, con agujas gruesas y el sol o la luna al lado. Solo horas en punto hasta los 6 años.
+
+## Dirección de arte
+
+- **Paleta y luz**: cobre, ladrillo, verde de hierro y vapor blanco, con luces cálidas al caer la tarde.
+- **Máquinas**: piezas grandes, con dientes y remaches que se distinguen; lo que se mueve lleva un punto de color para ver el giro.
+- **Personajes**: la maquinista, con gorra y pañuelo, el relojero y la electricista, con ropa de trabajo y proporciones reales.
+- **Sonido**: engranajes, silbato, vapor, tictac y zumbido de luz.
+- **Todo es dibujo propio**, plano y sin contornos negros, anotado en `public/assets/LICENSES.md`.
+
+## La novedad: cintas y ruedas en marcha
+
+- Una cinta transportadora lleva a Rufo despacio hacia un lado, más despacio de lo que corre: siempre puede ir en contra.
+- Una rueda grande gira con plataformas colgadas, siempre planas, y sube a Rufo a los pisos altos.
+- Las flechas pintadas en la cinta se mueven y dicen hacia dónde lleva. Ninguna cinta acaba en un foso.
+- Es un dato del recorrido: las listas `cintas` y `ruedas`, con posición, tamaño y sentido.
+- **Riesgo**: la plataforma de la rueda se mueve en curva: se reutiliza el arrastre de la barca en los dos ejes y se prueba a 60 y 120 Hz.
+
+## Los retos del recorrido
+
+Los cuatro cortan el paso, no quitan galletas al fallar y nunca atascan: al tercer fallo, Lalo lo resuelve.
+
+### A. Los engranajes
+
+Una puerta de taller movida por una fila de engranajes a la que le falta uno; los bloques llevan ruedas dentadas. Usa la pieza de la puerta (`pared`). Tipo en los datos: `gears`.
+
+- 3-4 años: la rueda que cabe en el hueco, entre una grande y una pequeña.
+- 5-6 años: la rueda que toca a las dos vecinas, entre tres tamaños.
+- 7-8 años: la flecha que dice hacia dónde gira la última rueda, entre tres filas de 2 a 4 engranajes.
+
+| Momento | Qué pasa |
+|---|---|
+| Acierta | La fila gira entera, pieza a pieza, y la puerta sube. |
+| 1.er fallo | La rueda no toca a la vecina o no cabe, la fila se atasca y la rueda vuelve. |
+| 2.º fallo | Cada engranaje gira de uno en uno y enseña su sentido con una flecha. |
+| 3.er fallo | Lalo señala el bloque: la rueda correcta se coloca sola. |
+
+### B. El puente de la luz
+
+Un puente que solo aparece cuando se enciende, con un circuito de una pila a una bombilla al que le falta un trozo; los bloques llevan trozos de cable. Usa la pieza del hueco (`hueco`). Tipo en los datos: `light-bridge`.
+
+- 3-4 años: el trozo recto que cierra el camino, entre un trozo recto y uno roto.
+- 5-6 años: el trozo recto o en curva que une los dos lados, entre tres.
+- 7-8 años: el trozo que cierra el único camino que llega, con dos caminos y uno cortado, entre tres.
+
+| Momento | Qué pasa |
+|---|---|
+| Acierta | La corriente recorre el cable, la bombilla se enciende y el puente aparece firme. |
+| 1.er fallo | La corriente llega al hueco, chisporrotea y vuelve a la pila. |
+| 2.º fallo | Los dos extremos del hueco parpadean y se ve por dónde quiere seguir la luz. |
+| 3.er fallo | Lalo señala el bloque: el trozo correcto se coloca solo. |
+
+### C. El tren de vapor
+
+Un tren parado en la estación y un cartel que dice cuándo sale; los bloques llevan relojes. Usa la pieza del transporte (`transporte`). Tipo en los datos: `steam-train`.
+
+- 3-4 años: de día o de noche, entre dos relojes con sol o luna.
+- 5-6 años: la hora en punto del cartel, entre tres relojes.
+- 7-8 años: la hora en punto o y media del cartel, entre tres relojes.
+
+| Momento | Qué pasa |
+|---|---|
+| Acierta | Suena el silbato y el tren cruza el viaducto con Rufo. |
+| 1.er fallo | El reloj elegido se compara con el del cartel y el jefe de estación niega con la bandera. |
+| 2.º fallo | La aguja corta y la larga del cartel se iluminan, una después de otra. |
+| 3.er fallo | Lalo señala el bloque: el reloj correcto se cuelga solo. |
+
+### D. La cinta de la fábrica
+
+Un canal con placas que llevan piezas dibujadas y un panel con los pasos para montar un juguete. Usa la pieza de las piedras (`piedras`). Tipo en los datos: `factory-belt`.
+
+- 3-4 años: pisar las placas con la pieza que va primero.
+- 5-6 años: pisar las piezas en el orden de los tres pasos.
+- 7-8 años: pisar las piezas en el orden de los cuatro pasos.
+
+| Momento | Qué pasa |
+|---|---|
+| Acierta | Cada pieza buena se suma al juguete del panel. |
+| 1.er fallo | El paso que tocaba se ilumina en el panel. |
+| 2.º fallo | Las placas buenas brillan de una en una siguiendo los pasos. |
+| 3.er fallo | Lalo vuela sobre el camino bueno: las placas malas se hunden del todo y queda el camino bueno. |
+
+## Los 12 tramos
+
+Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma.
+
+| Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
+|---|---|---|---|---|---|
+| 1 | Molino de agua | `molino-agua` | A ×3 | ¿Qué se mueve? | Reto A con demostración |
+| 2 | Mina con faroles | `mina` | A ×3 | La rueda que falta | Primeros escalones |
+| 3 | Vía del tren entre campos | `via-tren` | A ×3 | De día y de noche | Aparece: carretilla de vapor |
+| 4 | Estación | `estacion` | A ×2, B ×2 | ¿Qué hora es? | Reto B con demostración; primeros fosos |
+| 5 | Fábrica de telas | `fabrica-telas` | B ×4 | Antes y después | Primeras cintas; aparece: válvula |
+| 6 | Altos hornos, de noche | `altos-hornos` | A ×2, B ×2 | ¿Se enciende? | — |
+| 7 | Canal con esclusas | `esclusas` | A ×2, C ×2 | ¿Hacia dónde gira? | Reto C con demostración; aparece: martillo |
+| 8 | Puente de hierro | `puente-hierro` | B ×2, C ×2 | El juguete a medias | Primera rueda con plataformas |
+| 9 | Invernadero de cristal | `invernadero-cristal` | A, B, C ×2, D | ¿Por qué ha pasado? | Reto D con demostración |
+| 10 | Central eléctrica | `central-electrica` | B ×2, C ×2, D | El tren que sale antes | — |
+| 11 | Ciudad iluminada | `ciudad-iluminada` | A, B, C, D ×2 | La palanca | Los fosos más largos |
+| 12 | Taller del cohete | `taller-cohete` | A, B, C ×2, D | Repaso del reloj | Termina en la bandera, como todos |
+| Castillo | La torre del reloj: la maquinaria del gran reloj por dentro | el del nivel 12 | A, B y C, y dos preguntas | — | Da la medalla del engranaje |
+
+## Las pruebas de la bandera
+
+Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`, `AgeBand`, `Rng`). Tres preguntas por prueba.
+
+| Nivel | Prueba | Tipo | 3-4 años | 5-6 años | 7-8 años |
+|---|---|---|---|---|---|
+| 1 | ¿Qué se mueve? | `what-moves` | qué se mueve al empujar | qué pieza se mueve después | qué pieza se mueve la última |
+| 2 | La rueda que falta | `gear-size` | la que cabe | la que toca a las dos | la que gira más deprisa |
+| 3 | De día y de noche | `day-night` | de día o de noche | ordenar mañana, tarde y noche | ordenar 4 momentos del día |
+| 4 | ¿Qué hora es? | `oclock` | el reloj igual | horas en punto | en punto y y media |
+| 5 | Antes y después | `before-after` | qué pasa después | ordenar 3 viñetas | encontrar la que está fuera de sitio |
+| 6 | ¿Se enciende? | `circuit` | el cable entero o roto | qué trozo falta | qué bombilla se enciende |
+| 7 | ¿Hacia dónde gira? | `spin-way` | gira o no gira | igual o al revés que la vecina | hacia dónde gira la tercera |
+| 8 | El juguete a medias | `assembly` | qué pieza falta | qué va antes | qué paso sobra |
+| 9 | ¿Por qué ha pasado? | `cause-effect` | qué ha hecho caer el vaso | unir causa y efecto | una cadena de tres causas |
+| 10 | El tren que sale antes | `train-times` | el que va delante | el que sale antes, en punto | cuánto falta, en horas |
+| 11 | La palanca | `levers` | qué lado baja | dónde empujar para subir | qué contrapeso lo equilibra |
+| 12 | Repaso del reloj | `clock-review` | una pregunta de tres pruebas anteriores | ídem | ídem |
+
+## Enemigos
+
+Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. En los niveles 1 y 2 salen el erizo y la abeja.
+
+| Enemigo | Tipo | Desde el nivel | Movimiento común | Qué hace |
+|---|---|---|---|---|
+| Carretilla de vapor | `steam-cart` | 3 | patrulla | Va de un lado a otro con un silbido al girar. |
+| Válvula | `valve` | 5 | asoma | Suelta un chorro de vapor hacia arriba siempre en el mismo sitio; antes tiembla y silba. |
+| Martillo | `drop-hammer` | 7 | cae | Baja en su columna después de que su sombra crezca, y sube despacio: entonces se pasa. |
+
+## Selector y desbloqueo
+
+El botón del mundo lleva un reloj con un engranaje. Se abre al terminar el nivel 12 del Renacimiento (`gate: { after: { world: 'renacimiento', level: 12 } }`, sin `openAge`). Mientras se construye lleva `devOnly: true`.
+
+## Prueba con niños
+
+Antes de cerrar los valores, con el reto A jugable: ¿Un niño de 5 años entiende que un engranaje mueve al siguiente? Lo que salga se ajusta en el generador, sin cambiar la spec si solo son valores.
+
+## Fuera de este mundo
+
+- La voz grabada: todo se explica con dibujos, animación y Lalo.
+- La dificultad adaptativa y el repaso de lo fallado.
+- Cambiar otros mundos o las piezas comunes: si hace falta algo de ellas, se pide en un cambio aparte contra `dev`.
+- Sincronizar el progreso fuera del dispositivo.
