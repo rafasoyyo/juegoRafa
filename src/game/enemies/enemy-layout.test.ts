@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { toWorld } from '../levels/parse';
-import { challengeZone, TILE } from '../levels/types';
+import { challengeZone } from '../levels/challenge-shapes';
+import { TILE } from '../levels/types';
 import { ARCOIRIS, ENEMIES } from '../worlds/arcoiris';
 import { ENEMIES as RIO_ENEMIES, RIO } from '../worlds/rio';
 import {

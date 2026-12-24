@@ -6,6 +6,7 @@
  */
 
 import { COYOTE_MS, GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY } from '../level-course';
+import { airSeconds, NORMAL_JUMP, type JumpProfile } from './jump';
 import { RUN_SPEED, TILE, type WorldSpike } from './types';
 
 /** Hondura del foso desde la línea del suelo hasta su fondo, en px. */
@@ -52,8 +53,8 @@ export function airTime(vy: number): number {
  * Segundos en el aire con un impulso vertical `vy` hasta aterrizar `rise` px por encima del despegue
  * (en la bajada). Con `rise` 0 es `airTime`.
  */
-export function airTimeUp(vy: number, rise: number): number {
-  return (vy + Math.sqrt(vy * vy - 2 * GRAVITY * rise)) / GRAVITY;
+export function airTimeUp(vy: number, rise: number, gravity: number = GRAVITY): number {
+  return (vy + Math.sqrt(vy * vy - 2 * gravity * rise)) / gravity;
 }
 
 /** Lo que recorre el zorro en horizontal con un salto normal corriendo, en px. */
@@ -65,8 +66,8 @@ export function jumpReach(): number {
  * El hueco más ancho (px) que se cruza saltando lo más tarde posible desde una superficie `drop` px por
  * encima de la orilla de llegada: con medio cuerpo asomando en cada borde y el margen de `COYOTE_MS`.
  */
-export function maxGapJump(drop = 0): number {
-  return RUN_SPEED * (COYOTE_MS / 1000 + airTimeUp(JUMP_SPEED, -drop)) + 2 * FOX_HALF_BODY;
+export function maxGapJump(drop = 0, jump: JumpProfile = NORMAL_JUMP): number {
+  return jump.run * (COYOTE_MS / 1000 + airSeconds(jump, drop)) + 2 * FOX_HALF_BODY;
 }
 
 /** Tramo de los pies para un cuerpo físico que empieza en `bodyX` y mide `bodyW`. */
@@ -135,17 +136,17 @@ export function reboundTarget(zone: WorldSpike, side: -1 | 1): number {
 }
 
 /** Segundos del rebote: despega desde el fondo (`PIT_TIP` bajo el suelo) y aterriza en el suelo. */
-export function reboundAirTime(): number {
-  return airTimeUp(KNOCK_VY, PIT_TIP);
+export function reboundAirTime(gravity: number = GRAVITY): number {
+  return airTimeUp(KNOCK_VY, PIT_TIP, gravity);
 }
 
 /**
  * Velocidad horizontal del rebote (con signo) para que Rufo, saltando con `KNOCK_VY` desde el fondo del
  * foso, aterrice en `reboundTarget`. Limitada por `MAX_VELOCITY.x`.
  */
-export function reboundVelocity(zone: WorldSpike, side: -1 | 1, foxX: number): number {
+export function reboundVelocity(zone: WorldSpike, side: -1 | 1, foxX: number, gravity: number = GRAVITY): number {
   const distance = Math.abs(reboundTarget(zone, side) - foxX);
-  return side * Math.min(distance / reboundAirTime(), MAX_VELOCITY.x);
+  return side * Math.min(distance / reboundAirTime(gravity), MAX_VELOCITY.x);
 }
 
 /**
