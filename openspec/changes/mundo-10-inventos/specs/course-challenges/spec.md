@@ -14,7 +14,7 @@ El reto A de los inventos (`gears`) SHALL mostrar una puerta de taller movida po
 - **THEN** ve la muestra y todos los bloques sin que los tapen los controles
 
 ### Requirement: Los engranajes: según la edad
-El reto «Los engranajes» SHALL pedir, de 3 a 4 años: la rueda que cabe en el hueco, entre una grande y una pequeña; de 5 a 6: la rueda que toca a las dos vecinas, entre tres tamaños; de 7 a 8: la flecha que dice hacia dónde gira la última rueda, entre tres filas de 2 a 4 engranajes. Siempre SHALL haber una sola solución.
+El reto «Los engranajes» SHALL pedir, de 3 a 4 años: la rueda que cabe en el hueco, entre una grande y una pequeña; de 5 a 6: la rueda que toca a las dos vecinas, entre tres tamaños; de 7 a 8: hacia dónde gira la última rueda de una fila de 2 a 4 engranajes, entre dos flechas. Siempre SHALL haber una sola solución.
 
 #### Scenario: Perfil de 4 años
 - **WHEN** un perfil de 4 años llega a «Los engranajes»
@@ -22,7 +22,7 @@ El reto «Los engranajes» SHALL pedir, de 3 a 4 años: la rueda que cabe en el 
 
 #### Scenario: Perfil de 8 años
 - **WHEN** un perfil de 8 años llega a «Los engranajes»
-- **THEN** el reto pide la flecha que dice hacia dónde gira la última rueda, entre tres filas de 2 a 4 engranajes
+- **THEN** el reto pide hacia dónde gira la última rueda de una fila de 2 a 4 engranajes, entre dos flechas
 
 ### Requirement: Los engranajes: acierto y fallos
 Al acertar SHALL verse cómo la fila gira entera, pieza a pieza, y la puerta sube. Al primer fallo, cómo la rueda no toca a la vecina o no cabe, la fila se atasca y la rueda vuelve; al segundo, cómo cada engranaje gira de uno en uno y enseña su sentido con una flecha. Al tercero, Lalo SHALL señalar la respuesta y SHALL verse cómo la rueda correcta se coloca sola. Fallar SHALL NOT quitar galletas.

@@ -23,6 +23,12 @@ Rumbo en `docs/MUNDO-10.md` y reglas de trabajo en `docs/MUNDOS-EN-PARALELO.md`.
 
 La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vista solo dibuja la muestra, las opciones y las dos pistas; la pieza pone el cuerpo, el hueco, el viaje y la escalera de fallos. *Alternativa descartada:* una vista entera por reto, como en los mundos 2 y 3, que repite la física en cada uno.
 
+### Leer y calcular, dentro de cada prueba
+
+No hay tipos nuevos: cada generador afectado (`day-night`, `gear-size`, `oclock`, `assembly`, `cause-effect`, `train-times`, `levers`) añade una variante para su franja, que sale solo en la tercera pregunta. Las frases son datos del generador, cortas y revisadas a mano. *Alternativa descartada:* pruebas aparte de cálculo y lectura, que cambiarían lo que enseña el mundo.
+
+La regla común de «entenderse sin leer» (`flag-quiz`, `AGENTS.md` y `openspec/config.yaml`) es anterior a la decisión de Rafael. Se cambia aparte, contra `dev`; aquí solo consta lo de este mundo.
+
 ### La novedad es un dato del nivel
 
 `cintas` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. La plataforma de la rueda se mueve en curva: se reutiliza el arrastre de la barca en los dos ejes y se prueba a 60 y 120 Hz.

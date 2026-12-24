@@ -41,6 +41,8 @@ Cada grupo es una rama y una PR contra `mundo10`. Los que dicen «en paralelo» 
 - [ ] 8.1 Pruebas de los niveles 1 a 6, con generador, texto para el adulto y dibujo. Verificar con sus pruebas de Vitest por franja y en la pantalla de la bandera a 844×390.
 - [ ] 8.2 Pruebas de los niveles 7 a 11 y el repaso. Verificar igual, y que el repaso no repite prueba.
 
+- [ ] 8.3 Preguntas de leer y calcular de los niveles 2, 3, 4, 8, 9, 10 y 11, con su pista dibujada. Verificar con Vitest y muchas semillas: una sola solución, divisiones exactas de las tablas permitidas, solo en la tercera pregunta, nada de leer ni calcular de 3 a 4 años; y que los textos se leen enteros a 844×390.
+
 ## 9. Mapa, meta y final (rama `mundo10-mapa`, en paralelo)
 
 - [ ] 9.1 Meta `clock` y mapa de dos pantallas. Verificar con pruebas de 0, 1 y 12 piezas, y que el selector no tapa nada a 844×390.

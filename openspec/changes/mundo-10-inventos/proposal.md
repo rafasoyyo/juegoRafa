@@ -9,11 +9,11 @@ El gran reloj de la ciudad se ha parado y, con él, los trenes y las fábricas. 
 - **Retos**: A, «Los engranajes», B, «El puente de la luz», C, «El tren de vapor», D, «La cinta de la fábrica», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: cintas y ruedas en marcha.
 - **Enemigos**: carretilla de vapor, válvula, martillo, sobre movimientos comunes.
-- **Pruebas de la bandera**: once tipos nuevos y un repaso.
+- **Pruebas de la bandera**: once tipos nuevos y un repaso, con preguntas de leer y calcular desde los 5 años: sumas, restas, multiplicaciones, divisiones, palabras y frases.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (gran reloj de 12 horas), el final y el castillo «La torre del reloj».
 - **Apertura** al acabar el nivel 12 del Renacimiento, sin atajo por edad.
 
-Habilidad educativa: ver «La idea» en `docs/MUNDO-10.md`.
+Habilidad educativa: ver «La idea» en `docs/MUNDO-10.md`. Además, número y lectura en las pruebas de la bandera (regla de Rafael del 24 de diciembre de 2026).
 
 **Fuera de alcance:** la voz grabada, los demás mundos y las piezas comunes, que tienen sus propios cambios.
 

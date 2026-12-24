@@ -1,8 +1,8 @@
 # Mundo 10: El gran reloj
 
-Borrador del 24 de diciembre de 2026, pendiente de aprobar. Desarrolla el mundo 10 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-10-inventos/`.
+Aprobado por Rafael el 24 de diciembre de 2026, con su [boceto](https://claude.ai/artifact/RUtb1wx6ysJFSiPGABmHjD). Desarrolla el mundo 10 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-10-inventos/`.
 
-Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 10. Si algo discrepa, se pregunta antes de cambiarlo.
+Este documento manda sobre las specs de `openspec/specs/` en lo que toca al mundo 10. Si algo discrepa, se pregunta antes de cambiarlo.
 
 ## La idea
 
@@ -37,14 +37,20 @@ De Rafael (24 de diciembre de 2026):
 
 - El tema, lo que se aprende y su lugar en el orden de los mundos.
 - **Sin atajo por edad**: se abre al terminar el nivel 12 del Renacimiento, para todas las edades.
+- **Leer y calcular en las pruebas de la bandera**: desde el mundo 8 pueden incluir multiplicaciones, divisiones y preguntas para quien sabe leer, además de sumas y restas.
 - **Dibujo para 7-8 años**: proporciones reales y sin caras sonrientes en objetos ni animales.
 
-Propuestas de este borrador, a confirmar al aprobarlo:
+Aprobadas con el boceto:
 
 - **Nombre**: «El gran reloj».
 - **Oficios, no inventores reales**: la maquinista, el relojero y la electricista.
 - **Nadie trabaja en peligro**: no salen niños trabajando, humo negro ni accidentes. Las máquinas llevan sus partes móviles a la vista.
 - **Las horas se leen en la esfera**, con agujas gruesas y el sol o la luna al lado. Solo horas en punto hasta los 6 años.
+- **Agujas**: la corta es roja y la larga, azul, en todos los relojes del mundo.
+- **El juguete de la fábrica**: una vagoneta de ruedas, caja, techo y chimenea, en ese orden.
+- **Orden del castillo**: engranajes, pregunta, puente de la luz, pregunta y tren.
+- **Engranajes a los 7-8 años**: una sola fila y dos flechas.
+- **El jefe de estación** sale en el reto del tren, con uniforme y bandera.
 
 ## Dirección de arte
 
@@ -72,7 +78,7 @@ Una puerta de taller movida por una fila de engranajes a la que le falta uno; lo
 
 - 3-4 años: la rueda que cabe en el hueco, entre una grande y una pequeña.
 - 5-6 años: la rueda que toca a las dos vecinas, entre tres tamaños.
-- 7-8 años: la flecha que dice hacia dónde gira la última rueda, entre tres filas de 2 a 4 engranajes.
+- 7-8 años: hacia dónde gira la última rueda de una fila de 2 a 4 engranajes, entre dos flechas.
 
 | Momento | Qué pasa |
 |---|---|
@@ -148,7 +154,7 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 ## Las pruebas de la bandera
 
-Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`, `AgeBand`, `Rng`). Tres preguntas por prueba.
+Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`, `AgeBand`, `Rng`). Tres preguntas por prueba. La tabla recoge lo que enseña cada una; debajo están las preguntas de leer y calcular que se añaden.
 
 | Nivel | Prueba | Tipo | 3-4 años | 5-6 años | 7-8 años |
 |---|---|---|---|---|---|
@@ -164,6 +170,30 @@ Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`,
 | 10 | El tren que sale antes | `train-times` | el que va delante | el que sale antes, en punto | cuánto falta, en horas |
 | 11 | La palanca | `levers` | qué lado baja | dónde empujar para subir | qué contrapeso lo equilibra |
 | 12 | Repaso del reloj | `clock-review` | una pregunta de tres pruebas anteriores | ídem | ídem |
+
+### Leer y calcular
+
+Regla de Rafael (24 de diciembre de 2026): a partir del mundo 4, las pruebas de final de fase pueden incluir sumas, restas y preguntas para quien empieza a leer; a partir del 8, también multiplicaciones, divisiones y preguntas para quien ya sabe leer. En este mundo se **añaden** a lo que enseña cada prueba, sin sustituirlo:
+
+| Nivel | Prueba | Edad | Pregunta que se añade | Ejemplo |
+|---|---|---|---|---|
+| 3 | De día y de noche | 5-6 años | leer una palabra corta y tocar su dibujo | «luna» |
+| 10 | El tren que sale antes | 5-6 años | restar los viajeros que bajan | 5 − 2 = 3 |
+| 11 | La palanca | 5-6 años | sumar pesas para equilibrar | 2 + 1 = 3 |
+| 2 | La rueda que falta | 7-8 años | dividir los dientes para saber las vueltas | 30 ÷ 10 = 3 |
+| 4 | ¿Qué hora es? | 7-8 años | leer la hora escrita | «son las cuatro y media» |
+| 8 | El juguete a medias | 7-8 años | multiplicar las ruedas de varios juguetes | 3 × 4 = 12 |
+| 9 | ¿Por qué ha pasado? | 7-8 años | leer una frase y elegir su causa | «la bombilla no se enciende»: «el cable está roto» |
+| 10 | El tren que sale antes | 7-8 años | repartir viajeros en vagones iguales | 12 ÷ 3 = 4 |
+| 11 | La palanca | 7-8 años | multiplicar pesas iguales | 3 × 2 = 6 |
+
+- Es como mucho una de las tres preguntas, siempre la tercera. Un nivel lleva cuentas o lectura, no las dos.
+- De 5 a 6 años, palabras sueltas y sumas o restas hasta 10; ni × ni ÷.
+- De 7 a 8 años, multiplicar por 2, 3, 4, 5 y 10 y divisiones exactas de esas tablas, con signos; frases de hasta cinco palabras, en minúscula.
+- Se lee el contenido, nunca la consigna, que sigue siendo un dibujo.
+- De 3 a 4 años no hay nada que leer ni que calcular.
+- Si el niño falla, la pista lo enseña con dibujos: la palabra se convierte en su dibujo y la cuenta, en puntos que se juntan, se quitan o se reparten. Así quien aún no lee también puede acabar.
+- Los retos del recorrido no cambian. En el castillo, como mucho una de las dos preguntas es de leer o calcular.
 
 ## Enemigos
 
