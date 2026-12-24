@@ -35,7 +35,7 @@ export type TapEvent =
   | { type: 'progress'; option: number }
   /**
    * Fallo con pista: nivel 1 = repetir la demostración; nivel 2 = la pista propia (`hint`).
-   * Con `dim-wrong`, `dimmed` es la opción que se apaga.
+   * Con `dim-wrong`, `dimmed` es la opción que se apaga. La pista `reveal` sale ya al primer fallo.
    */
   | { type: 'wrong'; option: number; level: 1 | 2; hint: HintKind; dimmed?: number }
   /** Tercer fallo: la pregunta cuenta como fallada. `answer` son las opciones que había que tocar. */
@@ -75,6 +75,11 @@ export function dimmedOptions(run: QuizRun): ReadonlySet<number> {
 /** Opciones ya tocadas bien en la pregunta actual. */
 export function usedOptions(run: QuizRun): ReadonlySet<number> {
   return run.states[run.index]?.used ?? new Set();
+}
+
+/** Si la pregunta actual ya enseña su pista `reveal`: desde el primer fallo hasta que se acaba. */
+export function isRevealed(run: QuizRun): boolean {
+  return currentQuestion(run)?.hint === 'reveal' && (run.states[run.index]?.fails ?? 0) > 0;
 }
 
 /** Toques ya dados a cada hueco en una pregunta de repartir (vacío en las demás). */
@@ -162,7 +167,7 @@ export function tap(run: QuizRun, option: number): TapEvent {
     st.mark = 'failed';
     return { type: 'failed', option, answer, next: advance(run) };
   }
-  const level = st.fails as 1 | 2;
+  const level = q.hint === 'reveal' ? 2 : (st.fails as 1 | 2);
   if (level === 2 && q.hint === 'dim-wrong') {
     // Se apaga la opción recién tocada si sigue siendo incorrecta; si no, otra incorrecta.
     const dimmed = !st.dimmed.has(option) ? option : pickWrong(q, st);

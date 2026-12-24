@@ -47,6 +47,18 @@ En la oleada 1, `mapa-de-doce-mundos` y `carga-por-mundo` tocan los dos el regis
 
 Los nombres de esta tabla, y los de ambientes y pruebas del `design.md` de cada mundo, están reservados. Se ha comprobado que ninguno se repite entre mundos ni con los del juego actual. Un nombre nuevo lleva delante el de su mundo.
 
+## Cuentas y lectura en una prueba
+
+La tercera pregunta de una prueba se monta con las piezas comunes:
+
+- En la definición del mundo, `quizSkills`: por ejemplo, `{ sums: 'add', reading: 'words', max: { medium: 5, big: 10 } }`.
+- **Cuentas** (`src/learning/quiz/sums.ts`): `makeOperation` saca una cuenta dentro de los límites y `operationQuestion` monta la pregunta con la cosa que se cuenta.
+- **Lectura** (`words.ts`): `readingQuestion` con la lista cerrada de la prueba, de textos en minúscula y su dibujo.
+- **Vista propia o respuestas con cuentas**: usar los dibujos `operation` y `word` y la pista `reveal`. La vista se dibuja con `revealQuestion` cuando `state().revealed` es cierto.
+- **Repasos**: `reviewQuestion(preguntas, esLaUltima)` elige la pregunta que entra (`skills.ts`). En el castillo ya está puesto.
+- `src/game/worlds/quiz-skills.test.ts` comprueba los límites de cada mundo registrado.
+- Para verlas: `npm run dev` y, en la consola, `__cuentas()`, `__cuentas('medium')`, `__lectura()` o `__lectura('medium')`.
+
 ## Ramas
 
 - Cada mundo tiene su rama, con su nombre: `mundo4`, `mundo5`… hasta `mundo12`.

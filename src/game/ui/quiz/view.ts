@@ -49,6 +49,8 @@ export interface ViewState {
   used: ReadonlySet<number>;
   fills: ReadonlyMap<number, number>;
   dimmed: ReadonlySet<number>;
+  /** La pista `reveal` ya se ha dado: la pregunta se dibuja con ella (`revealQuestion`) hasta que se acaba. */
+  revealed: boolean;
 }
 
 export interface ViewHost {

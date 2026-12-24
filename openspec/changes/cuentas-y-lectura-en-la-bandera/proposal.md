@@ -28,7 +28,7 @@ Ninguna.
 
 ## Impact
 
-**Compartido** (spec `world-isolation`): `src/learning/quiz/types.ts` (dos tipos de dibujo), archivos nuevos `src/learning/quiz/sums.ts` y `words.ts`, `src/game/quiz/` (cómo se dibujan) y un campo opcional en `WorldDef`. Ninguna escena pregunta en qué mundo está.
+**Compartido** (spec `world-isolation`): `src/learning/quiz/types.ts` (dos tipos de dibujo), archivos nuevos `src/learning/quiz/sums.ts`, `words.ts` y `skills.ts`, `src/learning/quiz/run.ts` (cuándo sale su pista), `castle-quiz.ts` (la última pregunta), `src/game/ui/quiz/` y `QuizScene` (cómo se dibujan) y un campo opcional en `WorldDef`. Ninguna escena pregunta en qué mundo está.
 
 **Rendimiento** (spec `performance`): no afecta al recorrido; la prueba se juega con el nivel parado. Los textos se crean al abrir la pregunta y se sueltan al cerrarla.
 
