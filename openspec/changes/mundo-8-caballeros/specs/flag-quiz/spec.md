@@ -10,7 +10,7 @@ Cada nivel del mundo 8 SHALL tener siempre la misma prueba, en este orden: «Ent
 - **THEN** las dos veces le toca «La mitad que falta», con preguntas distintas
 
 ### Requirement: Cuentas y lectura en las pruebas de los caballeros
-En los niveles 1, 2, 4, 5, 6 y 10 del mundo 8, la tercera pregunta SHALL llevar, de 5 a 8 años, una cuenta (2, 4, 6 y 10) o algo que leer (1 y 5), y nunca las dos cosas. De 5 a 6 años SHALL ser grupos iguales o repartos exactos dibujados, sin × ni ÷, o una palabra suelta. De 7 a 8 SHALL ser multiplicaciones de las tablas del 2, 3, 4, 5 y 10 o sus divisiones exactas, con signos, o una frase de hasta cinco palabras en minúscula. Lo que se lee SHALL ser el contenido, nunca la consigna. De 3 a 4 años SHALL NOT haber cuentas con signos ni palabras. Las fracciones SHALL NOT escribirse con cifras. Las demás pruebas SHALL seguir solo con dibujos, puntos o cifras.
+En los niveles 1, 2, 4, 5, 6 y 10 del mundo 8, la tercera pregunta SHALL llevar, de 5 a 8 años, una cuenta (2, 4, 6 y 10) o algo que leer (1 y 5), y nunca las dos cosas. Lo que se lee SHALL ser el contenido, nunca la consigna. De 3 a 4 años SHALL NOT haber cuentas con signos ni palabras. Las fracciones SHALL NOT escribirse con cifras. Las demás pruebas SHALL seguir solo con dibujos, puntos o cifras.
 
 #### Scenario: No sabe leer la frase
 - **WHEN** un perfil de 7 años falla una vez la pregunta «un tercio de la tarta»
@@ -23,6 +23,13 @@ En los niveles 1, 2, 4, 5, 6 y 10 del mundo 8, la tercera pregunta SHALL llevar,
 #### Scenario: Perfil de 4 años
 - **WHEN** un perfil de 4 años juega cualquier prueba del mundo 8
 - **THEN** no ve ninguna palabra ni ningún signo de operación
+
+### Requirement: Cuentas y lectura de los caballeros por edad
+De 5 a 6 años SHALL ser grupos iguales o repartos exactos dibujados, sin × ni ÷, o una palabra suelta. De 7 a 8 SHALL ser multiplicaciones de las tablas del 2, 3, 4, 5 y 10 o sus divisiones exactas, con signos, o una frase de hasta cinco palabras en minúscula.
+
+#### Scenario: Una división para 8 años
+- **WHEN** a un perfil de 8 años le sale una cuenta en el nivel 2 del mundo 8
+- **THEN** es una división exacta de las tablas del 2, 3, 4, 5 o 10, como 12 ÷ 4
 
 ### Requirement: Prueba «Entero o partido»
 La prueba del nivel 1 del mundo 8 (`half-or-whole`) SHALL plantear, de 3 a 4 años: entero o partido; de 5 a 6: la mitad entre tres dibujos; de 7 a 8: mitad, tercio o cuarto. Cada pregunta SHALL tener una sola solución y entenderse sin leer, salvo lo que se lee o calcula en la tercera. La tercera SHALL ser, de 5 a 6, una palabra («mitad» o «entero») y tocar su trozo; de 7 a 8, una frase como «un tercio de la tarta».
