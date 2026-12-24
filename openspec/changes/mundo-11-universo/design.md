@@ -33,6 +33,14 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 - `meteor`: movimiento «cae». Cae siempre en la misma columna después de que su sombra crezca.
 - `patrol-bot`: movimiento «patrulla con parada». Va de un lado a otro y cada pocos pasos se para a girar la antena: entonces se salta.
 
+### Calcular y leer, como variantes de la misma prueba
+
+Rafael decidió el 24 de diciembre de 2026 que, desde el mundo 8, las pruebas de la bandera pueden incluir multiplicaciones, divisiones y preguntas para niños que saben leer, además de las sumas, restas y primeras palabras que se admiten desde el mundo 4. Aquí son variantes dentro del generador de su prueba, no tipos nuevos: comparten nombre, catálogo y dibujo, y el generador pone como mucho una por tanda, siempre la tercera. Así no desplazan la orientación y los pasos, que son el tema del mundo. *Alternativa descartada:* pruebas sueltas de cálculo y de lectura, que quitarían niveles a lo que enseña el universo.
+
+### Lo decidido al dibujar el boceto
+
+Cada luz de la nave tiene color y forma, para quien no distingue bien los colores. Los complementos de la tienda van dentro del casco. El fondo de las preguntas ya es el cielo del nivel (`QuizScene` lo toma del ambiente), así que sale de noche sin tocar la escena. El robot que despierta al final es el del mundo 12, con su mismo dibujo.
+
 ### Nombres reservados
 
 Ambientes: `base-lanzamiento`, `estacion-espacial`, `invernadero-espacial`, `crateres-luna`, `cara-oculta`, `asteroides`, `planeta-rojo`, `luna-hielo`, `planeta-anillos`, `nebulosa`, `cola-cometa`, `puerta-constelaciones`. Pruebas: `rocket-way`, `light-sequence`, `robot-program`, `astronaut-sides`, `planet-row`, `who-is-alien`, `copy-constellation`, `launch-strip`, `sort-one-box`, `ship-from-above`, `comet-maze` y `space-review`. Meta: `constellation`. Texturas, SVG y efectos llevan el prefijo `universo-`. Nadie más usa estos nombres.
@@ -45,4 +53,5 @@ Mientras `inventos` no esté en la rama, el mundo se abre en desarrollo sin cand
 
 - [Gravedad baja] → Los retos con hueco se miden con el salto largo: el lago y el puente de este mundo son más anchos y las puertas más altas.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 4 años entiende que la flecha mueve al robot?
+- [Un niño de 5 a 8 años aún no lee o no calcula] → Como mucho una pregunta de tres, y al segundo fallo la palabra enseña su dibujo o los grupos se iluminan para contarlos.
 - [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.

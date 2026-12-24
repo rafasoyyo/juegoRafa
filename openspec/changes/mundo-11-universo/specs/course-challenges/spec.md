@@ -36,7 +36,7 @@ Al acertar SHALL verse cómo el robot camina casilla a casilla, coge la batería
 - **THEN** el robot hace el camino solo, el paso queda libre y el contador de galletas no baja
 
 ### Requirement: Las luces de la nave
-El reto B del universo (`ship-lights`) SHALL mostrar una compuerta con un panel que enciende una secuencia de luces, cada una con su nota, y un bloque de cada color. Completar lo que pide SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
+El reto B del universo (`ship-lights`) SHALL mostrar una compuerta con un panel que enciende una secuencia de luces, cada una con su nota, su color y su forma, y un bloque con el color y la forma de cada una. Completar lo que pide SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
 
 #### Scenario: Resolverlo
 - **WHEN** el panel enciende azul, verde y azul, y un niño de 5 años golpea azul, verde y azul

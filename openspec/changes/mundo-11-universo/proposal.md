@@ -9,7 +9,7 @@ Rufo devuelve al cielo una estrellita caída. Aquí el niño aprende a pensar po
 - **Retos**: A, «El robot de las flechas», B, «Las luces de la nave», C, «La lanzadera», D, «Saltos entre asteroides», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: gravedad baja.
 - **Enemigos**: satélite, meteorito, robot patrulla, sobre movimientos comunes.
-- **Pruebas de la bandera**: once tipos nuevos y un repaso.
+- **Pruebas de la bandera**: once tipos nuevos y un repaso. En seis niveles, una de las tres preguntas puede ser de calcular (con multiplicaciones y divisiones) o de leer, según la edad.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (constelación de Rufo, de 12 estrellas), el final y el castillo «El observatorio de las estrellas».
 - **Apertura** al acabar el nivel 12 de los inventos, sin atajo por edad.
 
@@ -31,7 +31,7 @@ Ninguna.
 - `level-courses`: los 12 tramos y sus paisajes.
 - `platformer-level`: gravedad baja.
 - `level-enemies`: tres enemigos nuevos.
-- `flag-quiz`: once pruebas y el repaso.
+- `flag-quiz`: once pruebas, el repaso y las preguntas de calcular y de leer.
 - `world-map`: mapa, meta, final y apertura.
 - `world-castle`: el castillo y su medalla.
 - `visual-style`: la paleta.
