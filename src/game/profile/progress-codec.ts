@@ -5,8 +5,8 @@
  * (estrellas y pendientes sueltos) pasa al mundo en el que se jugó, `LEGACY_WORLD`.
  */
 
-import { HATS, type HatId } from '../hats';
-import { createGameState, worldProgress, type GameState, type WorldShape } from '../state';
+import { isItem, SLOTS, type Slot } from '../outfit';
+import { createGameState, wearItem, worldProgress, type GameState, type WorldShape } from '../state';
 import { LEGACY_WORLD, WORLDS } from '../worlds/registry';
 
 export interface SavedWorldProgress {
@@ -26,8 +26,11 @@ export interface SavedProgress {
   /** Formato antiguo: niveles pendientes del primer mundo. Falta en el guardado antes de las pruebas. */
   pending?: number[];
   cookies: number;
+  /** Gorros, sueltos desde antes de que hubiera más complementos. */
   ownedHats: string[];
   hat: string;
+  /** Los demás complementos: conseguidos y puesto en cada hueco. Falta en lo guardado antes de ellos. */
+  wardrobe?: Partial<Record<Slot, { owned: string[]; worn: string }>>;
   /** Escenas de historia ya vistas; falta si no hay ninguna (o en lo guardado antes de ellas). */
   seen?: string[];
 }
@@ -37,10 +40,16 @@ export function encodeProgress(state: GameState): SavedProgress {
   for (const [id, progress] of state.worlds) {
     worlds[id] = { stars: [...progress.stars], pending: [...progress.pending], ...(progress.medal ? { medal: true } : {}) };
   }
-  return { worlds, cookies: state.cookies, ownedHats: [...state.ownedHats], hat: state.hat, ...(state.seen.size > 0 ? { seen: [...state.seen] } : {}) };
+  const wardrobe: SavedProgress['wardrobe'] = {};
+  for (const slot of SLOTS) if (slot !== 'hat') wardrobe[slot] = { owned: [...state.owned[slot]], worn: state.outfit[slot] };
+  return { worlds, cookies: state.cookies, ownedHats: [...state.owned.hat], hat: state.outfit.hat, wardrobe, ...(state.seen.size > 0 ? { seen: [...state.seen] } : {}) };
 }
 
-const isHat = (v: unknown): v is HatId => typeof v === 'string' && (HATS as readonly string[]).includes(v);
+/** Lee los complementos de un hueco; lo que no esté en el catálogo se ignora. */
+function decodeSlot(state: GameState, slot: Slot, owned: unknown, worn: unknown): void {
+  if (Array.isArray(owned)) for (const id of owned as unknown[]) if (isItem(slot, id)) state.owned[slot].add(id);
+  if (isItem(slot, worn)) wearItem(state, slot, worn);
+}
 
 const isLevel = (v: unknown, world: WorldShape): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= world.levelCount;
 
@@ -90,8 +99,11 @@ export function decodeProgress(raw: unknown, worlds: readonly WorldShape[] = WOR
     if (legacy) decodeWorld(state, legacy, r.stars, r.pending);
   }
   if (typeof r.cookies === 'number' && Number.isFinite(r.cookies)) state.cookies = Math.max(0, Math.floor(r.cookies));
-  if (Array.isArray(r.ownedHats)) for (const h of r.ownedHats) if (isHat(h)) state.ownedHats.add(h);
-  if (isHat(r.hat) && state.ownedHats.has(r.hat)) state.hat = r.hat;
+  decodeSlot(state, 'hat', r.ownedHats, r.hat);
+  if (typeof r.wardrobe === 'object' && r.wardrobe !== null) {
+    const saved = r.wardrobe as Partial<Record<Slot, { owned?: unknown; worn?: unknown } | null>>;
+    for (const slot of SLOTS) if (slot !== 'hat') decodeSlot(state, slot, saved[slot]?.owned, saved[slot]?.worn);
+  }
   if (Array.isArray(r.seen)) for (const id of r.seen) if (typeof id === 'string' && id.length > 0 && id.length <= 64) state.seen.add(id);
   return state;
 }

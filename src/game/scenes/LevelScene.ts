@@ -37,7 +37,7 @@ import { markSeen, shouldPlayPrologue } from '../story/story';
 import { clampLevel, levelData, showWorld, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
 import type { QuizData } from './QuizScene';
-import { drawLalo, FOX_UNITS, makeHat, placeHat, type FoxPose } from '../ui/characters';
+import { drawLalo, FOX_UNITS, FoxWear, type FoxPose } from '../ui/characters';
 import { RoundButton } from '../ui/round-button';
 import { TouchControls } from '../ui/touch-controls';
 import {
@@ -136,7 +136,7 @@ export class LevelScene extends Phaser.Scene {
   private world!: WorldLevel;
   private ambient!: Ambient;
   private fox!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
-  private hat!: Phaser.GameObjects.Image;
+  private wear!: FoxWear;
   private controls!: TouchControls;
   private cookies = 0;
   private blocksHit = 0;
@@ -306,8 +306,8 @@ export class LevelScene extends Phaser.Scene {
     this.held = true;
     const prologue = new Prologue(this, {
       fox: this.fox,
-      hat: this.hat,
-      hatId: session.hat,
+      wear: this.wear,
+      outfit: session.outfit,
       foxSize: FOX_SIZE,
       burrowMouth: { x: burrow.x + 10, y: burrow.y - 40 },
       lalo: new LaloFlyer(this, () => this.hudLalo),
@@ -426,8 +426,6 @@ export class LevelScene extends Phaser.Scene {
     this.fox.setAngle(angle);
     // El dibujo mira de frente con la cola a la derecha: para ir a la derecha, la cola va detrás.
     this.fox.setFlipX(!this.faceLeft);
-    placeHat(this.hat, this.fox, this.pose, this.faceLeft);
-
     this.drawLegs(pose === 'run', mix, dirSign, this.glowing);
     if (pose === 'run' && mix > 0.5 && time >= this.nextDustAt) {
       this.puffDust(dirSign);
@@ -436,12 +434,12 @@ export class LevelScene extends Phaser.Scene {
     this.blinkFox(time);
   }
 
-  /** Parpadeo del zorro (con gorro y piernas) mientras está protegido tras chocar. */
+  /** Parpadeo del zorro (con lo que lleva y piernas) mientras está protegido tras chocar. */
   private blinkFox(time: number): void {
     const blinking = !this.finished && time < this.protectedUntil;
     const alpha = blinking && Math.floor((time - this.hitAt) / BLINK_MS) % 2 === 0 ? BLINK_ALPHA : 1;
     this.fox.setAlpha(alpha);
-    this.hat.setAlpha(alpha);
+    this.wear.setAlpha(alpha);
     this.legs.setAlpha(alpha);
   }
 
@@ -771,11 +769,11 @@ export class LevelScene extends Phaser.Scene {
     const color = scaleColor(GLOW_COLORS[step % GLOW_COLORS.length]!, GLOW_STRENGTH);
     if (!this.glowing) {
       this.fox.setTintMode(Phaser.TintModes.SCREEN);
-      this.hat.setTintMode(Phaser.TintModes.SCREEN);
+      this.wear.setTintMode(Phaser.TintModes.SCREEN);
       this.glowing = true;
     }
     this.fox.setTint(color);
-    this.hat.setTint(color);
+    this.wear.setTint(color);
 
     if (time < this.nextSparkleAt) return;
     this.nextSparkleAt = time + SPARKLE_EVERY_MS / speed;
@@ -809,7 +807,7 @@ export class LevelScene extends Phaser.Scene {
     if (!this.glowing) return;
     this.glowing = false;
     this.fox.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
-    this.hat.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
+    this.wear.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
   }
 
   private squashFox(amount: number): void {
@@ -951,8 +949,16 @@ export class LevelScene extends Phaser.Scene {
     for (let i = 0; i < SPARKLE_POOL; i++) {
       this.sparkles.push(this.add.image(0, 0, 'sparkle').setDepth(12).setActive(false).setVisible(false));
     }
-    this.hat = makeHat(this, session.hat, FOX_SIZE).setDepth(11);
-    placeHat(this.hat, this.fox, 'idle', false);
+    this.wear = new FoxWear(this, session.outfit, FOX_SIZE).setDepth(11);
+    this.wear.place(this.fox, 'idle');
+    // La física mueve a Rufo después de `update`: lo que lleva y las piernas se colocan entonces, o irían un
+    // fotograma por detrás al correr.
+    const follow = (): void => {
+      this.wear.place(this.fox, this.pose, this.faceLeft);
+      this.legs.setPosition(this.fox.x, this.fox.y);
+    };
+    this.events.on(Phaser.Scenes.Events.POST_UPDATE, follow);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.POST_UPDATE, follow));
   }
 
   private buildGoal(): void {

@@ -241,7 +241,7 @@ export class MapScene extends Phaser.Scene {
     const lastFresh = fresh[fresh.length - 1];
     const fromNode = lastFresh !== undefined && (arc || egg) ? nodes[lastFresh - 1] : undefined;
     const foxStart = fromNode ? at(fromNode).add(new Phaser.Math.Vector2(0, -48 + 6)) : foxEnd;
-    const fox = drawFox(this, foxStart.x, foxStart.y, 'idle', session.hat, 104);
+    const fox = drawFox(this, foxStart.x, foxStart.y, 'idle', session.outfit, 104);
     const bob = (): void => {
       this.tweens.add({ targets: fox, y: foxEnd.y - 8, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     };

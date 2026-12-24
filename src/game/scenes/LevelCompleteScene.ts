@@ -104,12 +104,12 @@ export class LevelCompleteScene extends Phaser.Scene {
     if (this.result.castle) {
       this.confetti(width);
       this.medalCard(width, animate);
-      const fox = drawFox(this, Math.max(150, width * 0.14), GROUND_TOP + 20, 'celebrate', session.hat, 210);
+      const fox = drawFox(this, Math.max(150, width * 0.14), GROUND_TOP + 20, 'celebrate', session.outfit, 210);
       this.tweens.add({ targets: fox, y: fox.y - 26, duration: 260, yoyo: true, repeat: -1, repeatDelay: 140, ease: 'Quad.easeOut' });
     } else if (this.stars > 0) {
       this.confetti(width);
       this.card(width, animate);
-      const fox = drawFox(this, Math.max(150, width * 0.14), GROUND_TOP + 20, 'celebrate', session.hat, 210);
+      const fox = drawFox(this, Math.max(150, width * 0.14), GROUND_TOP + 20, 'celebrate', session.outfit, 210);
       this.tweens.add({ targets: fox, y: fox.y - 26, duration: 260, yoyo: true, repeat: -1, repeatDelay: 140, ease: 'Quad.easeOut' });
     } else {
       this.encouragement(width);
@@ -166,7 +166,7 @@ export class LevelCompleteScene extends Phaser.Scene {
     digits(this, width / 2 + 30, py + 2, String(this.result.cookies), 48);
 
     // El zorro saluda balanceándose (sin saltar de alegría).
-    const fox = drawFox(this, Math.max(150, width * 0.14), GROUND_TOP + 20, 'idle', session.hat, 210);
+    const fox = drawFox(this, Math.max(150, width * 0.14), GROUND_TOP + 20, 'idle', session.outfit, 210);
     this.tweens.add({ targets: fox, angle: { from: -5, to: 5 }, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 

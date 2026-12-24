@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fitWidth } from '../config';
-import { HATS } from '../hats';
+import { ITEMS } from '../outfit';
 import { SHOP_GAP, shopGrid } from './shop-grid';
 
 describe('rejilla de la tienda', () => {
@@ -17,10 +17,10 @@ describe('rejilla de la tienda', () => {
 
   it('nunca se sale del ancho y toda casilla tiene su página', () => {
     for (let w = 960; w <= 1680; w += 8) {
-      const g = shopGrid(w - 488, HATS.length);
+      const g = shopGrid(w - 488, ITEMS.hat.length);
       expect(g.cols * g.cellW + (g.cols - 1) * SHOP_GAP).toBeLessThanOrEqual(w - 488);
       expect(g.cellW).toBeGreaterThanOrEqual(140);
-      expect(g.pages * g.perPage).toBeGreaterThanOrEqual(HATS.length);
+      expect(g.pages * g.perPage).toBeGreaterThanOrEqual(ITEMS.hat.length);
     }
   });
 });

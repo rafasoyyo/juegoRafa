@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { COLORS, FONT, GAME_H, INK_CSS, MAX_W } from '../config';
-import { activateProfile, savedProfilesWithHat } from '../profile/active';
+import { activateProfile, savedProfilesWithOutfit } from '../profile/active';
+import type { Outfit } from '../outfit';
 import { drawFox } from '../ui/characters';
 import { digits, RoundButton } from '../ui/round-button';
 import { enter, goTo, onResize } from '../ui/transition';
@@ -28,7 +29,7 @@ export class ProfilesScene extends Phaser.Scene {
   private build(width: number): void {
     this.add.rectangle(0, 0, MAX_W, GAME_H, COLORS.lilacBg).setOrigin(0, 0);
 
-    const profiles = savedProfilesWithHat().slice(0, MAX_SHOWN);
+    const profiles = savedProfilesWithOutfit().slice(0, MAX_SHOWN);
     const slots = profiles.length + 1;
     const cols = Math.min(CARD.cols, slots);
     const rows = Math.ceil(slots / cols);
@@ -46,7 +47,7 @@ export class ProfilesScene extends Phaser.Scene {
     }
   }
 
-  private profileCard(x: number, y: number, p: { id: string; alias: string; age: number; hat: Parameters<typeof drawFox>[4] }): void {
+  private profileCard(x: number, y: number, p: { id: string; alias: string; age: number; outfit: Outfit }): void {
     const card = new RoundButton(this, x, y, {
       width: CARD.w,
       height: CARD.h,
@@ -59,7 +60,7 @@ export class ProfilesScene extends Phaser.Scene {
         else card.shake();
       },
     });
-    const fox = drawFox(this, 0, -16, 'idle', p.hat, 120);
+    const fox = drawFox(this, 0, -16, 'idle', p.outfit, 120);
     const name = this.add
       .text(0, 44, p.alias, { fontFamily: FONT, fontStyle: '800', fontSize: p.alias.length > 7 ? '30px' : '42px', color: INK_CSS, padding: { top: 4, bottom: 4 } })
       .setOrigin(0.5);

@@ -2,9 +2,9 @@ import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { COLORS, GAME_H, MAX_W } from '../config';
 import { saveActive } from '../profile/active';
-import { hatPrice, HATS, type HatId } from '../hats';
-import { buyHat, savedShare, session, wearHat } from '../state';
-import { drawFox, hatTexture } from '../ui/characters';
+import { ITEMS, itemPrice, withItem, type ItemId, type Outfit, type Slot } from '../outfit';
+import { buyItem, savedShare, session, wearItem } from '../state';
+import { drawFox, itemTexture } from '../ui/characters';
 import { digits, fitImage, RoundButton } from '../ui/round-button';
 import { SHOP_GAP, shopGrid } from '../ui/shop-grid';
 import { enter, goTo, onResize } from '../ui/transition';
@@ -32,17 +32,29 @@ const MAX_FLYING = 8;
 const FLY_GAP_MS = 70;
 const FLY_MS = 420;
 const PARTY_MS = 1300;
+/** Altura del zorro a la que llegan las galletas (0, los pies; 1, lo alto del dibujo). */
+const FLY_TO: Readonly<Record<Slot, number>> = { hat: 0.72, glasses: 0.58 };
+
+/** Categorías de la tienda; las que aún no tienen `slot` tiemblan al tocarlas. */
+const CATEGORIES: readonly { icon: string; slot?: Slot }[] = [
+  { icon: 'hat-cap', slot: 'hat' },
+  { icon: 'icon-glasses', slot: 'glasses' },
+  { icon: 'icon-cape' },
+  { icon: 'icon-colors' },
+];
 
 /**
- * Mi personaje: escaparate del zorro y rejilla de gorros. Tocar un gorro que no se tiene solo se lo
+ * Mi personaje: escaparate del zorro y rejilla de complementos. Tocar uno que no se tiene solo se lo
  * prueba al zorro; se compra con el botón que sale a sus pies.
  */
 export class WardrobeScene extends Phaser.Scene {
-  /** Gorro sin comprar que se está probando el zorro; no se guarda. */
-  private trying: HatId | null = null;
+  /** Categoría abierta. */
+  private slot: Slot = 'hat';
+  /** Complemento de esa categoría, sin comprar, que se está probando el zorro; no se guarda. */
+  private trying: ItemId | null = null;
   /** Durante la celebración de una compra no se atienden toques. */
   private celebrating = false;
-  /** Página de la rejilla, si no caben todos los gorros. */
+  /** Página de la rejilla, si no caben todos. */
   private page = 0;
   private counter!: CookieCounter;
 
@@ -51,10 +63,11 @@ export class WardrobeScene extends Phaser.Scene {
   }
 
   create(): void {
+    this.slot = 'hat';
     this.trying = null;
     this.celebrating = false;
     this.input.enabled = true;
-    this.page = this.pageOf(session.hat);
+    this.page = this.pageOfWorn();
     enter(this);
     audio.playMusic('map');
     this.build(this.scale.width);
@@ -106,15 +119,15 @@ export class WardrobeScene extends Phaser.Scene {
     this.counter.container.x = PANEL.x + PANEL.w - 18 - this.counter.width / 2;
 
     if (!this.celebrating) {
-      const fox = drawFox(this, FOX_X, FOX_Y, 'idle', this.trying ?? session.hat, FOX_SIZE);
+      const fox = drawFox(this, FOX_X, FOX_Y, 'idle', this.shownOutfit(), FOX_SIZE);
       this.tweens.add({ targets: fox, scaleY: 1.025, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     }
     if (this.trying) this.buildBuyButton(this.trying);
   }
 
-  /** Botón de comprar el gorro que se prueba: amarillo y latiendo si llega; si no, gris y a medio llenar. */
-  private buildBuyButton(hat: HatId): void {
-    const share = savedShare(session, hat);
+  /** Botón de comprar lo que se prueba: amarillo y latiendo si llega; si no, gris y a medio llenar. */
+  private buildBuyButton(id: ItemId): void {
+    const share = savedShare(session, this.slot, id);
     const ready = share >= 1;
     const w = 300;
     const h = 96;
@@ -124,47 +137,47 @@ export class WardrobeScene extends Phaser.Scene {
       radius: h / 2,
       color: ready ? COLORS.yellow : LOCKED_BG,
       shadowColor: ready ? COLORS.yellowDark : SHADOW,
-      onTap: () => (ready ? this.buy(hat) : btn.shake()),
+      onTap: () => (ready ? this.buy(id) : btn.shake()),
     });
     if (!ready) btn.addContent(pill(this, 0, 0, w - 24, h - 24, share));
-    btn.addContent(fitImage(this.add.image(-46, 0, 'cookie'), 62), digits(this, 36, 2, String(hatPrice(hat)), 56));
+    btn.addContent(fitImage(this.add.image(-46, 0, 'cookie'), 62), digits(this, 36, 2, String(itemPrice(this.slot, id)), 56));
     if (ready) this.tweens.add({ targets: btn, scale: 1.05, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
   private buildCategories(): void {
-    const cats: { icon: string; active?: boolean }[] = [{ icon: 'hat-cap', active: true }, { icon: 'icon-glasses' }, { icon: 'icon-cape' }, { icon: 'icon-colors' }];
-    cats.forEach((c, i) => {
+    CATEGORIES.forEach(({ icon, slot }, i) => {
+      const active = slot === this.slot;
       const btn = new RoundButton(this, COL_X + 48 + i * (96 + 16), PANEL.y + 48, {
         width: 96,
         height: 96,
         radius: 30,
-        color: c.active ? 0xffe9e6 : COLORS.white,
+        color: active ? 0xffe9e6 : COLORS.white,
         shadowColor: SHADOW,
         shadowDepth: 6,
-        border: c.active ? { width: 5, color: COLORS.coral } : undefined,
-        icon: c.icon,
+        border: active ? { width: 5, color: COLORS.coral } : undefined,
+        icon,
         iconSize: 58,
-        onTap: () => {
-          if (!c.active) btn.shake();
-        },
+        onTap: () => (slot ? this.open(slot) : btn.shake()),
       });
-      if (!c.active) btn.face.setAlpha(0.45);
+      if (!slot) btn.face.setAlpha(0.45);
     });
   }
 
   private buildGrid(width: number): void {
-    const { cols, cellW, perPage, pages } = shopGrid(width - 28 - COL_X, HATS.length);
+    const slot = this.slot;
+    const items = ITEMS[slot];
+    const { cols, cellW, perPage, pages } = shopGrid(width - 28 - COL_X, items.length);
     const cellH = 170;
     const top = 164;
     this.page = Math.min(this.page, pages - 1);
     if (pages > 1) this.buildPageArrows(pages);
 
-    HATS.slice(this.page * perPage, (this.page + 1) * perPage).forEach((hat, i) => {
+    items.slice(this.page * perPage, (this.page + 1) * perPage).forEach((id, i) => {
       const x = COL_X + cellW / 2 + (i % cols) * (cellW + SHOP_GAP);
       const y = top + cellH / 2 + Math.floor(i / cols) * (cellH + SHOP_GAP + 6);
-      const owned = session.ownedHats.has(hat);
-      const worn = session.hat === hat;
-      const share = savedShare(session, hat);
+      const owned = session.owned[slot].has(id);
+      const worn = session.outfit[slot] === id;
+      const share = savedShare(session, this.slot, id);
       const ready = share >= 1;
 
       const cell = new RoundButton(this, x, y, {
@@ -174,12 +187,12 @@ export class WardrobeScene extends Phaser.Scene {
         color: owned ? OWNED_BG : ready ? READY_BG : LOCKED_BG,
         shadowColor: SHADOW,
         shadowDepth: 6,
-        border: this.trying === hat ? { width: 6, color: COLORS.yellow } : worn ? { width: 6, color: COLORS.grass } : undefined,
-        onTap: () => this.choose(hat),
+        border: this.trying === id ? { width: 6, color: COLORS.yellow } : worn ? { width: 6, color: COLORS.grass } : undefined,
+        onTap: () => this.choose(id),
       });
 
-      const icon = this.add.image(0, owned ? 0 : -24, hat === 'none' ? 'icon-no-hat' : hatTexture(hat, 0));
-      fitImage(icon, hat === 'none' ? 72 : 96);
+      const icon = this.add.image(0, owned ? 0 : -24, id === 'none' ? 'icon-no-hat' : itemTexture(slot, id, 0));
+      fitImage(icon, id === 'none' ? 72 : 96);
       if (!ready) icon.setAlpha(0.45);
       cell.addContent(icon);
 
@@ -189,13 +202,27 @@ export class WardrobeScene extends Phaser.Scene {
       }
       if (!owned) {
         const py = cellH / 2 - 14 - 22;
-        cell.addContent(pill(this, 0, py, 116, 44, share), fitImage(this.add.image(-24, py, 'cookie'), 30), digits(this, 16, py + 1, String(hatPrice(hat)), 30));
+        cell.addContent(pill(this, 0, py, 116, 44, share), fitImage(this.add.image(-24, py, 'cookie'), 30), digits(this, 16, py + 1, String(itemPrice(this.slot, id)), 30));
       }
     });
   }
 
-  private pageOf(hat: HatId): number {
-    return Math.floor(HATS.indexOf(hat) / shopGrid(this.scale.width - 28 - COL_X, HATS.length).perPage);
+  /** Página en la que está lo que lleva puesto. */
+  private pageOfWorn(): number {
+    const items = ITEMS[this.slot];
+    return Math.floor(items.indexOf(session.outfit[this.slot]) / shopGrid(this.scale.width - 28 - COL_X, items.length).perPage);
+  }
+
+  /** Lo que lleva el zorro del escaparate: lo suyo y lo que se prueba. */
+  private shownOutfit(): Outfit {
+    return this.trying ? withItem(session.outfit, this.slot, this.trying) : session.outfit;
+  }
+
+  private open(slot: Slot): void {
+    this.slot = slot;
+    this.trying = null;
+    this.page = this.pageOfWorn();
+    this.rebuild();
   }
 
   /** Flechas para pasar de página, bajo la rejilla; solo se ve la que lleva a algún sitio. */
@@ -218,35 +245,35 @@ export class WardrobeScene extends Phaser.Scene {
     arrow(COL_X + 48 + 112, 'icon-arrow-right', 1);
   }
 
-  /** Un gorro conseguido se pone al instante; uno sin conseguir solo se prueba. */
-  private choose(hat: HatId): void {
-    if (wearHat(session, hat)) {
+  /** Lo conseguido se pone al instante; lo demás solo se prueba. */
+  private choose(id: ItemId): void {
+    if (wearItem(session, this.slot, id)) {
       this.trying = null;
       saveActive();
     } else {
-      this.trying = hat;
+      this.trying = id;
     }
     this.rebuild();
   }
 
-  private buy(hat: HatId): void {
+  private buy(id: ItemId): void {
     const before = session.cookies;
-    if (!buyHat(session, hat)) return;
+    if (!buyItem(session, this.slot, id)) return;
     saveActive();
     this.trying = null;
-    this.celebrate(hat, before);
+    this.celebrate(before);
   }
 
-  /** Las galletas vuelan del contador al gorro y el zorro lo celebra. La compra ya está guardada. */
-  private celebrate(hat: HatId, before: number): void {
+  /** Las galletas vuelan del contador al complemento y el zorro lo celebra. La compra ya está guardada. */
+  private celebrate(before: number): void {
     this.rebuild(this.scale.width, true);
     this.counter.setValue(before);
-    const fox = drawFox(this, FOX_X, FOX_Y, 'idle', hat, FOX_SIZE);
+    const fox = drawFox(this, FOX_X, FOX_Y, 'idle', session.outfit, FOX_SIZE);
 
     const price = before - session.cookies;
     const flying = Math.min(MAX_FLYING, price);
     const from = { x: this.counter.container.x - this.counter.width / 2 + 51, y: TOP_ROW_Y };
-    const to = { x: FOX_X, y: FOX_Y - FOX_SIZE * 0.72 };
+    const to = { x: FOX_X, y: FOX_Y - FOX_SIZE * FLY_TO[this.slot] };
     for (let i = 0; i < flying; i++) {
       const cookie = fitImage(this.add.image(from.x, from.y, 'cookie'), 46).setVisible(false);
       this.tweens.add({
@@ -268,14 +295,14 @@ export class WardrobeScene extends Phaser.Scene {
     this.time.delayedCall(landed, () => {
       audio.sfx('prize');
       fox.destroy();
-      const happy = drawFox(this, FOX_X, FOX_Y, 'celebrate', hat, FOX_SIZE);
+      const happy = drawFox(this, FOX_X, FOX_Y, 'celebrate', session.outfit, FOX_SIZE);
       this.tweens.add({ targets: happy, y: FOX_Y - 34, duration: 210, yoyo: true, repeat: 2, ease: 'Quad.easeOut' });
       this.sparkles(to.x, to.y);
     });
     this.time.delayedCall(landed + PARTY_MS, () => this.rebuild());
   }
 
-  /** Destellos que salen del gorro en corro. */
+  /** Destellos que salen del complemento en corro. */
   private sparkles(x: number, y: number): void {
     const colors = [COLORS.yellow, COLORS.coral, COLORS.grass, COLORS.white];
     for (let i = 0; i < 12; i++) {

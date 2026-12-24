@@ -20,12 +20,17 @@ volver y el contador de galletas.
 - **THEN** los botones, las categorías y la rejilla se ven enteros y sin tocarse
 
 ### Requirement: Categorías de complementos
-La pantalla SHALL mostrar cuatro categorías con icono (gorros, gafas, capas y colores). Solo la de
-gorros SHALL estar disponible; las demás SHALL verse atenuadas y temblar al tocarlas.
+La pantalla SHALL mostrar cuatro categorías con icono (gorros, gafas, capas y colores). Las de gorros y
+gafas SHALL abrir su rejilla al tocarlas; las demás SHALL verse atenuadas y temblar. Las reglas de
+probar, comprar, celebrar y ver lo que alcanza SHALL ser las mismas en todas.
+
+#### Scenario: Abrir las gafas
+- **WHEN** el niño toca la categoría de gafas
+- **THEN** ve la casilla de ir sin gafas y las cuatro gafas con su precio
 
 #### Scenario: Categoría no disponible
-- **WHEN** el niño toca la categoría de gafas
-- **THEN** el botón tiembla y sigue viéndose la rejilla de gorros
+- **WHEN** el niño toca la categoría de capas
+- **THEN** el botón tiembla y sigue viéndose la rejilla que estaba abierta
 
 ### Requirement: Rejilla de gorros
 La rejilla SHALL mostrar 12 casillas: «sin gorro», gorra azul, gorro de lana, gorro de fiesta, casco de
@@ -101,3 +106,16 @@ botón de listo (coral, con marca de verificación) SHALL volver al mapa.
 #### Scenario: Volver y jugar
 - **WHEN** el niño elige el gorro de fiesta, toca listo y abre un nivel
 - **THEN** el zorro del mapa y el del nivel llevan el gorro de fiesta
+
+### Requirement: Gafas
+La tienda SHALL ofrecer cuatro gafas: redondas, de sol, de estrellas y de corazones. Rufo SHALL poder
+llevarlas a la vez que el gorro, y SHALL verse sobre sus ojos en todo el juego, en cualquier postura y
+mirando a los dos lados. Un perfil nuevo SHALL empezar sin gafas.
+
+#### Scenario: Gorro y gafas
+- **WHEN** el niño lleva la corona y compra las gafas de sol
+- **THEN** el zorro lleva las dos cosas en la tienda, en el mapa y en el nivel
+
+#### Scenario: Quitarse las gafas
+- **WHEN** el niño toca la casilla de ir sin gafas
+- **THEN** el zorro se queda sin gafas y conserva el gorro

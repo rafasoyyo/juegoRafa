@@ -1,12 +1,12 @@
 /**
- * Estado del juego en memoria: progreso de cada mundo, galletas y gorros.
+ * Estado del juego en memoria: progreso de cada mundo, galletas y complementos.
  * TypeScript puro (sin Phaser) para poder probarlo y, en la fase 3, guardarlo en Firestore.
  *
  * Un nivel se identifica por su mundo y su número dentro de él (1..`levelCount`). Las galletas y los
- * gorros son del perfil, compartidos por todos los mundos.
+ * complementos son del perfil, compartidos por todos los mundos.
  */
 
-import { HATS, hatPrice, type HatId } from './hats';
+import { isItem, ITEMS, itemPrice, SLOTS, START_OUTFIT, withItem, type ItemId, type Outfit, type Slot } from './outfit';
 
 /** Identificador de un mundo (p. ej. `arcoiris`); los mundos se registran en `src/game/worlds/`. */
 export type WorldId = string;
@@ -34,8 +34,10 @@ export interface GameState {
   /** Progreso de cada mundo jugado; un mundo sin entrada no se ha empezado. */
   worlds: Map<WorldId, WorldProgress>;
   cookies: number;
-  ownedHats: Set<HatId>;
-  hat: HatId;
+  /** Complementos conseguidos en cada hueco. */
+  owned: Record<Slot, Set<ItemId>>;
+  /** Lo que Rufo lleva puesto; siempre son complementos conseguidos. */
+  outfit: Outfit;
   /** Escenas de historia ya vistas (p. ej. `prologo:arcoiris`): solo una marca por escena. */
   seen: Set<string>;
 }
@@ -44,8 +46,14 @@ export function createWorldProgress(): WorldProgress {
   return { stars: new Map(), pending: new Set(), medal: false };
 }
 
+/** Lo que se tiene desde el principio: lo gratis de cada hueco. */
+function startOwned(): Record<Slot, Set<ItemId>> {
+  const free = (slot: Slot): [Slot, Set<ItemId>] => [slot, new Set(ITEMS[slot].filter((id) => itemPrice(slot, id) === 0))];
+  return Object.fromEntries(SLOTS.map(free)) as Record<Slot, Set<ItemId>>;
+}
+
 export function createGameState(): GameState {
-  return { worlds: new Map(), cookies: 0, ownedHats: new Set<HatId>(['cap', 'none']), hat: 'cap', seen: new Set() };
+  return { worlds: new Map(), cookies: 0, owned: startOwned(), outfit: { ...START_OUTFIT }, seen: new Set() };
 }
 
 /** Progreso del mundo `world`; si aún no tiene, se crea vacío y se guarda en el estado. */
@@ -136,40 +144,41 @@ export function finishWithoutStars(state: GameState, cookies: number): void {
   state.cookies += Math.max(0, Math.floor(cookies));
 }
 
-/** Se pone un gorro ya conseguido. Devuelve `false` si no lo tiene. */
-export function wearHat(state: GameState, hat: HatId): boolean {
-  if (!state.ownedHats.has(hat)) return false;
-  state.hat = hat;
+/** Se pone un complemento ya conseguido. Devuelve `false` si no lo tiene. */
+export function wearItem(state: GameState, slot: Slot, id: ItemId): boolean {
+  if (!isItem(slot, id) || !state.owned[slot].has(id)) return false;
+  state.outfit = withItem(state.outfit, slot, id);
   return true;
 }
 
 /**
- * Parte del precio de un gorro que ya cubren las galletas, de 0 a 1. Con 1 se puede comprar (o ya se
+ * Parte del precio de un complemento que ya cubren las galletas, de 0 a 1. Con 1 se puede comprar (o ya se
  * tiene); la tienda la dibuja como una píldora que se llena.
  */
-export function savedShare(state: GameState, hat: HatId): number {
-  if (state.ownedHats.has(hat)) return 1;
-  const price = hatPrice(hat);
+export function savedShare(state: GameState, slot: Slot, id: ItemId): number {
+  if (state.owned[slot].has(id)) return 1;
+  const price = itemPrice(slot, id);
   return price <= 0 ? 1 : Math.min(1, state.cookies / price);
 }
 
-/** Si hay galletas para algún gorro que todavía no se tiene (el mapa lo avisa). */
+/** Si hay galletas para algún complemento que todavía no se tiene (el mapa lo avisa). */
 export function canBuySomething(state: GameState): boolean {
-  return HATS.some((hat) => !state.ownedHats.has(hat) && savedShare(state, hat) >= 1);
+  return SLOTS.some((slot) => ITEMS[slot].some((id) => !state.owned[slot].has(id) && savedShare(state, slot, id) >= 1));
 }
 
 /**
- * Compra (si hace falta) y se pone un gorro. Si ya lo tiene, solo se lo pone.
+ * Compra (si hace falta) y se pone un complemento. Si ya lo tiene, solo se lo pone.
  * Devuelve `false`, sin cambiar nada, si no hay galletas suficientes.
  */
-export function buyHat(state: GameState, hat: HatId): boolean {
-  if (state.ownedHats.has(hat)) return wearHat(state, hat);
-  const price = hatPrice(hat);
-  if (state.cookies < price) return false;
-  state.cookies -= price;
-  state.ownedHats.add(hat);
-  state.hat = hat;
-  return true;
+export function buyItem(state: GameState, slot: Slot, id: ItemId): boolean {
+  if (!isItem(slot, id)) return false;
+  if (!state.owned[slot].has(id)) {
+    const price = itemPrice(slot, id);
+    if (state.cookies < price) return false;
+    state.cookies -= price;
+    state.owned[slot].add(id);
+  }
+  return wearItem(state, slot, id);
 }
 
 /** Instancia única compartida por las escenas mientras la aplicación siga abierta. */

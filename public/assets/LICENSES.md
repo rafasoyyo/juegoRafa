@@ -32,6 +32,10 @@ Licencia: la del repositorio.
 | `svg/fox-idle.svg` | lienzo de diseño |
 | `svg/fox-jump.svg` | derivado del zorro del lienzo (pose de salto) |
 | `svg/fox-run.svg` | derivado de `fox-idle.svg`: cuerpo sin pies y algo más alto, para correr con las piernas dibujadas por código |
+| `svg/glasses-hearts.svg` | propio: gafas de corazones |
+| `svg/glasses-round.svg` | propio: gafas redondas |
+| `svg/glasses-stars.svg` | propio: gafas de estrellas |
+| `svg/glasses-sun.svg` | propio: gafas de sol |
 | `svg/hat-cap.svg` | lienzo de diseño |
 | `svg/hat-captain.svg` | propio: gorra de capitán, en la paleta y el estilo del lienzo |
 | `svg/hat-chef.svg` | propio: gorro de cocinero |
