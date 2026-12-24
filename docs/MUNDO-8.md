@@ -1,8 +1,8 @@
 # Mundo 8: El torneo de la mesa redonda
 
-Borrador del 24 de diciembre de 2026, pendiente de aprobar. Desarrolla el mundo 8 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-8-caballeros/`.
+Aprobado por Rafael el 24 de diciembre de 2026, junto con su [boceto](https://claude.ai/artifact/Q93dXxtgqgt6GN8s7x4yZt). Desarrolla el mundo 8 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-8-caballeros/`.
 
-Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 8. Si algo discrepa, se pregunta antes de cambiarlo.
+Este documento manda sobre las specs de `openspec/specs/` en lo que toca al mundo 8. Si algo discrepa, se pregunta antes de cambiarlo.
 
 ## La idea
 
@@ -38,18 +38,23 @@ De Rafael (24 de diciembre de 2026):
 - El tema, lo que se aprende y su lugar en el orden de los mundos.
 - **Sin atajo por edad**: se abre al terminar el nivel 12 de los árabes, para todas las edades.
 - **Dibujo para 7-8 años**: proporciones reales y sin caras sonrientes en objetos ni animales.
+- **Cuentas y lectura en la bandera**: desde este mundo, las pruebas de final de fase pueden incluir multiplicaciones, divisiones y preguntas para niños que saben leer.
 
-Propuestas de este borrador, a confirmar al aprobarlo:
+Aprobadas con el documento y el boceto:
 
 - **Nombre**: «El torneo de la mesa redonda».
 - **Torneo sin golpes**: anillas, cintas y puntería. Las lanzas son de torneo, con punta de tela, y nadie se cae ni pelea.
 - **Partes de verdad iguales**: los trozos se comparan encajándolos uno sobre otro.
-- **Las fracciones no se escriben**: se ven como trozos. Nada de 1/2 en ninguna franja.
+- **Las fracciones no se escriben con cifras**: se ven como trozos. Nada de 1/2 en ninguna franja.
+- **Escudo redondo**: en uno con punta, los cuartos de arriba y de abajo no son iguales; en uno redondo sí, y encajan uno sobre otro.
+- **Cartel del puente con dos barras**: la gris es la muestra y la roja, la cadena que hace falta: igual, la mitad o el doble.
+- **Un estandarte por nivel**, con un dibujo de su paisaje.
+- **Vidriera en la prueba 3**, para que no repita el escudo del reto A.
 
 ## Dirección de arte
 
 - **Paleta y luz**: madera, piedra gris, verdes de bosque y telas de color vivo, con luz de mañana.
-- **Estandartes**: 12 dibujos propios, cada uno con forma y color distintos, sin escudos reales.
+- **Estandartes**: 12 dibujos propios, sin escudos reales. Ninguno repite dibujo ni color. Del nivel 1 al 12: casa, aspas, anilla, hoja de roble, puente, luna, uvas, arco, tijeras, cazo, torre y sol.
 - **Personajes**: el escudero, la dama que dirige el torneo y la cocinera, con ropa de la época y proporciones reales.
 - **Sonido**: cascos, trompeta de torneo, telas al viento y laúd.
 - **Todo es dibujo propio**, plano y sin contornos negros, anotado en `public/assets/LICENSES.md`.
@@ -68,7 +73,7 @@ Los cuatro cortan el paso, no quitan galletas al fallar y nunca atascan: al terc
 
 ### A. El escudo partido
 
-Una puerta con un escudo grande al que le falta una parte; los bloques llevan trozos de escudo. Usa la pieza de la puerta (`pared`). Tipo en los datos: `split-shield`.
+Una puerta con un escudo grande y redondo al que le falta una parte; los bloques llevan trozos de escudo. Usa la pieza de la puerta (`pared`). Tipo en los datos: `split-shield`.
 
 - 3-4 años: la mitad que falta, entre dos trozos.
 - 5-6 años: la mitad o el cuarto que falta, entre tres trozos.
@@ -83,7 +88,7 @@ Una puerta con un escudo grande al que le falta una parte; los bloques llevan tr
 
 ### B. El puente levadizo
 
-Un puente levadizo subido, con una cadena de muestra y un cartel que dice si hace falta una igual, la mitad o el doble; los bloques llevan cadenas. Usa la pieza del hueco (`hueco`). Tipo en los datos: `drawbridge`.
+Un puente levadizo subido, con una cadena de muestra y un cartel con dos barras que dice si hace falta una igual, la mitad o el doble; los bloques llevan cadenas. Usa la pieza del hueco (`hueco`). Tipo en los datos: `drawbridge`.
 
 - 3-4 años: la cadena igual de larga que la muestra, entre dos.
 - 5-6 años: la cadena que mide la mitad que la muestra, entre tres, con hasta 8 eslabones.
@@ -154,7 +159,7 @@ Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`,
 |---|---|---|---|---|---|
 | 1 | Entero o partido | `half-or-whole` | entero o partido | la mitad entre tres dibujos | mitad, tercio o cuarto |
 | 2 | Partes iguales | `fair-share` | ¿están iguales los dos trozos? | qué tarta está bien partida | qué corte vale para 3 y cuál para 4 |
-| 3 | La mitad que falta | `other-half` | completar una mitad | completar con un cuarto | completar con dos trozos distintos |
+| 3 | La mitad que falta, en una vidriera redonda | `other-half` | completar una mitad | completar con un cuarto | completar con dos trozos distintos |
 | 4 | La mitad del grupo | `half-group` | repartir 2 entre 2 | la mitad de 4, 6 u 8 | la mitad hasta 20 |
 | 5 | El estandarte igual | `banner-match` | el mismo estandarte | el mismo, girado | el que tiene la misma parte pintada |
 | 6 | El doble | `double-it` | otro igual | el doble hasta 10 | el doble hasta 20 |
@@ -164,6 +169,25 @@ Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`,
 | 10 | Las anillas | `ring-score` | cuántas anillas, hasta 3 | la mitad son rojas: cuáles | cuántas en 3 lanzamientos iguales |
 | 11 | Haz un entero | `build-whole` | dos mitades | cuatro cuartos | mitad más dos cuartos |
 | 12 | Repaso del torneo | `knights-review` | una pregunta de tres pruebas anteriores | ídem | ídem |
+
+### Cuentas y lectura
+
+En seis pruebas, la tercera pregunta lleva una cuenta o algo que leer, nunca las dos cosas. De 3 a 4 años no cambia nada. Las pruebas 3, 7, 8, 9 y 11 siguen solo con dibujos.
+
+| Nivel | Qué lleva | 5-6 años | 7-8 años |
+|---|---|---|---|
+| 1 | Lectura | la palabra «mitad» o «entero» y su trozo | «un tercio de la tarta» y su trozo |
+| 2 | Cuenta | repartir 6 manzanas en 3 platos | 12 ÷ 4 |
+| 4 | Cuenta | repartir 8 manzanas en 2 platos | 16 ÷ 2 |
+| 5 | Lectura | la palabra «azul» y su estandarte | «la mitad es azul» y su tela |
+| 6 | Cuenta | dos grupos iguales de 4 faroles | 9 × 2 |
+| 10 | Cuenta | dos postes con 3 anillas cada uno | 3 × 4 |
+
+- **5-6 años**: grupos iguales y repartos exactos dibujados, sin × ni ÷, y palabras sueltas.
+- **7-8 años**: tablas del 2, 3, 4, 5 y 10 y sus divisiones exactas, con signos, y frases de hasta cinco palabras en minúscula.
+- **Se lee el contenido, nunca la consigna.** La pista enseña el dibujo de la palabra o las cosas que se cuentan, así que nadie se atasca por no saber leer.
+- En el repaso y en el castillo, como mucho una pregunta es de estas. En el repaso es la tercera.
+- Los retos del recorrido no cambian: ahí no se lee ni se calcula con signos.
 
 ## Enemigos
 

@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: El escudo partido
-El reto A de los caballeros (`split-shield`) SHALL mostrar una puerta con un escudo grande al que le falta una parte; los bloques llevan trozos de escudo. Golpear el bloque correcto SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
+El reto A de los caballeros (`split-shield`) SHALL mostrar una puerta con un escudo grande y redondo, para que sus cuartos sean iguales, al que le falta una parte; los bloques llevan trozos de escudo. Golpear el bloque correcto SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
 
 #### Scenario: Resolverlo
 - **WHEN** al escudo le falta la mitad derecha y un niño de 8 años golpea el bloque con dos cuartos
@@ -36,7 +36,7 @@ Al acertar SHALL verse cómo el trozo encaja, el escudo brilla y la puerta se ab
 - **THEN** el trozo correcto encaja solo, el paso queda libre y el contador de galletas no baja
 
 ### Requirement: El puente levadizo
-El reto B de los caballeros (`drawbridge`) SHALL mostrar un puente levadizo subido, con una cadena de muestra y un cartel que dice si hace falta una igual, la mitad o el doble; los bloques llevan cadenas. Golpear el bloque correcto SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
+El reto B de los caballeros (`drawbridge`) SHALL mostrar un puente levadizo subido, con una cadena de muestra y un cartel con dos barras, la gris de la muestra y la roja de la que hace falta, que dice si es igual, la mitad o el doble; los bloques llevan cadenas. Golpear el bloque correcto SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
 
 #### Scenario: Resolverlo
 - **WHEN** la muestra tiene 8 eslabones, el cartel pide la mitad y un niño de 6 años golpea la cadena de 4

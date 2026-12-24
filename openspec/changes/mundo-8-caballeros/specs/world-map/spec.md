@@ -14,7 +14,7 @@ Mientras el mundo 8 esté en construcción, su botón SHALL temblar en el juego 
 - **THEN** el botón se abre y muestra su mapa
 
 ### Requirement: Meta del mapa de los caballeros
-El mapa del mundo 8 SHALL mostrar arriba la meta de 12 piezas: mesa redonda de 12 sitios. Cada nivel terminado con estrellas SHALL verse como una pieza más: pone un estandarte en su sitio de la mesa.
+El mapa del mundo 8 SHALL mostrar arriba la meta de 12 piezas: mesa redonda de 12 sitios. Cada nivel terminado con estrellas SHALL verse como una pieza más: pone un estandarte en su sitio de la mesa. Cada estandarte SHALL llevar un dibujo del paisaje de su nivel, y ninguno SHALL repetir dibujo ni color.
 
 #### Scenario: Pieza nueva
 - **WHEN** el niño termina el nivel 3 con estrellas y vuelve al mapa
