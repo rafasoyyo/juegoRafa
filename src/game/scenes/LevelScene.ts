@@ -38,6 +38,7 @@ import { clampLevel, levelData, showWorld, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
 import type { QuizData } from './QuizScene';
 import { furColors, type FurColors } from '../outfit';
+import { newCapeSway, stepCape } from '../ui/cape-sway';
 import { furTexture } from '../ui/fox-colors';
 import { drawLalo, FOX_UNITS, foxTexture, FoxWear, type FoxPose } from '../ui/characters';
 import { RoundButton } from '../ui/round-button';
@@ -139,6 +140,8 @@ export class LevelScene extends Phaser.Scene {
   private ambient!: Ambient;
   private fox!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
   private wear!: FoxWear;
+  /** Vaivén de la capa. */
+  private readonly cape = newCapeSway();
   /** Textura de cada postura y colores de las piernas, según el pelaje. */
   private poses!: Readonly<Record<FoxPose, string>>;
   private fur!: FurColors;
@@ -431,6 +434,7 @@ export class LevelScene extends Phaser.Scene {
     this.fox.setAngle(angle);
     // El dibujo mira de frente con la cola a la derecha: para ir a la derecha, la cola va detrás.
     this.fox.setFlipX(!this.faceLeft);
+    stepCape(this.cape, time, delta, this.fox.body.velocity.x / MAX_VELOCITY.x, grounded ? 0 : vy / MAX_VELOCITY.y);
     this.drawLegs(pose === 'run', mix, dirSign, this.glowing);
     if (pose === 'run' && mix > 0.5 && time >= this.nextDustAt) {
       this.puffDust(dirSign);
@@ -959,12 +963,12 @@ export class LevelScene extends Phaser.Scene {
     for (let i = 0; i < SPARKLE_POOL; i++) {
       this.sparkles.push(this.add.image(0, 0, 'sparkle').setDepth(12).setActive(false).setVisible(false));
     }
-    this.wear = new FoxWear(this, session.outfit, FOX_SIZE).setDepth(11);
+    this.wear = new FoxWear(this, session.outfit, FOX_SIZE).setDepth(11, 8);
     this.wear.place(this.fox, 'idle');
     // La física mueve a Rufo después de `update`: lo que lleva y las piernas se colocan entonces, o irían un
     // fotograma por detrás al correr.
     const follow = (): void => {
-      this.wear.place(this.fox, this.pose, this.faceLeft);
+      this.wear.place(this.fox, this.pose, this.faceLeft, this.cape);
       this.legs.setPosition(this.fox.x, this.fox.y);
     };
     this.events.on(Phaser.Scenes.Events.POST_UPDATE, follow);

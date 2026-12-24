@@ -51,7 +51,6 @@ Licencia: la del repositorio.
 | `svg/icon-arrow-left.svg` | flechas del lienzo |
 | `svg/icon-arrow-right.svg` | flechas del lienzo |
 | `svg/icon-arrow-up-white.svg` | flechas del lienzo |
-| `svg/icon-cape.svg` | lienzo de diseño |
 | `svg/icon-check-white.svg` | lienzo de diseño |
 | `svg/icon-colors.svg` | lienzo de diseño |
 | `svg/icon-flag.svg` | lienzo de diseño |
@@ -73,6 +72,9 @@ Licencia: la del repositorio.
 | `svg/ptero.svg` | propio: pterosaurio (enemigo de la isla, mundo 3) en el estilo A documental de la hoja de diseño de los dinosaurios del proyecto |
 | `svg/volcano-small.svg` | propio: volcancito del camino (enemigo de la isla, mundo 3), plano y sin contornos |
 | `svg/lava-rock.svg` | propio: piedra de lava que lanza el volcancito, plana y sin contornos |
+| `svg/cape-rainbow.svg` | propio: capa arcoíris |
+| `svg/cape-red.svg` | propio: capa roja |
+| `svg/cape-stars.svg` | propio: capa de estrellas |
 | `svg/castle.svg` | propio: castillo del final de cada mundo (mapa, recorrido y prueba), en la paleta y el estilo del lienzo |
 | `svg/medal.svg` | propio: medalla que da el castillo (fin del castillo y selector de mundos), en la paleta y el estilo del lienzo |
 | `svg/medal-footprint.svg` | propio: medalla de la huella del castillo de la isla (mundo 3), con la huella de tres dedos de un dinosaurio, en los colores de los grabados de la isla |

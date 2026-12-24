@@ -77,7 +77,7 @@ describe('progress-codec', () => {
     expect(back.owned).toEqual(s.owned);
     delete saved.wardrobe;
     const old = decodeProgress(saved);
-    expect(old.outfit).toMatchObject({ hat: 'crown', glasses: 'none', color: 'orange' });
+    expect(old.outfit).toMatchObject({ hat: 'crown', glasses: 'none', cape: 'none', color: 'orange' });
     expect(old.cookies).toBe(5);
     // Lo que no está en el catálogo, o está puesto sin tenerlo, se ignora.
     expect(decodeProgress({ wardrobe: { glasses: { owned: ['zzz', 'crown'], worn: 'sun' } } }).outfit.glasses).toBe('none');

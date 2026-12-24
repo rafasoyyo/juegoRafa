@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { COLORS, FONT, INK_CSS } from '../config';
-import { hatFit, type ColorId, type ItemId, type Outfit, type Slot, type WornGlassesId, type WornHatId } from '../outfit';
+import { hatFit, type ColorId, type ItemId, type Outfit, type Slot, type WornCapeId, type WornGlassesId, type WornHatId } from '../outfit';
+import { STILL_CAPE, type CapeSway } from './cape-sway';
 import { furTexture } from './fox-colors';
 import { fitImage, RoundButton } from './round-button';
 
@@ -33,6 +34,9 @@ export function foxTexture(scene: Phaser.Scene, pose: FoxPose, size: number, col
 const EYES_Y: Readonly<Record<FoxPose, number>> = { idle: -70, run: -80, jump: -70, celebrate: -72 };
 /** Ancho de la caja de las gafas, en unidades del zorro. */
 const GLASSES_UNITS = 64;
+/** Cuello en cada postura, de donde cuelga la capa, y ancho de su caja, en unidades del zorro. */
+const NECK_Y: Readonly<Record<FoxPose, number>> = { idle: -51, run: -61, jump: -51, celebrate: -51 };
+const CAPE_UNITS = 96;
 
 /** Textura de un complemento (no «sin nada») para un zorro de `size` px. */
 export function itemTexture(slot: Slot, id: Exclude<ItemId, 'none'>, size: number): string {
@@ -44,29 +48,41 @@ export function itemTexture(slot: Slot, id: Exclude<ItemId, 'none'>, size: numbe
  * nada. Los cambios de aspecto (alfa, tinte, visible) van a todas a la vez.
  */
 export class FoxWear {
-  /** De atrás adelante: las gafas, debajo del ala del gorro. */
-  readonly images: Phaser.GameObjects.Image[] = [];
+  /** Por delante del zorro, de atrás adelante: las gafas, debajo del ala del gorro. */
+  readonly front: Phaser.GameObjects.Image[] = [];
+  /** Por detrás: la capa. */
+  readonly behind: Phaser.GameObjects.Image[] = [];
+  private readonly images: readonly Phaser.GameObjects.Image[];
+  private readonly cape?: Phaser.GameObjects.Image;
   private readonly glasses?: Phaser.GameObjects.Image;
   private readonly hat?: { img: Phaser.GameObjects.Image; id: WornHatId };
 
   constructor(scene: Phaser.Scene, outfit: Readonly<Outfit>, foxSize: number) {
-    const add = (slot: Slot, id: WornHatId | WornGlassesId): Phaser.GameObjects.Image => {
+    const add = (list: Phaser.GameObjects.Image[], slot: Slot, id: WornHatId | WornGlassesId | WornCapeId): Phaser.GameObjects.Image => {
       const img = scene.add.image(0, 0, itemTexture(slot, id, foxSize));
-      this.images.push(img);
+      list.push(img);
       return img;
     };
-    if (outfit.glasses !== 'none') this.glasses = add('glasses', outfit.glasses);
-    if (outfit.hat !== 'none') this.hat = { id: outfit.hat, img: add('hat', outfit.hat).setOrigin(0.5, hatFit(outfit.hat).base / 64) };
+    if (outfit.cape !== 'none') this.cape = add(this.behind, 'cape', outfit.cape).setOrigin(0.5, 0.05);
+    if (outfit.glasses !== 'none') this.glasses = add(this.front, 'glasses', outfit.glasses);
+    if (outfit.hat !== 'none') this.hat = { id: outfit.hat, img: add(this.front, 'hat', outfit.hat).setOrigin(0.5, hatFit(outfit.hat).base / 64) };
+    this.images = [...this.behind, ...this.front];
   }
 
   /**
    * Coloca todo sobre el zorro copiando su posición, giro y escala. `fox` debe tener origen (0.5, 1).
-   * `faceLeft` voltea el gorro (la visera mira hacia donde va).
+   * `faceLeft` voltea el gorro (la visera mira hacia donde va). `sway` es el vaivén de la capa.
    */
-  place(fox: Phaser.GameObjects.Image, pose: FoxPose, faceLeft = false): this {
+  place(fox: Phaser.GameObjects.Image, pose: FoxPose, faceLeft = false, sway: Readonly<CapeSway> = STILL_CAPE): this {
     const ux = fox.displayWidth / FOX_UNITS;
     const uy = fox.displayHeight / FOX_UNITS;
     const dir = faceLeft ? -1 : 1;
+    if (this.cape) {
+      const k = CAPE_UNITS / this.cape.frame.width;
+      pin(this.cape, fox, 0, NECK_Y[pose] * uy)
+        .setRotation(fox.rotation + sway.angle)
+        .setScale(ux * k * sway.width, uy * k * sway.length);
+    }
     if (this.glasses) {
       const k = GLASSES_UNITS / this.glasses.frame.width;
       pin(this.glasses, fox, 0, EYES_Y[pose] * uy)
@@ -86,8 +102,9 @@ export class FoxWear {
     return this;
   }
 
-  setDepth(depth: number): this {
-    for (const img of this.images) img.setDepth(depth);
+  setDepth(front: number, behind: number): this {
+    for (const img of this.front) img.setDepth(front);
+    for (const img of this.behind) img.setDepth(behind);
     return this;
   }
 
@@ -132,7 +149,7 @@ export function drawFox(scene: Phaser.Scene, x: number, y: number, pose: FoxPose
   const fox = scene.add.image(0, 0, foxTexture(scene, pose, size, outfit.color)).setOrigin(0.5, 1);
   fox.setScale(size / fox.width);
   const wear = new FoxWear(scene, outfit, size).place(fox, pose);
-  return scene.add.container(x, y, [fox, ...wear.images]);
+  return scene.add.container(x, y, [...wear.behind, fox, ...wear.front]);
 }
 
 /**

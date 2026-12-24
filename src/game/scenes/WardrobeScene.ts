@@ -34,13 +34,13 @@ const FLY_GAP_MS = 70;
 const FLY_MS = 420;
 const PARTY_MS = 1300;
 /** Altura del zorro a la que llegan las galletas (0, los pies; 1, lo alto del dibujo). */
-const FLY_TO: Readonly<Record<Slot, number>> = { hat: 0.72, glasses: 0.58, color: 0.4 };
+const FLY_TO: Readonly<Record<Slot, number>> = { hat: 0.72, glasses: 0.58, cape: 0.3, color: 0.4 };
 
-/** Categorías de la tienda; las que aún no tienen `slot` tiemblan al tocarlas. */
-const CATEGORIES: readonly { icon: string; slot?: Slot }[] = [
+/** Categorías de la tienda. */
+const CATEGORIES: readonly { icon: string; slot: Slot }[] = [
   { icon: 'hat-cap', slot: 'hat' },
   { icon: 'icon-glasses', slot: 'glasses' },
-  { icon: 'icon-cape' },
+  { icon: 'cape-red', slot: 'cape' },
   { icon: 'icon-colors', slot: 'color' },
 ];
 
@@ -148,7 +148,7 @@ export class WardrobeScene extends Phaser.Scene {
   private buildCategories(): void {
     CATEGORIES.forEach(({ icon, slot }, i) => {
       const active = slot === this.slot;
-      const btn = new RoundButton(this, COL_X + 48 + i * (96 + 16), PANEL.y + 48, {
+      new RoundButton(this, COL_X + 48 + i * (96 + 16), PANEL.y + 48, {
         width: 96,
         height: 96,
         radius: 30,
@@ -158,9 +158,8 @@ export class WardrobeScene extends Phaser.Scene {
         border: active ? { width: 5, color: COLORS.coral } : undefined,
         icon,
         iconSize: 58,
-        onTap: () => (slot ? this.open(slot) : btn.shake()),
+        onTap: () => this.open(slot),
       });
-      if (!slot) btn.face.setAlpha(0.45);
     });
   }
 

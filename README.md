@@ -11,7 +11,7 @@ Juego web de plataformas 2D, de estilo vectorial plano y redondeado, para niños
 - **Sin derrota**: un fallo es un rebote suave y una pista. Las estrellas van de 0 a 3 y salen de las galletas y de la prueba de la bandera; con 0, una pantalla de ánimo invita a repetir la fase.
 - **Mundo 1 de 12 niveles**, cada uno con su ambiente (prado, bosque, playa, nieve, desierto…), enemigos (erizo y abeja), zonas de pinchos desde el nivel 7 y una fresa que da invencibilidad.
 - **Prueba de la bandera** al final de cada nivel, de 3 preguntas y adaptada a la edad del perfil: contar, comparar, series, formas, letras del nombre, memoria, repartir, ordenar, sumar y restar como algo que pasa, orientarse, equilibrar pesos y simetría.
-- **Galletas y vestidor**: las galletas se gastan en gorros para Rufo.
+- **Galletas y vestidor**: las galletas se gastan en gorros, gafas, capas y colores para Rufo.
 - **Perfiles de niño** con alias y edad, guardados solo en el navegador.
 - **Música y efectos sintetizados**, con un único botón de silencio (el altavoz de Lalo).
 - **PWA**: instalable, a pantalla completa y con juego sin conexión.

@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
-import { WORN_GLASSES, WORN_HATS } from '../outfit';
+import { WORN_CAPES, WORN_GLASSES, WORN_HATS } from '../outfit';
 import { AMBIENTS, skyKey } from '../levels/ambients';
 import { CONES_PER_TILE, SPIKE_CONE_H, STEEL } from '../levels/spikes';
 import { TILE } from '../levels/types';
@@ -34,6 +34,10 @@ export class BootScene extends Phaser.Scene {
     for (const id of WORN_GLASSES) {
       svg(`glasses-${id}`, `glasses-${id}`, 96, 60);
       svg(`glasses-${id}-l`, `glasses-${id}`, 256, 160);
+    }
+    for (const id of WORN_CAPES) {
+      svg(`cape-${id}`, `cape-${id}`, 128, 80);
+      svg(`cape-${id}-l`, `cape-${id}`, 384, 240);
     }
     svg('lalo', 'lalo', 84, 95);
     svg('lalo-blink', 'lalo-blink', 84, 95);
@@ -83,7 +87,6 @@ export class BootScene extends Phaser.Scene {
     svg('icon-fox-face', 'icon-fox-face', 96);
     svg('icon-no-hat', 'icon-no-hat', 72);
     svg('icon-glasses', 'icon-glasses', 60);
-    svg('icon-cape', 'icon-cape', 60);
     svg('icon-colors', 'icon-colors', 60);
     svg('icon-shapes', 'icon-shapes', 96, 48);
     svg('icon-ten-frame', 'icon-ten-frame', 112, 48);
