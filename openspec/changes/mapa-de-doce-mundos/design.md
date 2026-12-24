@@ -28,6 +28,8 @@ Si caben todos los botones, el panel centrado de siempre. Si no, una fila de lad
 
 Solo con `npm run dev` y en las previews: si `gate.after.world` no está en el registro, el mundo está abierto. En el juego publicado sigue cerrado, y una prueba lo comprueba.
 
+Un mundo con `devOnly` se abre siempre en desarrollo y en las previews. Una preview empieza sin partidas guardadas, y con el candado habría que jugar los mundos anteriores para probarlo. `gate.after` se queda en su definición y vale en cuanto se quita `devOnly`.
+
 ## Risks / Trade-offs
 
 - [Arrastrar el selector mueve el mapa] → El gesto que empieza en el selector no llega al mapa. Si el gesto se convierte en arrastre, tampoco abre ningún mundo.
