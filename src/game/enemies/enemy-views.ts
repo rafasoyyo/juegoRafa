@@ -1,6 +1,4 @@
 import Phaser from 'phaser';
-import { audio } from '../audio/audio-engine';
-import type { SfxName } from '../audio/sfx';
 import { WORLD_ENEMY_VIEWS } from '../mechanics/views';
 import type { BeeSpawn, CrabSpawn, EnemyKind, EnemySpawn, FrogSpawn, HedgehogSpawn, PteroSpawn, SpawnOf, TrexSpawn, VolcanoSpawn } from './enemy-layout';
 import {
@@ -22,6 +20,7 @@ import {
   volcanoState,
   type Rect,
 } from './enemy-motion';
+import { warn } from './warn';
 
 /** Por debajo del zorro (10) y sus piernas (9), por encima de la bandera (5). */
 const ENEMY_DEPTH = 8;
@@ -57,14 +56,6 @@ const ENEMY_VIEWS: { readonly [K in EnemyKind]: ViewFactory<K> } = {
   trex: (scene, spawn, groundY) => trexView(scene, spawn, groundY),
   ...WORLD_ENEMY_VIEWS,
 };
-
-/** Suena `name` y tiembla un poco la pantalla solo si `x` está a la vista (o casi). */
-function warn(scene: Phaser.Scene, x: number, name: SfxName, shake: number): void {
-  const view = scene.cameras.main.worldView;
-  if (x < view.x - 200 || x > view.right + 200) return;
-  audio.sfx(name);
-  if (shake > 0) scene.cameras.main.shake(shake, 0.003);
-}
 
 /**
  * Fila de pterosaurios: cada uno aletea y sube y baja con la ola. Su sombra en el suelo crece y se

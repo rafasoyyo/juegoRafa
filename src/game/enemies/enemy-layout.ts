@@ -14,6 +14,9 @@ import { TILE, type WorldLevel } from '../levels/types';
 import { WORLD_ENEMIES } from '../mechanics/data';
 import { WORLD_ENEMY_KINDS, type WorldEnemySpawn } from '../mechanics/kinds';
 import { BEE_DRIFT, CRAB_PATROL_MAX, PTERO_DRIFT, PTERO_SPACING, TREX_PATROL_MAX } from './enemy-motion';
+import { BODY_INSET, type Reach, type Rng, type Stretch } from './spawn';
+
+export { BODY_INSET, type Reach, type Rng, type Stretch };
 
 /**
  * Tipos de enemigo. Cada uno tiene una entrada en `SPAWNERS` y `REACH` (aquí) y en `ENEMY_VIEWS`
@@ -59,11 +62,6 @@ export function courseFor(world: WorldLevel): Course {
       }),
     ],
   };
-}
-
-export interface Stretch {
-  from: number;
-  to: number;
 }
 
 /** Erizo: anda entre `minX` y `maxX` (posiciones de su centro). `phase` (0-1) es el punto inicial de la ida y vuelta. */
@@ -159,12 +157,8 @@ export function kindsAt(rules: EnemyRules, level: number): EnemyKind[] {
 
 /** Recorrido máximo de la patrulla del erizo. */
 export const PATROL_MAX = 320;
-/** Lo que se descuenta del tramo para que el cuerpo del enemigo no salga de él (medio cuerpo por lado). */
-export const BODY_INSET = 50;
 /** El tiranosaurio es más largo: medio cuerpo (con la cabeza y la cola) por lado. */
 export const TREX_INSET = 140;
-
-export type Rng = () => number;
 
 /**
  * Intervalo que puede ocupar el centro del enemigo (o de cualquiera de una fila de pterosaurios) en
@@ -173,8 +167,6 @@ export type Rng = () => number;
 export function spawnReach(e: EnemySpawn): Reach {
   return (reachOf(e.kind) as (e: EnemySpawn) => Reach)(e);
 }
-
-export type Reach = { from: number; to: number; half: number };
 
 const PATROL_REACH = (e: { minX: number; maxX: number }): Reach => ({ from: e.minX, to: e.maxX, half: BODY_INSET });
 const STILL_REACH = (e: { x: number }): Reach => ({ from: e.x, to: e.x, half: BODY_INSET });

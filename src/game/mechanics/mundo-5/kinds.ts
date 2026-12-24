@@ -6,7 +6,7 @@ export const CHALLENGE_KINDS = [] as const;
 /** Enemigos. Cada uno necesita su entrada en `data.ts` y en `views.ts`. */
 export const ENEMY_KINDS = [] as const;
 
-/** Enemigo colocado en el nivel: una unión de `{ kind: '…'; stretch: Stretch; … }`. */
+/** Enemigo colocado en el nivel: una unión de `MotionSpawn<'…'>` (`enemies/motions/motions.ts`), uno por enemigo. */
 export type EnemySpawn = never;
 
 /** Novedades de nivel (`features/feature.ts`): cada nombre es su clave en el JSON del nivel. Con su entrada en `data.ts` y en `views.ts`. */

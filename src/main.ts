@@ -28,6 +28,7 @@ const game = new Phaser.Game({
 if (import.meta.env.DEV) {
   Object.assign(window, { __game: game, __audio: audio });
   void import('./game/challenges/pieces/example/dev').then((m) => m.installPieces(game));
+  void import('./game/enemies/motions/example/dev').then((m) => m.installEnemies(game));
 }
 
 // Alto lógico fijo de 720 y ancho según la proporción de la pantalla: sin bandas al girar.
