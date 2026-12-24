@@ -35,6 +35,13 @@ const GLASSES_CATALOG = {
   hearts: { price: 45 },
 } as const satisfies Record<string, { price: number }>;
 
+/** Capas: caja de 96×60 con el cuello arriba, en el centro. */
+const CAPE_CATALOG = {
+  red: { price: 40 },
+  stars: { price: 60 },
+  rainbow: { price: 80 },
+} as const satisfies Record<string, { price: number }>;
+
 /** Colores de un pelaje: el del cuerpo y el de los pies. El resto del dibujo no cambia (`ui/fox-colors.ts`). */
 export interface FurColors {
   body: number;
@@ -56,12 +63,15 @@ export type HatId = WornHatId | 'none';
 export type WornGlassesId = keyof typeof GLASSES_CATALOG;
 export type GlassesId = WornGlassesId | 'none';
 
+export type WornCapeId = keyof typeof CAPE_CATALOG;
+export type CapeId = WornCapeId | 'none';
 export type ColorId = keyof typeof COLOR_CATALOG;
 
 /** Lo que lleva puesto. */
 export interface Outfit {
   hat: HatId;
   glasses: GlassesId;
+  cape: CapeId;
   color: ColorId;
 }
 export type Slot = keyof Outfit;
@@ -69,21 +79,23 @@ export type ItemId = Outfit[Slot];
 
 export const WORN_HATS = Object.keys(HAT_CATALOG) as readonly WornHatId[];
 export const WORN_GLASSES = Object.keys(GLASSES_CATALOG) as readonly WornGlassesId[];
+export const WORN_CAPES = Object.keys(CAPE_CATALOG) as readonly WornCapeId[];
 
 /** Casillas de la tienda en cada hueco: «sin nada» (salvo en los colores) y todos los complementos. */
 export const ITEMS: Readonly<Record<Slot, readonly ItemId[]>> = {
   hat: ['none', ...WORN_HATS],
   glasses: ['none', ...WORN_GLASSES],
+  cape: ['none', ...WORN_CAPES],
   color: Object.keys(COLOR_CATALOG) as ColorId[],
 };
 export const SLOTS = Object.keys(ITEMS) as readonly Slot[];
 
 /** Con lo que empieza un perfil nuevo. */
-export const START_OUTFIT: Readonly<Outfit> = { hat: 'cap', glasses: 'none', color: 'orange' };
+export const START_OUTFIT: Readonly<Outfit> = { hat: 'cap', glasses: 'none', cape: 'none', color: 'orange' };
 /** Rufo sin nada puesto. */
-export const PLAIN_OUTFIT: Readonly<Outfit> = { hat: 'none', glasses: 'none', color: 'orange' };
+export const PLAIN_OUTFIT: Readonly<Outfit> = { hat: 'none', glasses: 'none', cape: 'none', color: 'orange' };
 
-const PRICES: Readonly<Record<Slot, Readonly<Record<string, { price: number }>>>> = { hat: HAT_CATALOG, glasses: GLASSES_CATALOG, color: COLOR_CATALOG };
+const PRICES: Readonly<Record<Slot, Readonly<Record<string, { price: number }>>>> = { hat: HAT_CATALOG, glasses: GLASSES_CATALOG, cape: CAPE_CATALOG, color: COLOR_CATALOG };
 
 /** Precio en galletas; 0 si se tiene desde el principio. */
 export function itemPrice(slot: Slot, id: ItemId): number {
