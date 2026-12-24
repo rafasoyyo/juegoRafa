@@ -11,7 +11,7 @@ El mundo 11 SHALL tener 12 niveles con los retos A `arrow-robot`, B `ship-lights
 
 #### Scenario: Dificultad creciente
 - **WHEN** se recorren los niveles en orden
-- **THEN** los escalones aparecen en el 2, los fosos en el 4 y las plataformas en el 5
+- **THEN** los escalones aparecen en el 2, los fosos en el 4 y las plataformas en el 6
 
 ### Requirement: Paisajes del universo
 Cada nivel del mundo 11 SHALL tener su propio paisaje, en este orden: base de lanzamiento, pasillos de la estación espacial, invernadero de la estación, cráteres de la luna, cara oculta de la luna, cinturón de asteroides, planeta rojo, luna de hielo, planeta de anillos, nebulosa de colores, cola del cometa, puerta de las constelaciones. Cada uno SHALL cumplir el contraste de los demás mundos.
@@ -19,3 +19,7 @@ Cada nivel del mundo 11 SHALL tener su propio paisaje, en este orden: base de la
 #### Scenario: Del primero al último
 - **WHEN** se abren el nivel 1 y el 12 del mundo 11
 - **THEN** el 1 muestra base de lanzamiento y el 12, puerta de las constelaciones, con cielos y suelos distintos
+
+#### Scenario: Hielo que no resbala
+- **WHEN** Rufo corre y frena en el nivel 8 del mundo 11, el de la luna de hielo
+- **THEN** frena igual que en los demás niveles de gravedad normal
