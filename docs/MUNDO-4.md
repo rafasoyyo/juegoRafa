@@ -1,8 +1,8 @@
 # Mundo 4: La hoguera del clan
 
-Borrador del 24 de diciembre de 2026, pendiente de aprobar. Versión visual, con el mapa, las escenas de los retos, los animales y el clan: <https://claude.ai/artifact/9yYnx6NSXskMZq9gBQ1Ehg>. Parte del plan de los mundos 4 a 12, aprobado por Rafael el mismo día (`docs/PLAN-MUNDOS.md`).
+Aprobado por Rafael el 24 de diciembre de 2026. Versión visual, con el mapa, las escenas de los retos, los animales y el clan: <https://claude.ai/artifact/9yYnx6NSXskMZq9gBQ1Ehg>. Parte del plan de los mundos 4 a 12, aprobado por Rafael el mismo día (`docs/PLAN-MUNDOS.md`).
 
-Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 4. Si algo discrepa, se pregunta antes de cambiarlo.
+Este documento manda sobre las specs de `openspec/specs/` en lo que toca al mundo 4. Si algo discrepa, se pregunta antes de cambiarlo.
 
 ## La idea
 
@@ -40,9 +40,9 @@ Respuestas de Rafael:
 - **Desbloqueo sin atajo por edad**: se abre al completar el nivel 12 de la isla, para todas las edades.
 - **Aspecto menos infantil**, para que no se vea de pequeños a ojos de un niño de 7 u 8 años (lo pidió para la isla y vale aquí).
 
-Propuestas de este borrador, a confirmar al aprobarlo (se ajustan si la prueba con niños dice otra cosa):
+Aprobadas con este documento (se ajustan si la prueba con niños dice otra cosa):
 
-- **Nombre**: «La hoguera del clan». Otras opciones: «El camino de la brasa» o «El valle de los mamuts».
+- **Nombre**: «La hoguera del clan».
 - **La brasa** como meta, y la hoguera encendida como final.
 - **12 niveles** con su bandera y el castillo como parada propia después del nivel 12.
 - **Mismo motor que el río y la isla**: los retos cortan el paso, nunca atascan (al tercer fallo, Lalo lo resuelve) y fallar no quita galletas. Solo el pinchazo cuesta una.
@@ -238,7 +238,7 @@ Ciclo de cada cambio: `openspec-explore` (si hay dudas) → `openspec-propose` �
 
 | Paso | Cambio | Qué hace | Specs | Verificación | Estado |
 |---|---|---|---|---|---|
-| 0 | Documento de rumbo (no es un cambio de OpenSpec) | Este archivo y su boceto. | — | Revisión del texto. | Borrador |
+| 0 | Documento de rumbo (no es un cambio de OpenSpec) | Este archivo y su boceto. | — | Revisión del texto. | Aprobado (PR #61) |
 | 1 | `reto-tronco` | El reto A: generador de largos con semilla y franja de edad, el cartel con el ancho, y el tronco que rueda y encaja sobre la pieza del hueco. Crea el borrador del mundo `prehistoria` con `devOnly`. | `course-challenges`, `level-courses` | Pruebas del generador: siempre un solo tronco justo y diferencias visibles en cada franja. El barranco no se puede saltar sin tronco. Nivel 1 en borrador a 844×390. | |
 | ★ | Prueba con niños del reto A | ¿Un niño de 4 años entiende que el tronco del bloque es el que cae? ¿Compara con el cartel o prueba al azar? Lo que salga se ajusta antes de construir B, C y D. | — | Notas de la prueba. | |
 | 2 | `reto-manos` | El reto B: generador de filas por tamaño con uno o dos huecos, la mano que se estampa y la losa. | `course-challenges`, `level-courses` | Pruebas del generador por franja. La losa no se puede saltar. Revisión a 844×390. | |
