@@ -129,6 +129,7 @@ const DECOR_ICON: Record<DecorKind, string | null> = {
   basalt: 'decor-basalt',
   crystals: 'decor-crystal',
   embers: 'decor-basalt',
+  plain: null,
 };
 
 /** Decoraciones que van grandes y al fondo de la miniatura (sol, luna, picos y arcoíris). */
@@ -149,7 +150,7 @@ export function drawAmbientThumb(scene: Phaser.Scene, id: string, w: number, h: 
   g.fillStyle(amb.grass).fillRect(-w / 2, h * 0.18, w, h * 0.1);
   g.fillStyle(amb.earth).fillRect(-w / 2, h * 0.28, w, h * 0.22);
   const parts: Phaser.GameObjects.GameObject[] = [g];
-  const decor = DECOR_ICON[amb.decor];
+  const decor = DECOR_ICON[amb.decor] ?? amb.plants?.[0]?.key;
   if (amb.decor === 'clouds') {
     parts.push(fitImage(scene.add.image(w * 0.12, -h * 0.22, 'cloud'), w * 0.42));
   } else if (decor) {

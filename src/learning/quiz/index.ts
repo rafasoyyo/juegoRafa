@@ -39,12 +39,15 @@ import { shareQuiz } from './share';
 import { tenFrameQuiz } from './ten-frame';
 import { tracksQuiz } from './tracks';
 import type { AgeBand, Question, QuizContext, QuizKind } from './types';
+import type { QuizGenerator } from './worlds/entry';
+import { worldQuizzes } from './worlds/quizzes';
 
 /**
  * Generador de cada tipo de prueba de la bandera (spec `world-isolation`: una entrada por tipo). Si a un
- * tipo de `QUIZ_KINDS` le falta la suya, la compilación falla.
+ * tipo de `QUIZ_KINDS` le falta la suya, la compilación falla. Los de los mundos 4 en adelante están en
+ * `worlds/mundo-N/`.
  */
-export const QUIZ_GENERATORS: Readonly<Record<QuizKind, (band: AgeBand, rng: Rng, ctx: QuizContext) => Question[]>> = {
+export const QUIZ_GENERATORS: Readonly<Record<QuizKind, QuizGenerator>> = {
   count: (band, rng) => countQuiz(band, rng),
   compare: (band, rng) => compareQuiz(band, rng),
   series: (band, rng) => seriesQuiz(band, rng),
@@ -81,6 +84,7 @@ export const QUIZ_GENERATORS: Readonly<Record<QuizKind, (band: AgeBand, rng: Rng
   'roll-or-not': (band, rng) => rollOrNotQuiz(band, rng),
   'hidden-triangles': (band, rng) => hiddenTrianglesQuiz(band, rng),
   'island-review': (band, rng) => islandReviewQuiz(band, rng),
+  ...worldQuizzes((e) => e.generate),
 };
 
 export function generateQuiz(kind: QuizKind, band: AgeBand, rng: Rng, ctx: QuizContext): Question[] {

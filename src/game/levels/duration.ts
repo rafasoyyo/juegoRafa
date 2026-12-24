@@ -6,7 +6,8 @@
  */
 
 import { flagTile } from './parse';
-import { CHALLENGE_SHAPES, RUN_SPEED, START_TILE, TILE, type LevelData } from './types';
+import { CHALLENGE_SHAPES } from './challenge-shapes';
+import { RUN_SPEED, START_TILE, TILE, type LevelData } from './types';
 
 /**
  * Segundos extra por cada elemento al jugar con calma: pararse, colocarse, saltar, subir y bajar. Los de

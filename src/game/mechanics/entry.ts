@@ -1,0 +1,31 @@
+/** Forma de las altas de un mundo que no dependen de Phaser (`mundo-N/data.ts`). */
+
+import type { Recipe } from '../audio/layers';
+import type { SfxOptions } from '../audio/sfx';
+import type { Reach, Spawner } from '../enemies/enemy-layout';
+import type { Ambient } from '../levels/ambients';
+import type { ChallengeShape } from '../levels/challenge-shapes';
+
+export type ChallengeShapes<K extends string> = Readonly<Record<K, ChallengeShape>>;
+
+export type EnemyLayouts<K extends string, S extends { kind: string }> = {
+  readonly [T in K]: {
+    /** Coloca el enemigo en un tramo libre. */
+    spawn: Spawner<Extract<S, { kind: T }>>;
+    /** Lo que puede ocupar en algún momento. */
+    reach(e: Extract<S, { kind: T }>): Reach;
+  };
+};
+
+/** El `id` se comprueba en las pruebas: es la propia clave. */
+export type AmbientDefs<K extends string> = Readonly<Record<K, Ambient>>;
+
+export type SfxRecipes<K extends string> = Readonly<Record<K, (opts: SfxOptions) => Recipe>>;
+
+/** Dibujo de `public/assets/svg/<file>.svg`; su textura se llama `key` (por defecto, como el archivo). */
+export interface SvgAsset {
+  file: string;
+  key?: string;
+  width: number;
+  height?: number;
+}

@@ -4,6 +4,7 @@ import { WORN_CAPES, WORN_GLASSES, WORN_HATS } from '../outfit';
 import { AMBIENTS, skyKey } from '../levels/ambients';
 import { CONES_PER_TILE, SPIKE_CONE_H, STEEL } from '../levels/spikes';
 import { TILE } from '../levels/types';
+import { WORLD_SVGS } from '../mechanics/data';
 import { RUN_COLORS } from '../ui/run-cycle';
 
 const FONT_TIMEOUT_MS = 3000;
@@ -91,6 +92,8 @@ export class BootScene extends Phaser.Scene {
     svg('icon-shapes', 'icon-shapes', 96, 48);
     svg('icon-ten-frame', 'icon-ten-frame', 112, 48);
     svg('icon-campfire', 'icon-campfire', 80);
+
+    for (const a of WORLD_SVGS) svg(a.key ?? a.file, a.file, a.width, a.height);
   }
 
   create(): void {

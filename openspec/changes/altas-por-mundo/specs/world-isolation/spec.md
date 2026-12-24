@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Altas en el archivo de cada mundo
-Cada mundo SHALL dar de alta sus retos, enemigos, pruebas, ambientes, dibujos y efectos en archivos propios, y el registro común SHALL juntarlos. Añadir un tipo a un mundo SHALL NOT requerir editar una lista que usen otros mundos.
+Cada mundo del 4 en adelante SHALL dar de alta sus retos, enemigos, pruebas, ambientes, dibujos y efectos en archivos propios, y el registro común SHALL juntarlos. Añadir un tipo a un mundo SHALL NOT requerir editar una lista que usen otros mundos.
 
 #### Scenario: Dos mundos a la vez
 - **WHEN** dos ramas de mundos distintos añaden retos, enemigos y pruebas y se fusionan una tras otra

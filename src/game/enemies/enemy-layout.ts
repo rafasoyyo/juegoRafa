@@ -9,14 +9,18 @@
  */
 
 import { BLOCK_SIZE } from '../level-course';
-import { challengeZone, TILE, type WorldLevel } from '../levels/types';
+import { challengeZone } from '../levels/challenge-shapes';
+import { TILE, type WorldLevel } from '../levels/types';
+import { WORLD_ENEMIES } from '../mechanics/data';
+import { WORLD_ENEMY_KINDS, type WorldEnemySpawn } from '../mechanics/kinds';
 import { BEE_DRIFT, CRAB_PATROL_MAX, PTERO_DRIFT, PTERO_SPACING, TREX_PATROL_MAX } from './enemy-motion';
 
 /**
  * Tipos de enemigo. Cada uno tiene una entrada en `SPAWNERS` y `REACH` (aquí) y en `ENEMY_VIEWS`
- * (`enemy-views.ts`); si falta alguna, la compilación falla (spec `world-isolation`).
+ * (`enemy-views.ts`); los de los mundos 4 en adelante, en su carpeta (`src/game/mechanics/mundo-N/`). Si
+ * falta alguna, la compilación falla (spec `world-isolation`).
  */
-export const ENEMY_KINDS = ['hedgehog', 'bee', 'frog', 'crab', 'ptero', 'volcano', 'trex'] as const;
+export const ENEMY_KINDS = ['hedgehog', 'bee', 'frog', 'crab', 'ptero', 'volcano', 'trex', ...WORLD_ENEMY_KINDS] as const;
 export type EnemyKind = (typeof ENEMY_KINDS)[number];
 
 /** Contador a cero de cada tipo de enemigo. */
@@ -124,7 +128,7 @@ export interface TrexSpawn {
   phase: number;
 }
 
-export type EnemySpawn = HedgehogSpawn | BeeSpawn | FrogSpawn | CrabSpawn | PteroSpawn | VolcanoSpawn | TrexSpawn;
+export type EnemySpawn = HedgehogSpawn | BeeSpawn | FrogSpawn | CrabSpawn | PteroSpawn | VolcanoSpawn | TrexSpawn | WorldEnemySpawn;
 /** El `EnemySpawn` del tipo `K`. */
 export type SpawnOf<K extends EnemyKind> = Extract<EnemySpawn, { kind: K }>;
 
@@ -166,16 +170,19 @@ export type Rng = () => number;
  * algún momento, y su medio cuerpo.
  */
 export function spawnReach(e: EnemySpawn): Reach {
-  return (REACH[e.kind] as (e: EnemySpawn) => Reach)(e);
+  return (reachOf(e.kind) as (e: EnemySpawn) => Reach)(e);
 }
 
-type Reach = { from: number; to: number; half: number };
+export type Reach = { from: number; to: number; half: number };
 
 const PATROL_REACH = (e: { minX: number; maxX: number }): Reach => ({ from: e.minX, to: e.maxX, half: BODY_INSET });
 const STILL_REACH = (e: { x: number }): Reach => ({ from: e.x, to: e.x, half: BODY_INSET });
 
+/** Los de los mundos 1 a 3, que se dan de alta aquí. */
+type OwnKind = Exclude<EnemyKind, (typeof WORLD_ENEMY_KINDS)[number]>;
+
 /** Alcance de cada tipo de enemigo. */
-const REACH: { readonly [K in EnemyKind]: (e: SpawnOf<K>) => Reach } = {
+const REACH: { readonly [K in OwnKind]: (e: SpawnOf<K>) => Reach } = {
   hedgehog: PATROL_REACH,
   crab: PATROL_REACH,
   trex: (e) => ({ from: e.minX, to: e.maxX, half: TREX_INSET }),
@@ -232,15 +239,28 @@ export function layoutEnemies(rules: EnemyRules, level: number, course: Course, 
   return chosen.map((stretch): EnemySpawn => {
     // Con un solo tipo no se gasta azar (así el reparto de un mundo no cambia al añadir tipos a otro).
     const kind = kinds.length > 1 ? kinds[Math.floor(rng() * kinds.length)]! : (kinds[0] ?? 'hedgehog');
-    return (SPAWNERS[kind] as Spawner<EnemyKind>)(stretch, stretch.from + BODY_INSET, stretch.to - BODY_INSET, rng);
+    return (spawnerOf(kind) as Spawner<EnemySpawn>)(stretch, stretch.from + BODY_INSET, stretch.to - BODY_INSET, rng);
   });
 }
 
-/** Coloca un enemigo del tipo `K` en el tramo `stretch`; `lo` y `hi` dejan medio cuerpo a cada lado. */
-type Spawner<K extends EnemyKind> = (stretch: Stretch, lo: number, hi: number, rng: Rng) => SpawnOf<K>;
+/** Entrada de un mundo del 4 en adelante, si el tipo es suyo. */
+function worldEntry(kind: EnemyKind): { spawn: unknown; reach: unknown } | undefined {
+  return (WORLD_ENEMIES as Partial<Record<EnemyKind, { spawn: unknown; reach: unknown }>>)[kind];
+}
+
+function reachOf(kind: EnemyKind): unknown {
+  return worldEntry(kind)?.reach ?? REACH[kind as OwnKind];
+}
+
+function spawnerOf(kind: EnemyKind): unknown {
+  return worldEntry(kind)?.spawn ?? SPAWNERS[kind as OwnKind];
+}
+
+/** Coloca un enemigo en el tramo `stretch`; `lo` y `hi` dejan medio cuerpo a cada lado. */
+export type Spawner<S> = (stretch: Stretch, lo: number, hi: number, rng: Rng) => S;
 
 /** Patrulla de como mucho `max` px dentro de [`lo`, `hi`]. */
-function patrol(lo: number, hi: number, max: number, rng: Rng): { minX: number; maxX: number } {
+export function patrol(lo: number, hi: number, max: number, rng: Rng): { minX: number; maxX: number } {
   const width = Math.min(max, hi - lo);
   const minX = lo + rng() * (hi - lo - width);
   return { minX, maxX: minX + width };
@@ -250,7 +270,7 @@ function patrol(lo: number, hi: number, max: number, rng: Rng): { minX: number; 
  * Colocación de cada tipo de enemigo. El orden de las llamadas a `rng` de cada uno no debe cambiar: con
  * la misma semilla sale el mismo reparto.
  */
-const SPAWNERS: { readonly [K in EnemyKind]: Spawner<K> } = {
+const SPAWNERS: { readonly [K in OwnKind]: Spawner<SpawnOf<K>> } = {
   hedgehog: (stretch, lo, hi, rng) => ({ kind: 'hedgehog', stretch, ...patrol(lo, hi, PATROL_MAX, rng), phase: rng() }),
   crab: (stretch, lo, hi, rng) => ({ kind: 'crab', stretch, ...patrol(lo, hi, CRAB_PATROL_MAX, rng), phase: rng() }),
   trex: (stretch, _lo, _hi, rng) => {

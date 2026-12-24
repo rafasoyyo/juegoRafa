@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import type { SfxName } from '../audio/sfx';
+import { WORLD_ENEMY_VIEWS } from '../mechanics/views';
 import type { BeeSpawn, CrabSpawn, EnemyKind, EnemySpawn, FrogSpawn, HedgehogSpawn, PteroSpawn, SpawnOf, TrexSpawn, VolcanoSpawn } from './enemy-layout';
 import {
   beeBox,
@@ -54,6 +55,7 @@ const ENEMY_VIEWS: { readonly [K in EnemyKind]: ViewFactory<K> } = {
   ptero: (scene, spawn, groundY) => pteroView(scene, spawn, groundY),
   volcano: (scene, spawn, groundY) => volcanoView(scene, spawn, groundY),
   trex: (scene, spawn, groundY) => trexView(scene, spawn, groundY),
+  ...WORLD_ENEMY_VIEWS,
 };
 
 /** Suena `name` y tiembla un poco la pantalla solo si `x` está a la vista (o casi). */

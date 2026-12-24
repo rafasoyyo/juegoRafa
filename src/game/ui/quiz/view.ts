@@ -5,7 +5,7 @@
  */
 
 import Phaser from 'phaser';
-import type { HintKind, QuizKind, Question } from '../../../learning/quiz/types';
+import type { HintKind, Question } from '../../../learning/quiz/types';
 import type { RoundButton } from '../round-button';
 import { HelpTrack } from './help-track';
 
@@ -187,22 +187,3 @@ export abstract class ViewBase {
     void this.tween({ targets: halo, alpha: 0, delay: holdMs, duration: 400 }).then(() => halo.destroy());
   }
 }
-
-export const VIEW_KINDS: readonly QuizKind[] = [
-  'share',
-  'order',
-  'cable-car',
-  'tracks',
-  'balance',
-  'mirror',
-  'fingers',
-  'ten-frame',
-  'memory',
-  'number-line',
-  'ten-friends',
-  'train',
-  'socks',
-  'frog-jumps',
-  'boats',
-];
-export type ViewKind = (typeof VIEW_KINDS)[number];

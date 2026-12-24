@@ -6,10 +6,10 @@ Los mundos 4 a 12 se van a programar a la vez, en ramas distintas. Hoy cada tipo
 
 ## What Changes
 
-- Las altas de cada mundo pasan a un archivo suyo por registro, y el registro común solo las junta.
-- El dibujo de las pruebas (`quiz/art.ts`) deja el `switch` y pasa a un registro.
+- Las altas de cada mundo del 4 en adelante van en dos carpetas suyas, y el registro común solo las junta.
+- Los dibujos nuevos de las pruebas salen de un registro, no del `switch` de `quiz/art.ts`.
 - Los nombres de SVG, texturas y efectos nuevos llevan el prefijo de su mundo.
-- Las tablas de `worlds.test.ts` se calculan a partir de los registros, sin recuentos escritos a mano.
+- `worlds.test.ts` deja de llevar recuentos escritos a mano.
 
 Habilidad educativa: ninguna; prepara el motor.
 

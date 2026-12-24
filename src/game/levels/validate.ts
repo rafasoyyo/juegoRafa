@@ -9,7 +9,8 @@
 
 import { flagTile, surfaces, surfacesUnder, toWorld } from './parse';
 import { jumpReach } from './spikes';
-import { challengeZone, GROUND_TOP, RUN_SPEED, START_TILE, STEP_RISE, TILE, type LevelData } from './types';
+import { challengeZone } from './challenge-shapes';
+import { GROUND_TOP, RUN_SPEED, START_TILE, STEP_RISE, TILE, type LevelData } from './types';
 
 /** Constantes de las reglas (px salvo que se diga otra cosa). */
 export const RULES = {

@@ -230,8 +230,8 @@ export function addScenery(
     crystals: { key: 'decor-crystal', every: 300, scale: 0.6 },
     embers: { key: 'decor-basalt', every: 620, scale: 0.55 },
   };
-  const planted = groundDecor[ambient.decor];
-  if (planted) {
+  const common = groundDecor[ambient.decor];
+  for (const planted of [...(common ? [common] : []), ...(ambient.plants ?? [])]) {
     for (let i = 0, x = 60; x < decorTo; i++, x += planted.every + jitter(i) * planted.every) {
       scene.add
         .image(x, groundTop - 10 + jitter(i, 1) * 30, planted.key)

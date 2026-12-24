@@ -1,0 +1,76 @@
+/**
+ * Vigilancia de las altas por mundo (spec `world-isolation`): nadie repite un nombre, cada mundo solo usa
+ * lo suyo y lo común, y sus recursos llevan su prefijo y su licencia.
+ */
+
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { QUIZ_KINDS } from '../../learning/quiz';
+import { SFX_NAMES } from '../audio/sfx';
+import { ENEMY_KINDS } from '../enemies/enemy-layout';
+import { AMBIENTS } from '../levels/ambients';
+import { AMBIENT_IDS, CHALLENGE_KINDS } from '../levels/types';
+import { WORLDS } from '../worlds/registry';
+import { WORLD_SFX_NAMES } from './kinds';
+import { WORLD_SVGS } from './data';
+import { duplicates, unprefixed } from './names';
+
+const ROOT = join(__dirname, '..', '..', '..');
+const SVG_DIR = join(ROOT, 'public', 'assets', 'svg');
+const FOLDERS = [join(__dirname), join(ROOT, 'src', 'learning', 'quiz', 'worlds')];
+const worldDirs = (dir: string): string[] => readdirSync(dir).filter((d) => /^mundo-\d+$/.test(d));
+
+describe('altas por mundo', () => {
+  it.each([
+    ['retos', CHALLENGE_KINDS],
+    ['enemigos', ENEMY_KINDS],
+    ['pruebas', QUIZ_KINDS],
+    ['ambientes', AMBIENT_IDS],
+    ['efectos', SFX_NAMES],
+    ['dibujos', WORLD_SVGS.map((a) => a.key ?? a.file)],
+  ] as const)('%s: ningún nombre repetido entre mundos', (_what, names) => {
+    expect(duplicates(names)).toEqual([]);
+  });
+
+  it('la comprobación de repetidos y la del prefijo saltan cuando toca', () => {
+    expect(duplicates(['a', 'b', 'a'])).toEqual(['a']);
+    expect(unprefixed(['egipto-losa', 'losa'], ['egipto', 'roma'])).toEqual(['losa']);
+  });
+
+  it('el id de cada ambiente es su clave', () => {
+    for (const [key, ambient] of Object.entries(AMBIENTS)) expect(ambient.id).toBe(key);
+  });
+
+  it('los dibujos y los efectos de un mundo llevan su prefijo, existen y tienen licencia', () => {
+    const ids = WORLDS.map((w) => w.id);
+    expect(unprefixed(WORLD_SVGS.map((a) => a.key ?? a.file), ids)).toEqual([]);
+    expect(unprefixed(WORLD_SFX_NAMES, ids)).toEqual([]);
+    const licenses = readFileSync(join(ROOT, 'public', 'assets', 'LICENSES.md'), 'utf8');
+    for (const { file } of WORLD_SVGS) {
+      expect(existsSync(join(SVG_DIR, `${file}.svg`)), file).toBe(true);
+      expect(licenses, file).toContain(`svg/${file}.svg`);
+    }
+  });
+
+  it('todo SVG con el prefijo de un mundo está dado de alta', () => {
+    const later = WORLDS.slice(3).map((w) => `${w.id}-`);
+    const files = readdirSync(SVG_DIR).map((f) => f.replace(/\.svg$/, ''));
+    const declared = new Set(WORLD_SVGS.map((a) => a.file));
+    expect(files.filter((f) => later.some((p) => f.startsWith(p)) && !declared.has(f))).toEqual([]);
+  });
+
+  it('las altas de un mundo no importan las de otro', () => {
+    const found = FOLDERS.flatMap((folder) =>
+      worldDirs(folder).flatMap((dir) =>
+        readdirSync(join(folder, dir))
+          .filter((f) => f.endsWith('.ts'))
+          .flatMap((f) => {
+            const others = [...readFileSync(join(folder, dir, f), 'utf8').matchAll(/from '[^']*\/(mundo-\d+)\//g)].map((m) => m[1]!);
+            return others.filter((o) => o !== dir).map((o) => `${dir}/${f} importa ${o}`);
+          }),
+      ),
+    );
+    expect(found).toEqual([]);
+  });
+});

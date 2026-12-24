@@ -65,7 +65,7 @@ Cada grupo de `tasks.md` es una rama y una PR. Un agente puede hacer el mundo en
 ## Reglas para cada agente
 
 1. Leer `AGENTS.md`, esta guía, `docs/MUNDO-N.md` y `openspec/changes/mundo-N-<id>/`.
-2. Tocar solo la carpeta de su mundo, sus archivos nuevos, sus archivos de altas `mundo-N.ts`, su línea de `registry.ts` y su apartado de `LICENSES.md`.
+2. Tocar solo la carpeta de su mundo, sus archivos nuevos, sus carpetas de altas (`src/game/mechanics/mundo-N/` y `src/learning/quiz/worlds/mundo-N/`), su línea de `registry.ts` y su apartado de `LICENSES.md`.
 3. Si falta algo en una pieza común, no arreglarlo en la rama del mundo: PR pequeña contra `dev`, y avisar.
 4. No importar nada de otro mundo ni esperar a que exista.
 5. Si la propuesta y el documento discrepan, preguntar.
