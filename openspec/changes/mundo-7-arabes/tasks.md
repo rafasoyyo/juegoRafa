@@ -1,0 +1,69 @@
+# Tasks
+
+Cada grupo es una rama y una PR contra `mundo7`. Los que dicen «en paralelo» se pueden repartir entre agentes en cuanto esté el primer grupo.
+
+## 1. Borrador del mundo (rama `mundo7-borrador`, primero)
+
+- [ ] 1.1 Traer `dev` a `mundo7` con los cambios comunes ya fusionados. Verificar con `npm test` y `npm run build`.
+- [ ] 1.2 `src/game/worlds/arabes/index.ts` con `devOnly`, su puerta sin `openAge`, un nivel de prueba y su alta en `registry.ts`. Verificar con `npx vitest run src/game/worlds` y abriendo el mundo con `npm run dev`.
+
+## 2. Reto A: la balanza del zoco (rama `mundo7-reto-souk-scale`, en paralelo)
+
+- [ ] 2.1 `src/learning/challenges/souk-scale.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/souk-scale.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [ ] 2.2 Vista sobre la pieza `hueco` y alta en `src/game/mechanics/mundo-7/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+
+## 3. Reto B: la puerta de las monedas (rama `mundo7-reto-coin-gate`, en paralelo)
+
+- [ ] 3.1 `src/learning/challenges/coin-gate.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/coin-gate.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [ ] 3.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-7/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+
+## 4. Reto C: la caravana (rama `mundo7-reto-caravan`, en paralelo)
+
+- [ ] 4.1 `src/learning/challenges/caravan.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/caravan.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [ ] 4.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-7/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+
+## 5. Reto D: los azulejos de la fuente (rama `mundo7-reto-fountain-tiles`, en paralelo)
+
+- [ ] 5.1 `src/learning/challenges/fountain-tiles.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/fountain-tiles.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [ ] 5.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-7/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+
+## 6. Novedad: surtidores que elevan (rama `mundo7-surtidores`, en paralelo)
+
+- [ ] 6.1 Lectura, validación y duración de `surtidores` en la parte pura. Verificar con `npx vitest run src/game/levels`, con un caso mal colocado que falla y dice por qué.
+- [ ] 6.2 Comportamiento en el juego. Verificar con `npm run dev` a 844×390 la escena de la spec, que no permite saltarse un reto y que se mueve igual a 60 y a 120 Hz.
+
+## 7. Enemigos (rama `mundo7-enemigos`, en paralelo)
+
+- [ ] 7.1 `scorpion`, `brazier`, `falcon`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
+
+## 8. Pruebas de la bandera (ramas `mundo7-pruebas-1` y `mundo7-pruebas-2`, en paralelo)
+
+- [ ] 8.1 Pruebas de los niveles 1 a 6, con generador, texto para el adulto y dibujo. La tercera pregunta del 3 es de leer y las del 4 y el 5, cuentas escritas, desde los 5 años. Verificar con sus pruebas de Vitest por franja (con 3-4 años, sin palabras ni signos) y en la pantalla de la bandera a 844×390, con sus pistas.
+- [ ] 8.2 Pruebas de los niveles 7 a 11 y el repaso. La tercera pregunta del 7 es de leer desde los 5 años. Verificar igual, y que el repaso no repite prueba ni lleva más de una pregunta de cuentas escritas o de leer.
+
+## 9. Mapa, meta y final (rama `mundo7-mapa`, en paralelo)
+
+- [ ] 9.1 Meta `tile-star` y mapa de dos pantallas. Verificar con pruebas de 0, 1 y 12 piezas, y que el selector no tapa nada a 844×390.
+- [ ] 9.2 Final del mundo. Verificar que se ve una vez, se salta tocando y se queda en el paso 2 si falta el mundo 8.
+
+## 10. Castillo (rama `mundo7-castillo`, después de los retos)
+
+- [ ] 10.1 «La casa de los sabios» con la caravana de madera y la medalla de la estrella de azulejos. Verificar que siempre da la medalla y que se ve en el selector.
+
+## 11. Contenido (rama `mundo7-niveles`, al final)
+
+- [ ] 11.1 12 paisajes y la paleta. Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
+- [ ] 11.2 12 recorridos en `content/levels/arabes/` según la tabla de `docs/MUNDO-7.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/arabes`.
+- [ ] 11.3 Música y efectos. Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
+
+## 12. Comprobación final
+
+- [ ] 12.1 Presupuesto de `performance` en el nivel más largo y en uno con la novedad, con la CPU frenada ×4. Verificar anotando media y percentil 95 en la PR.
+- [ ] 12.2 Recorrido completo del mundo y del castillo a 844×390 y a 1024×768 en las tres franjas de edad. Verificar con capturas.
+- [ ] 12.3 `npm test` y `npm run build` pasan.
+
+## Workflow follow-up
+
+- Hacer la prueba con niños del reto A antes de cerrar los valores: ¿Un niño de 5 años ve que la balanza se iguala o solo prueba pesas?
+- Quitar `devOnly` solo cuando el mundo anterior esté abierto y Rafael lo pida.
+- Sincronizar y archivar el cambio cuando el mundo esté fusionado.
