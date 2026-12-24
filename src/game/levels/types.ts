@@ -102,9 +102,21 @@ export const CHALLENGE_SIGN_X = -4.5;
 export const CHALLENGE_BLOCK_XS = [-1.5, 0, 1.5] as const;
 export const CHALLENGE_GATE_X = 3;
 
-/** Puente (también el de huellas de la isla): tramos de 3,5 baldosas (más de lo que alcanza un salto, también desde un bloque). */
-export const BRIDGE_SECTION = 3.5;
+/**
+ * Puente (también el de huellas de la isla): cuatro tramos firmes de `BRIDGE_FIRM` baldosas y un hueco de
+ * `BRIDGE_GAP`, más ancho que el salto más apurado, también desde un bloque.
+ */
 export const BRIDGE_SECTIONS = 5;
+export const BRIDGE_FIRM = 3.25;
+export const BRIDGE_GAP = 4.5;
+export const BRIDGE_LENGTH = (BRIDGE_SECTIONS - 1) * BRIDGE_FIRM + BRIDGE_GAP;
+
+/** Tramo `i` (px del mundo) del puente que empieza en `left` (px) y tiene el hueco en el tramo `gap`. */
+export function bridgeSection(left: number, gap: number, i: number): { x: number; width: number; center: number } {
+  const x = left + (i * BRIDGE_FIRM + (i > gap ? BRIDGE_GAP - BRIDGE_FIRM : 0)) * TILE;
+  const width = (i === gap ? BRIDGE_GAP : BRIDGE_FIRM) * TILE;
+  return { x, width, center: x + width / 2 };
+}
 /** Margen de suelo llano a cada lado del puente, en baldosas. */
 export const BRIDGE_MARGIN = 1;
 /** Centros de los bloques del puente respecto al borde izquierdo del hueco, en baldosas. */
@@ -153,7 +165,7 @@ export interface ChallengeShape {
 }
 
 const COUNT_ZONE = (x: number): { from: number; to: number } => ({ from: x + CHALLENGE_ZONE.from, to: x + CHALLENGE_ZONE.to });
-const BRIDGE_ZONE = (x: number): { from: number; to: number } => ({ from: x - BRIDGE_MARGIN, to: x + BRIDGE_SECTIONS * BRIDGE_SECTION + BRIDGE_MARGIN });
+const BRIDGE_ZONE = (x: number): { from: number; to: number } => ({ from: x - BRIDGE_MARGIN, to: x + BRIDGE_LENGTH + BRIDGE_MARGIN });
 const BOAT_ZONE = (x: number): { from: number; to: number } => ({ from: x - BOAT_DOCK, to: x + BOAT_LAKE + BOAT_MARGIN });
 
 /**

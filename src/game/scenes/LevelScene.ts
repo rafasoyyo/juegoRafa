@@ -10,7 +10,7 @@ import { castleCourse, castleTexture } from '../castle/castle';
 import { courseFor, emptyEnemyCounts, layoutEnemies, type EnemyKind } from '../enemies/enemy-layout';
 import { overlaps } from '../enemies/enemy-motion';
 import { createEnemyView, type EnemyView } from '../enemies/enemy-views';
-import { BLOCK_SIZE, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE } from '../level-course';
+import { BLOCK_SIZE, COYOTE_MS, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE } from '../level-course';
 import { AMBIENTS, type Ambient } from '../levels/ambients';
 import { toWorld } from '../levels/parse';
 import {
@@ -30,6 +30,7 @@ import {
 } from '../levels/spikes';
 import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike } from '../levels/types';
 import { FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
+import { foxBodyFit } from '../fox-body';
 import { stepCount } from '../physics-steps';
 import { activeAge, saveActive } from '../profile/active';
 import { session } from '../state';
@@ -64,7 +65,6 @@ import { bakeGraphics } from '../ui/bake';
 import { addScenery, bump, cookieCounter, drawPlatform, drawStep, fixToCamera, type CookieCounter } from '../ui/widgets';
 
 const VARIABLE_JUMP_MIN = 140 * SCALE;
-const COYOTE_MS = 100; // salto aunque ya haya dejado el borde
 const BUFFER_MS = 120; // salto aunque se toque un poco antes de aterrizar
 
 const FOX_SIZE = 120;
@@ -437,7 +437,7 @@ export class LevelScene extends Phaser.Scene {
       sx = 1 - breath * 0.01;
     }
     const q = this.squash.amount;
-    this.fox.setScale(sx * (1 + 0.18 * q), sy * (1 - 0.18 * q));
+    this.scaleFox(sx * (1 + 0.18 * q), sy * (1 - 0.18 * q));
     this.fox.setAngle(angle);
     // El dibujo mira de frente con la cola a la derecha: para ir a la derecha, la cola va detrás.
     this.fox.setFlipX(!this.faceLeft);
@@ -448,6 +448,13 @@ export class LevelScene extends Phaser.Scene {
       this.nextDustAt = time + DUST_EVERY_MS;
     }
     this.blinkFox(time);
+  }
+
+  /** Estira o aplasta el dibujo de Rufo sin cambiar su caja física (ver `fox-body.ts`). */
+  private scaleFox(sx: number, sy: number): void {
+    this.fox.setScale(sx, sy);
+    const fit = foxBodyFit(sx, sy, this.fox.displayOriginX, this.fox.displayOriginY);
+    this.fox.body.setSize(fit.width, fit.height, false).setOffset(fit.offsetX, fit.offsetY);
   }
 
   /** Parpadeo del zorro (con lo que lleva y piernas) mientras está protegido tras chocar. */
@@ -959,7 +966,7 @@ export class LevelScene extends Phaser.Scene {
     this.poses = { idle: texture('idle'), run: texture('run'), jump: texture('jump'), celebrate: texture('celebrate') };
     this.fur = furColors(color);
     this.fox = this.physics.add.sprite(this.world.startX, GROUND_TOP - 2, this.poses.idle).setOrigin(0.5, 1);
-    this.fox.body.setSize(56, 87, false).setOffset(32, 30);
+    this.scaleFox(1, 1);
     this.fox.setCollideWorldBounds(true);
     this.fox.setMaxVelocity(MAX_VELOCITY.x, MAX_VELOCITY.y);
     this.fox.setDepth(10);

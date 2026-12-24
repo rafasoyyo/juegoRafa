@@ -14,6 +14,7 @@ import {
   jumpReach,
   LIP_MIN_FOOT,
   lipNudge,
+  maxGapJump,
   nudgeOffSpikes,
   PIT_DEPTH,
   PIT_TIP,
@@ -24,7 +25,7 @@ import {
   SPIKE_CONE_H,
   SPIKE_PLATE_H,
 } from './spikes';
-import { TILE, type WorldSpike } from './types';
+import { BRIDGE_BLOCK_XS, BRIDGE_GAP, BRIDGE_LENGTH, BRIDGE_SECTIONS, bridgeSection, ROW_BASE, TILE, type WorldSpike } from './types';
 
 /** Zona de 2 baldosas que empieza en x = 1000 px. */
 const WIDE: WorldSpike = { index: 0, x: 1000, width: 2 * TILE };
@@ -212,5 +213,29 @@ describe('zonas de pinchos', () => {
         }
       }
     });
+  });
+});
+
+describe('hueco de los puentes', () => {
+  it('es más ancho que el salto más apurado desde el suelo', () => {
+    expect(BRIDGE_GAP * TILE).toBeGreaterThan(maxGapJump());
+  });
+
+  it('tampoco se salta desde encima de los bloques del reto', () => {
+    const top = ROW_BASE.low + TILE;
+    const fromBlock = -(BRIDGE_BLOCK_XS[2] + 0.5) * TILE;
+    expect(fromBlock + BRIDGE_GAP * TILE).toBeGreaterThan(maxGapJump(top));
+  });
+
+  it('los tramos van seguidos y suman el largo del puente, esté donde esté el hueco', () => {
+    for (let gap = 0; gap < BRIDGE_SECTIONS; gap++) {
+      let x = 100;
+      for (let i = 0; i < BRIDGE_SECTIONS; i++) {
+        const s = bridgeSection(100, gap, i);
+        expect(s.x).toBeCloseTo(x);
+        x += s.width;
+      }
+      expect(x - 100).toBeCloseTo(BRIDGE_LENGTH * TILE);
+    }
   });
 });
