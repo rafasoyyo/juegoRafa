@@ -16,11 +16,16 @@ describe('la prehistoria en construcción', () => {
     for (const age of [3, 5, 8, undefined]) expect(worldAccess(PREHISTORIA, done, age, false)).toBe('soon');
   });
 
-  it('en desarrollo se abre al llegar al nivel 12 de la isla, sin atajo por edad', () => {
+  it('en desarrollo y en las previews se abre sin candado, sin haber jugado la isla', () => {
+    for (const age of [3, 5, 8, undefined]) expect(worldAccess(PREHISTORIA, createGameState(), age, true)).toBe('open');
+  });
+
+  it('terminada, se abrirá al llegar al nivel 12 de la isla, sin atajo por edad', () => {
+    const finished = { ...PREHISTORIA, gate: { ...PREHISTORIA.gate, devOnly: false } };
     const state = createGameState();
-    expect(worldAccess(PREHISTORIA, state, 8, true)).toBe('locked');
+    expect(worldAccess(finished, state, 8, false)).toBe('locked');
     completeLevel(state, 'isla', 12, 1, 0);
-    expect(worldAccess(PREHISTORIA, state, 4, true)).toBe('open');
+    expect(worldAccess(finished, state, 4, false)).toBe('open');
   });
 });
 

@@ -50,6 +50,7 @@ export const PREHISTORIA: WorldDef = {
   horizonRainbow: false,
   map: MAP,
   selector: { color: 0xf1ecfb, shadow: 0xd9cfe0, icon: 'icon-campfire', iconSize: 72 },
-  // En construcción. Sin atajo por edad: se abre al llegar al nivel 12 de la isla.
+  // En construcción: sin candado en desarrollo y en las previews. Al quitar `devOnly` se abrirá al llegar al
+  // nivel 12 de la isla, sin atajo por edad.
   gate: { devOnly: true, after: { world: 'isla', level: 12 } },
 };

@@ -25,7 +25,7 @@
 ## 6. Borrador del mundo
 
 - [x] 6.1 `worlds/prehistoria/index.ts` con `devOnly` y sin `openAge`, `content/levels/prehistoria/nivel-1.json` con tres troncos (el primero, demostración), alta en `registry.ts` y pruebas que enumeran mundos y tipos al día. Verificar con `npx vitest run src/game/worlds`.
-- [x] 6.2 Prueba de acceso: en publicado, `soon` también con 8 años y la isla hecha; en desarrollo, `locked` sin la isla y `open` con ella. Verificar con `npx vitest run src/game/worlds/prehistoria`.
+- [x] 6.2 Prueba de acceso: en publicado, `soon` también con 8 años y la isla hecha; en desarrollo y en las previews, `open` sin la isla; sin `devOnly`, `locked` sin la isla y `open` con ella. Verificar con `npx vitest run src/game/worlds/prehistoria`.
 
 ## 7. Comprobación final
 
