@@ -45,4 +45,4 @@ Mientras `renacimiento` no esté en la rama, el mundo se abre en desarrollo sin 
 
 - [Cintas y ruedas en marcha] → La plataforma de la rueda se mueve en curva: se reutiliza el arrastre de la barca en los dos ejes y se prueba a 60 y 120 Hz.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 5 años entiende que un engranaje mueve al siguiente?
-- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.

@@ -10,22 +10,22 @@ Cada grupo es una rama y una PR contra `mundo10`. Los que dicen «en paralelo» 
 ## 2. Reto A: los engranajes (rama `mundo10-reto-gears`, en paralelo)
 
 - [ ] 2.1 `src/learning/challenges/gears.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/gears.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 2.2 Vista sobre la pieza `pared` y alta en los archivos `mundo-10.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 2.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-10/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 3. Reto B: el puente de la luz (rama `mundo10-reto-light-bridge`, en paralelo)
 
 - [ ] 3.1 `src/learning/challenges/light-bridge.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/light-bridge.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 3.2 Vista sobre la pieza `hueco` y alta en los archivos `mundo-10.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 3.2 Vista sobre la pieza `hueco` y alta en `src/game/mechanics/mundo-10/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 4. Reto C: el tren de vapor (rama `mundo10-reto-steam-train`, en paralelo)
 
 - [ ] 4.1 `src/learning/challenges/steam-train.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/steam-train.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 4.2 Vista sobre la pieza `transporte` y alta en los archivos `mundo-10.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 4.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-10/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 5. Reto D: la cinta de la fábrica (rama `mundo10-reto-factory-belt`, en paralelo)
 
 - [ ] 5.1 `src/learning/challenges/factory-belt.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/factory-belt.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 5.2 Vista sobre la pieza `piedras` y alta en los archivos `mundo-10.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 5.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-10/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 6. Novedad: cintas y ruedas en marcha (rama `mundo10-cintas`, en paralelo)
 
