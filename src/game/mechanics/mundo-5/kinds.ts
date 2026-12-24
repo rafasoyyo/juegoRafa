@@ -12,5 +12,9 @@ export type EnemySpawn = never;
 /** Paisajes. Cada uno necesita su entrada en `data.ts`. */
 export const AMBIENT_IDS = [] as const;
 
+/** Metas del mapa y finales, con el prefijo del mundo. Cada uno necesita su entrada en `views.ts`. */
+export const GOAL_KINDS = [] as const;
+export const FINALE_KINDS = [] as const;
+
 /** Efectos de sonido, con el prefijo del mundo. Cada uno necesita su receta en `data.ts`. */
 export const SFX_NAMES = [] as const;

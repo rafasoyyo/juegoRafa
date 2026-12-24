@@ -46,6 +46,28 @@ export const WORLD_AMBIENT_IDS = [
   ...m11.AMBIENT_IDS,
   ...m12.AMBIENT_IDS,
 ] as const;
+export const WORLD_GOAL_KINDS = [
+  ...m4.GOAL_KINDS,
+  ...m5.GOAL_KINDS,
+  ...m6.GOAL_KINDS,
+  ...m7.GOAL_KINDS,
+  ...m8.GOAL_KINDS,
+  ...m9.GOAL_KINDS,
+  ...m10.GOAL_KINDS,
+  ...m11.GOAL_KINDS,
+  ...m12.GOAL_KINDS,
+] as const;
+export const WORLD_FINALE_KINDS = [
+  ...m4.FINALE_KINDS,
+  ...m5.FINALE_KINDS,
+  ...m6.FINALE_KINDS,
+  ...m7.FINALE_KINDS,
+  ...m8.FINALE_KINDS,
+  ...m9.FINALE_KINDS,
+  ...m10.FINALE_KINDS,
+  ...m11.FINALE_KINDS,
+  ...m12.FINALE_KINDS,
+] as const;
 export const WORLD_SFX_NAMES = [
   ...m4.SFX_NAMES,
   ...m5.SFX_NAMES,

@@ -110,8 +110,7 @@ describe('registro de mundos', () => {
 
   it('la isla tiene el huevo de 12 manchas en el mapa y su final es la eclosión', () => {
     const isla = worldDef('isla');
-    expect(isla.map.egg).toBeDefined();
-    expect(isla.map.rainbow).toBeUndefined();
+    expect(isla.map.goal?.kind).toBe('egg');
     expect(isla.finale).toBe('hatch');
     expect(worldDef('arcoiris').finale).toBe('rain');
   });
@@ -184,7 +183,7 @@ describe('mapa del arcoíris', () => {
   const map = ARCOIRIS.map;
 
   it('tiene arco y paisaje con paradas ordenadas, dentro del camino y de ambientes que existen', () => {
-    expect(map.rainbow).toBeDefined();
+    expect(map.goal?.kind).toBe('rainbow');
     const skyline = map.skyline ?? [];
     expect(skyline.length).toBeGreaterThan(1);
     for (let i = 1; i < skyline.length; i++) expect(skyline[i]!.x).toBeGreaterThan(skyline[i - 1]!.x);
@@ -206,7 +205,7 @@ describe('mapa del arcoíris', () => {
   });
 
   it('el arco queda por encima de los nodos, sin que ninguno lo tape', () => {
-    const { center, radius } = map.rainbow!;
+    const { center, size: radius } = map.goal!;
     // Los pies del arco están a la altura de su centro; los nodos (radio de 64 px del artboard) más abajo.
     for (const [, y] of map.nodes.slice(0, ARCOIRIS.levelCount)) expect(y - 64).toBeGreaterThan(center[1] - radius);
     for (const [x, y] of map.nodes.slice(7, ARCOIRIS.levelCount)) {
@@ -215,6 +214,6 @@ describe('mapa del arcoíris', () => {
   });
 
   it('los demás mundos no tienen arco', () => {
-    for (const w of WORLDS.filter((w) => w.id !== ARCOIRIS.id)) expect(w.map.rainbow).toBeUndefined();
+    for (const w of WORLDS.filter((w) => w.id !== ARCOIRIS.id)) expect(w.map.goal?.kind).not.toBe('rainbow');
   });
 });

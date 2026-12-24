@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { completeLevel, createGameState, worldProgress, type GameState } from '../state';
-import { opensAfter, worldAccess } from './access';
+import { hasNextWorld, opensAfter, worldAccess } from './access';
 import { ARCOIRIS } from './arcoiris';
 import { ISLA } from './isla';
 import { RIO } from './rio';
@@ -85,5 +85,30 @@ describe('mundos que abre el final de otro', () => {
     expect(worldAccess(ISLA, s, 5, OFF)).toBe('open');
     expect(opensAfter(ISLA, RIO.id, 6, OFF)).toBe(true);
     expect(opensAfter(ISLA, RIO.id, 7, OFF)).toBe(false);
+  });
+});
+
+describe('un mundo sin el anterior', () => {
+  const loose = { ...RIO, gate: { devOnly: true, after: { world: 'no-esta', level: 12 } } };
+
+  it('en desarrollo se abre sin candado; publicado, no se puede abrir', () => {
+    expect(worldAccess(loose, createGameState(), 6, ON)).toBe('open');
+    expect(worldAccess(loose, createGameState(), 6, OFF)).toBe('soon');
+    // Publicado por error y sin el interruptor.
+    expect(worldAccess({ ...loose, gate: { after: loose.gate.after } }, createGameState(), 6, OFF)).toBe('locked');
+  });
+
+  it('con el anterior en la versión, sigue con su candado también en desarrollo', () => {
+    const after = { ...loose, gate: { devOnly: true, after: { world: RIO.id, level: 12 } } };
+    expect(worldAccess(after, createGameState(), 6, ON)).toBe('locked');
+  });
+
+  it('el final presenta el mundo siguiente solo si se puede abrir en esta versión', () => {
+    const next = { ...loose, gate: { devOnly: true, after: { world: ISLA.id, level: 12 } } };
+    const worlds = [ARCOIRIS, RIO, ISLA, next];
+    expect(hasNextWorld(ISLA.id, ON, worlds)).toBe(true);
+    expect(hasNextWorld(ISLA.id, OFF, worlds)).toBe(false);
+    expect(hasNextWorld(ISLA.id, OFF, [...worlds.slice(0, 3), { ...next, gate: { after: next.gate.after } }])).toBe(true);
+    expect(hasNextWorld(ISLA.id, ON, worlds.slice(0, 3))).toBe(false);
   });
 });

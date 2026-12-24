@@ -13,8 +13,8 @@ import * as m9 from './mundo-9/views';
 import * as m10 from './mundo-10/views';
 import * as m11 from './mundo-11/views';
 import * as m12 from './mundo-12/views';
-import type { WORLD_CHALLENGE_KINDS, WORLD_ENEMY_KINDS, WorldEnemySpawn } from './kinds';
-import type { ChallengeMechanics, EnemyViews, QuizLooks, VisualDrawers } from './view-entry';
+import type { WORLD_CHALLENGE_KINDS, WORLD_ENEMY_KINDS, WORLD_FINALE_KINDS, WORLD_GOAL_KINDS, WorldEnemySpawn } from './kinds';
+import type { ChallengeMechanics, EnemyViews, FinaleDefs, GoalDrawers, QuizLooks, VisualDrawers } from './view-entry';
 
 export const WORLD_CHALLENGE_MECHANICS: ChallengeMechanics<(typeof WORLD_CHALLENGE_KINDS)[number]> = {
   ...m4.CHALLENGES,
@@ -59,4 +59,26 @@ export const WORLD_VISUALS: VisualDrawers<WorldVisual> = {
   ...m10.VISUALS,
   ...m11.VISUALS,
   ...m12.VISUALS,
+};
+export const WORLD_GOALS: GoalDrawers<(typeof WORLD_GOAL_KINDS)[number]> = {
+  ...m4.GOALS,
+  ...m5.GOALS,
+  ...m6.GOALS,
+  ...m7.GOALS,
+  ...m8.GOALS,
+  ...m9.GOALS,
+  ...m10.GOALS,
+  ...m11.GOALS,
+  ...m12.GOALS,
+};
+export const WORLD_FINALES: FinaleDefs<(typeof WORLD_FINALE_KINDS)[number]> = {
+  ...m4.FINALES,
+  ...m5.FINALES,
+  ...m6.FINALES,
+  ...m7.FINALES,
+  ...m8.FINALES,
+  ...m9.FINALES,
+  ...m10.FINALES,
+  ...m11.FINALES,
+  ...m12.FINALES,
 };

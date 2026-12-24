@@ -1,8 +1,8 @@
 /** Altas del mundo 7: lo que se dibuja con Phaser. */
 
 import type { QUIZ_KINDS, Visual } from '../../../learning/quiz/worlds/mundo-7/kinds';
-import type { ChallengeMechanics, EnemyViews, QuizLooks, VisualDrawers } from '../view-entry';
-import type { CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn } from './kinds';
+import type { ChallengeMechanics, EnemyViews, FinaleDefs, GoalDrawers, QuizLooks, VisualDrawers } from '../view-entry';
+import type { CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FINALE_KINDS, GOAL_KINDS } from './kinds';
 
 /** Mecánica de cada reto: plan, huecos y vista. */
 export const CHALLENGES: ChallengeMechanics<(typeof CHALLENGE_KINDS)[number]> = {};
@@ -14,3 +14,9 @@ export const QUIZZES: QuizLooks<(typeof QUIZ_KINDS)[number]> = {};
 
 /** Dibujo de cada `Visual` nuevo. */
 export const VISUALS: VisualDrawers<Visual> = {};
+
+/** Meta de 12 piezas del mapa. */
+export const GOALS: GoalDrawers<(typeof GOAL_KINDS)[number]> = {};
+
+/** Final del mundo, por pasos. */
+export const FINALES: FinaleDefs<(typeof FINALE_KINDS)[number]> = {};

@@ -3,6 +3,8 @@
 import type Phaser from 'phaser';
 import type { ChallengeMechanic } from '../challenges/mechanic';
 import type { EnemyView } from '../enemies/enemy-views';
+import type { GoalDrawer } from '../map/goal';
+import type { FinaleDef } from '../story/finale';
 import type { QuizArea } from '../ui/quiz/areas';
 import type { QuizView, ViewHost } from '../ui/quiz/view';
 
@@ -26,3 +28,7 @@ export type QuizLooks<K extends string> = Readonly<Record<K, QuizLook>>;
 export type VisualDrawers<V extends { type: string }> = {
   readonly [T in V['type']]: (scene: Phaser.Scene, v: Extract<V, { type: T }>, w: number, h: number) => Phaser.GameObjects.Container;
 };
+
+export type GoalDrawers<K extends string> = Readonly<Record<K, GoalDrawer>>;
+
+export type FinaleDefs<K extends string> = Readonly<Record<K, FinaleDef>>;

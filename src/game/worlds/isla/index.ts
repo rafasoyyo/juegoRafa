@@ -118,7 +118,7 @@ const MAP: WorldMap = {
     [2240, 330],
   ],
   // El huevo, arriba, sobre los niveles del medio del camino.
-  egg: { center: [1480, 220], size: 240 },
+  goal: { kind: 'egg', center: [1480, 220], size: 240 },
   decor: [
     // El gran volcán, al final del camino, con el nido en el cráter.
     { at: [2240, 830], key: 'decor-volcano', size: 1000 },

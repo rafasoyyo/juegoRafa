@@ -12,7 +12,9 @@ import { ENEMY_KINDS } from '../enemies/enemy-layout';
 import { AMBIENTS } from '../levels/ambients';
 import { AMBIENT_IDS, CHALLENGE_KINDS } from '../levels/types';
 import { WORLDS } from '../worlds/registry';
-import { WORLD_SFX_NAMES } from './kinds';
+import { FINALE_KINDS } from '../story/finale-kinds';
+import { GOAL_KINDS } from '../map/goal-kinds';
+import { WORLD_FINALE_KINDS, WORLD_GOAL_KINDS, WORLD_SFX_NAMES } from './kinds';
 import { WORLD_SVGS } from './data';
 import { duplicates, unprefixed } from './names';
 
@@ -28,6 +30,8 @@ describe('altas por mundo', () => {
     ['pruebas', QUIZ_KINDS],
     ['ambientes', AMBIENT_IDS],
     ['efectos', SFX_NAMES],
+    ['metas del mapa', GOAL_KINDS],
+    ['finales', FINALE_KINDS],
     ['dibujos', WORLD_SVGS.map((a) => a.key ?? a.file)],
   ] as const)('%s: ningún nombre repetido entre mundos', (_what, names) => {
     expect(duplicates(names)).toEqual([]);
@@ -46,6 +50,7 @@ describe('altas por mundo', () => {
     const ids = WORLDS.map((w) => w.id);
     expect(unprefixed(WORLD_SVGS.map((a) => a.key ?? a.file), ids)).toEqual([]);
     expect(unprefixed(WORLD_SFX_NAMES, ids)).toEqual([]);
+    expect(unprefixed([...WORLD_GOAL_KINDS, ...WORLD_FINALE_KINDS], ids)).toEqual([]);
     const licenses = readFileSync(join(ROOT, 'public', 'assets', 'LICENSES.md'), 'utf8');
     for (const { file } of WORLD_SVGS) {
       expect(existsSync(join(SVG_DIR, `${file}.svg`)), file).toBe(true);

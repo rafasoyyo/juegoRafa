@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Probar un mundo sin el anterior
-Con `npm run dev`, un mundo cuyo mundo anterior no está en esa versión SHALL abrirse sin candado. En el juego publicado SHALL seguir cerrado.
+Con `npm run dev` y en las previews, un mundo cuyo mundo anterior no está en esa versión SHALL abrirse sin candado. En el juego publicado SHALL seguir cerrado.
 
 #### Scenario: Rama de un mundo suelto
 - **WHEN** se abre en desarrollo la rama del mundo 9, que no tiene el mundo 8
