@@ -12,6 +12,8 @@ export const BLOCK_SIZE = 84;
 export const GRAVITY = 900 * SCALE;
 export const JUMP_SPEED = 330 * SCALE;
 export const MAX_VELOCITY = { x: 300 * SCALE, y: 600 * SCALE } as const;
+/** Margen para saltar aunque Rufo ya haya dejado el borde, en ms. */
+export const COYOTE_MS = 100;
 /** Impulso vertical del brinco de un pinchazo (enemigo o pinchos). */
 export const KNOCK_VY = 0.8 * JUMP_SPEED;
 /**
