@@ -1,0 +1,46 @@
+# Proposal
+
+## Why
+
+El agua de Roma lleva a Rufo a un jardín andalusí. A la cúpula de la casa de los sabios le falta su estrella de azulejos, y las piezas están repartidas entre el zoco, las caravanas y los patios. Aquí el niño aprende a sumar, restar y equilibrar como cosas que pasan: suben y bajan camellos, se paga justo y lo que pesa igual vale igual. El mundo 7 sigue a Roma en la ruta que aprobó Rafael (`docs/PLAN-MUNDOS.md`). Su rumbo está en `docs/MUNDO-7.md`; esta propuesta lo convierte en requisitos para que uno o varios agentes lo programen a la vez que los demás mundos.
+
+## What Changes
+
+- **Retos**: A, «La balanza del zoco», B, «La puerta de las monedas», C, «La caravana», D, «Los azulejos de la fuente», cada uno con tres franjas de edad y su escalera de fallos.
+- **Novedad de juego**: surtidores que elevan.
+- **Enemigos**: escorpión, brasero, halcón, sobre movimientos comunes.
+- **Pruebas de la bandera**: once tipos nuevos y un repaso.
+- **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (estrella de azulejos de 12 puntas), el final y el castillo «La casa de los sabios».
+- **Apertura** al acabar el nivel 12 de Roma, sin atajo por edad.
+
+Habilidad educativa: ver «La idea» en `docs/MUNDO-7.md`.
+
+**Fuera de alcance:** la voz grabada, los demás mundos y las piezas comunes, que tienen sus propios cambios.
+
+## Capabilities
+
+### New Capabilities
+
+Ninguna.
+
+### Modified Capabilities
+
+- `course-challenges`: los retos del mundo, por edad y con sus pistas.
+- `level-courses`: los 12 tramos y sus paisajes.
+- `platformer-level`: surtidores que elevan.
+- `level-enemies`: tres enemigos nuevos.
+- `flag-quiz`: once pruebas y el repaso.
+- `world-map`: mapa, meta, final y apertura.
+- `world-castle`: el castillo y su medalla.
+- `visual-style`: la paleta.
+- `game-audio`: música y efectos.
+
+## Impact
+
+**Propio del mundo** (nadie más lo toca): `src/game/worlds/arabes/`, `content/levels/arabes/`, y los archivos nuevos con su prefijo en `src/learning/`, `src/game/challenges/`, `src/game/enemies/` y `public/assets/svg/`.
+
+**Compartido** (spec `world-isolation`): solo sus archivos de altas (`mundo-7.ts` en retos, enemigos, pruebas, ambientes y efectos, que `altas-por-mundo` deja creados y vacíos), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
+
+**Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con surtidores que elevan.
+
+**Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
