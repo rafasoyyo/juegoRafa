@@ -39,7 +39,7 @@ La última parte del final SHALL mostrar: El robot proyecta un arcoíris que lle
 - **THEN** el mapa queda como siempre y todos los mundos siguen abiertos para repetirlos
 
 ### Requirement: Mapa de la inteligencia artificial
-El mapa del mundo 12 SHALL tener dos pantallas con los 12 niveles y el castillo unidos por un camino que cruza sus paisajes en orden, sin que el selector tape ningún nivel ni sus estrellas.
+El mapa del mundo 12 SHALL tener dos pantallas con los 12 niveles y el castillo unidos por un camino que cruza sus paisajes en orden, sin que el selector tape ningún nivel ni sus estrellas. La luz SHALL ir del amanecer en la colina a la noche en el observatorio, y los paisajes de los niveles sin hacer SHALL verse en penumbra, sin que cueste distinguir sus botones.
 
 #### Scenario: De principio a fin
 - **WHEN** se desplaza el mapa del mundo 12 a 844×390

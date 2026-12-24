@@ -37,6 +37,12 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 Ambientes: `recuerdo-arcoiris`, `recuerdo-rio`, `recuerdo-volcan`, `recuerdo-hoguera`, `recuerdo-nilo`, `recuerdo-arcos`, `recuerdo-azulejos`, `recuerdo-castillo`, `recuerdo-talleres`, `recuerdo-reloj`, `recuerdo-estrellas`, `sala-observatorio`. Pruebas: `goes-with`, `odd-example`, `robot-guess`, `fix-label`, `find-rule`, `more-examples`, `sure-unsure`, `robot-steps`, `sort-boxes`, `real-or-picture`, `kind-choice` y `robot-review`. Meta: `robot-memories`. Texturas, SVG y efectos llevan el prefijo `ia-`. Nadie más usa estos nombres.
 
+### Cálculo y lectura, solo en la tercera pregunta
+
+Rafael decidió el 24 de diciembre de 2026 que desde el mundo 8 las pruebas de la bandera pueden incluir multiplicaciones, divisiones y preguntas para niños que saben leer. Aquí van en la tercera pregunta de siete pruebas, dentro del mismo generador y con su misma semilla: así lo que enseña el mundo no cambia y quien no lee ni calcula puede acertar las otras dos. *Alternativa descartada:* tipos de prueba nuevos, que dejarían fuera alguna de las doce.
+
+Las palabras y sus dibujos son una lista cerrada por prueba, sin sinónimos que den dos soluciones. La regla general, los dos dibujos (`operation` y `word`) y la pista los pone el cambio común `cuentas-y-lectura-en-la-bandera`; este mundo solo declara `quizSkills` (`sums: 'multiply'`, `reading: 'sentences'`) y pone sus preguntas.
+
 ### El mundo anterior no hace falta para programar
 
 Mientras `universo` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.
@@ -45,4 +51,5 @@ Mientras `universo` no esté en la rama, el mundo se abre en desarrollo sin cand
 
 - [El robot que imita] → El retardo puede confundir a los de 3 y 4 años: en su franja el botón es más ancho y se ilumina cuando toca saltar.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 5 años dice qué tienen en común los ejemplos o elige la tarjeta que más le gusta?
+- [Un niño de 7 años que aún no lee] → Es una pregunta de tres, y al fallar cada palabra enseña su dibujo.
 - [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.

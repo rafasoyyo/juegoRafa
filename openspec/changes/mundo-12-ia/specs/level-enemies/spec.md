@@ -14,7 +14,7 @@ Desde el nivel 3 del mundo 12 SHALL poder aparecer este enemigo (`spark`), con e
 - **THEN** este enemigo no aparece
 
 ### Requirement: Dron despistado de la inteligencia artificial
-Desde el nivel 5 del mundo 12 SHALL poder aparecer este enemigo (`lost-drone`), con el movimiento común «gira»: da vueltas en círculo alrededor de un punto fijo. SHALL avisar antes de ser peligroso, tocarlo SHALL ser un pinchazo y SHALL NOT colocarse junto a un reto.
+Desde el nivel 5 del mundo 12 SHALL poder aparecer este enemigo (`lost-drone`), con el movimiento común «gira»: da vueltas en círculo alrededor de un punto fijo. Su dibujo SHALL distinguirse a simple vista del dron que ayuda en el reto C: pequeño, gris y con luz coral, frente a uno ancho, crema y con plataforma. SHALL avisar antes de ser peligroso, tocarlo SHALL ser un pinchazo y SHALL NOT colocarse junto a un reto.
 
 #### Scenario: Se ve venir
 - **WHEN** Rufo se acerca a este enemigo en un móvil de 844×390

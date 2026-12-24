@@ -1,8 +1,8 @@
 # Mundo 12: Los recuerdos del robot
 
-Borrador del 24 de diciembre de 2026, pendiente de aprobar. Desarrolla el mundo 12 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-12-ia/`.
+Aprobado por Rafael el 24 de diciembre de 2026, con su boceto (<https://claude.ai/artifact/WssYHN1yhTf8JgKduN1QNT>). Desarrolla el mundo 12 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-12-ia/`.
 
-Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 12. Si algo discrepa, se pregunta antes de cambiarlo.
+Este documento manda sobre las specs de `openspec/specs/` en lo que toca al mundo 12. Si algo discrepa, se pregunta antes de cambiarlo.
 
 ## La idea
 
@@ -36,13 +36,18 @@ De Rafael (24 de diciembre de 2026):
 - El tema, lo que se aprende y su lugar en el orden de los mundos.
 - **Sin atajo por edad**: se abre al terminar el nivel 12 del universo, para todas las edades.
 - **Dibujo para 7-8 años**: proporciones reales y sin caras sonrientes en objetos ni animales.
+- **Cálculo y lectura en la bandera**: las pruebas de final de fase pueden incluir sumas, restas, multiplicaciones y divisiones, y preguntas para niños que saben leer.
 
-Propuestas de este borrador, a confirmar al aprobarlo:
+Aprobadas por Rafael con el boceto (24 de diciembre de 2026):
 
 - **Nombre**: «Los recuerdos del robot».
 - **Sin inteligencia artificial de verdad**: el robot es un personaje con respuestas preparadas. El juego no se conecta a ningún servicio ni recoge datos del niño.
 - **El robot se equivoca con naturalidad**: duda, prueba y da las gracias cuando se le corrige. No castiga ni se enfada.
 - **Los paisajes son dibujos propios de este mundo**: recuerdan a los otros, pero no importan nada de sus carpetas. Así se puede programar aunque los demás no estén terminados.
+- **Cálculo y lectura desde los 5 años**: en siete pruebas, la tercera pregunta usa cuentas o palabras (ver «Preguntas con cálculo y lectura»). El resto sigue sin texto, y con 3 y 4 años no cambia nada.
+- **El mapa dura un día**: amanece en la colina y es de noche en el observatorio. Lo ya recordado tiene color y lo que falta sigue en penumbra.
+- **Dos drones distintos**: el que ayuda es ancho, de metal crema y con plataforma; el enemigo, pequeño, gris y con luz coral.
+- **Orden del castillo**: reto A, pregunta, reto B, pregunta y reto C.
 - **Las reglas son siempre visibles**: color, forma, tamaño, clase o cantidad. Nunca hay que adivinar algo que no se ve.
 
 ## Dirección de arte
@@ -164,6 +169,28 @@ Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`,
 | 10 | De verdad o dibujado | `real-or-picture` | el gato y su dibujo | cuál es una foto y cuál un dibujo | qué le confunde al robot |
 | 11 | ¿Lo decide el robot? | `kind-choice` | a quién pedir ayuda | qué puede hacer el robot y qué una persona | cuándo hay que preguntar a un adulto |
 | 12 | Repaso del viaje | `robot-review` | una pregunta de tres pruebas anteriores | ídem | ídem |
+
+### Preguntas con cálculo y lectura
+
+En siete pruebas, la tercera de las tres preguntas usa cuentas o palabras. Las otras dos siguen siendo las de la tabla de arriba, y un nivel lleva cuentas o lectura, nunca las dos. Lo que se aprende no cambia: buscar la regla, el error o lo que tienen en común los ejemplos.
+
+| Nivel | Prueba | 5-6 años | 7-8 años |
+|---|---|---|---|
+| 1 | ¿Con quién va? | la palabra de la misma clase: con un gato y un pez dibujados va «pato», no «sol» ni «pan» | todo en palabras: con «gato» y «pez» va «pájaro», no «barco» ni «mesa» |
+| 2 | El que no va | la suma que da otro resultado, con puntos: 2+2 entre 2+3, 4+1 y 3+2 | la división que da otro resultado: 10÷2 entre 8÷2, 12÷3 y 20÷5 |
+| 3 | La respuesta del robot | una máquina de grupos iguales dibujados: 1 plato da 2 galletas y 2 platos dan 4; con 3, salen 6 | una máquina que multiplica o divide, con un ejemplo que dice que no: 2→4 y 3→6 sí, 3→5 no; con el 5, sale 10 |
+| 4 | Corrige la etiqueta | una palabra mal puesta de tres: el barco dice «sol» | dos de cuatro: la manzana dice «pera» y el pájaro dice «gato» |
+| 8 | Los pasos del robot | sin cambios | la frase que sobra entre cuatro: «Clava un clavo» entre los pasos para tener una flor |
+| 9 | Dos cajas | un reparto exacto dibujado: 6 manzanas en dos cajas, 3 en cada una | las tablas de dos números, con una caja compartida: el 10 está en la del 2 y en la del 5 |
+| 11 | ¿Lo decide el robot? | sin cambios | la pregunta que hay que consultar con un adulto: «¿En qué calle vives?» |
+
+- **La consigna sigue siendo un dibujo**: lo que se lee son las tarjetas, nunca las instrucciones.
+- **Quien aún no lee puede seguir**: al fallar, la pista enseña el dibujo de cada palabra o frase; al tercer fallo, Lalo señala la respuesta, como siempre.
+- **El cálculo se puede contar**: la pista convierte los números en puntos o grupos iguales.
+- **Límites de 5-6 años**: sumas hasta 10, grupos iguales y repartos exactos dibujados, sin los signos × ni ÷; palabras sueltas de hasta 5 letras.
+- **Límites de 7-8 años**: multiplicaciones por 2, 3, 4, 5 y 10 y sus divisiones exactas, con números hasta 30; palabras de hasta 7 letras y frases de hasta 5 palabras, en minúscula de imprenta.
+- En el repaso del nivel 12 y en el castillo, solo la última pregunta puede ser una de estas.
+- Las reglas comunes de todos los mundos están en `docs/PLAN-MUNDOS.md`, en «Cuentas y lectura en la bandera».
 
 ## Enemigos
 

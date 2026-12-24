@@ -9,7 +9,7 @@ El pequeño robot del observatorio está despierto, pero no recuerda nada. Rufo 
 - **Retos**: A, «Enséñale al robot», B, «¿Dónde se ha equivocado?», C, «¿Qué dirá el robot?», D, «La regla secreta», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: el robot que imita.
 - **Enemigos**: chispas, dron despistado, robot aspirador, sobre movimientos comunes.
-- **Pruebas de la bandera**: once tipos nuevos y un repaso.
+- **Pruebas de la bandera**: once tipos nuevos y un repaso. En siete, la tercera pregunta usa cálculo o lectura, desde los 5 años.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (12 recuerdos del robot), el final y el castillo «El observatorio».
 - **Apertura** al acabar el nivel 12 del universo, sin atajo por edad.
 
@@ -43,4 +43,4 @@ Ninguna.
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con el robot que imita.
 
-**Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
+**Depende de** `cuentas-y-lectura-en-la-bandera`, aún sin fusionar, y de estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
