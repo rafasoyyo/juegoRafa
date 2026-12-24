@@ -18,8 +18,9 @@ Plataformas 2D de estilo vectorial plano y redondeado (la referencia inicial fue
 ## 1. Propuesta educativa
 
 ### 1.1 Qué puede hacer un niño de 4 a 6 años (y qué no)
-- No lee: toda instrucción es **voz + dibujo**. Nunca hay una palabra que haya que leer.
-- No suma: no hay operaciones. Trabajamos lo que viene *antes* de sumar.
+- No lee: toda instrucción es **voz + dibujo**. Nunca hay una palabra que haya que leer para saber qué hacer.
+- No suma: en los mundos 1 a 3 no hay operaciones. Trabajamos lo que viene *antes* de sumar.
+- Crece con el juego: a partir del mundo 4, las pruebas de la bandera pueden incluir sumas, restas y primeras palabras; a partir del 8, multiplicaciones, divisiones y frases cortas (decisión de Rafael, 24-12-2026). Nunca para los de 3 y 4 años. Reglas en [PLAN-MUNDOS.md](PLAN-MUNDOS.md).
 - Atención de 5 a 10 minutos: niveles de 1 a 2 minutos.
 - Motricidad fina limitada: controles grandes y tolerantes.
 
