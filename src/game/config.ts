@@ -13,6 +13,9 @@ export function fitWidth(viewW: number, viewH: number): number {
 
 export const FONT = '"Baloo 2", sans-serif';
 
+/** Versión del juego, la de `package.json`. */
+export const VERSION = __APP_VERSION__;
+
 /** Paleta del diseño. */
 export const COLORS = {
   skyTop: 0x8fd3ff,

@@ -33,11 +33,15 @@ Los valores del reto SHALL adaptarse a la franja de edad del perfil: de 3 a 4 a�
 - **THEN** el cartel muestra dos marcos de diez y la respuesta está entre 1 y 20
 
 ### Requirement: La compuerta corta el paso
-Mientras el reto no esté resuelto, la compuerta SHALL impedir pasar, también saltando desde un bloque. Una vez resuelto, SHALL dejar el paso libre hasta el final del nivel.
+Mientras el reto no esté resuelto, la compuerta (y la losa de la puerta de la cueva) SHALL impedir pasar, también saltando desde un bloque o saltando contra ella una y otra vez sin soltar la flecha. Una vez resuelto, SHALL dejar el paso libre hasta el final del nivel.
 
 #### Scenario: Intentar saltar la compuerta
 - **WHEN** el niño sube a un bloque del reto y salta hacia la compuerta cerrada
 - **THEN** choca con ella y no pasa al otro lado
+
+#### Scenario: Saltar pegado a la pared
+- **WHEN** el niño salta varias veces contra la compuerta o la losa cerrada sin soltar la flecha
+- **THEN** el zorro sigue siempre en el lado por el que llegó
 
 ### Requirement: Escalera de fallos
 Golpear un bloque incorrecto SHALL NOT quitar galletas ni estrellas ya ganadas. El primer fallo SHALL hacer que el bloque se tambalee sin dar galleta y que el cartel dé un saltito; el segundo, que los puntos del cartel (o, al revés, unos puntos bajo la cifra) se enciendan de uno en uno con un «tic»; el tercero, que Lalo vuele hasta el bloque correcto, lo señale y la compuerta se abra igualmente.
@@ -90,11 +94,15 @@ Un fallo en el puente SHALL NOT quitar galletas. El primero SHALL hacer que el b
 - **THEN** los tramos se encienden uno a uno desde el primero hasta el hueco, cada uno con un saltito
 
 ### Requirement: El hueco del puente no se salta
-El hueco SHALL ser más ancho que lo que alcanza un salto normal, también saltando desde encima de un bloque del reto, y SHALL cerrarse para siempre al colocar la tabla.
+El hueco SHALL ser más ancho que lo que alcanza el salto más apurado, dado cuando el zorro ya está dejando el borde, también desde encima de un bloque del reto, y SHALL cerrarse para siempre al colocar la tabla.
 
 #### Scenario: Saltar el hueco
 - **WHEN** el niño corre y salta hacia el hueco sin haber resuelto el reto
 - **THEN** cae al agua y rebota fuera por el lado por el que entró
+
+#### Scenario: Saltar en el último momento
+- **WHEN** el niño corre hacia el hueco sin resolver y salta cuando el zorro ya está dejando el borde
+- **THEN** no llega al otro lado: cae y rebota fuera por donde entró
 
 ### Requirement: La barca de diez
 Un reto de tipo barca SHALL mostrar una barca en la orilla de un lago con sus asientos en forma de marco y algunos patitos sentados, y tres bloques con puntos en el muelle. Golpear el bloque con los patitos que faltan SHALL hacer subir los patitos de uno en uno contándose y sonar la bocina. Con la barca llena, cuando el zorro se sube, la barca SHALL cruzar el lago y dejarlo en la otra orilla.
@@ -158,11 +166,15 @@ Un fallo en el camino de huellas SHALL NOT quitar galletas. El primero SHALL hac
 - **THEN** la serie suena tablilla a tablilla y la misma forma suena siempre con la misma nota
 
 ### Requirement: El hueco de lava no se salta ni cuesta galletas
-El hueco del camino de huellas SHALL ser más ancho que lo que alcanza un salto normal, también desde encima de un bloque del reto. Caer en él SHALL hacer rebotar al zorro fuera por el lado por el que entró sin quitar galletas, y SHALL cerrarse para siempre al encajar la losa.
+El hueco del camino de huellas SHALL ser más ancho que lo que alcanza el salto más apurado, dado cuando el zorro ya está dejando el borde, también desde encima de un bloque del reto. Caer en él SHALL hacer rebotar al zorro fuera por el lado por el que entró sin quitar galletas, y SHALL cerrarse para siempre al encajar la losa.
 
 #### Scenario: Saltar el hueco
 - **WHEN** el niño salta hacia el hueco sin haber resuelto el reto
 - **THEN** cae a la lava, rebota fuera por donde entró y conserva sus galletas
+
+#### Scenario: Saltar en el último momento
+- **WHEN** el niño corre hacia el hueco sin resolver y salta cuando el zorro ya está dejando el borde
+- **THEN** no llega al otro lado: cae y rebota fuera por donde entró
 
 ### Requirement: La puerta de la cueva
 El reto B de la isla SHALL mostrar una losa de piedra, más alta de lo que llega un salto, que tapa la entrada de un templo y tiene un hueco con una forma, y tres bloques de piedra con una forma cada uno, siempre derechos. Golpear el bloque cuya forma encaja SHALL hacer volar la pieza al hueco, girando lo que haga falta, encajarla con un golpe de piedra, iluminar el borde del hueco y hacer que el triceratops aparte la losa, que deja de cortar el paso y da 3 galletas.

@@ -10,8 +10,12 @@ import { castleCourse, castleTexture } from '../castle/castle';
 import { courseFor, emptyEnemyCounts, layoutEnemies, type EnemyKind } from '../enemies/enemy-layout';
 import { overlaps } from '../enemies/enemy-motion';
 import { createEnemyView, type EnemyView } from '../enemies/enemy-views';
-import { BLOCK_SIZE, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, SCALE } from '../level-course';
+import type { FeatureHost, FeatureView } from '../features/feature-view';
+import { jumpAt } from '../features/registry';
+import { FEATURE_VIEWS } from '../features/views';
+import { BLOCK_SIZE, COYOTE_MS, GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE } from '../level-course';
 import { AMBIENTS, type Ambient } from '../levels/ambients';
+import { NORMAL_JUMP, type JumpProfile } from '../levels/jump';
 import { toWorld } from '../levels/parse';
 import {
   CONES_PER_TILE,
@@ -30,14 +34,20 @@ import {
 } from '../levels/spikes';
 import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike } from '../levels/types';
 import { FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
+import { foxBodyFit } from '../fox-body';
+import { stepCount } from '../physics-steps';
 import { activeAge, saveActive } from '../profile/active';
 import { session } from '../state';
 import { Prologue } from '../story/prologue';
 import { markSeen, shouldPlayPrologue } from '../story/story';
+import { loadWorld } from '../worlds/load-world';
 import { clampLevel, levelData, showWorld, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
 import type { QuizData } from './QuizScene';
-import { drawLalo, FOX_UNITS, makeHat, placeHat, type FoxPose } from '../ui/characters';
+import { furColors, type FurColors } from '../outfit';
+import { newCapeSway, stepCape } from '../ui/cape-sway';
+import { furTexture } from '../ui/fox-colors';
+import { drawLalo, FOX_UNITS, foxTexture, FoxWear, type FoxPose } from '../ui/characters';
 import { RoundButton } from '../ui/round-button';
 import { TouchControls } from '../ui/touch-controls';
 import {
@@ -60,7 +70,6 @@ import { bakeGraphics } from '../ui/bake';
 import { addScenery, bump, cookieCounter, drawPlatform, drawStep, fixToCamera, type CookieCounter } from '../ui/widgets';
 
 const VARIABLE_JUMP_MIN = 140 * SCALE;
-const COYOTE_MS = 100; // salto aunque ya haya dejado el borde
 const BUFFER_MS = 120; // salto aunque se toque un poco antes de aterrizar
 
 const FOX_SIZE = 120;
@@ -106,12 +115,6 @@ const SPARKLE_LIFE_MS = 420;
 /** Las piernas (Graphics) no admiten tinte: se aclaran hacia el blanco. */
 const GLOW_LEG_LIGHTEN = 0.45;
 
-/**
- * Grosor del cuerpo físico de una plataforma: más que lo que cae el zorro en un fotograma a velocidad
- * máxima (1 920 px/s ≈ 32 px a 60 fps), para que nunca la atraviese al caer.
- */
-const PLATFORM_BODY = 40;
-
 interface LevelData {
   /** Mundo del nivel; sin dato, el primero. */
   world?: WorldId;
@@ -136,7 +139,12 @@ export class LevelScene extends Phaser.Scene {
   private world!: WorldLevel;
   private ambient!: Ambient;
   private fox!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
-  private hat!: Phaser.GameObjects.Image;
+  private wear!: FoxWear;
+  /** Vaivén de la capa. */
+  private readonly cape = newCapeSway();
+  /** Textura de cada postura y colores de las piernas, según el pelaje. */
+  private poses!: Readonly<Record<FoxPose, string>>;
+  private fur!: FurColors;
   private controls!: TouchControls;
   private cookies = 0;
   private blocksHit = 0;
@@ -197,6 +205,14 @@ export class LevelScene extends Phaser.Scene {
   private held = false;
   private hudLalo?: Phaser.GameObjects.Image;
 
+  /** Novedades del nivel (`features/`), el salto que toca ahora mismo y lo que ellas leen de cada fotograma. */
+  private features: FeatureView[] = [];
+  private jump: Readonly<JumpProfile> = NORMAL_JUMP;
+  private pressed = { left: false, right: false, jump: false };
+  private grounded = false;
+  private legsHidden = false;
+  private blockImages: Phaser.Physics.Arcade.Image[] = [];
+
   private home!: RoundButton;
   private progress!: { container: Phaser.GameObjects.Container; fill: Phaser.GameObjects.Graphics; fillW: number; face: Phaser.GameObjects.Image; barW: number };
   private counter!: CookieCounter;
@@ -204,7 +220,8 @@ export class LevelScene extends Phaser.Scene {
   private forcePrologue = false;
 
   constructor() {
-    super('Level');
+    // La física la avanza `stepPhysics`, en pasos cortos.
+    super({ key: 'Level', physics: { arcade: { customUpdate: true } } });
   }
 
   init(data: LevelData): void {
@@ -251,7 +268,17 @@ export class LevelScene extends Phaser.Scene {
     this.waterHoles = [];
     this.held = false;
     this.hudLalo = undefined;
+    this.features = [];
+    this.jump = NORMAL_JUMP;
+    this.pressed = { left: false, right: false, jump: false };
+    this.grounded = false;
+    this.legsHidden = false;
+    this.blockImages = [];
     this.forcePrologue = data?.prologue === true && !this.castle;
+  }
+
+  preload(): void {
+    loadWorld(this, this.def);
   }
 
   create(): void {
@@ -259,6 +286,8 @@ export class LevelScene extends Phaser.Scene {
     audio.playMusic('level');
     const worldW = this.world.width;
     this.physics.world.setBounds(0, 0, worldW, GAME_H);
+    this.events.on(Phaser.Scenes.Events.UPDATE, this.stepPhysics, this);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.UPDATE, this.stepPhysics, this));
     this.cameras.main.setBounds(0, 0, worldW, GAME_H);
 
     this.planChallenges();
@@ -282,6 +311,7 @@ export class LevelScene extends Phaser.Scene {
     this.buildGoal();
     this.buildEnemies();
     this.buildChallenges();
+    this.buildFeatures();
 
     this.physics.add.collider(this.fox, ground, undefined, () => this.groundIsSolid(), this);
     this.physics.add.collider(this.fox, pitFloors);
@@ -306,8 +336,8 @@ export class LevelScene extends Phaser.Scene {
     this.held = true;
     const prologue = new Prologue(this, {
       fox: this.fox,
-      hat: this.hat,
-      hatId: session.hat,
+      wear: this.wear,
+      outfit: session.outfit,
       foxSize: FOX_SIZE,
       burrowMouth: { x: burrow.x + 10, y: burrow.y - 40 },
       lalo: new LaloFlyer(this, () => this.hudLalo),
@@ -324,11 +354,21 @@ export class LevelScene extends Phaser.Scene {
     prologue.play();
   }
 
+  /** Avanza la física lo que dura el fotograma, en pasos cortos: un parón no hunde a Rufo en el suelo. */
+  private stepPhysics(time: number, delta: number): void {
+    const { world } = this.physics;
+    if (world.isPaused) return;
+    const steps = stepCount(delta);
+    world.update(time, delta / steps);
+    for (let i = 1; i < steps; i++) world.step(delta / steps / 1000);
+  }
+
   override update(time: number, delta: number): void {
     const body = this.fox.body;
     const grounded = body.blocked.down || body.touching.down;
     for (const enemy of this.enemies) enemy.update(time);
     this.now = time;
+    this.grounded = grounded;
     this.settleFruit();
 
     if (this.finished) {
@@ -337,12 +377,16 @@ export class LevelScene extends Phaser.Scene {
         this.fox.setVelocityY(-JUMP_SPEED * 0.5);
         this.nextHopAt = time + 450;
       }
+      this.updateFeatures(time, delta, false, false, false);
       this.animateFox(time, delta, grounded, 0);
       return;
     }
 
     const input = this.controls.read();
-    if (grounded) this.lastGrounded = time;
+    if (grounded) {
+      this.lastGrounded = time;
+      this.applyJump();
+    }
     // Agua y pinchos, una vez por fotograma (sin agua, el array de los pinchos tal cual).
     const water = this.water();
     const hazards = water.length > 0 ? this.world.spikes.concat(water) : this.world.spikes;
@@ -353,7 +397,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.spikeRebound && grounded && !knocked) this.spikeRebound = false;
     // Tras el rebote de los pinchos, si el niño no toca nada, Rufo acaba el arco fuera de la zona.
     const coasting = this.spikeRebound && dir === 0;
-    if (!knocked && !coasting) this.fox.setVelocityX(dir * RUN_SPEED);
+    if (!knocked && !coasting) this.fox.setVelocityX(dir * this.jump.run);
     // Parado en el borde de un foso casi sobre el hueco: se desliza hacia el suelo firme.
     if (!knocked && !this.held && !this.spikeRebound && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2) {
       const nudge = lipNudge(body.x, body.width, hazards);
@@ -367,7 +411,7 @@ export class LevelScene extends Phaser.Scene {
     const wantsJump = time - this.jumpBufferedAt <= BUFFER_MS;
     const canJump = time - this.lastGrounded <= COYOTE_MS;
     if (wantsJump && canJump) {
-      this.fox.setVelocityY(-JUMP_SPEED);
+      this.fox.setVelocityY(-this.jump.speed);
       audio.sfx('jump');
       this.jumpBufferedAt = -Infinity;
       this.lastGrounded = -Infinity;
@@ -375,12 +419,69 @@ export class LevelScene extends Phaser.Scene {
     // Salto variable: soltar pronto = salto más corto (no recorta el saltito del rebote).
     if (!knocked && !input.jump && body.velocity.y < -VARIABLE_JUMP_MIN) this.fox.setVelocityY(body.velocity.y * 0.6);
 
+    const free = !knocked && !this.held;
+    this.updateFeatures(time, delta, free && input.left, free && input.right, free && input.jump);
+
     this.tickPower(time);
     this.checkEnemies(time);
     this.checkSpikes(time, grounded, water, hazards);
     for (const c of this.challenges) c.update(this.fox.x);
     this.animateFox(time, delta, grounded, dir);
     this.updateProgress();
+  }
+
+  /** Salto del tramo en el que está el zorro: cambia solo al pisar, para que el arco no se corte en el aire. */
+  private applyJump(): void {
+    if (this.world.features.length === 0) return;
+    const jump = jumpAt(this.world.features, this.fox.x / TILE);
+    if (jump === this.jump) return;
+    this.jump = jump;
+    this.fox.setGravityY(jump.gravity - GRAVITY);
+    this.fox.setMaxVelocity(Math.max(MAX_VELOCITY.x, jump.run), jump.maxFall);
+  }
+
+  private updateFeatures(time: number, delta: number, left: boolean, right: boolean, jump: boolean): void {
+    if (this.features.length === 0) return;
+    this.pressed.left = left;
+    this.pressed.right = right;
+    this.pressed.jump = jump;
+    for (const f of this.features) f.update(time, delta);
+  }
+
+  private buildFeatures(): void {
+    if (this.world.features.length === 0) return;
+    const scene = this;
+    const host: FeatureHost = {
+      scene,
+      fox: this.fox,
+      world: this.world,
+      band: ageBand(activeAge()),
+      lalo: new LaloFlyer(this, () => this.hudLalo),
+      pressed: this.pressed,
+      get grounded() {
+        return scene.grounded;
+      },
+      solid: (body) => {
+        this.physics.add.collider(this.fox, body);
+        this.surfaces.push(body);
+        if (this.fruit?.active) this.physics.add.collider(this.fruit, body);
+      },
+      support: () => {
+        this.lastGrounded = this.now;
+        this.fallSpeed = 0;
+      },
+      carry: (dx, dy) => {
+        this.fox.x += dx;
+        this.fox.y += dy;
+      },
+      hideLegs: (hidden) => {
+        this.legsHidden = hidden;
+      },
+      spendBlock: (index) => {
+        this.blockImages[index]?.setData('used', true).setTexture('block-used');
+      },
+    };
+    this.features = this.world.features.map((f) => FEATURE_VIEWS[f.kind]!(host, f.data));
   }
 
   /**
@@ -402,7 +503,7 @@ export class LevelScene extends Phaser.Scene {
       // Al frenar, el cuerpo baja a la pose quieta: un aplastamiento lo convierte en un frenazo.
       if (this.pose === 'run' && pose === 'idle') this.squashFox(0.5);
       this.pose = pose;
-      this.fox.setTexture(`fox-${pose}`);
+      this.fox.setTexture(this.poses[pose]);
     }
 
     const dirSign = this.faceLeft ? -1 : 1;
@@ -422,13 +523,12 @@ export class LevelScene extends Phaser.Scene {
       sx = 1 - breath * 0.01;
     }
     const q = this.squash.amount;
-    this.fox.setScale(sx * (1 + 0.18 * q), sy * (1 - 0.18 * q));
+    this.scaleFox(sx * (1 + 0.18 * q), sy * (1 - 0.18 * q));
     this.fox.setAngle(angle);
     // El dibujo mira de frente con la cola a la derecha: para ir a la derecha, la cola va detrás.
     this.fox.setFlipX(!this.faceLeft);
-    placeHat(this.hat, this.fox, this.pose, this.faceLeft);
-
-    this.drawLegs(pose === 'run', mix, dirSign, this.glowing);
+    stepCape(this.cape, time, delta, this.fox.body.velocity.x / MAX_VELOCITY.x, grounded ? 0 : vy / MAX_VELOCITY.y);
+    this.drawLegs(pose === 'run' && !this.legsHidden, mix, dirSign, this.glowing);
     if (pose === 'run' && mix > 0.5 && time >= this.nextDustAt) {
       this.puffDust(dirSign);
       this.nextDustAt = time + DUST_EVERY_MS;
@@ -436,12 +536,19 @@ export class LevelScene extends Phaser.Scene {
     this.blinkFox(time);
   }
 
-  /** Parpadeo del zorro (con gorro y piernas) mientras está protegido tras chocar. */
+  /** Estira o aplasta el dibujo de Rufo sin cambiar su caja física (ver `fox-body.ts`). */
+  private scaleFox(sx: number, sy: number): void {
+    this.fox.setScale(sx, sy);
+    const fit = foxBodyFit(sx, sy, this.fox.displayOriginX, this.fox.displayOriginY);
+    this.fox.body.setSize(fit.width, fit.height, false).setOffset(fit.offsetX, fit.offsetY);
+  }
+
+  /** Parpadeo del zorro (con lo que lleva y piernas) mientras está protegido tras chocar. */
   private blinkFox(time: number): void {
     const blinking = !this.finished && time < this.protectedUntil;
     const alpha = blinking && Math.floor((time - this.hitAt) / BLINK_MS) % 2 === 0 ? BLINK_ALPHA : 1;
     this.fox.setAlpha(alpha);
-    this.hat.setAlpha(alpha);
+    this.wear.setAlpha(alpha);
     this.legs.setAlpha(alpha);
   }
 
@@ -641,13 +748,13 @@ export class LevelScene extends Phaser.Scene {
     if (water.includes(zone)) {
       // Agua del puente o del lago: rebote fuera por donde entró, sin galleta ni parpadeo.
       const side = exitSide(zone, this.lastSafeX, this.fox.x);
-      this.knock(time, side, reboundVelocity(zone, side, this.fox.x), 'bump', false);
+      this.knock(time, side, reboundVelocity(zone, side, this.fox.x, this.jump.gravity), 'bump', false);
       this.spikeRebound = true;
       return;
     }
     const costsCookie = powerPhase(time, this.powerStartedAt) === 'off' && time >= this.protectedUntil;
     const side = exitSide(zone, this.lastSafeX, this.fox.x);
-    this.knock(time, side, reboundVelocity(zone, side, this.fox.x), 'spikes', costsCookie);
+    this.knock(time, side, reboundVelocity(zone, side, this.fox.x, this.jump.gravity), 'spikes', costsCookie);
     if (this.ambient.pit === 'lava') audio.sfx('hiss');
     this.spikeRebound = true;
   }
@@ -771,11 +878,11 @@ export class LevelScene extends Phaser.Scene {
     const color = scaleColor(GLOW_COLORS[step % GLOW_COLORS.length]!, GLOW_STRENGTH);
     if (!this.glowing) {
       this.fox.setTintMode(Phaser.TintModes.SCREEN);
-      this.hat.setTintMode(Phaser.TintModes.SCREEN);
+      this.wear.setTintMode(Phaser.TintModes.SCREEN);
       this.glowing = true;
     }
     this.fox.setTint(color);
-    this.hat.setTint(color);
+    this.wear.setTint(color);
 
     if (time < this.nextSparkleAt) return;
     this.nextSparkleAt = time + SPARKLE_EVERY_MS / speed;
@@ -809,7 +916,7 @@ export class LevelScene extends Phaser.Scene {
     if (!this.glowing) return;
     this.glowing = false;
     this.fox.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
-    this.hat.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
+    this.wear.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
   }
 
   private squashFox(amount: number): void {
@@ -834,8 +941,8 @@ export class LevelScene extends Phaser.Scene {
 
     const { phase, intensity } = this.run;
     const y0 = FOX_GROUND_Y;
-    const legColor = glowing ? lighten(RUN_COLORS.leg, GLOW_LEG_LIGHTEN) : RUN_COLORS.leg;
-    const footColor = glowing ? lighten(RUN_COLORS.foot, GLOW_LEG_LIGHTEN) : RUN_COLORS.foot;
+    const legColor = glowing ? lighten(this.fur.body, GLOW_LEG_LIGHTEN) : this.fur.body;
+    const footColor = glowing ? lighten(this.fur.foot, GLOW_LEG_LIGHTEN) : this.fur.foot;
     const foot = (f: FootPoint, alpha: number): void => {
       g.fillStyle(footColor, alpha).fillEllipse(f.x + 2, y0 + f.y - FOOT_RY, FOOT_RX * 2, FOOT_RY * 2);
     };
@@ -852,7 +959,7 @@ export class LevelScene extends Phaser.Scene {
         const lx = -40 - i * 4;
         g.lineStyle(5, RUN_COLORS.speedLine, 0.2 * mix).lineBetween(lx, y0 + ly, lx - len, y0 + ly);
       }
-      // Rueda: borrón naranja de piernas (arcos que giran) y estela de pies fantasma.
+      // Rueda: borrón de piernas (arcos que giran) y estela de pies fantasma.
       const path = footPath(intensity);
       const cx = path.dx;
       const cy = y0 + path.cy - FOOT_RY;
@@ -934,13 +1041,19 @@ export class LevelScene extends Phaser.Scene {
     this.world.blocks.forEach((b, i) => {
       const block = group.create(b.x, b.bottom - BLOCK_SIZE / 2, 'block') as Phaser.Physics.Arcade.Image;
       if (i === fruitAt) block.setData('fruit', true);
+      this.blockImages.push(block);
     });
     return group;
   }
 
   private buildFox(): void {
-    this.fox = this.physics.add.sprite(this.world.startX, GROUND_TOP - 2, 'fox-idle').setOrigin(0.5, 1);
-    this.fox.body.setSize(56, 87, false).setOffset(32, 30);
+    // Las cuatro posturas se piden ya: si hay que crearlas con otro pelaje, que no sea jugando.
+    const { color } = session.outfit;
+    const texture = (pose: FoxPose): string => foxTexture(this, pose, FOX_SIZE, color);
+    this.poses = { idle: texture('idle'), run: texture('run'), jump: texture('jump'), celebrate: texture('celebrate') };
+    this.fur = furColors(color);
+    this.fox = this.physics.add.sprite(this.world.startX, GROUND_TOP - 2, this.poses.idle).setOrigin(0.5, 1);
+    this.scaleFox(1, 1);
     this.fox.setCollideWorldBounds(true);
     this.fox.setMaxVelocity(MAX_VELOCITY.x, MAX_VELOCITY.y);
     this.fox.setDepth(10);
@@ -951,8 +1064,16 @@ export class LevelScene extends Phaser.Scene {
     for (let i = 0; i < SPARKLE_POOL; i++) {
       this.sparkles.push(this.add.image(0, 0, 'sparkle').setDepth(12).setActive(false).setVisible(false));
     }
-    this.hat = makeHat(this, session.hat, FOX_SIZE).setDepth(11);
-    placeHat(this.hat, this.fox, 'idle', false);
+    this.wear = new FoxWear(this, session.outfit, FOX_SIZE).setDepth(11, 8);
+    this.wear.place(this.fox, 'idle');
+    // La física mueve a Rufo después de `update`: lo que lleva y las piernas se colocan entonces, o irían un
+    // fotograma por detrás al correr.
+    const follow = (): void => {
+      this.wear.place(this.fox, this.pose, this.faceLeft, this.cape);
+      this.legs.setPosition(this.fox.x, this.fox.y);
+    };
+    this.events.on(Phaser.Scenes.Events.POST_UPDATE, follow);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.POST_UPDATE, follow));
   }
 
   private buildGoal(): void {
@@ -982,6 +1103,7 @@ export class LevelScene extends Phaser.Scene {
     this.layout(this.scale.width, this.scale.height);
     bump(this, this.counter.container);
     if (block.getData('fruit')) this.spawnFruit(block);
+    if (this.features.length > 0) for (const f of this.features) f.onBlock?.(this.blockImages.indexOf(block));
   }
 
   private onGoal(): void {
@@ -1007,8 +1129,8 @@ export class LevelScene extends Phaser.Scene {
         bees: this.enemyCounts.bee,
         cookies: this.cookies,
         blocksHit: this.blocksHit,
-        blocksTotal: this.world.blocks.length,
-        cookiesTotal: this.world.blocks.length + this.challenges.reduce((sum, c) => sum + c.cookieReward(), 0),
+        blocksTotal: this.world.blocksTotal,
+        cookiesTotal: this.world.blocksTotal + this.challenges.reduce((sum, c) => sum + c.cookieReward(), 0),
       } satisfies QuizData),
     );
   }
@@ -1035,7 +1157,7 @@ export class LevelScene extends Phaser.Scene {
     pill.fillStyle(0xe3eaf2).fillRoundedRect(barX, -8, barW, 16, 8);
     const fill = this.add.graphics();
     const flag = this.add.image(barX + barW + 34, 0, 'icon-flag').setDisplaySize(44, 44);
-    const face = this.add.image(barX, 0, 'icon-fox-face').setDisplaySize(46, 46);
+    const face = this.add.image(barX, 0, furTexture(this, 'icon-fox-face', session.outfit.color)).setDisplaySize(46, 46);
     container.add([pill, fill, flag, face]);
     bakeGraphics(this, pill, { x: -pillW / 2, y: -36, width: pillW, height: 78 });
     container.setData('barX', barX);

@@ -6,13 +6,16 @@
  * solo tocan el escenario.
  */
 
+import { WORLD_AMBIENTS } from '../mechanics/data';
 import type { AmbientId } from './types';
 
 /** Decoración de fondo de cada ambiente. */
 export type DecorKind =
   | 'clouds' | 'flowers' | 'trees' | 'autumn-trees' | 'sunset' | 'night' | 'beach' | 'jungle' | 'mountains' | 'snow' | 'desert' | 'rainbow'
   // Los de la isla (`docs/MUNDO-3.md`): helechos, vapor de géiseres, ruinas, luciérnagas, columnas de basalto, cristales y brasas.
-  | 'ferns' | 'geysers' | 'ruins' | 'fireflies' | 'basalt' | 'crystals' | 'embers';
+  | 'ferns' | 'geysers' | 'ruins' | 'fireflies' | 'basalt' | 'crystals' | 'embers'
+  // Sin decoración común: solo lo que diga `plants`.
+  | 'plain';
 
 /** Borde superior del suelo: hierba, arena lisa, nieve redondeada o nube festoneada. */
 export type GroundStyle = 'grass' | 'sand' | 'snow' | 'cloud';
@@ -46,6 +49,11 @@ export interface Ambient {
   sea?: number;
   /** El gran volcán de la isla humea al fondo, detrás de las colinas. */
   volcano?: boolean;
+  /**
+   * Dibujos propios del mundo plantados entre las colinas: textura, distancia media entre uno y otro (px)
+   * y escala mínima. Se suman a los de `decor`.
+   */
+  plants?: readonly { key: string; every: number; scale: number }[];
 }
 
 export const AMBIENTS: Readonly<Record<AmbientId, Ambient>> = {
@@ -691,6 +699,7 @@ export const AMBIENTS: Readonly<Record<AmbientId, Ambient>> = {
     ground: 'sand',
     pit: 'lava',
   },
+  ...WORLD_AMBIENTS,
 };
 
 /** Tinta de la paleta (`COLORS.ink`): oscurece la tierra en la pared del foso de los pinchos. */
@@ -714,8 +723,34 @@ export function skyKey(id: AmbientId): string {
   return `sky-${id}`;
 }
 
-/** Texturas de decoración generadas por código en `BootScene`. */
+/** Texturas de decoración que usa cada tipo (`addScenery` y las miniaturas de paisaje), además de la nube. */
+export const DECOR_USES: Readonly<Record<DecorKind, readonly DecorTexture[]>> = {
+  clouds: [],
+  flowers: ['decor-flowers'],
+  trees: ['decor-tree'],
+  'autumn-trees': ['decor-tree-autumn'],
+  sunset: ['decor-sun'],
+  night: ['decor-moon', 'decor-star'],
+  beach: ['decor-palm'],
+  jungle: ['decor-leaf', 'decor-vine'],
+  mountains: ['decor-peak'],
+  snow: ['decor-pine-snow', 'decor-flake'],
+  desert: ['decor-cactus'],
+  rainbow: ['decor-rainbow'],
+  ferns: ['decor-fern'],
+  geysers: ['decor-geyser'],
+  ruins: ['decor-column'],
+  fireflies: ['decor-moon', 'decor-star', 'decor-firefly'],
+  basalt: ['decor-basalt'],
+  crystals: ['decor-crystal'],
+  embers: ['decor-basalt', 'decor-ember'],
+  plain: [],
+};
+
+/** Texturas de decoración dibujadas por código (`ui/decor-art.ts`). */
+export type DecorTexture = (typeof DECOR_TEXTURES)[number];
 export const DECOR_TEXTURES = [
+  'decor-burrow',
   'decor-tree',
   'decor-tree-autumn',
   'decor-flowers',

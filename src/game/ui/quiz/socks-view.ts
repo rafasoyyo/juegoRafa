@@ -58,7 +58,7 @@ export class SocksView extends ViewBase implements QuizView {
 
   async hint(_kind: HintKind, _ctx: HintContext): Promise<void> {
     // Se unen los del mismo color de dos en dos; el que se queda solo brilla.
-    const g = this.scene.add.graphics();
+    const g = this.temp(this.scene.add.graphics());
     this.host.top.add(g);
     const left = [...this.socks];
     let k = 0;
@@ -81,6 +81,6 @@ export class SocksView extends ViewBase implements QuizView {
     }
     for (const o of left) this.glow(o.p.x, o.p.y, 50, 1600);
     await this.sleep(1600);
-    this.scene.tweens.add({ targets: g, alpha: 0, duration: 400, onComplete: () => g.destroy() });
+    void this.tween({ targets: g, alpha: 0, duration: 400 }).then(() => g.destroy());
   }
 }
