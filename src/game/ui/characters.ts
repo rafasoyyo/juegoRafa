@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { COLORS, FONT, INK_CSS } from '../config';
-import type { HatId } from '../state';
+import { hatFit, type HatId, type WornHatId } from '../hats';
 import { fitImage, RoundButton } from './round-button';
 
 export type FoxPose = 'idle' | 'run' | 'jump' | 'celebrate';
@@ -23,30 +23,18 @@ export const HAT_OFFSETS: Readonly<Record<FoxPose, { x: number; y: number; angle
   celebrate: { x: 0, y: -77, angle: -4 },
 };
 
-/**
- * Encaje de cada gorro (caja de 64): altura de su base y escala en unidades del zorro
- * por unidad del gorro.
- */
-const HAT_FIT: Readonly<Record<Exclude<HatId, 'none'>, { base: number; sx: number; sy: number }>> = {
-  cap: { base: 46, sx: 1.45, sy: 0.85 },
-  wool: { base: 52, sx: 1.4, sy: 0.9 },
-  party: { base: 54, sx: 1.0, sy: 0.9 },
-  helmet: { base: 51, sx: 1.35, sy: 0.85 },
-  crown: { base: 54, sx: 1.1, sy: 1.0 },
-};
-
 export function foxTexture(pose: FoxPose, size: number): string {
   return size >= LARGE_FROM ? `fox-${pose}-l` : `fox-${pose}`;
 }
 
-export function hatTexture(hat: Exclude<HatId, 'none'>, size: number): string {
+export function hatTexture(hat: WornHatId, size: number): string {
   return size >= LARGE_FROM ? `hat-${hat}-l` : `hat-${hat}`;
 }
 
 /** Crea la imagen del gorro (invisible si no lleva) para colocarla luego con `placeHat`. */
 export function makeHat(scene: Phaser.Scene, hat: HatId, foxSize: number): Phaser.GameObjects.Image {
   if (hat === 'none') return scene.add.image(0, 0, '__DEFAULT').setVisible(false).setData('hat', hat);
-  const fit = HAT_FIT[hat];
+  const fit = hatFit(hat);
   return scene.add
     .image(0, 0, hatTexture(hat, foxSize))
     .setOrigin(0.5, fit.base / 64)
@@ -60,7 +48,7 @@ export function makeHat(scene: Phaser.Scene, hat: HatId, foxSize: number): Phase
 export function placeHat(hatImg: Phaser.GameObjects.Image, fox: Phaser.GameObjects.Image, pose: FoxPose, faceLeft = false): void {
   const hat = hatImg.getData('hat') as HatId;
   if (hat === 'none') return;
-  const fit = HAT_FIT[hat];
+  const fit = hatFit(hat);
   const off = HAT_OFFSETS[pose];
   const ux = fox.displayWidth / FOX_UNITS;
   const uy = fox.displayHeight / FOX_UNITS;

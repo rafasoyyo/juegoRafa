@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
+import { WORN_HATS } from '../hats';
 import { AMBIENTS, skyKey } from '../levels/ambients';
 import { CONES_PER_TILE, SPIKE_CONE_H, STEEL } from '../levels/spikes';
 import { TILE } from '../levels/types';
@@ -26,7 +27,7 @@ export class BootScene extends Phaser.Scene {
       svg(`fox-${pose}`, `fox-${pose}`, 120);
       svg(`fox-${pose}-l`, `fox-${pose}`, 400);
     }
-    for (const hat of ['cap', 'wool', 'party', 'helmet', 'crown']) {
+    for (const hat of WORN_HATS) {
       svg(`hat-${hat}`, `hat-${hat}`, 96);
       svg(`hat-${hat}-l`, `hat-${hat}`, 320);
     }

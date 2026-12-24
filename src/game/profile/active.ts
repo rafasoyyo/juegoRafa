@@ -2,7 +2,8 @@
  * Perfil activo: carga su progreso dentro de `session` (sin reemplazarla) y lo guarda al cambiar.
  */
 
-import { createGameState, session, type GameState, type HatId } from '../state';
+import type { HatId } from '../hats';
+import { createGameState, session, type GameState } from '../state';
 import { cleanAlias } from './profile-id';
 import { createProfile, listProfiles, loadProgress, profileInfo, saveProgress, type KeyValueStore, type ProfileInfo } from './profile-store';
 

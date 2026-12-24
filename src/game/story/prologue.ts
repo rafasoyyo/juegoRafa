@@ -9,7 +9,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import type { LaloFlyer } from '../challenges/lalo-flyer';
 import { COLORS } from '../config';
-import type { HatId } from '../state';
+import type { HatId } from '../hats';
 import { drawFox } from '../ui/characters';
 
 /** Momentos del prólogo, en ms desde que empieza. */

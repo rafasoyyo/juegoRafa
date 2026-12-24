@@ -8,10 +8,10 @@ import { activeAge, activeProfileId, saveActive } from '../profile/active';
 import { Finale } from '../story/finale';
 import { HatchFinale } from '../story/hatch-finale';
 import { markSeen, shouldPlayFinale } from '../story/story';
-import { castleStatus, currentLevel, levelStatus, session, type CastleStatus } from '../state';
+import { canBuySomething, castleStatus, currentLevel, levelStatus, session, type CastleStatus } from '../state';
 import { drawFox, drawLalo } from '../ui/characters';
 import { drawIslandEgg, drawSpot, SPOT_HEX } from '../ui/island-egg';
-import { digits, RoundButton } from '../ui/round-button';
+import { digits, fitImage, RoundButton } from '../ui/round-button';
 import { enter, goTo, onResize } from '../ui/transition';
 import { cookieCounter, fixToCamera } from '../ui/widgets';
 import { castleTexture, medalTexture } from '../castle/castle';
@@ -266,16 +266,20 @@ export class MapScene extends Phaser.Scene {
     const counter = cookieCounter(this, 0, 76, session.cookies);
     counter.container.x = 32 + counter.width / 2;
     hud.push(counter.container, drawLalo(this, 32, 140));
-    hud.push(
-      new RoundButton(this, width - 32 - 48, 76, {
-        width: 96,
-        color: COLORS.white,
-        shadowColor: COLORS.shadow,
-        icon: 'icon-fox-face',
-        iconSize: 64,
-        onTap: () => goTo(this, 'Wardrobe'),
-      }),
-    );
+    const wardrobe = new RoundButton(this, width - 32 - 48, 76, {
+      width: 96,
+      color: COLORS.white,
+      shadowColor: COLORS.shadow,
+      icon: 'icon-fox-face',
+      iconSize: 64,
+      onTap: () => goTo(this, 'Wardrobe'),
+    });
+    if (canBuySomething(session)) {
+      // Hay galletas para un gorro nuevo: una galleta en la esquina y un saltito de vez en cuando.
+      wardrobe.add(fitImage(this.add.image(-38, 38, 'cookie'), 44));
+      this.tweens.add({ targets: wardrobe, y: 76 - 16, duration: 170, yoyo: true, repeat: -1, delay: 900, repeatDelay: 2400, ease: 'Quad.easeOut' });
+    }
+    hud.push(wardrobe);
     hud.push(...this.buildWorldSelector(width));
     hud.push(...this.buildArrows(width));
     for (const obj of hud) fixToCamera((obj as Phaser.GameObjects.Container).setDepth(HUD_DEPTH));
