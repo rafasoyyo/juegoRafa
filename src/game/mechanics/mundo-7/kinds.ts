@@ -9,6 +9,9 @@ export const ENEMY_KINDS = [] as const;
 /** Enemigo colocado en el nivel: una unión de `{ kind: '…'; stretch: Stretch; … }`. */
 export type EnemySpawn = never;
 
+/** Novedades de nivel (`features/feature.ts`): cada nombre es su clave en el JSON del nivel. Con su entrada en `data.ts` y en `views.ts`. */
+export const FEATURE_KINDS = [] as const;
+
 /** Paisajes. Cada uno necesita su entrada en `data.ts`. */
 export const AMBIENT_IDS = [] as const;
 

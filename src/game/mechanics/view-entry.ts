@@ -3,6 +3,7 @@
 import type Phaser from 'phaser';
 import type { ChallengeMechanic } from '../challenges/mechanic';
 import type { EnemyView } from '../enemies/enemy-views';
+import type { FeatureCreate } from '../features/feature-view';
 import type { GoalDrawer } from '../map/goal';
 import type { FinaleDef } from '../story/finale';
 import type { QuizArea } from '../ui/quiz/areas';
@@ -14,6 +15,9 @@ export type ChallengeMechanics<K extends string> = Readonly<Record<K, ChallengeM
 export type EnemyViews<K extends string, S extends { kind: string }> = {
   readonly [T in K]: (scene: Phaser.Scene, spawn: Extract<S, { kind: T }>, groundY: number) => EnemyView;
 };
+
+/** Cada entrada se crea con `featureView` (`features/feature-view.ts`). */
+export type FeatureViews<K extends string> = Readonly<Record<K, FeatureCreate>>;
 
 export interface QuizLook {
   area: QuizArea;

@@ -8,6 +8,7 @@
  */
 
 import { BLOCK_SIZE, GROUND_TOP, SCALE } from '../level-course';
+import type { LevelFeature } from '../features/registry';
 import { WORLD_AMBIENT_IDS, WORLD_CHALLENGE_KINDS } from '../mechanics/kinds';
 
 /** Una baldosa: el tamaño de un bloque «?». */
@@ -173,6 +174,8 @@ export interface LevelData {
   spikes: SpikeData[];
   /** Retos del recorrido (opcional en el JSON). */
   challenges: ChallengeData[];
+  /** Novedades de juego (`features/`): cada una con su propia clave en el JSON. */
+  features?: readonly LevelFeature[];
 }
 
 /** Escalón en el mundo: `x` es el borde izquierdo, `height` px sobre el suelo y `top` la `y` de su cara superior. */
@@ -225,6 +228,11 @@ export interface WorldLevel {
   spikes: WorldSpike[];
   /** Retos con `x` (centro del bloque central) en px. */
   challenges: (ChallengeData & { index: number })[];
+  /** Novedades, con sus datos en baldosas, y los bloques «?» que cuentan para las estrellas. */
+  features: readonly LevelFeature[];
+  /** Tramos de las novedades, en px: sin enemigos. */
+  featureZones: readonly { from: number; to: number }[];
+  blocksTotal: number;
 }
 
 /** `y` del mundo de algo que está `height` px sobre el suelo. */

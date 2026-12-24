@@ -10,8 +10,12 @@ import { castleCourse, castleTexture } from '../castle/castle';
 import { courseFor, emptyEnemyCounts, layoutEnemies, type EnemyKind } from '../enemies/enemy-layout';
 import { overlaps } from '../enemies/enemy-motion';
 import { createEnemyView, type EnemyView } from '../enemies/enemy-views';
-import { BLOCK_SIZE, COYOTE_MS, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE } from '../level-course';
+import type { FeatureHost, FeatureView } from '../features/feature-view';
+import { jumpAt } from '../features/registry';
+import { FEATURE_VIEWS } from '../features/views';
+import { BLOCK_SIZE, COYOTE_MS, GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE } from '../level-course';
 import { AMBIENTS, type Ambient } from '../levels/ambients';
+import { NORMAL_JUMP, type JumpProfile } from '../levels/jump';
 import { toWorld } from '../levels/parse';
 import {
   CONES_PER_TILE,
@@ -200,6 +204,14 @@ export class LevelScene extends Phaser.Scene {
   private held = false;
   private hudLalo?: Phaser.GameObjects.Image;
 
+  /** Novedades del nivel (`features/`), el salto que toca ahora mismo y lo que ellas leen de cada fotograma. */
+  private features: FeatureView[] = [];
+  private jump: Readonly<JumpProfile> = NORMAL_JUMP;
+  private pressed = { left: false, right: false, jump: false };
+  private grounded = false;
+  private legsHidden = false;
+  private blockImages: Phaser.Physics.Arcade.Image[] = [];
+
   private home!: RoundButton;
   private progress!: { container: Phaser.GameObjects.Container; fill: Phaser.GameObjects.Graphics; fillW: number; face: Phaser.GameObjects.Image; barW: number };
   private counter!: CookieCounter;
@@ -255,6 +267,12 @@ export class LevelScene extends Phaser.Scene {
     this.waterHoles = [];
     this.held = false;
     this.hudLalo = undefined;
+    this.features = [];
+    this.jump = NORMAL_JUMP;
+    this.pressed = { left: false, right: false, jump: false };
+    this.grounded = false;
+    this.legsHidden = false;
+    this.blockImages = [];
     this.forcePrologue = data?.prologue === true && !this.castle;
   }
 
@@ -288,6 +306,7 @@ export class LevelScene extends Phaser.Scene {
     this.buildGoal();
     this.buildEnemies();
     this.buildChallenges();
+    this.buildFeatures();
 
     this.physics.add.collider(this.fox, ground, undefined, () => this.groundIsSolid(), this);
     this.physics.add.collider(this.fox, pitFloors);
@@ -344,6 +363,7 @@ export class LevelScene extends Phaser.Scene {
     const grounded = body.blocked.down || body.touching.down;
     for (const enemy of this.enemies) enemy.update(time);
     this.now = time;
+    this.grounded = grounded;
     this.settleFruit();
 
     if (this.finished) {
@@ -352,12 +372,16 @@ export class LevelScene extends Phaser.Scene {
         this.fox.setVelocityY(-JUMP_SPEED * 0.5);
         this.nextHopAt = time + 450;
       }
+      this.updateFeatures(time, delta, false, false, false);
       this.animateFox(time, delta, grounded, 0);
       return;
     }
 
     const input = this.controls.read();
-    if (grounded) this.lastGrounded = time;
+    if (grounded) {
+      this.lastGrounded = time;
+      this.applyJump();
+    }
     // Agua y pinchos, una vez por fotograma (sin agua, el array de los pinchos tal cual).
     const water = this.water();
     const hazards = water.length > 0 ? this.world.spikes.concat(water) : this.world.spikes;
@@ -368,7 +392,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.spikeRebound && grounded && !knocked) this.spikeRebound = false;
     // Tras el rebote de los pinchos, si el niño no toca nada, Rufo acaba el arco fuera de la zona.
     const coasting = this.spikeRebound && dir === 0;
-    if (!knocked && !coasting) this.fox.setVelocityX(dir * RUN_SPEED);
+    if (!knocked && !coasting) this.fox.setVelocityX(dir * this.jump.run);
     // Parado en el borde de un foso casi sobre el hueco: se desliza hacia el suelo firme.
     if (!knocked && !this.held && !this.spikeRebound && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2) {
       const nudge = lipNudge(body.x, body.width, hazards);
@@ -382,7 +406,7 @@ export class LevelScene extends Phaser.Scene {
     const wantsJump = time - this.jumpBufferedAt <= BUFFER_MS;
     const canJump = time - this.lastGrounded <= COYOTE_MS;
     if (wantsJump && canJump) {
-      this.fox.setVelocityY(-JUMP_SPEED);
+      this.fox.setVelocityY(-this.jump.speed);
       audio.sfx('jump');
       this.jumpBufferedAt = -Infinity;
       this.lastGrounded = -Infinity;
@@ -390,12 +414,69 @@ export class LevelScene extends Phaser.Scene {
     // Salto variable: soltar pronto = salto más corto (no recorta el saltito del rebote).
     if (!knocked && !input.jump && body.velocity.y < -VARIABLE_JUMP_MIN) this.fox.setVelocityY(body.velocity.y * 0.6);
 
+    const free = !knocked && !this.held;
+    this.updateFeatures(time, delta, free && input.left, free && input.right, free && input.jump);
+
     this.tickPower(time);
     this.checkEnemies(time);
     this.checkSpikes(time, grounded, water, hazards);
     for (const c of this.challenges) c.update(this.fox.x);
     this.animateFox(time, delta, grounded, dir);
     this.updateProgress();
+  }
+
+  /** Salto del tramo en el que está el zorro: cambia solo al pisar, para que el arco no se corte en el aire. */
+  private applyJump(): void {
+    if (this.world.features.length === 0) return;
+    const jump = jumpAt(this.world.features, this.fox.x / TILE);
+    if (jump === this.jump) return;
+    this.jump = jump;
+    this.fox.setGravityY(jump.gravity - GRAVITY);
+    this.fox.setMaxVelocity(Math.max(MAX_VELOCITY.x, jump.run), jump.maxFall);
+  }
+
+  private updateFeatures(time: number, delta: number, left: boolean, right: boolean, jump: boolean): void {
+    if (this.features.length === 0) return;
+    this.pressed.left = left;
+    this.pressed.right = right;
+    this.pressed.jump = jump;
+    for (const f of this.features) f.update(time, delta);
+  }
+
+  private buildFeatures(): void {
+    if (this.world.features.length === 0) return;
+    const scene = this;
+    const host: FeatureHost = {
+      scene,
+      fox: this.fox,
+      world: this.world,
+      band: ageBand(activeAge()),
+      lalo: new LaloFlyer(this, () => this.hudLalo),
+      pressed: this.pressed,
+      get grounded() {
+        return scene.grounded;
+      },
+      solid: (body) => {
+        this.physics.add.collider(this.fox, body);
+        this.surfaces.push(body);
+        if (this.fruit?.active) this.physics.add.collider(this.fruit, body);
+      },
+      support: () => {
+        this.lastGrounded = this.now;
+        this.fallSpeed = 0;
+      },
+      carry: (dx, dy) => {
+        this.fox.x += dx;
+        this.fox.y += dy;
+      },
+      hideLegs: (hidden) => {
+        this.legsHidden = hidden;
+      },
+      spendBlock: (index) => {
+        this.blockImages[index]?.setData('used', true).setTexture('block-used');
+      },
+    };
+    this.features = this.world.features.map((f) => FEATURE_VIEWS[f.kind]!(host, f.data));
   }
 
   /**
@@ -442,7 +523,7 @@ export class LevelScene extends Phaser.Scene {
     // El dibujo mira de frente con la cola a la derecha: para ir a la derecha, la cola va detrás.
     this.fox.setFlipX(!this.faceLeft);
     stepCape(this.cape, time, delta, this.fox.body.velocity.x / MAX_VELOCITY.x, grounded ? 0 : vy / MAX_VELOCITY.y);
-    this.drawLegs(pose === 'run', mix, dirSign, this.glowing);
+    this.drawLegs(pose === 'run' && !this.legsHidden, mix, dirSign, this.glowing);
     if (pose === 'run' && mix > 0.5 && time >= this.nextDustAt) {
       this.puffDust(dirSign);
       this.nextDustAt = time + DUST_EVERY_MS;
@@ -662,13 +743,13 @@ export class LevelScene extends Phaser.Scene {
     if (water.includes(zone)) {
       // Agua del puente o del lago: rebote fuera por donde entró, sin galleta ni parpadeo.
       const side = exitSide(zone, this.lastSafeX, this.fox.x);
-      this.knock(time, side, reboundVelocity(zone, side, this.fox.x), 'bump', false);
+      this.knock(time, side, reboundVelocity(zone, side, this.fox.x, this.jump.gravity), 'bump', false);
       this.spikeRebound = true;
       return;
     }
     const costsCookie = powerPhase(time, this.powerStartedAt) === 'off' && time >= this.protectedUntil;
     const side = exitSide(zone, this.lastSafeX, this.fox.x);
-    this.knock(time, side, reboundVelocity(zone, side, this.fox.x), 'spikes', costsCookie);
+    this.knock(time, side, reboundVelocity(zone, side, this.fox.x, this.jump.gravity), 'spikes', costsCookie);
     if (this.ambient.pit === 'lava') audio.sfx('hiss');
     this.spikeRebound = true;
   }
@@ -955,6 +1036,7 @@ export class LevelScene extends Phaser.Scene {
     this.world.blocks.forEach((b, i) => {
       const block = group.create(b.x, b.bottom - BLOCK_SIZE / 2, 'block') as Phaser.Physics.Arcade.Image;
       if (i === fruitAt) block.setData('fruit', true);
+      this.blockImages.push(block);
     });
     return group;
   }
@@ -1016,6 +1098,7 @@ export class LevelScene extends Phaser.Scene {
     this.layout(this.scale.width, this.scale.height);
     bump(this, this.counter.container);
     if (block.getData('fruit')) this.spawnFruit(block);
+    if (this.features.length > 0) for (const f of this.features) f.onBlock?.(this.blockImages.indexOf(block));
   }
 
   private onGoal(): void {
@@ -1041,8 +1124,8 @@ export class LevelScene extends Phaser.Scene {
         bees: this.enemyCounts.bee,
         cookies: this.cookies,
         blocksHit: this.blocksHit,
-        blocksTotal: this.world.blocks.length,
-        cookiesTotal: this.world.blocks.length + this.challenges.reduce((sum, c) => sum + c.cookieReward(), 0),
+        blocksTotal: this.world.blocksTotal,
+        cookiesTotal: this.world.blocksTotal + this.challenges.reduce((sum, c) => sum + c.cookieReward(), 0),
       } satisfies QuizData),
     );
   }

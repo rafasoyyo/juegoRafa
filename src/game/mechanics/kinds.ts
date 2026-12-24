@@ -35,6 +35,17 @@ export const WORLD_ENEMY_KINDS = [
   ...m11.ENEMY_KINDS,
   ...m12.ENEMY_KINDS,
 ] as const;
+export const WORLD_FEATURE_KINDS = [
+  ...m4.FEATURE_KINDS,
+  ...m5.FEATURE_KINDS,
+  ...m6.FEATURE_KINDS,
+  ...m7.FEATURE_KINDS,
+  ...m8.FEATURE_KINDS,
+  ...m9.FEATURE_KINDS,
+  ...m10.FEATURE_KINDS,
+  ...m11.FEATURE_KINDS,
+  ...m12.FEATURE_KINDS,
+] as const;
 export const WORLD_AMBIENT_IDS = [
   ...m4.AMBIENT_IDS,
   ...m5.AMBIENT_IDS,

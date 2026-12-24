@@ -37,7 +37,7 @@ export interface ClearZone {
 export interface Course {
   startX: number;
   flagX: number;
-  /** Bloques «?», escalones, plataformas y zonas de pinchos. */
+  /** Bloques «?», escalones, plataformas, zonas de pinchos y novedades. */
   keepClear: readonly ClearZone[];
 }
 
@@ -51,6 +51,7 @@ export function courseFor(world: WorldLevel): Course {
       ...world.steps.map((s) => ({ x: s.x + s.width / 2, width: s.width })),
       ...world.platforms.map((p) => ({ x: p.x + p.width / 2, width: p.width })),
       ...world.spikes.map((z) => ({ x: z.x + z.width / 2, width: z.width })),
+      ...world.featureZones.map((z) => ({ x: (z.from + z.to) / 2, width: z.to - z.from })),
       // Los retos se piensan con calma: ningún enemigo en su zona.
       ...world.challenges.map((c) => {
         const zone = challengeZone({ kind: c.kind, x: c.x / TILE });

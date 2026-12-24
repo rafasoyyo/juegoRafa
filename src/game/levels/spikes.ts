@@ -52,8 +52,8 @@ export function airTime(vy: number): number {
  * Segundos en el aire con un impulso vertical `vy` hasta aterrizar `rise` px por encima del despegue
  * (en la bajada). Con `rise` 0 es `airTime`.
  */
-export function airTimeUp(vy: number, rise: number): number {
-  return (vy + Math.sqrt(vy * vy - 2 * GRAVITY * rise)) / GRAVITY;
+export function airTimeUp(vy: number, rise: number, gravity: number = GRAVITY): number {
+  return (vy + Math.sqrt(vy * vy - 2 * gravity * rise)) / gravity;
 }
 
 /** Lo que recorre el zorro en horizontal con un salto normal corriendo, en px. */
@@ -135,17 +135,17 @@ export function reboundTarget(zone: WorldSpike, side: -1 | 1): number {
 }
 
 /** Segundos del rebote: despega desde el fondo (`PIT_TIP` bajo el suelo) y aterriza en el suelo. */
-export function reboundAirTime(): number {
-  return airTimeUp(KNOCK_VY, PIT_TIP);
+export function reboundAirTime(gravity: number = GRAVITY): number {
+  return airTimeUp(KNOCK_VY, PIT_TIP, gravity);
 }
 
 /**
  * Velocidad horizontal del rebote (con signo) para que Rufo, saltando con `KNOCK_VY` desde el fondo del
  * foso, aterrice en `reboundTarget`. Limitada por `MAX_VELOCITY.x`.
  */
-export function reboundVelocity(zone: WorldSpike, side: -1 | 1, foxX: number): number {
+export function reboundVelocity(zone: WorldSpike, side: -1 | 1, foxX: number, gravity: number = GRAVITY): number {
   const distance = Math.abs(reboundTarget(zone, side) - foxX);
-  return side * Math.min(distance / reboundAirTime(), MAX_VELOCITY.x);
+  return side * Math.min(distance / reboundAirTime(gravity), MAX_VELOCITY.x);
 }
 
 /**

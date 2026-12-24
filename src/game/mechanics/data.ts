@@ -12,8 +12,8 @@ import * as m9 from './mundo-9/data';
 import * as m10 from './mundo-10/data';
 import * as m11 from './mundo-11/data';
 import * as m12 from './mundo-12/data';
-import type { AmbientDefs, ChallengeShapes, EnemyLayouts, SfxRecipes, SvgAsset } from './entry';
-import type { WORLD_AMBIENT_IDS, WORLD_CHALLENGE_KINDS, WORLD_ENEMY_KINDS, WORLD_SFX_NAMES, WorldEnemySpawn } from './kinds';
+import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset } from './entry';
+import type { WORLD_AMBIENT_IDS, WORLD_CHALLENGE_KINDS, WORLD_ENEMY_KINDS, WORLD_FEATURE_KINDS, WORLD_SFX_NAMES, WorldEnemySpawn } from './kinds';
 
 export const WORLD_CHALLENGES: ChallengeShapes<(typeof WORLD_CHALLENGE_KINDS)[number]> = {
   ...m4.CHALLENGES,
@@ -36,6 +36,17 @@ export const WORLD_ENEMIES: EnemyLayouts<(typeof WORLD_ENEMY_KINDS)[number], Wor
   ...m10.ENEMIES,
   ...m11.ENEMIES,
   ...m12.ENEMIES,
+};
+export const WORLD_FEATURES: FeatureShapes<(typeof WORLD_FEATURE_KINDS)[number]> = {
+  ...m4.FEATURES,
+  ...m5.FEATURES,
+  ...m6.FEATURES,
+  ...m7.FEATURES,
+  ...m8.FEATURES,
+  ...m9.FEATURES,
+  ...m10.FEATURES,
+  ...m11.FEATURES,
+  ...m12.FEATURES,
 };
 export const WORLD_AMBIENTS: AmbientDefs<(typeof WORLD_AMBIENT_IDS)[number]> = {
   ...m4.AMBIENTS,

@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { QUIZ_KINDS } from '../../learning/quiz';
 import { SFX_NAMES } from '../audio/sfx';
 import { ENEMY_KINDS } from '../enemies/enemy-layout';
+import { FEATURE_KINDS } from '../features/registry';
 import { AMBIENTS } from '../levels/ambients';
 import { AMBIENT_IDS, CHALLENGE_KINDS } from '../levels/types';
 import { WORLDS } from '../worlds/registry';
@@ -30,6 +31,8 @@ describe('altas por mundo', () => {
     ['pruebas', QUIZ_KINDS],
     ['ambientes', AMBIENT_IDS],
     ['efectos', SFX_NAMES],
+    // Las novedades son claves del JSON del nivel: tampoco pueden llamarse como las que ya hay.
+    ['novedades', [...FEATURE_KINDS, 'id', 'ambient', 'length', 'steps', 'platforms', 'blocks', 'spikes', 'challenges', 'features']],
     ['metas del mapa', GOAL_KINDS],
     ['finales', FINALE_KINDS],
     ['dibujos', WORLD_SVGS.map((a) => a.key ?? a.file)],

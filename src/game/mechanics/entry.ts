@@ -3,6 +3,7 @@
 import type { Recipe } from '../audio/layers';
 import type { SfxOptions } from '../audio/sfx';
 import type { Reach, Spawner } from '../enemies/enemy-layout';
+import type { FeatureShape } from '../features/feature';
 import type { Ambient } from '../levels/ambients';
 import type { ChallengeShape } from '../levels/challenge-shapes';
 
@@ -16,6 +17,9 @@ export type EnemyLayouts<K extends string, S extends { kind: string }> = {
     reach(e: Extract<S, { kind: T }>): Reach;
   };
 };
+
+/** Cada entrada se crea con `feature` (`features/feature.ts`). */
+export type FeatureShapes<K extends string> = Readonly<Record<K, FeatureShape>>;
 
 /** El `id` se comprueba en las pruebas: es la propia clave. */
 export type AmbientDefs<K extends string> = Readonly<Record<K, Ambient>>;
