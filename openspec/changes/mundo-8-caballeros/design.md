@@ -45,4 +45,4 @@ Mientras `arabes` no esté en la rama, el mundo se abre en desarrollo sin candad
 
 - [Tramos a caballo] → Cambian el alcance del salto y el tamaño del dibujo, no el cuerpo físico de Rufo, para no romper `retos-sin-atajos`.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 5 años ve que las partes tienen que ser iguales o le basta con que haya dos?
-- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.
