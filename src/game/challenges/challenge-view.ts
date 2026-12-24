@@ -121,7 +121,11 @@ export abstract class ChallengeView {
     if (now - this.lastHitAt < HIT_COOLDOWN_MS) return;
     this.lastHitAt = now;
     const block = this.blocks[i];
-    if (!block) return;
+    if (block) this.strike(i, block);
+  }
+
+  /** Golpe válido en el bloque `i`: un golpe responde. Las piezas (`pieces/`) tienen más maneras. */
+  protected strike(i: number, block: BlockView): void {
     const event = hitBlock(this.run, i);
     if (event === 'ignored') return;
     audio.sfx('block');

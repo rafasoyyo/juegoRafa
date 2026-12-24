@@ -20,11 +20,16 @@ export const NORMAL_JUMP: Readonly<JumpProfile> = { speed: JUMP_SPEED, gravity: 
 
 /** Lo que recorre el zorro en horizontal con un salto a la misma altura, corriendo, en px. */
 export function reachOf(jump: JumpProfile): number {
+  return jump.run * airSeconds(jump);
+}
+
+/** Segundos en el aire hasta caer `drop` px por debajo del despegue (con `drop` negativo, por encima). */
+export function airSeconds(jump: JumpProfile, drop = 0): number {
   const rise = jump.speed / jump.gravity;
-  const top = (jump.speed * rise) / 2;
+  const top = Math.max(0, (jump.speed * rise) / 2 + drop);
   // Bajada: acelera hasta `maxFall` y, si llega, sigue a esa velocidad.
   const accel = jump.maxFall / jump.gravity;
   const accelDrop = (jump.maxFall * accel) / 2;
   const fall = accelDrop >= top ? Math.sqrt((2 * top) / jump.gravity) : accel + (top - accelDrop) / jump.maxFall;
-  return jump.run * (rise + fall);
+  return rise + fall;
 }

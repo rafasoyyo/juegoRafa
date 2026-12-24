@@ -6,6 +6,7 @@
  */
 
 import { COYOTE_MS, GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY } from '../level-course';
+import { airSeconds, NORMAL_JUMP, type JumpProfile } from './jump';
 import { RUN_SPEED, TILE, type WorldSpike } from './types';
 
 /** Hondura del foso desde la línea del suelo hasta su fondo, en px. */
@@ -65,8 +66,8 @@ export function jumpReach(): number {
  * El hueco más ancho (px) que se cruza saltando lo más tarde posible desde una superficie `drop` px por
  * encima de la orilla de llegada: con medio cuerpo asomando en cada borde y el margen de `COYOTE_MS`.
  */
-export function maxGapJump(drop = 0): number {
-  return RUN_SPEED * (COYOTE_MS / 1000 + airTimeUp(JUMP_SPEED, -drop)) + 2 * FOX_HALF_BODY;
+export function maxGapJump(drop = 0, jump: JumpProfile = NORMAL_JUMP): number {
+  return jump.run * (COYOTE_MS / 1000 + airSeconds(jump, drop)) + 2 * FOX_HALF_BODY;
 }
 
 /** Tramo de los pies para un cuerpo físico que empieza en `bodyX` y mide `bodyW`. */

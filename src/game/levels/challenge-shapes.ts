@@ -1,6 +1,7 @@
 /** Zona y tiempo de cada tipo de reto del recorrido. TypeScript puro (sin Phaser). */
 
 import { WORLD_CHALLENGES } from '../mechanics/data';
+import type { JumpProfile } from './jump';
 import {
   BOAT_DOCK,
   BOAT_LAKE,
@@ -21,6 +22,8 @@ export interface ChallengeShape {
   zone(x: number): { from: number; to: number };
   /** Segundos extra que cuesta resolverlo con calma. */
   calmSeconds: number;
+  /** ¿Corta el paso también con este salto? Lo comprueba `validateLevel`; los retos de las piezas lo dan hecho. */
+  holds?(jump: JumpProfile): boolean;
 }
 
 const COUNT_ZONE = (x: number): { from: number; to: number } => ({ from: x + CHALLENGE_ZONE.from, to: x + CHALLENGE_ZONE.to });

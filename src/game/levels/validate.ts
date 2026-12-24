@@ -11,7 +11,7 @@ import { flagTile, surfaces, surfacesUnder, toWorld } from './parse';
 import { FEATURE_CLEAR } from '../features/feature';
 import { featureZones, jumpAt } from '../features/registry';
 import { NORMAL_JUMP, reachOf } from './jump';
-import { challengeZone } from './challenge-shapes';
+import { CHALLENGE_SHAPES, challengeZone } from './challenge-shapes';
 import { GROUND_TOP, RUN_SPEED, START_TILE, STEP_RISE, TILE, type LevelData } from './types';
 
 /** Constantes de las reglas (px salvo que se diga otra cosa). */
@@ -223,6 +223,10 @@ export function validateLevel(level: LevelData, rules: Rules = RULES): string[] 
     }
   }
   overlapping(challenges);
+  level.challenges.forEach((c, i) => {
+    const { holds } = CHALLENGE_SHAPES[c.kind];
+    if (holds && !holds(jumpAt(level.features, c.x))) err(`challenges[${i}]`, 'se puede saltar con el salto de este nivel: hazlo más ancho o más alto');
+  });
 
   // Novedades: dentro del recorrido, lejos de los retos y sin cambiar el salto junto a ellos.
   const zones = featureZones(level);
