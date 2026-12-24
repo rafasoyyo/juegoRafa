@@ -30,7 +30,8 @@ describe('puerta de los mundos', () => {
     const state = createGameState();
     completeLevel(state, 'arcoiris', 12, 3, 0);
     for (const age of [3, 5, 6, 8, undefined]) expect(worldAccess(building, state, age, OFF)).toBe('soon');
-    expect(worldAccess(building, state, 6, ON)).toBe('open');
+    // En desarrollo y en las previews, sin candado: también sin progreso.
+    for (const age of [3, 5, 6, 8, undefined]) expect(worldAccess(building, createGameState(), age, ON)).toBe('open');
   });
 
   it('con 6 años o más, el río está abierto desde el principio', () => {
@@ -98,8 +99,8 @@ describe('un mundo sin el anterior', () => {
     expect(worldAccess({ ...loose, gate: { after: loose.gate.after } }, createGameState(), 6, OFF)).toBe('locked');
   });
 
-  it('con el anterior en la versión, sigue con su candado también en desarrollo', () => {
-    const after = { ...loose, gate: { devOnly: true, after: { world: RIO.id, level: 12 } } };
+  it('terminado y con el anterior en la versión, sigue con su candado también en desarrollo', () => {
+    const after = { ...loose, gate: { after: { world: RIO.id, level: 12 } } };
     expect(worldAccess(after, createGameState(), 6, ON)).toBe('locked');
   });
 
