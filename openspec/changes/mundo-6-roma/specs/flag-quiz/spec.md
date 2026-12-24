@@ -10,11 +10,21 @@ Cada nivel del mundo 6 SHALL tener siempre la misma prueba, en este orden: «Fil
 - **THEN** las dos veces le toca «Manos de cinco», con preguntas distintas
 
 ### Requirement: Sumas, restas y primeras palabras en Roma
-En las pruebas del mundo 6 que lo indican, la tercera pregunta, y solo ella, SHALL ser una suma, una resta o una palabra sobre lo mismo que enseña ese nivel. Un nivel SHALL llevar cuentas o lectura, no las dos. De 3 a 4 años SHALL NOT haber operaciones escritas ni palabras. De 5 a 6, las cuentas SHALL llegar hasta 10 con dibujos y signos, y las palabras SHALL ser de dos sílabas, junto a un dibujo. De 7 a 8, las cuentas SHALL llegar hasta 20 en cifras, y las palabras SHALL ser de hasta tres sílabas, sin su dibujo al lado, y se responde tocando un dibujo. Las palabras SHALL ir en mayúsculas y ser el contenido de la pregunta, nunca su consigna. La pista de Lalo SHALL enseñar las cosas que se cuentan o el dibujo de la palabra. El mundo 6 SHALL NOT usar signos de multiplicar ni de dividir.
+En las pruebas del mundo 6 que lo indican, la tercera pregunta, y solo ella, SHALL ser una suma, una resta o una palabra. Un nivel SHALL llevar cuentas o lectura, no las dos. De 3 a 4 años SHALL NOT haber operaciones escritas ni palabras. El mundo 6 SHALL NOT usar signos de multiplicar ni de dividir.
+
+#### Scenario: Los pequeños no leen
+- **WHEN** un perfil de 4 años hace cualquier prueba del mundo 6
+- **THEN** ninguna pregunta lleva palabras, ni signos de sumar o restar
+
+### Requirement: Cuentas de Roma por edad
+Las cuentas del mundo 6 SHALL tratar de lo que enseña su nivel. De 5 a 6 años SHALL llegar hasta 10, con dibujos y signos; de 7 a 8, hasta 20, en cifras. La pista de Lalo SHALL enseñar las cosas que se cuentan.
 
 #### Scenario: Suma con dibujo
 - **WHEN** un perfil de 6 años llega a la tercera pregunta del nivel 3 del mundo 6
 - **THEN** ve una mano de cinco y unos dedos sueltos sobre la suma, como «5 + 3», y elige entre tres cifras
+
+### Requirement: Primeras palabras de Roma por edad
+Las palabras del mundo 6 SHALL ir en mayúsculas y ser el contenido de la pregunta, nunca su consigna. De 5 a 6 años SHALL ser de dos sílabas y elegirse mirando un dibujo. De 7 a 8 SHALL ser de hasta tres sílabas, sin su dibujo al lado, y responderse tocando un dibujo. La pista de Lalo SHALL enseñar el dibujo de la palabra.
 
 #### Scenario: Primera palabra
 - **WHEN** un perfil de 7 años llega a la tercera pregunta del nivel 4 del mundo 6
@@ -23,10 +33,6 @@ En las pruebas del mundo 6 que lo indican, la tercera pregunta, y solo ella, SHA
 #### Scenario: Pista de una palabra
 - **WHEN** ese perfil pide la pista a Lalo
 - **THEN** aparece junto a la palabra el dibujo de lo que dice
-
-#### Scenario: Los pequeños no leen
-- **WHEN** un perfil de 4 años hace cualquier prueba del mundo 6
-- **THEN** ninguna pregunta lleva palabras, ni signos de sumar o restar
 
 ### Requirement: Prueba «Filas iguales»
 La prueba del nivel 1 del mundo 6 (`equal-rows`) SHALL plantear, de 3 a 4 años: la fila que tiene lo mismo; de 5 a 6: cuántos faltan en la fila; de 7 a 8: qué grupo hace filas iguales. Cada pregunta SHALL tener una sola solución y su consigna SHALL entenderse sin leer. La tercera pregunta SHALL ser, de 7 a 8: una resta que dice cuántos faltan en la fila.
