@@ -18,7 +18,8 @@ export const LEGACY_WORLD: WorldId = ARCOIRIS.id;
 
 /** Botones del selector de los mundos que aún no existen: tiemblan al tocarlos. */
 export const UPCOMING: readonly SelectorButton[] = [
-  { color: 0xf1ecfb, shadow: 0xd9cfe0, label: 'Aa' },
+  // La prehistoria (mundo 4).
+  { color: 0xf1ecfb, shadow: 0xd9cfe0, icon: 'icon-campfire', iconSize: 72 },
 ];
 
 /** Definición del mundo `id`; si no existe, el primero. */

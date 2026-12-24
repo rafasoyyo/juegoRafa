@@ -10,8 +10,10 @@ import type { CastleDef } from '../castle/castle';
 import type { EnemyRules } from '../enemies/enemy-layout';
 import type { DurationLimits } from '../levels/duration';
 import type { LevelData } from '../levels/types';
+import type { GoalPlace } from '../map/goal-kinds';
 import type { SkyStop } from '../map/map-sky';
 import type { WorldId, WorldShape } from '../state';
+import type { FinaleKind } from '../story/finale-kinds';
 
 export type { WorldId };
 
@@ -46,16 +48,10 @@ export interface WorldMap {
    */
   skyline?: readonly SkyStop[];
   /**
-   * Arcoíris de gajos, uno por nivel, que se pintan al hacer los niveles (`map/rainbow-arc.ts`): centro de
-   * su base en el artboard, radio exterior y grosor de cada una de sus 6 bandas (estos dos, en px del
-   * artboard escalados con el alto, para que sea un semicírculo en cualquier pantalla).
+   * Meta: un dibujo con una pieza por nivel, que aparece al hacerlo (`map/goals.ts`). Sin ella, el mapa solo
+   * tiene su camino.
    */
-  rainbow?: { center: readonly [number, number]; radius: number; band: number };
-  /**
-   * Huevo de 12 manchas, una por nivel, que se pintan al hacer los niveles (`map/egg-spots.ts`): centro en
-   * el artboard y alto en px del artboard escalados con el alto.
-   */
-  egg?: { center: readonly [number, number]; size: number };
+  goal?: GoalPlace;
   /** Pantallas de ancho que mide el camino. */
   screens: number;
   /** Posición de cada nivel (`nodes[0]` es el nivel 1) y, tras el último, la del castillo si lo hay. */
@@ -80,8 +76,8 @@ export interface SelectorButton {
 }
 
 /**
- * Cuándo se abre un mundo desde el selector. Sin puerta, siempre. Con `devOnly`, solo con `npm run dev`:
- * en el juego publicado se ve como un mundo que aún no existe (es el interruptor del mundo en
+ * Cuándo se abre un mundo desde el selector. Sin puerta, siempre. Con `devOnly`, solo con
+ * `npm run dev` y en las previews (`drafts.ts`): en el juego publicado se ve como un mundo que aún no existe (es el interruptor del mundo en
  * construcción, en su propia definición). Si no, con la edad `openAge` o más, o al llegar (hecho o
  * pendiente) al nivel `after.level` del mundo `after.world`.
  */
@@ -106,11 +102,10 @@ export interface WorldDef extends WorldShape {
    */
   prologue?: boolean;
   /**
-   * Final al volver al mapa con todos los niveles jugados, una vez por perfil (`story/finale.ts`): `rain`,
-   * la lluvia sobre la montaña hace nacer el río (mundo 1); `hatch`, el huevo se abre en el nido del
-   * cráter (mundo 3). Abre con una animación los mundos cuya puerta depende de terminar este (`gate.after`).
+   * Final al volver al mapa con todos los niveles jugados, una vez por perfil (`story/finales.ts`). Abre con
+   * una animación los mundos cuya puerta depende de terminar este (`gate.after`).
    */
-  finale?: 'rain' | 'hatch';
+  finale?: FinaleKind;
   map: WorldMap;
   selector: SelectorButton;
   gate?: WorldGate;

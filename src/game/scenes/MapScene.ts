@@ -2,22 +2,26 @@ import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { COLORS, GAME_H, MAX_W } from '../config';
 import { skyColorAt, type SkyStop } from '../map/map-sky';
-import { eggSpot } from '../map/egg-spots';
-import { bandAngles, paintedBands, rainbowMemory } from '../map/rainbow-arc';
+import type { GoalStage, MapGoal } from '../map/goal';
+import { GOALS } from '../map/goals';
+import { paintedBands, rainbowMemory } from '../map/rainbow-arc';
 import { activeAge, activeProfileId, saveActive } from '../profile/active';
 import { Finale } from '../story/finale';
-import { HatchFinale } from '../story/hatch-finale';
+import { FINALES } from '../story/finales';
 import { markSeen, shouldPlayFinale } from '../story/story';
-import { castleStatus, currentLevel, levelStatus, session, type CastleStatus } from '../state';
+import { canBuySomething, castleStatus, currentLevel, levelStatus, session, type CastleStatus } from '../state';
+import { dropOtherFurs, furTexture } from '../ui/fox-colors';
 import { drawFox, drawLalo } from '../ui/characters';
-import { drawIslandEgg, drawSpot, SPOT_HEX } from '../ui/island-egg';
-import { digits, RoundButton } from '../ui/round-button';
+import { digits, fitImage, RoundButton } from '../ui/round-button';
 import { enter, goTo, onResize } from '../ui/transition';
 import { cookieCounter, fixToCamera } from '../ui/widgets';
+import { WorldSelector, type SelectorEntry } from '../ui/world-selector';
 import { castleTexture, medalTexture } from '../castle/castle';
-import { opensAfter, worldAccess, type WorldAccess } from '../worlds/access';
+import { DRAFTS_OPEN } from '../worlds/drafts';
+import { loadWorld, mapSkyKey } from '../worlds/load-world';
+import { hasNextWorld, opensAfter, worldAccess, type WorldAccess } from '../worlds/access';
 import { showWorld, shownWorld, UPCOMING, WORLDS, worldDef } from '../worlds/registry';
-import type { SelectorButton, WorldDef, WorldId } from '../worlds/types';
+import type { WorldDef, WorldId } from '../worlds/types';
 
 /** Artboard de diseño de una pantalla del mapa; los nodos y adornos de cada mundo van en él. */
 const DESIGN_W = 1180;
@@ -29,35 +33,17 @@ const ARROW_STEP = 0.7;
 const ARROW_MS = 450;
 const HUD_DEPTH = 100;
 
-/** Las 6 bandas del arcoíris, de fuera adentro (las mismas que `decor-rainbow`). */
-const BAND_COLORS = [0xff9b93, 0xffc27a, 0xffe58a, 0x9fdc8f, 0x8fc7f2, 0xb9a6ee];
 /** Tamaño de la textura del paisaje a lo ancho: se estira al camino entero. */
 const SKY_TEX_W = 256;
 const SKY_TEX_H = 72;
-/** Animación del gajo nuevo: viaje de la cámara, cada banda, pausas y salto del zorro (ms). */
+/** Animación de la pieza nueva: viaje de la cámara, pausas y salto del zorro (ms). */
 const PAN_MS = 650;
-const BAND_MS = 150;
-const BAND_GAP_MS = 220;
+const PIECE_GAP_MS = 220;
 const HOLD_MS = 350;
 const HOP_MS = 520;
 
-/** Animación de la mancha nueva del huevo (ms). */
-const SPOT_MS = 520;
-
-/** Huevo del mapa en px lógicos: centro y alto. */
-interface Egg {
-  x: number;
-  y: number;
-  size: number;
-}
-
-/** Geometría del arco del mapa en px lógicos. */
-interface Arc {
-  x: number;
-  y: number;
-  radius: number;
-  band: number;
-}
+/** Marca del perfil: ya ha visto que el selector se desliza. */
+const SELECTOR_SEEN = 'selector';
 
 interface MapData {
   /** Mundo que se muestra; sin dato, el último abierto en esta sesión. */
@@ -76,15 +62,13 @@ export class MapScene extends Phaser.Scene {
   private maxScroll = 0;
   private drag?: { startX: number; startScroll: number; dragging: boolean };
   private def!: WorldDef;
-  /** Gajos que se están animando; mientras haya, un toque acaba la animación. */
+  /** Piezas de la meta que se están animando; mientras haya, un toque acaba la animación. */
   private animating: number[] = [];
-  /** El final del mundo está en marcha (tras los gajos nuevos, si los hay). */
+  /** El final del mundo está en marcha (tras las piezas nuevas, si las hay). */
   private inFinale = false;
   /** Mundos que se abren al acabar el final: su botón lleva candado hasta entonces. */
   private unlocking: WorldId[] = [];
-  /** Candado de cada botón del selector que lo lleva. */
-  private selectorLocks = new Map<WorldId, Phaser.GameObjects.GameObject[]>();
-  private selectorButtons = new Map<WorldId, RoundButton>();
+  private selector?: WorldSelector;
   /** Cambia cada vez que se construye el mapa: los pasos pendientes de una animación anterior se descartan. */
   private buildId = 0;
 
@@ -99,12 +83,18 @@ export class MapScene extends Phaser.Scene {
     showWorld(this.def.id);
   }
 
+  preload(): void {
+    loadWorld(this, this.def);
+  }
+
   create(): void {
     enter(this);
+    // Los pelajes probados en la tienda ya no hacen falta.
+    dropOtherFurs(this, session.outfit.color);
     audio.playMusic('map');
     this.drag = undefined;
-    // Gajos pintados desde la última vez que se vio este mapa con este perfil: se pintan delante del niño.
-    const painted = this.def.map.rainbow || this.def.map.egg ? paintedBands(session, this.def) : [];
+    // Piezas ganadas desde la última vez que se vio este mapa con este perfil: aparecen delante del niño.
+    const painted = this.def.map.goal ? paintedBands(session, this.def) : [];
     this.animating = rainbowMemory.take(`${activeProfileId() ?? '-'}/${this.def.id}`, painted);
     // Final del mundo: una vez por perfil, marcado ya al empezar para que salir o recargar no lo repita.
     this.inFinale = shouldPlayFinale(session, this.def);
@@ -112,7 +102,7 @@ export class MapScene extends Phaser.Scene {
     if (this.inFinale) {
       markSeen(session, 'final', this.def.id);
       saveActive();
-      this.unlocking = WORLDS.filter((w) => opensAfter(w, this.def.id, activeAge(), import.meta.env.DEV)).map((w) => w.id);
+      this.unlocking = WORLDS.filter((w) => opensAfter(w, this.def.id, activeAge(), DRAFTS_OPEN)).map((w) => w.id);
     }
     this.build(this.scale.width);
     onResize(this, () => this.rebuild());
@@ -123,6 +113,8 @@ export class MapScene extends Phaser.Scene {
         this.rebuild();
         return;
       }
+      // Lo que empieza en el selector no mueve el mapa.
+      if (this.selector?.press(p)) return;
       this.drag = {
         startX: p.x,
         startScroll: this.cameras.main.scrollX,
@@ -130,6 +122,7 @@ export class MapScene extends Phaser.Scene {
       };
     });
     this.input.on(Phaser.Input.Events.POINTER_MOVE, (p: Phaser.Input.Pointer) => {
+      this.selector?.move(p);
       const drag = this.drag;
       if (!drag || !p.isDown) return;
       const dx = p.x - drag.startX;
@@ -141,7 +134,8 @@ export class MapScene extends Phaser.Scene {
       }
       if (drag.dragging) this.scrollTo(drag.startScroll - dx);
     });
-    const end = (): void => {
+    const end = (p: Phaser.Input.Pointer): void => {
+      this.selector?.release(p);
       this.drag = undefined;
     };
     this.input.on(Phaser.Input.Events.POINTER_UP, end);
@@ -167,7 +161,7 @@ export class MapScene extends Phaser.Scene {
   }
 
   private access(def: WorldDef): WorldAccess {
-    return worldAccess(def, session, activeAge(), import.meta.env.DEV);
+    return worldAccess(def, session, activeAge(), DRAFTS_OPEN);
   }
 
   private scrollTo(x: number): void {
@@ -182,8 +176,6 @@ export class MapScene extends Phaser.Scene {
     const worldW = width * map.screens;
     this.maxScroll = worldW - width;
     this.nodeButtons = [];
-    this.selectorLocks.clear();
-    this.selectorButtons.clear();
     this.buildId++;
     this.cameras.main.setBounds(0, 0, worldW, GAME_H);
 
@@ -205,16 +197,16 @@ export class MapScene extends Phaser.Scene {
       }
     }
     for (const c of map.clouds) this.add.image(width * c.x, c.y, 'cloud').setScale(c.scale);
-    const arc: Arc | undefined = map.rainbow && {
-      x: map.rainbow.center[0] * sx,
-      y: map.rainbow.center[1] * sy,
-      radius: map.rainbow.radius * sy,
-      band: map.rainbow.band * sy,
-    };
     const fresh = this.animating;
-    if (arc) this.drawArc(arc, paintedBands(session, this.def).filter((l) => !fresh.includes(l)));
-    const egg: Egg | undefined = map.egg && { x: map.egg.center[0] * sx, y: map.egg.center[1] * sy, size: map.egg.size * sy };
-    const eggG = egg && drawIslandEgg(this, egg.size, paintedBands(session, this.def).filter((l) => !fresh.includes(l))).setPosition(egg.x, egg.y);
+    const goal =
+      map.goal &&
+      GOALS[map.goal.kind](this, {
+        x: map.goal.center[0] * sx,
+        y: map.goal.center[1] * sy,
+        size: map.goal.size * sy,
+        count: this.def.levelCount,
+        painted: paintedBands(session, this.def).filter((l) => !fresh.includes(l)),
+      });
     if (map.river) {
       const { from, to, offset } = map.river;
       const stops = map.nodes.slice(0, this.def.levelCount + (this.def.castle ? 1 : 0)).map(([x, y]) => [x, y + offset] as const);
@@ -237,11 +229,11 @@ export class MapScene extends Phaser.Scene {
     const foxAt = at(onCastle ? castleNode : nodes[current - 1]!);
     const nodeR = onCastle ? 60 : levelStatus(session, this.def, current) === 'current' ? 56 : 48;
     const foxEnd = new Phaser.Math.Vector2(foxAt.x, foxAt.y - nodeR + 6);
-    // Con gajos nuevos, el zorro empieza en el último nivel terminado y salta al actual al acabar.
+    // Con piezas nuevas, el zorro empieza en el último nivel terminado y salta al actual al acabar.
     const lastFresh = fresh[fresh.length - 1];
-    const fromNode = lastFresh !== undefined && (arc || egg) ? nodes[lastFresh - 1] : undefined;
+    const fromNode = lastFresh !== undefined && goal ? nodes[lastFresh - 1] : undefined;
     const foxStart = fromNode ? at(fromNode).add(new Phaser.Math.Vector2(0, -48 + 6)) : foxEnd;
-    const fox = drawFox(this, foxStart.x, foxStart.y, 'idle', session.hat, 104);
+    const fox = drawFox(this, foxStart.x, foxStart.y, 'idle', session.outfit, 104);
     const bob = (): void => {
       this.tweens.add({ targets: fox, y: foxEnd.y - 8, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     };
@@ -249,12 +241,10 @@ export class MapScene extends Phaser.Scene {
     this.scrollTo(foxStart.x - width / 2);
     const afterFox = (): void => (this.inFinale ? this.playFinale(fox, foxEnd, width, bob) : this.ready(bob));
     if (this.busy) for (const b of this.nodeButtons) b.disableInteractive();
-    if (arc && fresh.length > 0) {
-      this.paintFresh(arc, fresh, () => this.hopFox(fox, foxEnd, width, afterFox));
-    } else if (egg && eggG && fresh.length > 0) {
-      this.paintFreshSpots(egg, eggG, fresh, () => this.hopFox(fox, foxEnd, width, afterFox));
+    if (goal && fresh.length > 0) {
+      this.revealFresh(goal, fresh, () => this.hopFox(fox, foxEnd, width, afterFox));
     } else if (this.inFinale) {
-      // Sin la animación del gajo, se espera a que entre la escena.
+      // Sin la animación de la pieza, se espera a que entre la escena.
       const id = this.buildId;
       this.time.delayedCall(500, () => id === this.buildId && this.playFinale(fox, foxEnd, width, bob));
     } else {
@@ -266,17 +256,22 @@ export class MapScene extends Phaser.Scene {
     const counter = cookieCounter(this, 0, 76, session.cookies);
     counter.container.x = 32 + counter.width / 2;
     hud.push(counter.container, drawLalo(this, 32, 140));
-    hud.push(
-      new RoundButton(this, width - 32 - 48, 76, {
-        width: 96,
-        color: COLORS.white,
-        shadowColor: COLORS.shadow,
-        icon: 'icon-fox-face',
-        iconSize: 64,
-        onTap: () => goTo(this, 'Wardrobe'),
-      }),
-    );
-    hud.push(...this.buildWorldSelector(width));
+    const wardrobe = new RoundButton(this, width - 32 - 48, 76, {
+      width: 96,
+      color: COLORS.white,
+      shadowColor: COLORS.shadow,
+      icon: furTexture(this, 'icon-fox-face', session.outfit.color),
+      iconSize: 64,
+      onTap: () => goTo(this, 'Wardrobe'),
+    });
+    if (canBuySomething(session)) {
+      // Hay galletas para un gorro nuevo: una galleta en la esquina y un saltito de vez en cuando.
+      wardrobe.add(fitImage(this.add.image(-38, 38, 'cookie'), 44));
+      this.tweens.add({ targets: wardrobe, y: 76 - 16, duration: 170, yoyo: true, repeat: -1, delay: 900, repeatDelay: 2400, ease: 'Quad.easeOut' });
+    }
+    hud.push(wardrobe);
+    this.selector = this.buildSelector(width);
+    hud.push(this.selector.panel, this.selector.strip);
     hud.push(...this.buildArrows(width));
     for (const obj of hud) fixToCamera((obj as Phaser.GameObjects.Container).setDepth(HUD_DEPTH));
   }
@@ -286,7 +281,7 @@ export class MapScene extends Phaser.Scene {
    * estira a todo el camino.
    */
   private skylineTexture(skyline: readonly SkyStop[], screens: number): string {
-    const key = `map-sky-${this.def.id}`;
+    const key = mapSkyKey(this.def);
     if (this.textures.exists(key)) return key;
     const tex = this.textures.createCanvas(key, SKY_TEX_W, SKY_TEX_H);
     if (!tex) return this.def.map.sky;
@@ -308,117 +303,27 @@ export class MapScene extends Phaser.Scene {
     return key;
   }
 
-  /** Arco de gajos: los de `painted` con sus 6 bandas y el resto como una silueta clara, con dos nubes al pie. */
-  private drawArc(arc: Arc, painted: readonly number[]): void {
-    const count = this.def.levelCount;
-    const g = this.add.graphics();
-    const thick = arc.band * BAND_COLORS.length;
-    for (let level = 1; level <= count; level++) {
-      const { start, end } = bandAngles(level, count);
-      if (painted.includes(level)) {
-        for (let k = 0; k < BAND_COLORS.length; k++) this.strokeBand(g, arc, k, start, end);
-      } else {
-        g.lineStyle(thick, COLORS.white, 0.5).beginPath();
-        g.arc(arc.x, arc.y, arc.radius - thick / 2, start, end, false);
-        g.strokePath();
-      }
-    }
-    const mid = arc.radius - thick / 2;
-    for (const dir of [-1, 1]) {
-      const cloud = this.add.image(arc.x + dir * mid, arc.y + arc.band, 'cloud');
-      cloud.setScale((thick * 2.1) / cloud.width);
-    }
-  }
-
-  /** Banda `k` (0 la de fuera) de un gajo, entre los ángulos `start` y `end`. */
-  private strokeBand(g: Phaser.GameObjects.Graphics, arc: Arc, k: number, start: number, end: number): void {
-    g.lineStyle(arc.band + 0.5, BAND_COLORS[k]!).beginPath();
-    g.arc(arc.x, arc.y, arc.radius - arc.band * (k + 0.5), start, end, false);
-    g.strokePath();
-  }
-
   /**
-   * Pinta los gajos nuevos delante del niño: la cámara va al arco, cada gajo se colorea banda a banda,
-   * de fuera adentro, con una nota y destellos, y al final llama a `done`. El final del mundo (paso 4 de
-   * `docs/MUNDO-1.md`) puede encadenar aquí lo que pase con el último gajo.
+   * Enseña al niño las piezas nuevas de la meta: la cámara va a cada una, que aparece con su animación, y al
+   * final llama a `done`.
    */
-  private paintFresh(arc: Arc, fresh: readonly number[], done: () => void): void {
+  private revealFresh(goal: MapGoal, fresh: readonly number[], done: () => void): void {
     const id = this.buildId;
-    const cam = this.cameras.main;
-    const g = this.add.graphics();
-    const count = this.def.levelCount;
-    const later = (ms: number, fn: () => void): void => {
-      this.time.delayedCall(ms, () => {
-        if (id === this.buildId) fn();
-      });
+    const stage: GoalStage = {
+      later: (ms, fn) => void this.time.delayedCall(ms, () => id === this.buildId && fn()),
+      sparkle: (x, y, tint) => this.sparkle(x, y, tint),
     };
-    this.tweens.add({
-      targets: cam,
-      scrollX: Phaser.Math.Clamp(arc.x - this.scale.width / 2, 0, this.maxScroll),
-      duration: PAN_MS,
-      ease: 'Sine.easeInOut',
-    });
-    let t = PAN_MS + 150;
-    for (const level of fresh) {
-      const { start, end } = bandAngles(level, count);
-      for (let k = 0; k < BAND_COLORS.length; k++) {
-        later(t, () => {
-          this.strokeBand(g, arc, k, start, end);
-          audio.sfx('band', { index: k });
-          const a = (start + end) / 2;
-          const r = arc.radius - arc.band * (k + 0.5);
-          this.sparkle(arc.x + Math.cos(a) * r, arc.y + Math.sin(a) * r, BAND_COLORS[k]!);
-        });
-        t += BAND_MS;
-      }
-      t += BAND_GAP_MS;
-    }
-    later(t + HOLD_MS, done);
-  }
-
-  /**
-   * Pinta las manchas nuevas del huevo delante del niño: la cámara va al huevo, que se mueve un poco, y
-   * cada mancha aparece creciendo con una nota y destellos de su color; al final llama a `done`.
-   */
-  private paintFreshSpots(egg: Egg, g: Phaser.GameObjects.Graphics, fresh: readonly number[], done: () => void): void {
-    const id = this.buildId;
-    const later = (ms: number, fn: () => void): void => {
-      this.time.delayedCall(ms, () => {
-        if (id === this.buildId) fn();
-      });
+    let shown: number | undefined;
+    const next = (i: number): void => {
+      const level = fresh[i];
+      if (level === undefined) return stage.later(HOLD_MS, done);
+      const to = Phaser.Math.Clamp(goal.point(level).x - this.scale.width / 2, 0, this.maxScroll);
+      const pan = to === shown ? 0 : PAN_MS + 150;
+      if (pan > 0) this.tweens.add({ targets: this.cameras.main, scrollX: to, duration: PAN_MS, ease: 'Sine.easeInOut' });
+      shown = to;
+      stage.later(pan, () => stage.later(goal.reveal(level, stage) + PIECE_GAP_MS, () => next(i + 1)));
     };
-    this.tweens.add({
-      targets: this.cameras.main,
-      scrollX: Phaser.Math.Clamp(egg.x - this.scale.width / 2, 0, this.maxScroll),
-      duration: PAN_MS,
-      ease: 'Sine.easeInOut',
-    });
-    let t = PAN_MS + 150;
-    for (const level of fresh) {
-      const spot = eggSpot(level);
-      if (!spot) continue;
-      later(t, () => {
-        this.tweens.add({ targets: g, angle: { from: -4, to: 4 }, duration: 90, yoyo: true, repeat: 1, onComplete: () => g.setAngle(0) });
-        const x = egg.x + spot.x * egg.size;
-        const y = egg.y + spot.y * egg.size;
-        const color = SPOT_HEX[spot.color];
-        const grow = this.add.circle(x, y, spot.r * egg.size, color).setScale(0);
-        audio.sfx('glyph', { index: (level - 1) % 5 });
-        this.tweens.add({
-          targets: grow,
-          scale: 1,
-          duration: SPOT_MS,
-          ease: 'Back.easeOut',
-          onComplete: () => {
-            drawSpot(g, level, egg.size, true);
-            grow.destroy();
-          },
-        });
-        this.sparkle(x, y, color);
-      });
-      t += SPOT_MS + BAND_GAP_MS;
-    }
-    later(t + HOLD_MS, done);
+    next(0);
   }
 
   /** Destello que crece, gira y se desvanece. */
@@ -440,7 +345,7 @@ export class MapScene extends Phaser.Scene {
     }
   }
 
-  /** Hay una animación en marcha (gajos o final): un toque la acaba y los niveles no se abren. */
+  /** Hay una animación en marcha (piezas o final): un toque la acaba y los niveles no se abren. */
   private get busy(): boolean {
     return this.animating.length > 0 || this.inFinale;
   }
@@ -454,8 +359,8 @@ export class MapScene extends Phaser.Scene {
   }
 
   /**
-   * Final del mundo (`story/finale.ts`): Rufo salta de alegría sobre el último nivel, la viñeta de la
-   * lluvia y el manantial y, al acabar, el candado de los mundos que se abren salta.
+   * Final del mundo (`story/finale.ts`): Rufo salta de alegría sobre el último nivel, la viñeta del final
+   * y, al acabar, el candado de los mundos que se abren salta.
    */
   private playFinale(fox: Phaser.GameObjects.Container, at: Phaser.Math.Vector2, width: number, bob: () => void): void {
     const id = this.buildId;
@@ -466,21 +371,20 @@ export class MapScene extends Phaser.Scene {
     this.tweens.add({ targets: fox, y: at.y - 46, duration: 260, yoyo: true, repeat: 2, repeatDelay: 80, ease: 'Quad.easeOut' });
     this.time.delayedCall(1300, () => {
       if (id !== this.buildId) return;
-      const card = this.def.finale === 'hatch' ? new HatchFinale(this, width) : new Finale(this, width);
-      card.play(() => {
+      const { finale } = this.def;
+      if (!finale) return this.ready(bob);
+      new Finale(this, width, FINALES[finale], hasNextWorld(this.def.id, DRAFTS_OPEN)).play(() => {
         if (id !== this.buildId) return;
-        const locks = this.unlocking.flatMap((w) => this.selectorLocks.get(w) ?? []);
+        const opening = this.unlocking;
         this.unlocking = [];
-        if (locks.length === 0) return this.ready(bob);
-        audio.sfx('prize');
-        for (const [w, btn] of this.selectorButtons) if (locks.some((l) => (this.selectorLocks.get(w) ?? []).includes(l))) this.tweens.add({ targets: btn.face, alpha: 1, duration: 400 });
         // Al acabar se vuelve a montar el mapa, con esos mundos ya abiertos al tocarlos.
-        this.tweens.add({ targets: locks, scale: 1.8, alpha: 0, angle: 25, duration: 600, ease: 'Back.easeIn', onComplete: () => id === this.buildId && this.rebuild() });
+        if (this.selector?.unlock(opening, () => id === this.buildId && this.rebuild())) audio.sfx('prize');
+        else this.ready(bob);
       });
     });
   }
 
-  /** Tras pintar los gajos: la cámara vuelve al zorro, que salta al nivel actual; luego, todo listo para jugar. */
+  /** Tras enseñar las piezas: la cámara vuelve al zorro, que salta al nivel actual; luego, todo listo para jugar. */
   private hopFox(fox: Phaser.GameObjects.Container, to: Phaser.Math.Vector2, width: number, done: () => void): void {
     const id = this.buildId;
     const cam = this.cameras.main;
@@ -679,61 +583,27 @@ export class MapScene extends Phaser.Scene {
     }
   }
 
-  private buildWorldSelector(width: number): Phaser.GameObjects.GameObject[] {
-    const bw = 150;
-    const bh = 96;
-    const gap = 12;
-    const pad = 12;
-    const count = WORLDS.length + UPCOMING.length;
-    const panelW = bw * count + gap * (count - 1) + pad * 2;
-    const panelH = bh + pad * 2 + 8;
-    const cy = GAME_H - 24 - panelH / 2;
-    const g = this.add.graphics();
-    g.fillStyle(COLORS.shadow).fillRoundedRect(width / 2 - panelW / 2, cy - panelH / 2 + 6, panelW, panelH, 44);
-    g.fillStyle(COLORS.white).fillRoundedRect(width / 2 - panelW / 2, cy - panelH / 2, panelW, panelH, 44);
-    const parts: Phaser.GameObjects.GameObject[] = [g];
-
-    // Los mundos del registro, en su orden, y después los huecos de los que aún no existen.
-    const worlds: (SelectorButton & { id?: WorldId; active?: boolean; access: WorldAccess })[] = [
-      // Los mundos que abre el final en marcha se ven con candado hasta que acaba.
-      ...WORLDS.map((w) => ({ ...w.selector, id: w.id, active: w.id === this.def.id, access: this.unlocking.includes(w.id) ? ('locked' as const) : this.access(w) })),
+  /** Los mundos del registro, en su orden, y el primero de los que aún no existen. */
+  private buildSelector(width: number): WorldSelector {
+    const worlds: SelectorEntry[] = [
+      ...WORLDS.map((w) => ({
+        ...w.selector,
+        id: w.id,
+        active: w.id === this.def.id,
+        // Los mundos que abre el final en marcha se ven con candado hasta que acaba.
+        access: this.unlocking.includes(w.id) ? ('locked' as const) : this.access(w),
+        medal: session.worlds.get(w.id)?.medal ? medalTexture(w.castle) : undefined,
+      })),
       ...UPCOMING.map((b) => ({ ...b, access: 'soon' as const })),
     ];
-    worlds.forEach((w, i) => {
-      const x = width / 2 - panelW / 2 + pad + bw / 2 + i * (bw + gap);
-      const btn = new RoundButton(this, x, cy - 4, {
-        width: bw,
-        height: bh,
-        radius: 32,
-        color: w.color,
-        shadowColor: w.shadow,
-        shadowDepth: 6,
-        border: w.active ? { width: 4, color: COLORS.coral } : undefined,
-        label: w.label,
-        labelSize: 48,
-        icon: w.icon,
-        iconSize: w.iconSize,
-        onTap: () => {
-          if (w.active) return;
-          if (w.id && w.access === 'open') goTo(this, 'Map', { world: w.id });
-          else btn.shake();
-        },
-      });
-      if (w.access !== 'open') btn.face.setAlpha(0.7);
-      if (w.id && session.worlds.get(w.id)?.medal) {
-        // La medalla del castillo del mundo, en la esquina de su botón.
-        btn.add(this.add.image(-bw / 2 + 14, -bh / 2 + 12, medalTexture(worldDef(w.id).castle)).setDisplaySize(42, 42));
-      }
-      if (w.access === 'locked') {
-        // Candado pequeño en la esquina: se abrirá más adelante.
-        const lock = this.add.circle(bw / 2 - 18, -bh / 2 + 18, 22, COLORS.white);
-        const icon = this.add.image(bw / 2 - 18, -bh / 2 + 17, 'icon-lock').setDisplaySize(28, 28);
-        btn.add([lock, icon]);
-        if (w.id) this.selectorLocks.set(w.id, [lock, icon]);
-      }
-      if (w.id) this.selectorButtons.set(w.id, btn);
-      parts.push(btn);
-    });
-    return parts;
+    const firstSoon = worlds.findIndex((w) => w.access === 'soon');
+    const shown = worlds.filter((w, i) => w.access !== 'soon' || i === firstSoon);
+    const selector = new WorldSelector(this, width, shown, (world) => goTo(this, 'Map', { world }));
+    if (selector.scrollable && !this.busy && !session.seen.has(SELECTOR_SEEN)) {
+      session.seen.add(SELECTOR_SEEN);
+      saveActive();
+      selector.hint();
+    }
+    return selector;
   }
 }

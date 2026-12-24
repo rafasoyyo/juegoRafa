@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { buyHat, completeLevel, createGameState, currentLevel, levelStatus, session, winMedal, worldProgress, type GameState } from '../state';
+import { buyItem, completeLevel, createGameState, currentLevel, levelStatus, session, winMedal, worldProgress, type GameState } from '../state';
 import { ARCOIRIS } from '../worlds/arcoiris';
 import { activateProfile, activeAge, activeAlias, activeProfileId, DEFAULT_ALIAS, saveActive, savedProfiles, startProfile, useStore } from './active';
 import { cleanAlias, isValidProfile, profileId } from './profile-id';
@@ -57,23 +57,43 @@ describe('progress-codec', () => {
     const s = createGameState();
     completeLevel(s, W.id, 1, 2, 15);
     s.cookies = 30;
-    buyHat(s, 'wool');
+    buyItem(s, 'hat', 'wool');
     const back = decodeProgress(JSON.parse(JSON.stringify(encodeProgress(s))));
     expect(prog(back).stars.get(1)).toBe(2);
     expect(back.cookies).toBe(20);
-    expect(back.hat).toBe('wool');
-    expect(back.ownedHats.has('wool')).toBe(true);
+    expect(back.outfit.hat).toBe('wool');
+    expect(back.owned.hat.has('wool')).toBe(true);
   });
+  it('guarda las gafas y el pelaje, y un perfil sin ellas conserva su gorro', () => {
+    const s = createGameState();
+    s.cookies = 60;
+    buyItem(s, 'hat', 'crown');
+    buyItem(s, 'glasses', 'sun');
+    s.owned.color.add('blue');
+    s.outfit.color = 'blue';
+    const saved = JSON.parse(JSON.stringify(encodeProgress(s))) as Record<string, unknown>;
+    const back = decodeProgress(saved);
+    expect(back.outfit).toEqual(s.outfit);
+    expect(back.owned).toEqual(s.owned);
+    delete saved.wardrobe;
+    const old = decodeProgress(saved);
+    expect(old.outfit).toMatchObject({ hat: 'crown', glasses: 'none', cape: 'none', color: 'orange' });
+    expect(old.cookies).toBe(5);
+    // Lo que no está en el catálogo, o está puesto sin tenerlo, se ignora.
+    expect(decodeProgress({ wardrobe: { glasses: { owned: ['zzz', 'crown'], worn: 'sun' } } }).outfit.glasses).toBe('none');
+    expect(decodeProgress({ wardrobe: { glasses: null } }).outfit.glasses).toBe('none');
+  });
+
   it('ignora datos dañados', () => {
     expect(decodeProgress(null).cookies).toBe(0);
     const s = decodeProgress({ stars: [[1, 9], [99, 2], 'x', [2, 'a']], cookies: -5, ownedHats: ['crown', 'zzz'], hat: 'zzz' });
     expect([...prog(s).stars]).toEqual([[1, 3]]);
     expect(s.cookies).toBe(0);
-    expect(s.ownedHats.has('crown')).toBe(true);
-    expect(s.hat).toBe('cap');
+    expect(s.owned.hat.has('crown')).toBe(true);
+    expect(s.outfit.hat).toBe('cap');
   });
   it('un gorro puesto que no se tiene vuelve al inicial', () => {
-    expect(decodeProgress({ ownedHats: ['cap'], hat: 'crown' }).hat).toBe('cap');
+    expect(decodeProgress({ ownedHats: ['cap'], hat: 'crown' }).outfit.hat).toBe('cap');
   });
 });
 
@@ -130,7 +150,7 @@ describe('progress-codec: mundos', () => {
     expect([...prog(back).pending]).toEqual([3]);
     expect(currentLevel(back, W)).toBe(4);
     expect(back.cookies).toBe(9);
-    expect(back.hat).toBe('wool');
+    expect(back.outfit.hat).toBe('wool');
     const again = decodeProgress(JSON.parse(JSON.stringify(encodeProgress(back))));
     expect([...prog(again).stars]).toEqual([[1, 3], [2, 2]]);
     expect([...prog(again).pending]).toEqual([3]);
@@ -221,11 +241,11 @@ describe('perfil activo', () => {
   it('conserva gorro y galletas', () => {
     startProfile('ANA', 4);
     session.cookies = 20;
-    buyHat(session, 'wool');
+    buyItem(session, 'hat', 'wool');
     saveActive();
     startProfile('BEA', 5);
     activateProfile('ana-4');
-    expect(session.hat).toBe('wool');
+    expect(session.outfit.hat).toBe('wool');
     expect(session.cookies).toBe(10);
   });
 

@@ -28,6 +28,8 @@ import {
   drawThing,
   drawTile,
 } from './island-art';
+import type { QuizLook } from '../../mechanics/view-entry';
+import { WORLD_QUIZ_LOOKS, WORLD_VISUALS } from '../../mechanics/views';
 
 type G = Phaser.GameObjects.Graphics;
 type C = Phaser.GameObjects.Container;
@@ -293,7 +295,8 @@ export function drawExtraVisual(scene: Phaser.Scene, v: Visual, w: number, h: nu
     case 'mix':
       return drawMix(scene, v.shapes, w * 0.95, h * 0.9);
     default:
-      return null;
+      // Los de los mundos 4 en adelante, de su alta en `src/game/mechanics/`.
+      return (WORLD_VISUALS as Partial<Record<string, (scene: Phaser.Scene, v: Visual, w: number, h: number) => C>>)[v.type]?.(scene, v, w, h) ?? null;
   }
 }
 
@@ -447,9 +450,11 @@ export function drawNewPictogram(scene: Phaser.Scene, kind: QuizKind, size: numb
     case 'biggest':
       parts.push(digits(scene, -r * 0.32, r * 0.08, '3', r * 0.5), digits(scene, r * 0.3, 0, '8', r * 0.85, '#FF6B5E'));
       break;
-    default:
-      parts.push(...(drawIslandPictogram(scene, kind, size) ?? []));
+    default: {
+      const world = (WORLD_QUIZ_LOOKS as Partial<Record<QuizKind, QuizLook>>)[kind];
+      parts.push(...(world?.pictogram(scene, size) ?? drawIslandPictogram(scene, kind, size) ?? []));
       break;
+    }
   }
   return parts;
 }

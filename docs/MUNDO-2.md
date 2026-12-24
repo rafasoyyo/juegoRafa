@@ -29,7 +29,7 @@ Respuestas del usuario:
 - **Desbloqueo por edad**: abierto desde el principio con 6 años o más; para los menores, al acabar el mundo 1.
 - **Castillo con medalla** al final, como parada propia después del nivel 12, diseñado para poder usarlo después en el mundo 1.
 - **Rana y cangrejo** como enemigos nuevos.
-- **Selector como la propuesta**: 123, el río, formas, Aa.
+- **Selector como la propuesta**: 123, el río, formas y, desde la versión 1.0.0, la prehistoria (antes, Aa).
 
 Propuestas del boceto, aceptadas al aprobarlo (se ajustan si la prueba con niños dice otra cosa):
 
@@ -139,7 +139,7 @@ Se suman al erizo y a la abeja y siguen sus reglas: tocarlos es un pinchazo que 
 
 ### Selector y desbloqueo
 
-El selector queda en el orden de la propuesta: 123, el río (con un marco de diez como icono), formas y Aa. El río se abre según la edad del perfil:
+El selector queda en el orden de la propuesta: 123, el río (con un marco de diez como icono), formas y la prehistoria (una hoguera). El río se abre según la edad del perfil:
 
 - **6 años o más**: abierto desde el principio.
 - **3 a 5 años**: con candado hasta completar el nivel 12 del mundo 1, aunque alguna prueba haya quedado pendiente. Al tocarlo, el botón tiembla como ahora.

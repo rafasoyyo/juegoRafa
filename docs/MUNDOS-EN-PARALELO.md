@@ -1,0 +1,94 @@
+# Programar los mundos 4 a 12 en paralelo
+
+Guía para repartir los mundos entre varios agentes. Qué se hace en cada mundo está en su `docs/MUNDO-N.md` y en su propuesta de OpenSpec; aquí está el orden, el reparto y las reglas para que no choquen.
+
+Borrador del 24 de diciembre de 2026, pendiente de aprobar. No hay código todavía.
+
+## En tres oleadas
+
+| Oleada | Qué se hace | Agentes a la vez | Rama y destino |
+|---|---|---|---|
+| 0 | `altas-por-mundo` | 1 | rama propia → `dev` |
+| 1 | Las otras seis piezas comunes | hasta 6 | una rama por pieza → `dev` |
+| 2 | Los nueve mundos | hasta 9, y más si se reparte un mundo | `mundoN-<cambio>` → `mundoN` |
+
+Sin las oleadas 0 y 1, los nueve mundos tocarían las mismas líneas de los mismos archivos y cada uno haría su versión de la puerta, el hueco y las piedras.
+
+`previews-de-los-doce-mundos` no depende de nada y puede ir a la vez que la oleada 0.
+
+## Las piezas comunes
+
+| Cambio de OpenSpec | Qué resuelve | Quién lo necesita |
+|---|---|---|
+| `altas-por-mundo` | Cada mundo escribe en sus archivos, no en listas comunes | Todos |
+| `mapa-de-doce-mundos` | Selector que se desliza, metas y finales por mundo, y poder probar un mundo sin tener el anterior | Todos |
+| `novedades-de-nivel` | La novedad de cada mundo se añade sin tocar la escena del nivel | Todos |
+| `piezas-de-reto` | Puerta, hueco, transporte y piedras, con su escalera de fallos | Todos |
+| `movimientos-de-enemigo` | Ocho movimientos con aviso | Todos |
+| `carga-por-mundo` | El juego no tarda más en arrancar por tener 12 mundos | Todos |
+| `previews-de-los-doce-mundos` | Probar cada mundo en la tablet desde su enlace | Todos |
+
+En la oleada 1, `mapa-de-doce-mundos` y `carga-por-mundo` tocan los dos el registro de mundos, y `novedades-de-nivel` y `piezas-de-reto` leen los dos la zona de los retos. Son cruces pequeños: el segundo en fusionarse trae `dev` antes.
+
+## Qué usa cada mundo
+
+| Mundo | Carpeta | Retos A, B, C y D | Novedad (dato) | Enemigos |
+|---|---|---|---|---|
+| 4. Prehistoria | `prehistoria` | `trunk`, `hand-door`, `mammoth`, `ice-floes` | Cuevas a oscuras (`penumbra`) | `icicle`, `cave-bat`, `sabertooth` |
+| 5. Egipcios | `egipto` | `sign-door`, `scribe-bridge`, `nile-boat`, `temple-slabs` | Bloques que se empujan (`empujables`) | `scarab`, `cobra`, `dust-devil` |
+| 6. Romanos | `roma` | `legion-rows`, `arch-stones`, `market-cart`, `road-slabs` | Dos caminos a la vez (`caminos`) | `goose`, `amphora`, `boar` |
+| 7. Árabes | `arabes` | `souk-scale`, `coin-gate`, `caravan`, `fountain-tiles` | Surtidores que elevan (`surtidores`) | `scorpion`, `brazier`, `falcon` |
+| 8. Caballeros | `caballeros` | `split-shield`, `drawbridge`, `feast-cake`, `giant-board` | Tramos a caballo (`caballo`) | `dummy`, `hay-bale`, `crow` |
+| 9. Renacimiento | `renacimiento` | `paint-studio`, `mirror-bridge`, `flying-machine`, `canvases` | Planear con alas de tela (`alas`) | `pigeon`, `paint-pot`, `clock-lion` |
+| 10. Inventos y revolución industrial | `inventos` | `gears`, `light-bridge`, `steam-train`, `factory-belt` | Cintas y ruedas en marcha (`cintas`) | `steam-cart`, `valve`, `drop-hammer` |
+| 11. Universo | `universo` | `arrow-robot`, `ship-lights`, `shuttle`, `asteroids` | Gravedad baja (`gravedad`) | `satellite`, `meteor`, `patrol-bot` |
+| 12. Inteligencia artificial | `ia` | `teach-robot`, `fix-robot`, `predict-robot`, `secret-rule` | El robot que imita (`companero`) | `spark`, `lost-drone`, `vacuum-bot` |
+
+Los nombres de esta tabla, y los de ambientes y pruebas del `design.md` de cada mundo, están reservados. Se ha comprobado que ninguno se repite entre mundos ni con los del juego actual. Un nombre nuevo lleva delante el de su mundo.
+
+## Ramas
+
+- Cada mundo tiene su rama, con su nombre: `mundo4`, `mundo5`… hasta `mundo12`.
+- Cada cambio va en `mundoN-<cambio>`, nacida de `mundoN`, con su PR contra `mundoN`.
+- Las piezas comunes van contra `dev`. Al acabar la oleada 1, cada `mundoN` trae `dev`.
+- Cuando un mundo está completo, una PR de `mundoN` a `dev`. **El orden de fusión da igual**: el mundo llega con `devOnly` y en el juego publicado su botón tiembla.
+- **Los mundos se abren en orden, del 4 al 12**, quitando `devOnly` cuando el anterior ya está abierto y Rafael lo pide.
+
+## Reparto dentro de un mundo
+
+Cada grupo de `tasks.md` es una rama y una PR. Un agente puede hacer el mundo entero, o repartirse así:
+
+1. **Primero, uno solo**: el borrador del mundo, con un nivel de prueba.
+2. **A la vez**: los cuatro retos, la novedad, los enemigos, las pruebas de la bandera (dos partes) y el mapa con su final.
+3. **Al final, uno solo**: el castillo, los 12 niveles, los paisajes, el sonido y la comprobación completa.
+
+## Reglas para cada agente
+
+1. Leer `AGENTS.md`, esta guía, `docs/MUNDO-N.md` y `openspec/changes/mundo-N-<id>/`.
+2. Tocar solo la carpeta de su mundo, sus archivos nuevos, sus carpetas de altas (`src/game/mechanics/mundo-N/` y `src/learning/quiz/worlds/mundo-N/`), su línea de `registry.ts` y su apartado de `LICENSES.md`.
+3. Si falta algo en una pieza común, no arreglarlo en la rama del mundo: PR pequeña contra `dev`, y avisar.
+4. No importar nada de otro mundo ni esperar a que exista.
+5. Si la propuesta y el documento discrepan, preguntar.
+6. Marcar cada tarea al cumplir su verificación. Antes de la PR, `npm test` y `npm run build`.
+7. Traer `dev` a `mundoN` con cada pieza común que cambie.
+
+### Encargo para copiar
+
+> Programa el grupo G de `openspec/changes/mundo-N-<id>/tasks.md` con la skill `openspec-apply-change`. Trabaja en la rama que dice el grupo, nacida de `mundoN`, y abre la PR contra `mundoN`. Sigue `docs/MUNDOS-EN-PARALELO.md`. No toques archivos de otros mundos ni piezas comunes.
+
+## Lo que se pierde al ir en paralelo
+
+- **La prueba con niños llega tarde.** El plan era probar el primer reto de cada mundo antes de seguir. En paralelo, un problema de comprensión puede repetirse en nueve mundos. Para reducirlo: programar primero el reto del tronco del mundo 4 sobre la pieza común y probarlo con niños antes de la oleada 2.
+- **Rafael tendrá que revisar mucho a la vez.** Conviene empezar la oleada 2 con dos o tres mundos y seguir con los demás cuando esos vayan bien.
+- **Los mundos 5 a 10 y 12 no tienen boceto.** Sus documentos describen el dibujo, pero nadie lo ha visto. El boceto de cada uno se aprueba antes de dibujar sus paisajes y personajes; los retos, las pruebas y la novedad no necesitan esperar.
+- **El mundo 11** depende de que se apruebe su documento (PR #37).
+
+## Propuestas
+
+| Dónde | Qué |
+|---|---|
+| `openspec/changes/` en `dev` | Los siete cambios comunes |
+| `openspec/changes/reto-tronco/` en `mundo4` | El reto A de la prehistoria (PR #62) |
+| `openspec/changes/mundo-N-<id>/` en cada `mundoN` | El mundo completo |
+
+Al archivar, los comunes van primero y los mundos después, en el orden en que se fusionen.

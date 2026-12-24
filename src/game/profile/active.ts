@@ -2,7 +2,8 @@
  * Perfil activo: carga su progreso dentro de `session` (sin reemplazarla) y lo guarda al cambiar.
  */
 
-import { createGameState, session, type GameState, type HatId } from '../state';
+import { START_OUTFIT, type Outfit } from '../outfit';
+import { createGameState, session, type GameState } from '../state';
 import { cleanAlias } from './profile-id';
 import { createProfile, listProfiles, loadProgress, profileInfo, saveProgress, type KeyValueStore, type ProfileInfo } from './profile-store';
 
@@ -55,18 +56,18 @@ export function savedProfiles(): ProfileInfo[] {
   return s ? listProfiles(s) : [];
 }
 
-/** Perfiles guardados con el gorro que lleva cada niño (para dibujar su zorro en la lista). */
-export function savedProfilesWithHat(): (ProfileInfo & { hat: HatId })[] {
+/** Perfiles guardados con lo que lleva puesto cada uno (para dibujar su zorro en la lista). */
+export function savedProfilesWithOutfit(): (ProfileInfo & { outfit: Outfit })[] {
   const s = storage();
   if (!s) return [];
-  return listProfiles(s).map((p) => ({ ...p, hat: loadProgress(s, p.id)?.hat ?? 'cap' }));
+  return listProfiles(s).map((p) => ({ ...p, outfit: loadProgress(s, p.id)?.outfit ?? { ...START_OUTFIT } }));
 }
 
 function fill(progress: GameState): void {
   session.worlds = progress.worlds;
   session.cookies = progress.cookies;
-  session.ownedHats = progress.ownedHats;
-  session.hat = progress.hat;
+  session.owned = progress.owned;
+  session.outfit = progress.outfit;
   session.seen = progress.seen;
 }
 

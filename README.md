@@ -9,9 +9,13 @@ Juego web de plataformas 2D, de estilo vectorial plano y redondeado, para niños
 - **Móvil y táctil primero**, en horizontal (el teclado sirve para desarrollar en escritorio).
 - **Sin texto que el niño deba leer**: las consignas son dibujo, y Lalo señala y guía.
 - **Sin derrota**: un fallo es un rebote suave y una pista. Las estrellas van de 0 a 3 y salen de las galletas y de la prueba de la bandera; con 0, una pantalla de ánimo invita a repetir la fase.
-- **Mundo 1 de 12 niveles**, cada uno con su ambiente (prado, bosque, playa, nieve, desierto…), enemigos (erizo y abeja), zonas de pinchos desde el nivel 7 y una fresa que da invencibilidad.
-- **Prueba de la bandera** al final de cada nivel, de 3 preguntas y adaptada a la edad del perfil: contar, comparar, series, formas, letras del nombre, memoria, repartir, ordenar, sumar y restar como algo que pasa, orientarse, equilibrar pesos y simetría.
-- **Galletas y vestidor**: las galletas se gastan en gorros para Rufo.
+- **Tres mundos de 12 niveles**, cada uno con su mapa, sus enemigos y un castillo final con medalla:
+  1. *El camino del arcoíris*: contar.
+  2. *El río de los números*: cómo está hecho un número hasta el 10. Abierto con 6 años o más, o al llegar al nivel 12 del mundo 1.
+  3. *La isla de los dinosaurios*: patrones y formas. Abierto con 7 años o más, o al llegar al nivel 12 del mundo 2.
+- **Retos en el recorrido** de los mundos 2 y 3 (puentes, barcas, puertas de piedra, géiseres…), que nunca atascan: al tercer fallo, Lalo ayuda.
+- **Prueba de la bandera** al final de cada nivel, de 3 preguntas y adaptada a la edad del perfil. Hay 36 tipos: contar, comparar, series, formas, memoria, repartir, la recta numérica, completar el 10, simetría…
+- **Galletas y tienda**: las galletas se gastan en gorros, gafas, capas y colores para Rufo.
 - **Perfiles de niño** con alias y edad, guardados solo en el navegador.
 - **Música y efectos sintetizados**, con un único botón de silencio (el altavoz de Lalo).
 - **PWA**: instalable, a pantalla completa y con juego sin conexión.
@@ -53,7 +57,7 @@ src/
   main.ts            arranque de Phaser y escenas
   game/              motor: escenas, UI, audio, enemigos, niveles, perfiles, estado
   learning/          lógica pedagógica en TypeScript puro (pruebas, puntuación)
-content/levels/      los recorridos de cada mundo en JSON (arcoiris/ = mundo 1)
+content/levels/      los recorridos de cada mundo en JSON (arcoiris/, rio/ e isla/)
 public/              arte SVG, fuentes, iconos (con LICENSES.md)
 scripts/             utilidades (generación de iconos)
 docs/PROPUESTA.md    propuesta educativa y técnica completa
@@ -72,9 +76,18 @@ El proyecto sigue un flujo con [OpenSpec](https://github.com/Fission-AI/OpenSpec
 
 Contenido nuevo (niveles, retos) va como datos en `content/`, sin tocar el motor. Consulta [AGENTS.md](AGENTS.md) para las convenciones.
 
+## Versiones
+
+Lo que trae cada versión está en [CHANGELOG.md](CHANGELOG.md), y su número se ve en la esquina de la pantalla de inicio. Para publicar una:
+
+1. En `dev`, subir el número con `npm version <número> --no-git-tag-version` y añadir su apartado al `CHANGELOG.md`.
+2. Fusionar `dev` en `main` por PR. Esto no publica nada.
+3. Lanzar a mano en GitHub Actions, desde `main`, «Despliegue a producción (Firebase)», y comprobar el juego publicado.
+4. Crear la etiqueta `v<número>` y la versión de GitHub sobre el commit desplegado.
+
 ## Hoja de ruta
 
-Hechas: fase 0 (esqueleto y despliegue), prototipo jugable, retos, mundo 1 de 12 niveles con mapa, galletas, vestidor y perfiles locales. Pendientes: auth y progreso en Firestore, panel de padres (candado, límite de tiempo, idioma), voz grabada y los mundos 2 a 4. El detalle está en [docs/PROPUESTA.md](docs/PROPUESTA.md).
+Hechos: los mundos 1 a 3 con sus castillos, la tienda de Rufo y los perfiles locales. Pendientes: el mundo 4 (la prehistoria) y los siguientes, auth y progreso en Firestore, panel de padres (candado, límite de tiempo, idioma) y voz grabada. El detalle está en [docs/PROPUESTA.md](docs/PROPUESTA.md).
 
 ## Privacidad y licencias
 
