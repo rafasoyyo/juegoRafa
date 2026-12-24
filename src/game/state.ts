@@ -154,6 +154,16 @@ export function wearHat(state: GameState, hat: HatId): boolean {
 }
 
 /**
+ * Parte del precio de un gorro que ya cubren las galletas, de 0 a 1. Con 1 se puede comprar (o ya se
+ * tiene); la tienda la dibuja como una píldora que se llena.
+ */
+export function savedShare(state: GameState, hat: HatId): number {
+  if (state.ownedHats.has(hat)) return 1;
+  const price = HAT_PRICES[hat];
+  return price <= 0 ? 1 : Math.min(1, state.cookies / price);
+}
+
+/**
  * Compra (si hace falta) y se pone un gorro. Si ya lo tiene, solo se lo pone.
  * Devuelve `false`, sin cambiar nada, si no hay galletas suficientes.
  */
