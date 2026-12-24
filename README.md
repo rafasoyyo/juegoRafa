@@ -7,7 +7,7 @@ Juego web de plataformas 2D, de estilo vectorial plano y redondeado, para niños
 ## Características
 
 - **Móvil y táctil primero**, en horizontal (el teclado sirve para desarrollar en escritorio).
-- **Sin texto que el niño deba leer**: las consignas son dibujo, y Lalo señala y guía.
+- **Sin consignas que leer**: las consignas son dibujo, y Lalo señala y guía. A partir del mundo 4, algunas preguntas de la bandera llevan cuentas o palabras para los niños de 5 a 8 años.
 - **Sin derrota**: un fallo es un rebote suave y una pista. Las estrellas van de 0 a 3 y salen de las galletas y de la prueba de la bandera; con 0, una pantalla de ánimo invita a repetir la fase.
 - **Tres mundos de 12 niveles**, cada uno con su mapa, sus enemigos y un castillo final con medalla:
   1. *El camino del arcoíris*: contar.

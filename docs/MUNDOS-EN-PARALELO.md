@@ -26,6 +26,7 @@ Sin las oleadas 0 y 1, los nueve mundos tocarían las mismas líneas de los mism
 | `piezas-de-reto` | Puerta, hueco, transporte y piedras, con su escalera de fallos | Todos |
 | `movimientos-de-enemigo` | Ocho movimientos con aviso | Todos |
 | `carga-por-mundo` | El juego no tarda más en arrancar por tener 12 mundos | Todos |
+| `cuentas-y-lectura-en-la-bandera` | Operaciones y palabras en la prueba de la bandera, con las mismas reglas, dibujo y pista en todos | Todos, antes de su grupo de pruebas |
 | `previews-de-los-doce-mundos` | Probar cada mundo en la tablet desde su enlace | Todos |
 
 En la oleada 1, `mapa-de-doce-mundos` y `carga-por-mundo` tocan los dos el registro de mundos, y `novedades-de-nivel` y `piezas-de-reto` leen los dos la zona de los retos. Son cruces pequeños: el segundo en fusionarse trae `dev` antes.
@@ -65,6 +66,7 @@ Cada grupo de `tasks.md` es una rama y una PR. Un agente puede hacer el mundo en
 ## Reglas para cada agente
 
 1. Leer `AGENTS.md`, esta guía, `docs/MUNDO-N.md` y `openspec/changes/mundo-N-<id>/`.
+   En las pruebas de la bandera, seguir «Cuentas y lectura en la bandera» de `docs/PLAN-MUNDOS.md`.
 2. Tocar solo la carpeta de su mundo, sus archivos nuevos, sus carpetas de altas (`src/game/mechanics/mundo-N/` y `src/learning/quiz/worlds/mundo-N/`), su línea de `registry.ts` y su apartado de `LICENSES.md`.
 3. Si falta algo en una pieza común, no arreglarlo en la rama del mundo: PR pequeña contra `dev`, y avisar.
 4. No importar nada de otro mundo ni esperar a que exista.

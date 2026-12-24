@@ -22,12 +22,30 @@ El final del mundo 3 está pensado para llevar a Rufo a una cueva con pinturas. 
 
 ## Decisiones de Rafael (24 de diciembre de 2026)
 
-**1. Qué se aprende en cada mundo**: el reparto de la tabla. Los números avanzan en los mundos 5 a 8 (decenas, grupos, sumas y restas, mitades) y se alternan con mundos de observar, construir y razonar. Egipto enseña símbolos y códigos, no letras: las letras necesitan la voz grabada, que aún no existe.
+**1. Qué se aprende en cada mundo**: el reparto de la tabla. Los números avanzan en los mundos 5 a 8 (decenas, grupos, sumas y restas, mitades) y se alternan con mundos de observar, construir y razonar. Los retos de Egipto enseñan símbolos y códigos, no letras: aprender el sonido de las letras necesita la voz grabada, que aún no existe. Las pruebas de la bandera sí pueden llevar palabras (decisión 3).
 
 **2. Sin atajo por edad**: cada mundo del 4 al 12 se abre al terminar el nivel 12 del anterior.
 
 - El atajo de los mundos 2 y 3 evita que un niño mayor pase por contenidos fáciles. En los mundos 4 a 12, los retos ya se ajustan a la edad del perfil.
 - La historia va encadenada, y abrir Roma sin pasar por Egipto rompe el hilo.
+
+**3. Cuentas y lectura en las pruebas de la bandera**: a partir del mundo 4 pueden incluir sumas, restas y pruebas para niños que empiezan a leer; a partir del 8, multiplicaciones, divisiones y pruebas para niños que saben leer. Los detalles están en el apartado siguiente.
+
+## Cuentas y lectura en la bandera
+
+Rafael decidió que las pruebas puedan incluirlas; cómo se reparten es una propuesta, pendiente de su revisión.
+
+| Edad | Mundos 1 a 3 | Mundos 4 a 7 | Mundos 8 a 12 |
+| --- | --- | --- | --- |
+| 3-4 años | sin cambios | sin signos ni palabras | sin signos ni palabras |
+| 5-6 años | sin cambios | sumas y restas con dibujos y signos, hasta 5 en el mundo 4 y hasta 10 del 5 al 7; palabras de dos sílabas, en mayúsculas y junto a un dibujo | además, grupos iguales y repartos exactos dibujados, sin × ni ÷; palabras sueltas |
+| 7-8 años | sin cambios | sumas y restas hasta 10 en el mundo 4 y hasta 20 del 5 al 7; palabras de hasta tres sílabas, sin dibujo | además, multiplicar por 2, 3, 4, 5 y 10 y divisiones exactas de esas tablas, con signos; frases de hasta cinco palabras, en minúscula |
+
+- **Se añaden, no sustituyen**: cada mundo sigue enseñando lo suyo. Van solo en las pruebas donde encajan con su tema.
+- **Una de tres**: en esas pruebas, solo la tercera pregunta es de cuentas o de lectura. Un nivel lleva una cosa o la otra, no las dos. En los repasos y en el castillo, como mucho la última.
+- **Se lee la pregunta, nunca la consigna**: qué hay que hacer se entiende por el dibujo y por Lalo.
+- **Nadie se atasca por no leer**: la pista enseña el dibujo de la palabra o las cosas que se cuentan. Con las otras dos preguntas ya se gana la estrella de la prueba.
+- **Solo en la bandera** y en las preguntas del castillo, que salen de ella. Los retos del recorrido no cambian.
 
 ## Lo que comparten todos
 

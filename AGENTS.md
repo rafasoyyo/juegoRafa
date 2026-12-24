@@ -9,7 +9,7 @@ Plataformas 2D web para niños de 4 a 6 años que no leen ni suman. Rufo el zorr
 ## Restricciones no negociables
 
 1. **Móvil y táctil primero**, horizontal. El teclado es solo para desarrollar.
-2. **Nada que el niño deba leer**: consignas con dibujo (y voz cuando exista). Los textos para adultos van en el bocadillo de Lalo.
+2. **Nada que el niño deba leer para saber qué hacer**: consignas con dibujo (y voz cuando exista). Los textos para adultos van en el bocadillo de Lalo. Única excepción (Rafael, 24-12-2026): en las pruebas de la bandera, y en las preguntas del castillo que salen de ellas, puede haber cuentas y palabras como contenido de la pregunta desde los 5 años; sumas, restas y primeras palabras a partir del mundo 4, y multiplicaciones, divisiones y frases cortas a partir del 8. Reglas en [docs/PLAN-MUNDOS.md](docs/PLAN-MUNDOS.md).
 3. **Sin vidas ni «game over»**. Fallar = rebote suave + pista. Estrellas de 0 a 3 por objetivos (galletas y prueba de la bandera); con 0 se vuelve a empezar la fase, sin pantalla de derrota. El pinchazo solo resta una galleta del nivel (nunca baja de 0).
 4. **Sin material de terceros con copyright** (ni Nintendo, ni Mario). Arte propio o CC0, anotado en `public/assets/LICENSES.md` en el mismo commit que lo añade.
 5. **Se publica y es para menores**: sin publicidad, sin analítica con identificadores personales, datos mínimos (alias, edad, avatar, progreso), sin enlaces externos ni chat. RGPD (menores de 14) y COPPA (menores de 13).
@@ -58,7 +58,7 @@ Cambios no triviales (comportamiento nuevo o modificado) siguen OpenSpec:
 3. `openspec-apply-change`: implementar las tareas.
 4. `openspec-sync-specs` y `openspec-archive-change`: pasar los deltas a `openspec/specs/` y archivar.
 
-Reglas de `openspec/config.yaml`: artefactos en español, encabezados estructurales y SHALL/MUST en inglés, cada tarea acaba con una verificación concreta, ningún requisito exige leer al niño. Los arreglos pequeños (typos, ajustes de valores) no necesitan cambio formal.
+Reglas de `openspec/config.yaml`: artefactos en español, encabezados estructurales y SHALL/MUST en inglés, cada tarea acaba con una verificación concreta, ningún requisito exige leer al niño para saber qué hacer. Los arreglos pequeños (typos, ajustes de valores) no necesitan cambio formal.
 
 ## Qué no hacer
 
