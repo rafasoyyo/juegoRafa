@@ -45,4 +45,4 @@ Mientras `egipto` no esté en la rama, el mundo se abre en desarrollo sin candad
 
 - [Dos caminos a la vez] → El recuento de galletas de la fase cambia: las parejas cuentan una vez, y se prueba con los dos caminos.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 6 años cuenta los grupos de un vistazo o vuelve a contar de uno en uno?
-- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.

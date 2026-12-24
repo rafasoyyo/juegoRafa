@@ -10,22 +10,22 @@ Cada grupo es una rama y una PR contra `mundo6`. Los que dicen «en paralelo» s
 ## 2. Reto A: la legión en filas (rama `mundo6-reto-legion-rows`, en paralelo)
 
 - [ ] 2.1 `src/learning/challenges/legion-rows.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/legion-rows.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 2.2 Vista sobre la pieza `pared` y alta en los archivos `mundo-6.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 2.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-6/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 3. Reto B: los arcos del acueducto (rama `mundo6-reto-arch-stones`, en paralelo)
 
 - [ ] 3.1 `src/learning/challenges/arch-stones.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/arch-stones.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 3.2 Vista sobre la pieza `hueco` y alta en los archivos `mundo-6.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 3.2 Vista sobre la pieza `hueco` y alta en `src/game/mechanics/mundo-6/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 4. Reto C: el carro del mercado (rama `mundo6-reto-market-cart`, en paralelo)
 
 - [ ] 4.1 `src/learning/challenges/market-cart.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/market-cart.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 4.2 Vista sobre la pieza `transporte` y alta en los archivos `mundo-6.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 4.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-6/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 5. Reto D: las losas de la calzada (rama `mundo6-reto-road-slabs`, en paralelo)
 
 - [ ] 5.1 `src/learning/challenges/road-slabs.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/road-slabs.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 5.2 Vista sobre la pieza `piedras` y alta en los archivos `mundo-6.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 5.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-6/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 6. Novedad: dos caminos a la vez (rama `mundo6-caminos`, en paralelo)
 
