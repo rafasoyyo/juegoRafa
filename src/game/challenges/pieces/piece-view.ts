@@ -19,6 +19,8 @@ export type Fox = Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
 const LALO_HIT_MS = 1400;
 const LALO_NEXT_MS = 700;
 const DEMO_TRIGGER_TILES = 3;
+/** Altura (px) sobre el suelo a la que espera Lalo mientras enseña la muestra. */
+const LALO_SAMPLE_Y = 430;
 
 /** Lo que la pieza da al reto para dibujar. Medidas en px del mundo. */
 export interface PieceStage {
@@ -97,8 +99,9 @@ export abstract class PieceView extends ChallengeView {
     return this.data.x + (sampleX(this.look.options) - DEMO_TRIGGER_TILES) * TILE;
   }
 
-  /** Lalo enseña cómo se encuentra y señala, uno a uno, los bloques que hay que golpear. */
+  /** Lalo vuela a la muestra, enseña cómo se encuentra y señala, uno a uno, los bloques que hay que golpear. */
   protected override startDemo(): void {
+    this.hooks.lalo.flyTo(this.data.x + sampleX(this.look.options) * TILE, GROUND_TOP - LALO_SAMPLE_Y);
     this.scene.time.delayedCall(this.look.hint2(), () => this.pointNext());
   }
 
