@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import { createRng } from '../quiz/rng';
+import { EASY_RATIO, GAP_HANDS, gapWidths, MAX_HANDS, trunkChallenge } from './trunk';
+
+const SEEDS = Array.from({ length: 300 }, (_, i) => i + 1);
+
+describe('el tronco del barranco', () => {
+  for (const band of ['small', 'medium', 'big'] as const) {
+    it(`${band}: un solo tronco justo, largos distintos y dentro del bloque`, () => {
+      for (const seed of SEEDS) {
+        for (const width of GAP_HANDS) {
+          const c = trunkChallenge(band, createRng(seed), width);
+          expect(c.lengths).toHaveLength(band === 'small' ? 2 : 3);
+          expect(new Set(c.lengths).size).toBe(c.lengths.length);
+          expect(c.lengths.filter((n) => n === width)).toHaveLength(1);
+          expect(c.lengths[c.correct]).toBe(width);
+          c.lengths.forEach((n, i) => {
+            expect(n).toBeGreaterThanOrEqual(1);
+            expect(c.offsets[i]).toBeGreaterThanOrEqual(0);
+            expect(c.offsets[i]! + n).toBeLessThanOrEqual(MAX_HANDS);
+          });
+        }
+      }
+    });
+  }
+
+  it('los pequeños: muy distintos, y el justo es a veces el corto y a veces el largo', () => {
+    const seen = new Set<string>();
+    for (const seed of SEEDS) {
+      for (const width of GAP_HANDS) {
+        const { lengths } = trunkChallenge('small', createRng(seed), width);
+        expect(Math.max(...lengths) / Math.min(...lengths)).toBeGreaterThanOrEqual(EASY_RATIO);
+        seen.add(width === Math.max(...lengths) ? 'largo' : 'corto');
+      }
+    }
+    expect([...seen].sort()).toEqual(['corto', 'largo']);
+  });
+
+  it('alineados hasta los 6 años; los mayores, sin alinear y con marcas', () => {
+    for (const seed of SEEDS) {
+      for (const width of GAP_HANDS) {
+        for (const band of ['small', 'medium'] as const) {
+          const c = trunkChallenge(band, createRng(seed), width);
+          expect(c.offsets.every((o) => o === 0)).toBe(true);
+          expect(c.marks).toBe(false);
+        }
+        const big = trunkChallenge('big', createRng(seed), width);
+        expect(Math.max(...big.offsets) - Math.min(...big.offsets)).toBeGreaterThanOrEqual(1);
+        expect(big.marks).toBe(true);
+      }
+    }
+  });
+
+  it('dos barrancos seguidos no miden lo mismo, y se puede empezar por cualquiera', () => {
+    const firsts = new Set<number>();
+    for (const seed of SEEDS) {
+      const next = gapWidths(createRng(seed));
+      const widths = [next(), next(), next(), next()];
+      firsts.add(widths[0]!);
+      for (let i = 1; i < widths.length; i++) expect(widths[i]).not.toBe(widths[i - 1]);
+    }
+    expect(firsts.size).toBe(2);
+  });
+});

@@ -1,0 +1,55 @@
+/**
+ * Mundo 4, «La hoguera del clan» (`docs/MUNDO-4.md`), en construcción: de momento, un nivel de prueba con el
+ * reto del tronco sobre un paisaje que ya existía. TypeScript puro (sin Phaser).
+ */
+
+import type { EnemyRules } from '../../enemies/enemy-layout';
+import { levelsFrom } from '../load-levels';
+import type { CourseRules, WorldDef, WorldMap } from '../types';
+
+const LEVELS = levelsFrom('prehistoria', import.meta.glob('../../../../content/levels/prehistoria/nivel-*.json', { eager: true, import: 'default' }));
+
+const ENEMIES: EnemyRules = {
+  perLevel: [2],
+  kinds: [
+    { kind: 'hedgehog', fromLevel: 1 },
+    { kind: 'bee', fromLevel: 1 },
+  ],
+};
+
+const COURSE: CourseRules = {
+  blockLimits: () => ({ min: 12, max: 25 }),
+  spikesPerLevel: [0],
+  narrowSpikesUntil: 6,
+  durationLimits: () => ({ minFastS: 35, minCalmS: 90, maxCalmS: 150 }),
+};
+
+const MAP: WorldMap = {
+  sky: 'sky-map',
+  skyline: [
+    { x: 0, ambient: 'nieve' },
+    { x: 1180, ambient: 'nieve' },
+  ],
+  screens: 1,
+  nodes: [[300, 500]],
+  decor: [
+    { at: [620, 420], key: 'decor-peak', size: 260 },
+    { at: [880, 520], key: 'decor-pine-snow', size: 130 },
+    { at: [1010, 600], key: 'decor-pine-snow', size: 110 },
+  ],
+  clouds: [{ x: 0.5, y: 130, scale: 1 }],
+};
+
+export const PREHISTORIA: WorldDef = {
+  id: 'prehistoria',
+  levels: LEVELS,
+  levelCount: LEVELS.length,
+  quizFor: () => 'order',
+  enemies: ENEMIES,
+  course: COURSE,
+  horizonRainbow: false,
+  map: MAP,
+  selector: { color: 0xf1ecfb, shadow: 0xd9cfe0, icon: 'icon-campfire', iconSize: 72 },
+  // En construcción. Sin atajo por edad: se abre al llegar al nivel 12 de la isla.
+  gate: { devOnly: true, after: { world: 'isla', level: 12 } },
+};

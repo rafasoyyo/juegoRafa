@@ -7,20 +7,18 @@
 import type { LevelData } from '../levels/types';
 import { ARCOIRIS } from './arcoiris';
 import { ISLA } from './isla';
+import { PREHISTORIA } from './prehistoria';
 import { RIO } from './rio';
 import type { SelectorButton, WorldDef, WorldId } from './types';
 
 /** Mundos jugables, en el orden del selector. El primero es el que se abre por defecto. */
-export const WORLDS: readonly WorldDef[] = [ARCOIRIS, RIO, ISLA];
+export const WORLDS: readonly WorldDef[] = [ARCOIRIS, RIO, ISLA, PREHISTORIA];
 
 /** Mundo en el que estaba el progreso guardado antes de que hubiera varios mundos. */
 export const LEGACY_WORLD: WorldId = ARCOIRIS.id;
 
 /** Botones del selector de los mundos que aún no existen: tiemblan al tocarlos. */
-export const UPCOMING: readonly SelectorButton[] = [
-  // La prehistoria (mundo 4).
-  { color: 0xf1ecfb, shadow: 0xd9cfe0, icon: 'icon-campfire', iconSize: 72 },
-];
+export const UPCOMING: readonly SelectorButton[] = [];
 
 /** Definición del mundo `id`; si no existe, el primero. */
 export function worldDef(id: WorldId | undefined): WorldDef {

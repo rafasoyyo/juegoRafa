@@ -36,15 +36,15 @@ En la franja de 3-4 el justo es a veces el largo y a veces el corto, para que «
 
 Como en el boceto, el tronco va dentro del bloque de piedra: 15 px por mano, así que el de 5 ocupa 75 de los 84 px. La diferencia menor entre dos troncos es de 15 px, unos 8 px en un móvil de 844×390. El cartel usa la misma escala para los pequeños y los medianos.
 
-### Geometría propia, con el hueco del puente
+### La pieza `hueco`, sin geometría propia
 
-El `x` del reto es el borde izquierdo del barranco. El cartel va a 6 baldosas antes y los bloques, a 4,5, 3 y 1,5 (con dos bloques, a 3 y 1,5). La zona va de `x - 7,5` a `x + 7`, con sitio para el barranco de 4 manos, porque la validación no conoce la edad ni el azar. Se usa `holes` con el ancho del plan y `closeHole` al encajar. No hacen falta los cinco tramos del puente.
+El reto se monta sobre `hueco` (`challenges/pieces/`), con un ancho mínimo de 4,5 baldosas y uno máximo de 6. La pieza da la posición del cartel y de los bloques, la zona, la comprobación de que no se salta, la escalera de fallos y la demostración; `mechanics/mundo-4/trunk-view.ts` solo pone el dibujo, las pistas y la celebración. La lógica está en `src/learning/challenges/trunk.ts`.
 
 Caer rebota sin coste, como en el agua del puente. El fondo es nieve blanda y no puntas de hielo, para que no se confunda con las grietas que sí cuestan una galleta.
 
 ### Medir con la mano
 
-Una sola función mueve la mano de ocre sobre un tramo y deja una huella por palmo. La usan la demostración (solo el barranco) y la segunda pista (el barranco y después los troncos). Las huellas salen de una reserva fija de imágenes, creada con el reto y del tamaño del caso mayor.
+Una sola función mueve la mano de ocre sobre un tramo y deja una huella por palmo. Cada palmo del barranco deja a la vez su huella en el cartel: al empezar la demostración el barranco puede quedar fuera de la pantalla, y así se ve siempre cuántas manos mide. La usan la demostración (solo el barranco) y la segunda pista (el barranco y después los troncos). Las huellas salen de una reserva fija de imágenes, creada con el reto y del tamaño del caso mayor.
 
 ### Borrador del mundo
 
@@ -56,4 +56,5 @@ Una sola función mueve la mano de ocre sobre un tramo y deja una huella por pal
 - [Solo dos anchos: se puede aprender de memoria] → Alternan en el nivel y los otros troncos cambian. Si la prueba lo confirma, se estudia un tercer ancho de 5 manos.
 - [Contar 5 marcas en un tronco pequeño en el móvil] → Se comprueba a 844×390. Si no se distinguen, las marcas alternan dos tonos.
 - [En pantallas 4:3 se ven menos baldosas a lo ancho] → El cartel se ve al llegar, y los bloques y el barranco a la vez; se comprueba a 1024×768.
-- [`devOnly` no se abre en la preview de la rama] → La prueba con niños se hace con `npm run dev` por la wifi, como dice AGENTS.md.
+- [`devOnly` no se abre en el juego publicado] → La prueba con niños se hace con `npm run dev` por la wifi o en la preview de la rama `mundo4`, que abre los mundos en construcción.
+- [En pantallas 4:3 y con el barranco de 4 manos, el borde derecho queda tapado o fuera de la pantalla] → La medida se lee en el cartel, que se ve siempre.

@@ -3,11 +3,11 @@
 ## ADDED Requirements
 
 ### Requirement: El tronco del barranco
-Un reto de tipo tronco SHALL mostrar un barranco que corta el camino, un cartel de piedra con su ancho y, antes del borde, bloques con un tronco dibujado cada uno, de los que solo uno mide lo mismo que el barranco. Golpear ese bloque SHALL hacer que su tronco ruede, encaje en las muescas de los dos bordes y deje el barranco cruzable hasta el final del nivel. Nada del reto SHALL exigir leer.
+Un reto de tipo tronco SHALL mostrar un barranco que corta el camino, un cartel de piedra con su ancho y, antes del borde, bloques con un tronco dibujado cada uno, de los que solo uno mide lo mismo que el barranco. Golpear ese bloque SHALL hacer que su tronco salga del bloque, encaje en las muescas de los dos bordes y deje el barranco cruzable hasta el final del nivel. Nada del reto SHALL exigir leer.
 
 #### Scenario: Acertar el tronco justo
 - **WHEN** el barranco mide 4 manos y el niño golpea el bloque del tronco de 4 manos
-- **THEN** el tronco rueda, encaja en las dos muescas con un golpe de madera y el zorro puede cruzar por encima
+- **THEN** el tronco sale del bloque, encaja en las dos muescas con un golpe de madera y el zorro puede cruzar por encima
 
 #### Scenario: En el móvil
 - **WHEN** el niño está ante el borde del barranco sin resolver en un móvil horizontal de 844×390
@@ -55,7 +55,7 @@ Un fallo en el reto del tronco SHALL NOT quitar galletas. En el primero, el tron
 - **THEN** Lalo señala el bloque correcto, el tronco se coloca solo y el paso queda libre
 
 ### Requirement: Demostración del tronco
-En un reto de tronco marcado como demostración, cuando el zorro se acerca, Lalo SHALL volar al cartel, hacer que la mano de ocre mida el barranco palmo a palmo y señalar el bloque correcto hasta que el niño lo golpee.
+En un reto de tronco marcado como demostración, cuando el zorro se acerca, Lalo SHALL volar al cartel, hacer que la mano de ocre mida el barranco palmo a palmo, con la misma huella en el cartel, y señalar el bloque correcto hasta que el niño lo golpee.
 
 #### Scenario: Primer reto de la prehistoria
 - **WHEN** el niño se acerca al primer tronco del nivel 1 de la prehistoria
