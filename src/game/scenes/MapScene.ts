@@ -16,6 +16,7 @@ import { digits, fitImage, RoundButton } from '../ui/round-button';
 import { enter, goTo, onResize } from '../ui/transition';
 import { cookieCounter, fixToCamera } from '../ui/widgets';
 import { castleTexture, medalTexture } from '../castle/castle';
+import { DRAFTS_OPEN } from '../worlds/drafts';
 import { opensAfter, worldAccess, type WorldAccess } from '../worlds/access';
 import { showWorld, shownWorld, UPCOMING, WORLDS, worldDef } from '../worlds/registry';
 import type { SelectorButton, WorldDef, WorldId } from '../worlds/types';
@@ -115,7 +116,7 @@ export class MapScene extends Phaser.Scene {
     if (this.inFinale) {
       markSeen(session, 'final', this.def.id);
       saveActive();
-      this.unlocking = WORLDS.filter((w) => opensAfter(w, this.def.id, activeAge(), import.meta.env.DEV)).map((w) => w.id);
+      this.unlocking = WORLDS.filter((w) => opensAfter(w, this.def.id, activeAge(), DRAFTS_OPEN)).map((w) => w.id);
     }
     this.build(this.scale.width);
     onResize(this, () => this.rebuild());
@@ -170,7 +171,7 @@ export class MapScene extends Phaser.Scene {
   }
 
   private access(def: WorldDef): WorldAccess {
-    return worldAccess(def, session, activeAge(), import.meta.env.DEV);
+    return worldAccess(def, session, activeAge(), DRAFTS_OPEN);
   }
 
   private scrollTo(x: number): void {

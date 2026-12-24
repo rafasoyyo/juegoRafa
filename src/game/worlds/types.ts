@@ -80,7 +80,7 @@ export interface SelectorButton {
 }
 
 /**
- * Cuándo se abre un mundo desde el selector. Sin puerta, siempre. Con `devOnly`, solo con `npm run dev`:
+ * Cuándo se abre un mundo desde el selector. Sin puerta, siempre. Con `devOnly`, solo con `npm run dev` y en las previews (`drafts.ts`):
  * en el juego publicado se ve como un mundo que aún no existe (es el interruptor del mundo en
  * construcción, en su propia definición). Si no, con la edad `openAge` o más, o al llegar (hecho o
  * pendiente) al nivel `after.level` del mundo `after.world`.
