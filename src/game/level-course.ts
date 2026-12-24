@@ -14,3 +14,8 @@ export const JUMP_SPEED = 330 * SCALE;
 export const MAX_VELOCITY = { x: 300 * SCALE, y: 600 * SCALE } as const;
 /** Impulso vertical del brinco de un pinchazo (enemigo o pinchos). */
 export const KNOCK_VY = 0.8 * JUMP_SPEED;
+/**
+ * Grosor del cuerpo físico de una plataforma: más que lo que cae el zorro en un paso de física a
+ * velocidad máxima (ver `physics-steps.ts`), para que nunca la atraviese al caer.
+ */
+export const PLATFORM_BODY = 40;

@@ -10,7 +10,7 @@ import { castleCourse, castleTexture } from '../castle/castle';
 import { courseFor, emptyEnemyCounts, layoutEnemies, type EnemyKind } from '../enemies/enemy-layout';
 import { overlaps } from '../enemies/enemy-motion';
 import { createEnemyView, type EnemyView } from '../enemies/enemy-views';
-import { BLOCK_SIZE, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, SCALE } from '../level-course';
+import { BLOCK_SIZE, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE } from '../level-course';
 import { AMBIENTS, type Ambient } from '../levels/ambients';
 import { toWorld } from '../levels/parse';
 import {
@@ -30,6 +30,7 @@ import {
 } from '../levels/spikes';
 import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike } from '../levels/types';
 import { FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
+import { stepCount } from '../physics-steps';
 import { activeAge, saveActive } from '../profile/active';
 import { session } from '../state';
 import { Prologue } from '../story/prologue';
@@ -108,12 +109,6 @@ const SPARKLE_EVERY_MS = 70;
 const SPARKLE_LIFE_MS = 420;
 /** Las piernas (Graphics) no admiten tinte: se aclaran hacia el blanco. */
 const GLOW_LEG_LIGHTEN = 0.45;
-
-/**
- * Grosor del cuerpo físico de una plataforma: más que lo que cae el zorro en un fotograma a velocidad
- * máxima (1 920 px/s ≈ 32 px a 60 fps), para que nunca la atraviese al caer.
- */
-const PLATFORM_BODY = 40;
 
 interface LevelData {
   /** Mundo del nivel; sin dato, el primero. */
@@ -212,7 +207,8 @@ export class LevelScene extends Phaser.Scene {
   private forcePrologue = false;
 
   constructor() {
-    super('Level');
+    // La física la avanza `stepPhysics`, en pasos cortos.
+    super({ key: 'Level', physics: { arcade: { customUpdate: true } } });
   }
 
   init(data: LevelData): void {
@@ -267,6 +263,8 @@ export class LevelScene extends Phaser.Scene {
     audio.playMusic('level');
     const worldW = this.world.width;
     this.physics.world.setBounds(0, 0, worldW, GAME_H);
+    this.events.on(Phaser.Scenes.Events.UPDATE, this.stepPhysics, this);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.UPDATE, this.stepPhysics, this));
     this.cameras.main.setBounds(0, 0, worldW, GAME_H);
 
     this.planChallenges();
@@ -330,6 +328,15 @@ export class LevelScene extends Phaser.Scene {
     });
     this.input.on(Phaser.Input.Events.POINTER_DOWN, () => prologue.tap());
     prologue.play();
+  }
+
+  /** Avanza la física lo que dura el fotograma, en pasos cortos: un parón no hunde a Rufo en el suelo. */
+  private stepPhysics(time: number, delta: number): void {
+    const { world } = this.physics;
+    if (world.isPaused) return;
+    const steps = stepCount(delta);
+    world.update(time, delta / steps);
+    for (let i = 1; i < steps; i++) world.step(delta / steps / 1000);
   }
 
   override update(time: number, delta: number): void {
