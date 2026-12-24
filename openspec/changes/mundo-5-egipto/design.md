@@ -45,4 +45,4 @@ Mientras `prehistoria` no esté en la rama, el mundo se abre en desarrollo sin c
 
 - [Bloques que se empujan] → El bloque se mueve con la física del zorro: se prueba que no lo aplasta contra una pared ni lo empuja a través de ella.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 5 años usa la leyenda o elige el dibujo que más le gusta?
-- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.
