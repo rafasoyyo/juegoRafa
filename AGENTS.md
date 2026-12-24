@@ -70,6 +70,6 @@ Reglas de `openspec/config.yaml`: artefactos en español, encabezados estructura
 
 ## Estado
 
-Hecho: esqueleto y despliegue, mundo 1 de 12 niveles con mapa, enemigos, pinchos, fresa, 12 tipos de prueba de la bandera, galletas y vestidor, perfiles locales, audio sintetizado. Pendiente: Auth y Firestore, panel de padres, voz grabada, mundos 2 a 4.
+Versión 1.0.0 (ver [CHANGELOG.md](CHANGELOG.md)). Hecho: esqueleto y despliegue, mundos 1 a 3 (12 niveles y castillo cada uno) con mapa, retos, enemigos, pinchos, fresa y 36 tipos de prueba de la bandera, galletas y tienda, perfiles locales, audio sintetizado. Pendiente: Auth y Firestore, panel de padres, voz grabada, mundo 4 (la prehistoria) y siguientes.
 
-En marcha, con boceto aprobado y plan por pasos: el tema del mundo 1, «El camino del arcoíris» ([docs/MUNDO-1.md](docs/MUNDO-1.md)), el mundo 2, «El río de los números» ([docs/MUNDO-2.md](docs/MUNDO-2.md)), y el mundo 3, «La isla de los dinosaurios» ([docs/MUNDO-3.md](docs/MUNDO-3.md)). Esos documentos mandan sobre las specs en lo suyo; cada `openspec-propose` de esos planes parte de ellos.
+Documentos de los mundos hechos: el tema del mundo 1, «El camino del arcoíris» ([docs/MUNDO-1.md](docs/MUNDO-1.md)), el mundo 2, «El río de los números» ([docs/MUNDO-2.md](docs/MUNDO-2.md)), y el mundo 3, «La isla de los dinosaurios» ([docs/MUNDO-3.md](docs/MUNDO-3.md)). Esos documentos mandan sobre las specs en lo suyo; cada `openspec-propose` que los toque parte de ellos.

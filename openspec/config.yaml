@@ -45,14 +45,14 @@ context: |
 
   ## Estado
 
-  Hecho (ver `openspec/specs/`): esqueleto y despliegue, mundo 1 de 12 niveles con mapa, enemigos, pinchos,
-  fresa, prueba de la bandera (12 tipos, adaptada a la edad), galletas y vestidor, perfiles locales
-  (`localStorage`), audio sintetizado. Pendiente: Auth y Firestore (fase 3), panel de padres (fase 5),
-  voz grabada y mundos 2 a 4 (fase 6). Detalle en la hoja de ruta de `docs/PROPUESTA.md`.
-  En marcha, con boceto aprobado y plan por pasos: el tema del mundo 1, «El camino del arcoíris»
+  Versión 1.0.0 (ver `CHANGELOG.md`). Hecho (ver `openspec/specs/`): esqueleto y despliegue, mundos 1 a 3
+  (12 niveles y castillo cada uno) con mapa, retos, enemigos, pinchos, fresa y prueba de la bandera (36 tipos,
+  adaptada a la edad), galletas y tienda, perfiles locales (`localStorage`), audio sintetizado. Pendiente:
+  Auth y Firestore (fase 3), panel de padres (fase 5), voz grabada, mundo 4 (la prehistoria) y siguientes (fase 6). Detalle en la hoja de ruta de `docs/PROPUESTA.md`.
+  Documentos de los mundos hechos: el tema del mundo 1, «El camino del arcoíris»
   (`docs/MUNDO-1.md`), el mundo 2, «El río de los números» (`docs/MUNDO-2.md`), y el mundo 3, «La isla de
   los dinosaurios» (`docs/MUNDO-3.md`). Esos documentos mandan
-  sobre las specs en lo suyo; cada `openspec-propose` de esos planes parte de ellos.
+  sobre las specs en lo suyo; cada `openspec-propose` que los toque parte de ellos.
 
 rules:
   proposal:

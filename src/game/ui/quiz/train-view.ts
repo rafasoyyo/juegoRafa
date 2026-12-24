@@ -98,13 +98,17 @@ export class TrainView extends ViewBase implements QuizView {
     return false;
   }
 
+  protected override restoreHelp(): void {
+    for (const w of this.wagons) w.y = RAIL_Y - 4;
+  }
+
   async hint(_kind: HintKind, ctx: HintContext): Promise<void> {
     const s = ctx.question.prompt.scene as Extract<SceneData, { kind: 'train' }>;
     for (let i = 0; i < s.target; i++) {
       if (!this.alive) return;
       const w = this.wagons[i];
       audio.sfx('tick', { index: i + 1 });
-      if (w) this.scene.tweens.add({ targets: w, y: w.y - 18, duration: 140, yoyo: true, ease: 'Quad.easeOut' });
+      if (w) void this.tween({ targets: w, y: w.y - 18, duration: 140, yoyo: true, ease: 'Quad.easeOut' });
       this.glow(this.wagonX[i]!, RAIL_Y - 10, this.wagonW * 0.45, 700);
       await this.sleep(420);
     }

@@ -10,7 +10,7 @@ import { audio } from '../audio/audio-engine';
 import { COLORS } from '../config';
 import { bakeGraphics } from '../ui/bake';
 import { GROUND_TOP } from '../level-course';
-import { BRIDGE_BLOCK_XS, BRIDGE_SECTION, BRIDGE_SECTIONS, TILE, type ChallengeData, type WorldSpike } from '../levels/types';
+import { BRIDGE_BLOCK_XS, BRIDGE_LENGTH, BRIDGE_SECTIONS, bridgeSection, TILE, type ChallengeData, type WorldSpike } from '../levels/types';
 import { ChallengeView, CHALLENGE_DEPTH, type ChallengeHooks } from './challenge-view';
 import { drawFace } from './faces';
 
@@ -35,8 +35,8 @@ const DEMO_TRIGGER_TILES = 8;
 
 /** Hueco del puente (también el de huellas de la isla) en px del mundo para el puente que empieza en `left` (px). */
 export function bridgeHole(left: number, challenge: { gap: number }): WorldSpike {
-  const s = BRIDGE_SECTION * TILE;
-  return { index: -1, x: left + challenge.gap * s, width: s };
+  const { x, width } = bridgeSection(left, challenge.gap, challenge.gap);
+  return { index: -1, x, width };
 }
 
 export class BridgeChallengeView extends ChallengeView {
@@ -56,30 +56,32 @@ export class BridgeChallengeView extends ChallengeView {
   ) {
     super(scene, fox, data.demo, challenge.correct, hooks);
     const left = data.x;
-    const s = BRIDGE_SECTION * TILE;
+    const length = BRIDGE_LENGTH * TILE;
     this.hole = bridgeHole(left, challenge);
+    const s = this.hole.width;
+    const section = (i: number) => bridgeSection(left, challenge.gap, i);
 
     // Agua bajo todo el puente, y más alta en el hueco.
     const water = scene.add.graphics().setDepth(CHALLENGE_DEPTH - 1);
-    water.fillStyle(WATER_DARK).fillRect(left, GROUND_TOP + 30, BRIDGE_SECTIONS * s, 720 - GROUND_TOP);
+    water.fillStyle(WATER_DARK).fillRect(left, GROUND_TOP + 30, length, 720 - GROUND_TOP);
     water.fillStyle(WATER).fillRect(this.hole.x, GROUND_TOP + 26, s, 720 - GROUND_TOP);
     water.fillStyle(FOAM);
     for (let x = this.hole.x + 14; x < this.hole.x + s - 20; x += 46) water.fillRoundedRect(x, GROUND_TOP + 30, 26, 6, 3);
-    bakeGraphics(scene, water, { x: left, y: GROUND_TOP + 26, width: BRIDGE_SECTIONS * s, height: 720 - GROUND_TOP - 26 });
+    bakeGraphics(scene, water, { x: left, y: GROUND_TOP + 26, width: length, height: 720 - GROUND_TOP - 26 });
 
     // Tramos firmes.
-    for (let i = 0; i < BRIDGE_SECTIONS; i++) this.planks.push(i === challenge.gap ? undefined : this.plank(left + i * s + s / 2));
+    for (let i = 0; i < BRIDGE_SECTIONS; i++) this.planks.push(i === challenge.gap ? undefined : this.plank(section(i).center, section(i).width));
 
     // Recta numérica: postes, cuerda y el número (o los puntos) de cada tramo; el del hueco, vacío.
     const rope = scene.add.graphics().setDepth(CHALLENGE_DEPTH - 1);
-    for (const px of [left, left + BRIDGE_SECTIONS * s]) {
+    for (const px of [left, left + length]) {
       rope.fillStyle(WOOD_DARK).fillRoundedRect(px - 8, ROPE_Y - 20, 16, GROUND_TOP - ROPE_Y + 20, 6);
       rope.fillStyle(WOOD).fillCircle(px, ROPE_Y - 20, 12);
     }
-    rope.lineStyle(5, ROPE).lineBetween(left, ROPE_Y, left + BRIDGE_SECTIONS * s, ROPE_Y);
-    bakeGraphics(scene, rope, { x: left - 12, y: ROPE_Y - 32, width: BRIDGE_SECTIONS * s + 24, height: GROUND_TOP - ROPE_Y + 32 });
+    rope.lineStyle(5, ROPE).lineBetween(left, ROPE_Y, left + length, ROPE_Y);
+    bakeGraphics(scene, rope, { x: left - 12, y: ROPE_Y - 32, width: length + 24, height: GROUND_TOP - ROPE_Y + 32 });
     for (let i = 0; i < BRIDGE_SECTIONS; i++) {
-      this.signs.push(i !== challenge.gap && challenge.shown[i] ? this.sign(left + i * s + s / 2, i) : undefined);
+      this.signs.push(i !== challenge.gap && challenge.shown[i] ? this.sign(section(i).center, i) : undefined);
     }
     this.gapSign = this.sign(this.hole.x + s / 2, -1);
 
@@ -99,9 +101,8 @@ export class BridgeChallengeView extends ChallengeView {
     return this.run.solved ? [] : [this.hole];
   }
 
-  /** Tabla de un tramo centrada en `cx`. */
-  private plank(cx: number): Phaser.GameObjects.Container {
-    const s = BRIDGE_SECTION * TILE;
+  /** Tabla de un tramo de `s` px de ancho centrada en `cx`. */
+  private plank(cx: number, s: number): Phaser.GameObjects.Container {
     const g = this.scene.add.graphics();
     g.fillStyle(WOOD_DARK).fillRoundedRect(-s / 2 + 2, -4, s - 4, DECK_H, 12);
     g.fillStyle(WOOD).fillRoundedRect(-s / 2 + 2, -4, s - 4, DECK_H - 8, 12);
@@ -182,8 +183,8 @@ export class BridgeChallengeView extends ChallengeView {
 
   /** La tabla del número correcto vuela del bloque al hueco; al llegar, suena la escala y se cierra. */
   protected solve(block: Phaser.GameObjects.Container): void {
-    const s = BRIDGE_SECTION * TILE;
-    const plank = this.plank(block.x);
+    const s = this.hole.width;
+    const plank = this.plank(block.x, s);
     plank.setPosition(block.x, block.y).setScale(0.4).setDepth(CHALLENGE_DEPTH + 2);
     this.scene.tweens.add({
       targets: plank,

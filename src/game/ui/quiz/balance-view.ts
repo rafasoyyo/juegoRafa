@@ -85,11 +85,10 @@ class Rig {
     g.fillStyle(COLORS.yellow).fillCircle(this.o.x, this.o.y, 16 * k);
   }
 
-  tweenTo(deg: number, ms: number, scene: Phaser.Scene): Promise<void> {
+  /** Inclina la viga poco a poco; `run` lanza la animación (y la anota si es de una pista). */
+  tweenTo(deg: number, ms: number, run: (config: Phaser.Types.Tweens.TweenBuilderConfig) => Promise<void>): Promise<void> {
     const proxy = { t: this.tilt };
-    return new Promise((resolve) => {
-      scene.tweens.add({ targets: proxy, t: deg, duration: ms, ease: 'Sine.easeInOut', onUpdate: () => this.setTilt(proxy.t), onComplete: () => resolve() });
-    });
+    return run({ targets: proxy, t: deg, duration: ms, ease: 'Sine.easeInOut', onUpdate: () => this.setTilt(proxy.t) });
   }
 }
 
@@ -98,6 +97,9 @@ export class BalanceView extends ViewBase implements QuizView {
   private scn!: BalanceScene;
   /** Contenido de cada platillo (izquierdo, derecho) para poder tocarlo. */
   private content: Phaser.GameObjects.Container[] = [];
+  /** Fresas del platillo izquierdo (la pista las cambia un momento por galletas). */
+  private berries: Phaser.GameObjects.Image[] = [];
+  private readonly run = (config: Phaser.Types.Tweens.TweenBuilderConfig): Promise<void> => this.tween(config);
 
   constructor(host: ViewHost) {
     super(host);
@@ -184,7 +186,7 @@ export class BalanceView extends ViewBase implements QuizView {
     audio.sfx('tap');
     await this.release();
     if (!this.alive) return;
-    await this.rig.tweenTo(this.heavySide() * HEAVY_ANGLE, 450, this.scene);
+    await this.rig.tweenTo(this.heavySide() * HEAVY_ANGLE, 450, this.run);
     if (s.mode === 'weigh') {
       await this.sleep(700);
       return;
@@ -212,7 +214,7 @@ export class BalanceView extends ViewBase implements QuizView {
         await this.sleep(110);
       }
     }
-    await this.rig.tweenTo(0, 500, this.scene);
+    await this.rig.tweenTo(0, 500, this.run);
     await this.sleep(300);
   }
 
@@ -223,15 +225,21 @@ export class BalanceView extends ViewBase implements QuizView {
     return true;
   }
 
+  protected override restoreHelp(): void {
+    this.rig.setTilt(0);
+    this.rig.props.setAlpha(1);
+    for (const b of this.berries) b.setAlpha(1);
+  }
+
   async hint(kind: HintKind, _ctx: HintContext): Promise<void> {
     const s = this.scn;
     const sc = this.scene;
     if (kind === 'heft') {
       // Se suelta la balanza y baja del lado del objeto pesado.
       await this.release();
-      await this.rig.tweenTo(this.heavySide() * HEAVY_ANGLE, 600, sc);
+      await this.rig.tweenTo(this.heavySide() * HEAVY_ANGLE, 600, this.run);
       await this.sleep(800);
-      await this.rig.tweenTo(0, 500, sc);
+      await this.rig.tweenTo(0, 500, this.run);
       await this.tween({ targets: this.rig.props, alpha: 1, duration: 250 });
       return;
     }
@@ -239,7 +247,7 @@ export class BalanceView extends ViewBase implements QuizView {
       // Líneas que unen las galletas de un lado con las del otro, de una en una.
       const pairs = Math.min(s.left, s.right);
       const base = [this.rig.panCenter(0), this.rig.panCenter(1)];
-      const g = sc.add.graphics();
+      const g = this.temp(sc.add.graphics());
       this.host.top.add(g);
       for (let i = 0; i < pairs; i++) {
         const a = this.spot(i);
@@ -258,18 +266,19 @@ export class BalanceView extends ViewBase implements QuizView {
         this.glow(q.x + p.x, q.y + p.y, 26, 1300);
       }
       await this.sleep(1700);
-      this.scene.tweens.add({ targets: g, alpha: 0, duration: 300, onComplete: () => g.destroy() });
+      void this.tween({ targets: g, alpha: 0, duration: 300 }).then(() => g.destroy());
       await this.sleep(320);
       return;
     }
     if (kind === 'swap-fruit' && s.mode === 'equiv') {
       // Cada fresa se cambia por las galletas que vale y luego vuelve a ser fresa.
       const berries = [...this.content[0]!.list] as Phaser.GameObjects.Image[];
+      this.berries = berries;
       const swaps: Phaser.GameObjects.Image[] = [];
       for (const berry of berries) {
         berry.setAlpha(0.15);
         for (let i = 0; i < s.cookies; i++) {
-          const c = fitImage(sc.add.image(berry.x + (i - (s.cookies - 1) / 2) * 30, berry.y + ((i % 2) - 0.5) * 22, 'cookie'), 28);
+          const c = this.temp(fitImage(sc.add.image(berry.x + (i - (s.cookies - 1) / 2) * 30, berry.y + ((i % 2) - 0.5) * 22, 'cookie'), 28));
           this.content[0]!.add(c);
           swaps.push(c);
           audio.sfx('cookie');

@@ -10,7 +10,7 @@ import Phaser from 'phaser';
 import type { FootprintsChallenge } from '../../learning/challenges/footprints';
 import { audio } from '../audio/audio-engine';
 import { GROUND_TOP } from '../level-course';
-import { BRIDGE_BLOCK_XS, BRIDGE_SECTION, BRIDGE_SECTIONS, TILE, type ChallengeData, type WorldSpike } from '../levels/types';
+import { BRIDGE_BLOCK_XS, BRIDGE_FIRM, BRIDGE_GAP, BRIDGE_LENGTH, BRIDGE_SECTIONS, bridgeSection, TILE, type ChallengeData, type WorldSpike } from '../levels/types';
 import { bakeGraphics, bakePiece } from '../ui/bake';
 import { bridgeHole } from './bridge-challenge-view';
 import { ChallengeView, CHALLENGE_DEPTH, type ChallengeHooks } from './challenge-view';
@@ -30,12 +30,15 @@ const TABLET_Y = BEAM_Y + BEAM_H + 14 + TABLET / 2;
 const STEP_MS = 430;
 const DEMO_TRIGGER_TILES = 8;
 const SLAB_KEY = 'isla-losa';
+/** La losa que falta, más ancha: la que sube de la lava. */
+const GAP_SLAB_KEY = 'isla-losa-hueco';
 const TABLET_KEY = 'isla-tablilla';
 
-/** Texturas de la losa y de la tablilla, dibujadas una sola vez y compartidas por todos los puentes. */
+/** Texturas de las losas y de la tablilla, dibujadas una sola vez y compartidas por todos los puentes. */
 function ensureTextures(scene: Phaser.Scene): void {
-  const s = BRIDGE_SECTION * TILE;
-  if (!scene.textures.exists(SLAB_KEY)) {
+  for (const [key, tiles] of [[SLAB_KEY, BRIDGE_FIRM], [GAP_SLAB_KEY, BRIDGE_GAP]] as const) {
+    if (scene.textures.exists(key)) continue;
+    const s = tiles * TILE;
     const g = scene.make.graphics({}, false);
     g.fillStyle(STONE.dark).fillRoundedRect(0, 4, s - 4, DECK_H, 12);
     g.fillStyle(STONE.base).fillRoundedRect(0, 0, s - 4, DECK_H - 8, 12);
@@ -43,7 +46,7 @@ function ensureTextures(scene: Phaser.Scene): void {
     // Juntas de los sillares.
     g.fillStyle(STONE.dark);
     for (let x = s / 3; x < s - 20; x += s / 3) g.fillRect(x, 14, 4, DECK_H - 26);
-    g.generateTexture(SLAB_KEY, s - 4, DECK_H + 4);
+    g.generateTexture(key, s - 4, DECK_H + 4);
     g.destroy();
   }
   if (!scene.textures.exists(TABLET_KEY)) {
@@ -75,9 +78,10 @@ export class FootprintsChallengeView extends ChallengeView {
     super(scene, fox, data.demo, challenge.correct, hooks);
     ensureTextures(scene);
     const left = data.x;
-    const s = BRIDGE_SECTION * TILE;
-    const width = BRIDGE_SECTIONS * s;
+    const width = BRIDGE_LENGTH * TILE;
     this.hole = bridgeHole(left, challenge);
+    const s = this.hole.width;
+    const section = (i: number) => bridgeSection(left, challenge.gap, i);
 
     // Río de lava bajo todo el puente, con costra oscura, y más vivo en el hueco. Se dibuja una vez.
     const lava = scene.add.graphics().setDepth(CHALLENGE_DEPTH - 1);
@@ -90,7 +94,7 @@ export class FootprintsChallengeView extends ChallengeView {
     bakeGraphics(scene, lava, { x: left, y: GROUND_TOP + 24, width, height: 720 - GROUND_TOP - 24 });
 
     // Losas firmes.
-    for (let i = 0; i < BRIDGE_SECTIONS; i++) this.slabs.push(i === challenge.gap ? undefined : this.slab(left + i * s + s / 2, GROUND_TOP));
+    for (let i = 0; i < BRIDGE_SECTIONS; i++) this.slabs.push(i === challenge.gap ? undefined : this.slab(section(i).center, GROUND_TOP));
 
     // Dintel sobre dos columnas en los extremos del puente, y una tablilla grabada sobre cada losa.
     // Columnas, dintel y ganchos horneados por separado: juntos serían una imagen grande casi vacía.
@@ -105,7 +109,7 @@ export class FootprintsChallengeView extends ChallengeView {
     ruin.fillStyle(STONE.base).fillRoundedRect(left - 30, BEAM_Y, width + 60, BEAM_H, 10);
     ruin.fillStyle(GOLD).fillRect(left - 20, BEAM_Y + BEAM_H / 2 - 2, width + 40, 4);
     for (let i = 0; i < BRIDGE_SECTIONS; i++) {
-      const cx = left + i * s + s / 2;
+      const cx = section(i).center;
       ruin.fillStyle(STONE.dark).fillRect(cx - 6, BEAM_Y + BEAM_H, 12, 16);
       const tablet = scene.add.container(cx, TABLET_Y).setDepth(CHALLENGE_DEPTH);
       tablet.add(scene.add.image(0, 3, TABLET_KEY));
@@ -138,8 +142,8 @@ export class FootprintsChallengeView extends ChallengeView {
     return this.run.solved ? [] : [this.hole];
   }
 
-  private slab(cx: number, y: number): Phaser.GameObjects.Image {
-    return this.scene.add.image(cx, y - 4, SLAB_KEY).setOrigin(0.5, 0).setDepth(CHALLENGE_DEPTH);
+  private slab(cx: number, y: number, key = SLAB_KEY): Phaser.GameObjects.Image {
+    return this.scene.add.image(cx, y - 4, key).setOrigin(0.5, 0).setDepth(CHALLENGE_DEPTH);
   }
 
   protected override demoTriggerX(): number {
@@ -199,7 +203,7 @@ export class FootprintsChallengeView extends ChallengeView {
    * golpe de piedra. Después la serie entera se enciende con su melodía y el hueco se cierra.
    */
   protected solve(block: Phaser.GameObjects.Container): void {
-    const s = BRIDGE_SECTION * TILE;
+    const s = this.hole.width;
     const gap = this.challenge.gap;
     const glyph = drawGlyph(this.scene, this.challenge.slabs[gap]!, TABLET * 0.7);
     glyph.container.setPosition(block.x, block.y).setDepth(CHALLENGE_DEPTH + 2);
@@ -216,7 +220,7 @@ export class FootprintsChallengeView extends ChallengeView {
         this.gapMark.setVisible(false);
       },
     });
-    const slab = this.slab(this.hole.x + s / 2, GROUND_TOP + 90).setAlpha(0.6);
+    const slab = this.slab(this.hole.x + s / 2, GROUND_TOP + 90, GAP_SLAB_KEY).setAlpha(0.6);
     this.slabs[gap] = slab;
     this.scene.tweens.add({
       targets: slab,

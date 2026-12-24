@@ -32,16 +32,25 @@ Licencia: la del repositorio.
 | `svg/fox-idle.svg` | lienzo de diseño |
 | `svg/fox-jump.svg` | derivado del zorro del lienzo (pose de salto) |
 | `svg/fox-run.svg` | derivado de `fox-idle.svg`: cuerpo sin pies y algo más alto, para correr con las piernas dibujadas por código |
+| `svg/glasses-hearts.svg` | propio: gafas de corazones |
+| `svg/glasses-round.svg` | propio: gafas redondas |
+| `svg/glasses-stars.svg` | propio: gafas de estrellas |
+| `svg/glasses-sun.svg` | propio: gafas de sol |
 | `svg/hat-cap.svg` | lienzo de diseño |
+| `svg/hat-captain.svg` | propio: gorra de capitán, en la paleta y el estilo del lienzo |
+| `svg/hat-chef.svg` | propio: gorro de cocinero |
 | `svg/hat-crown.svg` | lienzo de diseño |
+| `svg/hat-egg.svg` | propio: cáscara de huevo con manchas |
+| `svg/hat-flowers.svg` | propio: corona de flores |
 | `svg/hat-helmet.svg` | lienzo de diseño |
 | `svg/hat-party.svg` | lienzo de diseño |
+| `svg/hat-straw.svg` | propio: sombrero de paja |
+| `svg/hat-wizard.svg` | propio: sombrero de mago |
 | `svg/hat-wool.svg` | lienzo de diseño |
 | `svg/hedgehog.svg` | derivado: erizo de pinchos propio (enemigo), en la paleta y el estilo del lienzo |
 | `svg/icon-arrow-left.svg` | flechas del lienzo |
 | `svg/icon-arrow-right.svg` | flechas del lienzo |
 | `svg/icon-arrow-up-white.svg` | flechas del lienzo |
-| `svg/icon-cape.svg` | lienzo de diseño |
 | `svg/icon-check-white.svg` | lienzo de diseño |
 | `svg/icon-colors.svg` | lienzo de diseño |
 | `svg/icon-flag.svg` | lienzo de diseño |
@@ -63,10 +72,14 @@ Licencia: la del repositorio.
 | `svg/ptero.svg` | propio: pterosaurio (enemigo de la isla, mundo 3) en el estilo A documental de la hoja de diseño de los dinosaurios del proyecto |
 | `svg/volcano-small.svg` | propio: volcancito del camino (enemigo de la isla, mundo 3), plano y sin contornos |
 | `svg/lava-rock.svg` | propio: piedra de lava que lanza el volcancito, plana y sin contornos |
+| `svg/cape-rainbow.svg` | propio: capa arcoíris |
+| `svg/cape-red.svg` | propio: capa roja |
+| `svg/cape-stars.svg` | propio: capa de estrellas |
 | `svg/castle.svg` | propio: castillo del final de cada mundo (mapa, recorrido y prueba), en la paleta y el estilo del lienzo |
 | `svg/medal.svg` | propio: medalla que da el castillo (fin del castillo y selector de mundos), en la paleta y el estilo del lienzo |
 | `svg/medal-footprint.svg` | propio: medalla de la huella del castillo de la isla (mundo 3), con la huella de tres dedos de un dinosaurio, en los colores de los grabados de la isla |
 | `svg/nest.svg` | propio: nido del cráter con el huevo de manchas, castillo de la isla (mundo 3) en el mapa, al final de su recorrido y en su prueba, en los colores de la isla |
+| `svg/icon-campfire.svg` | propio: hoguera, icono del mundo de la prehistoria, en la paleta del lienzo |
 | `svg/icon-ten-frame.svg` | propio: marco de diez (2×5 casillas con 7 fichas), icono del mundo del río, en la paleta del lienzo |
 | `svg/icon-speaker-off.svg` | derivado de `icon-speaker.svg`: mismo altavoz con un aspa en lugar de las ondas (silencio) |
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
