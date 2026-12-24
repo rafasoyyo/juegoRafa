@@ -169,9 +169,11 @@ El robot está despierto, pero no recuerda nada. Rufo le enseña lo aprendido en
 
 ## Orden de trabajo
 
-1. Diseñar la prehistoria en detalle: `docs/MUNDO-4.md` y un boceto visual con el mapa, los retos y una hoja de estilo de personajes y animales.
-2. Construirla paso a paso con OpenSpec, en ramas `mundo4-<cambio>` contra `mundo4`, con una prueba con niños tras el primer reto.
-3. Repetir con cada mundo, en orden. El detalle de cada uno se escribe cuando le toca, con lo aprendido en el anterior.
+Rafael pidió el 24 de diciembre de 2026 tener las specs de todos los mundos para programarlos en paralelo con varios agentes. El orden y el reparto están en [MUNDOS-EN-PARALELO.md](MUNDOS-EN-PARALELO.md):
+
+1. Las piezas comunes del motor, en `dev`.
+2. Los nueve mundos a la vez, cada uno en su rama `mundoN`, con su `docs/MUNDO-N.md` y su propuesta de OpenSpec.
+3. Los mundos se abren al niño en orden, del 4 al 12.
 
 Los retos parten de cuatro piezas que ya existen: la puerta, el hueco del puente, la plataforma que se mueve y las piedras que se pisan. Lo nuevo para el motor es sobre todo la novedad de cada mundo. Las de más riesgo son estas:
 
