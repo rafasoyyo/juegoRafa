@@ -37,6 +37,14 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 Ambientes: `aldea-medieval`, `molino-viento`, `prado-torneo`, `bosque-robles`, `puente-piedra`, `posada-noche`, `vinedos`, `ruinas-niebla`, `taller-estandartes`, `cocinas`, `muralla`, `patio-armas`. Pruebas: `half-or-whole`, `fair-share`, `other-half`, `half-group`, `banner-match`, `double-it`, `bigger-piece`, `round-seats`, `fold-it`, `ring-score`, `build-whole` y `knights-review`. Meta: `round-table`. Texturas, SVG y efectos llevan el prefijo `caballeros-`. Nadie más usa estos nombres.
 
+### Cuentas y lectura, solo en la tercera pregunta
+
+Rafael permite, desde el mundo 8, multiplicar, dividir y leer en las pruebas de final de fase. Se usa donde ya había partes iguales: repartir es dividir y el doble es multiplicar por 2. El generador da la cuenta o la frase como dato y la vista la escribe; la pista enseña lo mismo dibujado. *Alternativa descartada:* pruebas sueltas de tablas o de lectura, que no enseñan partes iguales.
+
+### La prueba 3 usa una vidriera
+
+Con el escudo, «La mitad que falta» repetía el reto A. La vidriera redonda tiene 12 pétalos iguales, así que la mitad, el tercio y el cuarto se pueden contar.
+
 ### El mundo anterior no hace falta para programar
 
 Mientras `arabes` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.
@@ -45,4 +53,6 @@ Mientras `arabes` no esté en la rama, el mundo se abre en desarrollo sin candad
 
 - [Tramos a caballo] → Cambian el alcance del salto y el tamaño del dibujo, no el cuerpo físico de Rufo, para no romper `retos-sin-atajos`.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 5 años ve que las partes tienen que ser iguales o le basta con que haya dos?
+- [Las normas comunes piden que nada se lea] → Las cambia un solo cambio común contra `dev`, igual para los mundos 4 a 12. Las preguntas con palabras no se programan hasta que esté.
+- [Un niño de 7 u 8 años que aún no lee] → Solo es una pregunta de tres y su pista la dibuja; se mira en la prueba con niños.
 - [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.

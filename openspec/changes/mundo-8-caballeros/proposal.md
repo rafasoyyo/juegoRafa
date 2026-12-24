@@ -9,7 +9,7 @@ Va a haber un gran torneo, pero los invitados no han llegado. Rufo recorre el re
 - **Retos**: A, «El escudo partido», B, «El puente levadizo», C, «La tarta del banquete», D, «El tablero gigante», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: tramos a caballo.
 - **Enemigos**: muñeco giratorio, bala de paja, cuervo, sobre movimientos comunes.
-- **Pruebas de la bandera**: once tipos nuevos y un repaso.
+- **Pruebas de la bandera**: once tipos nuevos y un repaso. En seis, la tercera pregunta lleva una cuenta o algo que leer a partir de 5 años.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (mesa redonda de 12 sitios), el final y el castillo «El castillo de la mesa redonda».
 - **Apertura** al acabar el nivel 12 de los árabes, sin atajo por edad.
 
@@ -42,5 +42,7 @@ Ninguna.
 **Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-8/` y `src/learning/quiz/worlds/mundo-8/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con tramos a caballo.
+
+**Espera** al cambio común que permite cuentas y lectura en la bandera, solo para esas terceras preguntas.
 
 **Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
