@@ -10,22 +10,22 @@ Cada grupo es una rama y una PR contra `mundo7`. Los que dicen «en paralelo» s
 ## 2. Reto A: la balanza del zoco (rama `mundo7-reto-souk-scale`, en paralelo)
 
 - [ ] 2.1 `src/learning/challenges/souk-scale.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/souk-scale.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 2.2 Vista sobre la pieza `hueco` y alta en los archivos `mundo-7.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 2.2 Vista sobre la pieza `hueco` y alta en `src/game/mechanics/mundo-7/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 3. Reto B: la puerta de las monedas (rama `mundo7-reto-coin-gate`, en paralelo)
 
 - [ ] 3.1 `src/learning/challenges/coin-gate.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/coin-gate.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 3.2 Vista sobre la pieza `pared` y alta en los archivos `mundo-7.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 3.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-7/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 4. Reto C: la caravana (rama `mundo7-reto-caravan`, en paralelo)
 
 - [ ] 4.1 `src/learning/challenges/caravan.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/caravan.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 4.2 Vista sobre la pieza `transporte` y alta en los archivos `mundo-7.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 4.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-7/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 5. Reto D: los azulejos de la fuente (rama `mundo7-reto-fountain-tiles`, en paralelo)
 
 - [ ] 5.1 `src/learning/challenges/fountain-tiles.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/fountain-tiles.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 5.2 Vista sobre la pieza `piedras` y alta en los archivos `mundo-7.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 5.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-7/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 6. Novedad: surtidores que elevan (rama `mundo7-surtidores`, en paralelo)
 

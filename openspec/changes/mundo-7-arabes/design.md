@@ -45,4 +45,4 @@ Mientras `roma` no esté en la rama, el mundo se abre en desarrollo sin candado 
 
 - [Surtidores que elevan] → El chorro mueve al zorro con velocidad y no con posición, para que no atraviese plataformas.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 5 años ve que la balanza se iguala o solo prueba pesas?
-- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.
