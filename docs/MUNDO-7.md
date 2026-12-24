@@ -1,8 +1,8 @@
 # Mundo 7: La estrella de azulejos
 
-Borrador del 24 de diciembre de 2026, pendiente de aprobar. Desarrolla el mundo 7 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-7-arabes/`.
+Diseño aprobado por Rafael el 24 de diciembre de 2026, con su [boceto](https://claude.ai/artifact/6sm5WurfnYH1gPRsYbc1tH). Desarrolla el mundo 7 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-7-arabes/`.
 
-Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 7. Si algo discrepa, se pregunta antes de cambiarlo.
+Este documento manda sobre las specs de `openspec/specs/` en lo que toca al mundo 7. Si algo discrepa, se pregunta antes de cambiarlo.
 
 ## La idea
 
@@ -38,12 +38,14 @@ De Rafael (24 de diciembre de 2026):
 - El tema, lo que se aprende y su lugar en el orden de los mundos.
 - **Sin atajo por edad**: se abre al terminar el nivel 12 de Roma, para todas las edades.
 - **Dibujo para 7-8 años**: proporciones reales y sin caras sonrientes en objetos ni animales.
+- **Pruebas de la bandera desde el mundo 4**: pueden incluir sumas, restas y pruebas para niños que empiezan a leer.
 
-Propuestas de este borrador, a confirmar al aprobarlo:
+Aprobadas con el boceto:
 
 - **Nombre**: «La estrella de azulejos».
 - **Se cuenta lo que esta cultura aportó**: jardines, geometría, estrellas, números y ajedrez. Sin genios, alfombras voladoras ni palacios de cuento.
-- **Sumar y restar se ven**: siempre hay cosas que llegan o se van. El signo + solo aparece con 7-8 años y junto al dibujo.
+- **Sumar y restar se ven**: siempre hay cosas que llegan o se van. Con 3-4 años no hay signos. Con 5-6 años, + y − solo salen en la tercera pregunta de los niveles 4 y 5, junto al dibujo. Con 7-8 años salen además en «El cuento del zoco».
+- **La caravana del castillo es de madera, con ruedas**, porque en una biblioteca no caben camellos. El reto es el mismo.
 - **Monedas inventadas** de 1, 2 y 5, con tantos puntos como valen.
 
 ## Dirección de arte
@@ -164,6 +166,17 @@ Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`,
 | 10 | El cuento del zoco | `market-story` | qué pasa: vienen o se van | elegir el dibujo que cuenta la suma | elegir la operación que cuenta el dibujo |
 | 11 | Haz el número | `make-number` | formar 3 de dos maneras | formar 5 a 10 con dos grupos | formar 10 a 20 con tres grupos |
 | 12 | Repaso del jardín | `garden-review` | una pregunta de tres pruebas anteriores | ídem | ídem |
+
+### Cuentas escritas y primeras lecturas
+
+Cuatro niveles cambian su tercera pregunta con 5-6 y 7-8 años. Las otras dos siguen la tabla, y cada nivel lleva cuentas o lectura, no las dos. Con 3-4 años no cambia nada.
+
+- **Los que se van (nivel 4)**: una resta. 5-6 años, hasta 10, con los camellos y la cuenta («8 − 3»). 7-8 años, hasta 20, solo con la cuenta («15 − 6»).
+- **Se juntan las cestas (nivel 5)**: una suma. 5-6 años, hasta 10, con las cestas y la cuenta («4 + 3»). 7-8 años, hasta 20, solo con la cuenta («8 + 6»).
+- **Paga justo (nivel 3)**: leer una cosa del zoco. 5-6 años, ver una cesta y elegir entre CESTA, SACO y JARRA. 7-8 años, leer NARANJA y elegir su dibujo.
+- **La estrella que falta (nivel 7)**: leer algo de la huerta. 5-6 años, ver una noria y elegir entre NORIA, FUENTE y PALMA. 7-8 años, leer ESTRELLA y elegir su dibujo.
+
+Las palabras van en mayúsculas, de dos sílabas con 5-6 años y de hasta tres con 7-8. Se lee el contenido, nunca lo que hay que hacer. La pista enseña el dibujo de cada palabra o las cosas que se cuentan, así que quien aún no lee también puede acertar. En el repaso y en el castillo sale como mucho una de estas preguntas; los retos no cambian.
 
 ## Enemigos
 

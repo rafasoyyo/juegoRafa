@@ -38,8 +38,8 @@ Cada grupo es una rama y una PR contra `mundo7`. Los que dicen «en paralelo» s
 
 ## 8. Pruebas de la bandera (ramas `mundo7-pruebas-1` y `mundo7-pruebas-2`, en paralelo)
 
-- [ ] 8.1 Pruebas de los niveles 1 a 6, con generador, texto para el adulto y dibujo. Verificar con sus pruebas de Vitest por franja y en la pantalla de la bandera a 844×390.
-- [ ] 8.2 Pruebas de los niveles 7 a 11 y el repaso. Verificar igual, y que el repaso no repite prueba.
+- [ ] 8.1 Pruebas de los niveles 1 a 6, con generador, texto para el adulto y dibujo. La tercera pregunta del 3 es de leer y las del 4 y el 5, cuentas escritas, desde los 5 años. Verificar con sus pruebas de Vitest por franja (con 3-4 años, sin palabras ni signos) y en la pantalla de la bandera a 844×390, con sus pistas.
+- [ ] 8.2 Pruebas de los niveles 7 a 11 y el repaso. La tercera pregunta del 7 es de leer desde los 5 años. Verificar igual, y que el repaso no repite prueba ni lleva más de una pregunta de cuentas escritas o de leer.
 
 ## 9. Mapa, meta y final (rama `mundo7-mapa`, en paralelo)
 
@@ -48,7 +48,7 @@ Cada grupo es una rama y una PR contra `mundo7`. Los que dicen «en paralelo» s
 
 ## 10. Castillo (rama `mundo7-castillo`, después de los retos)
 
-- [ ] 10.1 «La casa de los sabios» con la medalla de la estrella de azulejos. Verificar que siempre da la medalla y que se ve en el selector.
+- [ ] 10.1 «La casa de los sabios» con la caravana de madera y la medalla de la estrella de azulejos. Verificar que siempre da la medalla y que se ve en el selector.
 
 ## 11. Contenido (rama `mundo7-niveles`, al final)
 

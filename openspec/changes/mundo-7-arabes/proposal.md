@@ -9,11 +9,11 @@ El agua de Roma lleva a Rufo a un jardín andalusí. A la cúpula de la casa de 
 - **Retos**: A, «La balanza del zoco», B, «La puerta de las monedas», C, «La caravana», D, «Los azulejos de la fuente», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: surtidores que elevan.
 - **Enemigos**: escorpión, brasero, halcón, sobre movimientos comunes.
-- **Pruebas de la bandera**: once tipos nuevos y un repaso.
+- **Pruebas de la bandera**: once tipos nuevos y un repaso, con cuentas escritas en dos niveles y primeras lecturas en otros dos, desde los 5 años.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (estrella de azulejos de 12 puntas), el final y el castillo «La casa de los sabios».
 - **Apertura** al acabar el nivel 12 de Roma, sin atajo por edad.
 
-Habilidad educativa: ver «La idea» en `docs/MUNDO-7.md`.
+Habilidad educativa: ver «La idea» en `docs/MUNDO-7.md`. Las primeras lecturas tocan además las letras.
 
 **Fuera de alcance:** la voz grabada, los demás mundos y las piezas comunes, que tienen sus propios cambios.
 
