@@ -44,4 +44,4 @@ Mientras `isla` no esté en la rama, el mundo se abre en desarrollo sin candado 
 
 - [Cuevas a oscuras] → La sombra es una sola imagen con el hueco de luz, dibujada una vez y movida con Rufo; se mide en el nivel en penumbra más cargado.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 4 años entiende que el tronco del bloque es el que cae?
-- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.

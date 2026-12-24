@@ -9,17 +9,17 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 ## 2. Reto B: la puerta de las manos (rama `mundo4-reto-hand-door`, en paralelo)
 
 - [ ] 2.1 `src/learning/challenges/hand-door.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/hand-door.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 2.2 Vista sobre la pieza `pared` y alta en los archivos `mundo-4.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 2.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 3. Reto C: el mamut (rama `mundo4-reto-mammoth`, en paralelo)
 
 - [ ] 3.1 `src/learning/challenges/mammoth.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/mammoth.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 3.2 Vista sobre la pieza `transporte` y alta en los archivos `mundo-4.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 3.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 4. Reto D: las placas de hielo (rama `mundo4-reto-ice-floes`, en paralelo)
 
 - [ ] 4.1 `src/learning/challenges/ice-floes.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/ice-floes.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 4.2 Vista sobre la pieza `piedras` y alta en los archivos `mundo-4.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 4.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 5. Novedad: cuevas a oscuras (rama `mundo4-penumbra`, en paralelo)
 
