@@ -1,7 +1,7 @@
 /**
  * Lo que Rufo puede ponerse y su catálogo en la tienda. TypeScript puro (sin Phaser). Cada hueco (`Slot`)
- * lleva una sola cosa a la vez. Un complemento nuevo es una entrada de su lista, su dibujo
- * `public/assets/svg/<hueco>-<id>.svg` y su línea en `public/assets/LICENSES.md`: la carga, la tienda, lo
+ * lleva una sola cosa a la vez. Un complemento nuevo es una entrada de su lista y, salvo los
+ * colores, su dibujo `public/assets/svg/<hueco>-<id>.svg` y su línea en `public/assets/LICENSES.md`: la carga, la tienda, lo
  * guardado y el encaje salen de aquí.
  */
 
@@ -35,16 +35,34 @@ const GLASSES_CATALOG = {
   hearts: { price: 45 },
 } as const satisfies Record<string, { price: number }>;
 
+/** Colores de un pelaje: el del cuerpo y el de los pies. El resto del dibujo no cambia (`ui/fox-colors.ts`). */
+export interface FurColors {
+  body: number;
+  foot: number;
+}
+
+/** Pelajes. El primero es el del dibujo original. */
+const COLOR_CATALOG = {
+  orange: { price: 0, fur: { body: 0xf28c28, foot: 0xb85c10 } },
+  cocoa: { price: 20, fur: { body: 0x9c6644, foot: 0x5f3a24 } },
+  silver: { price: 30, fur: { body: 0x9aa8bd, foot: 0x5d6b84 } },
+  pink: { price: 40, fur: { body: 0xf58fbb, foot: 0xbf4f85 } },
+  blue: { price: 50, fur: { body: 0x58a6ee, foot: 0x2a66ad } },
+} as const satisfies Record<string, { price: number; fur: FurColors }>;
+
 /** Gorro que se dibuja (todos menos «sin gorro»). */
 export type WornHatId = keyof typeof HAT_CATALOG;
 export type HatId = WornHatId | 'none';
 export type WornGlassesId = keyof typeof GLASSES_CATALOG;
 export type GlassesId = WornGlassesId | 'none';
 
+export type ColorId = keyof typeof COLOR_CATALOG;
+
 /** Lo que lleva puesto. */
 export interface Outfit {
   hat: HatId;
   glasses: GlassesId;
+  color: ColorId;
 }
 export type Slot = keyof Outfit;
 export type ItemId = Outfit[Slot];
@@ -52,19 +70,20 @@ export type ItemId = Outfit[Slot];
 export const WORN_HATS = Object.keys(HAT_CATALOG) as readonly WornHatId[];
 export const WORN_GLASSES = Object.keys(GLASSES_CATALOG) as readonly WornGlassesId[];
 
-/** Casillas de la tienda en cada hueco: «sin nada» y todos los complementos. */
+/** Casillas de la tienda en cada hueco: «sin nada» (salvo en los colores) y todos los complementos. */
 export const ITEMS: Readonly<Record<Slot, readonly ItemId[]>> = {
   hat: ['none', ...WORN_HATS],
   glasses: ['none', ...WORN_GLASSES],
+  color: Object.keys(COLOR_CATALOG) as ColorId[],
 };
 export const SLOTS = Object.keys(ITEMS) as readonly Slot[];
 
 /** Con lo que empieza un perfil nuevo. */
-export const START_OUTFIT: Readonly<Outfit> = { hat: 'cap', glasses: 'none' };
+export const START_OUTFIT: Readonly<Outfit> = { hat: 'cap', glasses: 'none', color: 'orange' };
 /** Rufo sin nada puesto. */
-export const PLAIN_OUTFIT: Readonly<Outfit> = { hat: 'none', glasses: 'none' };
+export const PLAIN_OUTFIT: Readonly<Outfit> = { hat: 'none', glasses: 'none', color: 'orange' };
 
-const PRICES: Readonly<Record<Slot, Readonly<Record<string, { price: number }>>>> = { hat: HAT_CATALOG, glasses: GLASSES_CATALOG };
+const PRICES: Readonly<Record<Slot, Readonly<Record<string, { price: number }>>>> = { hat: HAT_CATALOG, glasses: GLASSES_CATALOG, color: COLOR_CATALOG };
 
 /** Precio en galletas; 0 si se tiene desde el principio. */
 export function itemPrice(slot: Slot, id: ItemId): number {
@@ -78,6 +97,10 @@ export function isItem(slot: Slot, id: unknown): id is ItemId {
 /** El conjunto `outfit` con `id` en `slot`. */
 export function withItem(outfit: Readonly<Outfit>, slot: Slot, id: ItemId): Outfit {
   return { ...outfit, [slot]: id };
+}
+
+export function furColors(id: ColorId): FurColors {
+  return COLOR_CATALOG[id].fur;
 }
 
 export function hatFit(hat: WornHatId): HatFit {

@@ -80,7 +80,7 @@ export class BootScene extends Phaser.Scene {
     svg('icon-speaker', 'icon-speaker', 50);
     svg('icon-speaker-off', 'icon-speaker-off', 50);
     svg('icon-flag', 'icon-flag', 56);
-    svg('icon-fox-face', 'icon-fox-face', 64);
+    svg('icon-fox-face', 'icon-fox-face', 96);
     svg('icon-no-hat', 'icon-no-hat', 72);
     svg('icon-glasses', 'icon-glasses', 60);
     svg('icon-cape', 'icon-cape', 60);

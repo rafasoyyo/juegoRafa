@@ -9,6 +9,7 @@ import { Finale } from '../story/finale';
 import { HatchFinale } from '../story/hatch-finale';
 import { markSeen, shouldPlayFinale } from '../story/story';
 import { canBuySomething, castleStatus, currentLevel, levelStatus, session, type CastleStatus } from '../state';
+import { dropOtherFurs, furTexture } from '../ui/fox-colors';
 import { drawFox, drawLalo } from '../ui/characters';
 import { drawIslandEgg, drawSpot, SPOT_HEX } from '../ui/island-egg';
 import { digits, fitImage, RoundButton } from '../ui/round-button';
@@ -101,6 +102,8 @@ export class MapScene extends Phaser.Scene {
 
   create(): void {
     enter(this);
+    // Los pelajes probados en la tienda ya no hacen falta.
+    dropOtherFurs(this, session.outfit.color);
     audio.playMusic('map');
     this.drag = undefined;
     // Gajos pintados desde la última vez que se vio este mapa con este perfil: se pintan delante del niño.
@@ -270,7 +273,7 @@ export class MapScene extends Phaser.Scene {
       width: 96,
       color: COLORS.white,
       shadowColor: COLORS.shadow,
-      icon: 'icon-fox-face',
+      icon: furTexture(this, 'icon-fox-face', session.outfit.color),
       iconSize: 64,
       onTap: () => goTo(this, 'Wardrobe'),
     });

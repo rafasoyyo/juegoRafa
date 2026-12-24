@@ -37,7 +37,9 @@ import { markSeen, shouldPlayPrologue } from '../story/story';
 import { clampLevel, levelData, showWorld, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
 import type { QuizData } from './QuizScene';
-import { drawLalo, FOX_UNITS, FoxWear, type FoxPose } from '../ui/characters';
+import { furColors, type FurColors } from '../outfit';
+import { furTexture } from '../ui/fox-colors';
+import { drawLalo, FOX_UNITS, foxTexture, FoxWear, type FoxPose } from '../ui/characters';
 import { RoundButton } from '../ui/round-button';
 import { TouchControls } from '../ui/touch-controls';
 import {
@@ -137,6 +139,9 @@ export class LevelScene extends Phaser.Scene {
   private ambient!: Ambient;
   private fox!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
   private wear!: FoxWear;
+  /** Textura de cada postura y colores de las piernas, según el pelaje. */
+  private poses!: Readonly<Record<FoxPose, string>>;
+  private fur!: FurColors;
   private controls!: TouchControls;
   private cookies = 0;
   private blocksHit = 0;
@@ -402,7 +407,7 @@ export class LevelScene extends Phaser.Scene {
       // Al frenar, el cuerpo baja a la pose quieta: un aplastamiento lo convierte en un frenazo.
       if (this.pose === 'run' && pose === 'idle') this.squashFox(0.5);
       this.pose = pose;
-      this.fox.setTexture(`fox-${pose}`);
+      this.fox.setTexture(this.poses[pose]);
     }
 
     const dirSign = this.faceLeft ? -1 : 1;
@@ -832,8 +837,8 @@ export class LevelScene extends Phaser.Scene {
 
     const { phase, intensity } = this.run;
     const y0 = FOX_GROUND_Y;
-    const legColor = glowing ? lighten(RUN_COLORS.leg, GLOW_LEG_LIGHTEN) : RUN_COLORS.leg;
-    const footColor = glowing ? lighten(RUN_COLORS.foot, GLOW_LEG_LIGHTEN) : RUN_COLORS.foot;
+    const legColor = glowing ? lighten(this.fur.body, GLOW_LEG_LIGHTEN) : this.fur.body;
+    const footColor = glowing ? lighten(this.fur.foot, GLOW_LEG_LIGHTEN) : this.fur.foot;
     const foot = (f: FootPoint, alpha: number): void => {
       g.fillStyle(footColor, alpha).fillEllipse(f.x + 2, y0 + f.y - FOOT_RY, FOOT_RX * 2, FOOT_RY * 2);
     };
@@ -850,7 +855,7 @@ export class LevelScene extends Phaser.Scene {
         const lx = -40 - i * 4;
         g.lineStyle(5, RUN_COLORS.speedLine, 0.2 * mix).lineBetween(lx, y0 + ly, lx - len, y0 + ly);
       }
-      // Rueda: borrón naranja de piernas (arcos que giran) y estela de pies fantasma.
+      // Rueda: borrón de piernas (arcos que giran) y estela de pies fantasma.
       const path = footPath(intensity);
       const cx = path.dx;
       const cy = y0 + path.cy - FOOT_RY;
@@ -937,7 +942,12 @@ export class LevelScene extends Phaser.Scene {
   }
 
   private buildFox(): void {
-    this.fox = this.physics.add.sprite(this.world.startX, GROUND_TOP - 2, 'fox-idle').setOrigin(0.5, 1);
+    // Las cuatro posturas se piden ya: si hay que crearlas con otro pelaje, que no sea jugando.
+    const { color } = session.outfit;
+    const texture = (pose: FoxPose): string => foxTexture(this, pose, FOX_SIZE, color);
+    this.poses = { idle: texture('idle'), run: texture('run'), jump: texture('jump'), celebrate: texture('celebrate') };
+    this.fur = furColors(color);
+    this.fox = this.physics.add.sprite(this.world.startX, GROUND_TOP - 2, this.poses.idle).setOrigin(0.5, 1);
     this.fox.body.setSize(56, 87, false).setOffset(32, 30);
     this.fox.setCollideWorldBounds(true);
     this.fox.setMaxVelocity(MAX_VELOCITY.x, MAX_VELOCITY.y);
@@ -1041,7 +1051,7 @@ export class LevelScene extends Phaser.Scene {
     pill.fillStyle(0xe3eaf2).fillRoundedRect(barX, -8, barW, 16, 8);
     const fill = this.add.graphics();
     const flag = this.add.image(barX + barW + 34, 0, 'icon-flag').setDisplaySize(44, 44);
-    const face = this.add.image(barX, 0, 'icon-fox-face').setDisplaySize(46, 46);
+    const face = this.add.image(barX, 0, furTexture(this, 'icon-fox-face', session.outfit.color)).setDisplaySize(46, 46);
     container.add([pill, fill, flag, face]);
     bakeGraphics(this, pill, { x: -pillW / 2, y: -36, width: pillW, height: 78 });
     container.setData('barX', barX);

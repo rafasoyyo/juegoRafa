@@ -20,8 +20,8 @@ volver y el contador de galletas.
 - **THEN** los botones, las categorías y la rejilla se ven enteros y sin tocarse
 
 ### Requirement: Categorías de complementos
-La pantalla SHALL mostrar cuatro categorías con icono (gorros, gafas, capas y colores). Las de gorros y
-gafas SHALL abrir su rejilla al tocarlas; las demás SHALL verse atenuadas y temblar. Las reglas de
+La pantalla SHALL mostrar cuatro categorías con icono (gorros, gafas, capas y colores). Las de
+gorros, gafas y colores SHALL abrir su rejilla al tocarlas; la de capas SHALL verse atenuada y temblar. Las reglas de
 probar, comprar, celebrar y ver lo que alcanza SHALL ser las mismas en todas.
 
 #### Scenario: Abrir las gafas
@@ -119,3 +119,16 @@ mirando a los dos lados. Un perfil nuevo SHALL empezar sin gafas.
 #### Scenario: Quitarse las gafas
 - **WHEN** el niño toca la casilla de ir sin gafas
 - **THEN** el zorro se queda sin gafas y conserva el gorro
+
+### Requirement: Colores de Rufo
+La tienda SHALL ofrecer cinco pelajes: naranja, que se tiene y se lleva al empezar, chocolate, plata, rosa
+y azul. El pelaje SHALL cambiar a la vez el cuerpo, las orejas, la cola y los pies, también al correr, y
+la cara del zorro del mapa y de la barra del nivel. SHALL combinarse con cualquier otro complemento.
+
+#### Scenario: Correr con otro color
+- **WHEN** el niño lleva el pelaje azul y corre en un nivel
+- **THEN** el cuerpo y las piernas del zorro son azules
+
+#### Scenario: Volver al naranja
+- **WHEN** el niño toca el pelaje naranja
+- **THEN** el zorro vuelve a ser naranja, sin coste, y conserva el gorro y las gafas
