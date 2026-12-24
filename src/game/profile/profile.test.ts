@@ -64,18 +64,20 @@ describe('progress-codec', () => {
     expect(back.outfit.hat).toBe('wool');
     expect(back.owned.hat.has('wool')).toBe(true);
   });
-  it('guarda las gafas, y un perfil sin ellas conserva su gorro', () => {
+  it('guarda las gafas y el pelaje, y un perfil sin ellas conserva su gorro', () => {
     const s = createGameState();
     s.cookies = 60;
     buyItem(s, 'hat', 'crown');
     buyItem(s, 'glasses', 'sun');
+    s.owned.color.add('blue');
+    s.outfit.color = 'blue';
     const saved = JSON.parse(JSON.stringify(encodeProgress(s))) as Record<string, unknown>;
     const back = decodeProgress(saved);
     expect(back.outfit).toEqual(s.outfit);
     expect(back.owned).toEqual(s.owned);
     delete saved.wardrobe;
     const old = decodeProgress(saved);
-    expect(old.outfit).toMatchObject({ hat: 'crown', glasses: 'none' });
+    expect(old.outfit).toMatchObject({ hat: 'crown', glasses: 'none', color: 'orange' });
     expect(old.cookies).toBe(5);
     // Lo que no está en el catálogo, o está puesto sin tenerlo, se ignora.
     expect(decodeProgress({ wardrobe: { glasses: { owned: ['zzz', 'crown'], worn: 'sun' } } }).outfit.glasses).toBe('none');

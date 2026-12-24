@@ -5,7 +5,7 @@ import { ITEMS, itemPrice, SLOTS, START_OUTFIT, withItem } from './outfit';
 describe('catálogo de la tienda', () => {
   const licenses = readFileSync('public/assets/LICENSES.md', 'utf8');
 
-  it.each(SLOTS)('cada complemento de «%s» tiene su dibujo y su licencia', (slot) => {
+  it.each(SLOTS.filter((slot) => slot !== 'color'))('cada complemento de «%s» tiene su dibujo y su licencia', (slot) => {
     for (const id of ITEMS[slot]) {
       if (id === 'none') continue;
       expect(existsSync(`public/assets/svg/${slot}-${id}.svg`), id).toBe(true);

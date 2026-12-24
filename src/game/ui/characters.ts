@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { COLORS, FONT, INK_CSS } from '../config';
-import { hatFit, type ItemId, type Outfit, type Slot, type WornGlassesId, type WornHatId } from '../outfit';
+import { hatFit, type ColorId, type ItemId, type Outfit, type Slot, type WornGlassesId, type WornHatId } from '../outfit';
+import { furTexture } from './fox-colors';
 import { fitImage, RoundButton } from './round-button';
 
 export type FoxPose = 'idle' | 'run' | 'jump' | 'celebrate';
@@ -23,8 +24,9 @@ export const HAT_OFFSETS: Readonly<Record<FoxPose, { x: number; y: number; angle
   celebrate: { x: 0, y: -77, angle: -4 },
 };
 
-export function foxTexture(pose: FoxPose, size: number): string {
-  return size >= LARGE_FROM ? `fox-${pose}-l` : `fox-${pose}`;
+/** Textura de Rufo en una postura, con su pelaje, para un dibujo de `size` px. */
+export function foxTexture(scene: Phaser.Scene, pose: FoxPose, size: number, color: ColorId): string {
+  return furTexture(scene, size >= LARGE_FROM ? `fox-${pose}-l` : `fox-${pose}`, color);
 }
 
 /** Punto entre los ojos en cada pose, donde van las gafas (unidades y origen como en `HAT_OFFSETS`). */
@@ -127,7 +129,7 @@ function pin(img: Phaser.GameObjects.Image, fox: Phaser.GameObjects.Image, lx: n
  * (x, y) es el centro de la base de los pies; `size` es el lado del dibujo en px.
  */
 export function drawFox(scene: Phaser.Scene, x: number, y: number, pose: FoxPose, outfit: Readonly<Outfit>, size: number): Phaser.GameObjects.Container {
-  const fox = scene.add.image(0, 0, foxTexture(pose, size)).setOrigin(0.5, 1);
+  const fox = scene.add.image(0, 0, foxTexture(scene, pose, size, outfit.color)).setOrigin(0.5, 1);
   fox.setScale(size / fox.width);
   const wear = new FoxWear(scene, outfit, size).place(fox, pose);
   return scene.add.container(x, y, [fox, ...wear.images]);

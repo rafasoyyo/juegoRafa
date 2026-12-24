@@ -2,9 +2,10 @@ import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { COLORS, GAME_H, MAX_W } from '../config';
 import { saveActive } from '../profile/active';
-import { ITEMS, itemPrice, withItem, type ItemId, type Outfit, type Slot } from '../outfit';
+import { ITEMS, itemPrice, withItem, type ColorId, type ItemId, type Outfit, type Slot } from '../outfit';
 import { buyItem, savedShare, session, wearItem } from '../state';
 import { drawFox, itemTexture } from '../ui/characters';
+import { furTexture } from '../ui/fox-colors';
 import { digits, fitImage, RoundButton } from '../ui/round-button';
 import { SHOP_GAP, shopGrid } from '../ui/shop-grid';
 import { enter, goTo, onResize } from '../ui/transition';
@@ -33,14 +34,14 @@ const FLY_GAP_MS = 70;
 const FLY_MS = 420;
 const PARTY_MS = 1300;
 /** Altura del zorro a la que llegan las galletas (0, los pies; 1, lo alto del dibujo). */
-const FLY_TO: Readonly<Record<Slot, number>> = { hat: 0.72, glasses: 0.58 };
+const FLY_TO: Readonly<Record<Slot, number>> = { hat: 0.72, glasses: 0.58, color: 0.4 };
 
 /** Categorías de la tienda; las que aún no tienen `slot` tiemblan al tocarlas. */
 const CATEGORIES: readonly { icon: string; slot?: Slot }[] = [
   { icon: 'hat-cap', slot: 'hat' },
   { icon: 'icon-glasses', slot: 'glasses' },
   { icon: 'icon-cape' },
-  { icon: 'icon-colors' },
+  { icon: 'icon-colors', slot: 'color' },
 ];
 
 /**
@@ -191,7 +192,7 @@ export class WardrobeScene extends Phaser.Scene {
         onTap: () => this.choose(id),
       });
 
-      const icon = this.add.image(0, owned ? 0 : -24, id === 'none' ? 'icon-no-hat' : itemTexture(slot, id, 0));
+      const icon = this.add.image(0, owned ? 0 : -24, this.iconOf(id));
       fitImage(icon, id === 'none' ? 72 : 96);
       if (!ready) icon.setAlpha(0.45);
       cell.addContent(icon);
@@ -205,6 +206,13 @@ export class WardrobeScene extends Phaser.Scene {
         cell.addContent(pill(this, 0, py, 116, 44, share), fitImage(this.add.image(-24, py, 'cookie'), 30), digits(this, 16, py + 1, String(itemPrice(this.slot, id)), 30));
       }
     });
+  }
+
+  /** Dibujo de una casilla; en los colores, la cara de Rufo con ese pelaje. */
+  private iconOf(id: ItemId): string {
+    if (id === 'none') return 'icon-no-hat';
+    if (this.slot === 'color') return furTexture(this, 'icon-fox-face', id as ColorId);
+    return itemTexture(this.slot, id, 0);
   }
 
   /** Página en la que está lo que lleva puesto. */
