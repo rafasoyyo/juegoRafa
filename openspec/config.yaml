@@ -49,6 +49,7 @@ context: |
   (12 niveles y castillo cada uno) con mapa, retos, enemigos, pinchos, fresa y prueba de la bandera (36 tipos,
   adaptada a la edad), galletas y tienda, perfiles locales (`localStorage`), audio sintetizado. Pendiente:
   Auth y Firestore (fase 3), panel de padres (fase 5), voz grabada, mundo 4 (la prehistoria) y siguientes (fase 6). Detalle en la hoja de ruta de `docs/PROPUESTA.md`.
+  Plan de los mundos 4 a 12 (aprobado): `docs/PLAN-MUNDOS.md`.
   Documentos de los mundos hechos: el tema del mundo 1, «El camino del arcoíris»
   (`docs/MUNDO-1.md`), el mundo 2, «El río de los números» (`docs/MUNDO-2.md`), y el mundo 3, «La isla de
   los dinosaurios» (`docs/MUNDO-3.md`). Esos documentos mandan
