@@ -80,7 +80,7 @@ El reto C del Renacimiento (`flying-machine`) SHALL mostrar un plano desplegado 
 - **THEN** ve la muestra y todos los bloques sin que los tapen los controles
 
 ### Requirement: La máquina voladora: según la edad
-El reto «La máquina voladora» SHALL pedir, de 3 a 4 años: la máquina con la misma silueta, entre dos; de 5 a 6: la máquina que, vista de lado, es la del plano, entre tres; de 7 a 8: la máquina que, vista desde arriba, es la del plano, entre tres. Siempre SHALL haber una sola solución.
+El reto «La máquina voladora» SHALL pedir, de 3 a 4 años: la máquina con la misma silueta, entre dos; de 5 a 6: la máquina que, vista de lado, es la del plano, entre tres; de 7 a 8: la máquina que, vista desde arriba, es la del plano, entre tres. De 5 a 6 años, los bloques SHALL enseñarlas en diagonal; de 7 a 8, SHALL distinguirse por la cola. Siempre SHALL haber una sola solución.
 
 #### Scenario: Perfil de 4 años
 - **WHEN** un perfil de 4 años llega a «La máquina voladora»
@@ -102,7 +102,7 @@ Al acertar SHALL verse cómo la máquina crece, despliega las alas y cruza el ca
 - **THEN** la máquina correcta despega sola, el paso queda libre y el contador de galletas no baja
 
 ### Requirement: Los lienzos
-El reto D del Renacimiento (`canvases`) SHALL mostrar un patio inundado con lienzos flotantes y un pedestal con un objeto de muestra. Cruzar pisando solo lo que pide la muestra SHALL resolverlo. Nada SHALL exigir leer.
+El reto D del Renacimiento (`canvases`) SHALL mostrar un patio inundado, un pedestal con un objeto de muestra y lienzos que asoman de pie sobre el agua: se pisa el borde de arriba y el dibujo se ve de frente. Cruzar pisando solo lo que pide la muestra SHALL resolverlo. Nada SHALL exigir leer.
 
 #### Scenario: Resolverlo
 - **WHEN** el pedestal muestra una jarra con un asa y un niño de 8 años pisa el lienzo con la jarra vista por detrás

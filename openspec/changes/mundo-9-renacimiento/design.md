@@ -33,6 +33,14 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 - `paint-pot`: movimiento «asoma». Salpica hacia arriba siempre en el mismo sitio; antes burbujea.
 - `clock-lion`: movimiento «patrulla con parada». Camina con pasos de cuerda y cada poco se para a darse cuerda: entonces se salta.
 
+### Cuentas y lectura, dentro de cada prueba
+
+No hay tipos nuevos: cada generador decide si su tercera pregunta es de cuentas o de lectura, según la tabla «Calcular y leer» de `docs/MUNDO-9.md`. Lo común (números, límites y respuestas falsas creíbles) va en `src/learning/quiz/worlds/mundo-9/calcular.ts`, y los textos, en `frases.ts`, cada uno con el dibujo que lo acompaña en la pista. *Alternativa descartada:* un tipo de prueba solo de cuentas, que rompería «un nivel, una prueba» y separaría la cuenta de lo que enseña el mundo. La regla general para todos los mundos está en las specs comunes; aquí solo se aplica.
+
+### La trama de una mezcla se calcula
+
+El color es un dato con sus componentes y la trama se dibuja a partir de ellos: puntos, rayas, rombos o dos a la vez. Así ningún color nuevo necesita su propia trama a mano.
+
 ### Nombres reservados
 
 Ambientes: `colinas-cipreses`, `camino-carros`, `puerta-ciudad`, `mercado-colores`, `talleres`, `canal`, `puente-casas`, `jardin-setos`, `plaza-estatuas`, `tejados`, `andamios`, `cupula`. Pruebas: `mix-colors`, `light-dark`, `art-mirror`, `near-far`, `top-view`, `shadow-artist`, `half-face`, `pattern-tiles`, `blueprint`, `who-sees`, `spot-difference` y `workshop-review`. Meta: `notebook`. Texturas, SVG y efectos llevan el prefijo `renacimiento-`. Nadie más usa estos nombres.
@@ -45,4 +53,5 @@ Mientras `caballeros` no esté en la rama, el mundo se abre en desarrollo sin ca
 
 - [Planear con alas de tela] → Un niño de 3 o 4 años puede no mantener el botón: en su franja los huecos del tramo llevan debajo un toldo que lo devuelve arriba.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 6 años sabe qué color falta o prueba los tres botes?
+- [Un niño de 7 años que aún no lee] → La pista enseña el dibujo de la frase, y solo una pregunta de tres pide leer.
 - [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.

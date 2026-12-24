@@ -38,8 +38,10 @@ Cada grupo es una rama y una PR contra `mundo9`. Los que dicen «en paralelo» s
 
 ## 8. Pruebas de la bandera (ramas `mundo9-pruebas-1` y `mundo9-pruebas-2`, en paralelo)
 
-- [ ] 8.1 Pruebas de los niveles 1 a 6, con generador, texto para el adulto y dibujo. Verificar con sus pruebas de Vitest por franja y en la pantalla de la bandera a 844×390.
-- [ ] 8.2 Pruebas de los niveles 7 a 11 y el repaso. Verificar igual, y que el repaso no repite prueba.
+- [ ] 8.1 `calcular.ts` y `frases.ts` en `src/learning/quiz/worlds/mundo-9/`. Verificar con Vitest y muchas semillas: límites respetados, repartos exactos, una sola respuesta correcta, frases de cinco palabras como mucho y un dibujo de pista por cada texto.
+- [ ] 8.2 Pruebas de los niveles 1 a 6, con generador, texto para el adulto y dibujo. Verificar con sus pruebas de Vitest por franja y en la pantalla de la bandera a 844×390.
+- [ ] 8.3 Pruebas de los niveles 7 a 11 y el repaso. Verificar igual, y que el repaso no repite prueba.
+- [ ] 8.4 Tercera pregunta de cuentas o de lectura en las pruebas y edades de la tabla. Verificar con Vitest que de 3 a 4 años no sale ninguna y que las dos primeras nunca lo son, y a 844×390 que la frase más larga cabe.
 
 ## 9. Mapa, meta y final (rama `mundo9-mapa`, en paralelo)
 

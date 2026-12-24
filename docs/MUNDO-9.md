@@ -1,8 +1,8 @@
 # Mundo 9: El cuaderno del inventor
 
-Borrador del 24 de diciembre de 2026, pendiente de aprobar. Desarrolla el mundo 9 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-9-renacimiento/`.
+Aprobado por Rafael el 24 de diciembre de 2026, con su [boceto](https://claude.ai/artifact/3qBqqKMcSXbT47et3PuTVd). Desarrolla el mundo 9 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-9-renacimiento/`.
 
-Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 9. Si algo discrepa, se pregunta antes de cambiarlo.
+Este documento manda sobre las specs de `openspec/specs/` en lo que toca al mundo 9. Si algo discrepa, se pregunta antes de cambiarlo.
 
 ## La idea
 
@@ -38,13 +38,17 @@ De Rafael (24 de diciembre de 2026):
 - El tema, lo que se aprende y su lugar en el orden de los mundos.
 - **Sin atajo por edad**: se abre al terminar el nivel 12 de los caballeros, para todas las edades.
 - **Dibujo para 7-8 años**: proporciones reales y sin caras sonrientes en objetos ni animales.
+- **Cuentas y lectura en la bandera**: desde el mundo 4 pueden incluir sumas, restas y preguntas para niños que empiezan a leer; desde el mundo 8, multiplicaciones, divisiones y preguntas para niños que saben leer.
 
-Propuestas de este borrador, a confirmar al aprobarlo:
+Del documento y del boceto, aprobadas con ellos:
 
 - **Nombre**: «El cuaderno del inventor».
 - **Personajes y obras propias**: ni personas reales ni cuadros famosos, tampoco imitados.
-- **Cada color lleva su trama** (rayas, puntos, rombos), para no depender solo del color.
+- **Cada color lleva su trama**, para no depender solo del color: puntos el amarillo, rayas el azul, rombos el rojo y liso el blanco. La trama de una mezcla suma las de sus dos colores.
 - **Las mezclas son las de la pintura**: amarillo y azul dan verde; rojo y amarillo, naranja; rojo y azul, morado; con blanco, más claro.
+- **La cúpula** es verde cobre con nervios claros, para no imitar ninguna real.
+- **Las cinco paradas del castillo**: reto A, pregunta, reto B, pregunta y reto C.
+- **Qué pruebas llevan cuentas o lectura**: la tabla de «Calcular y leer».
 
 ## Dirección de arte
 
@@ -101,8 +105,8 @@ Un puente adornado del que solo existe la mitad, con un espejo en el centro; los
 Un plano desplegado en un atril y, en los bloques, tres máquinas a escala, de las que una es la del plano. Usa la pieza del transporte (`transporte`). Tipo en los datos: `flying-machine`.
 
 - 3-4 años: la máquina con la misma silueta, entre dos.
-- 5-6 años: la máquina que, vista de lado, es la del plano, entre tres.
-- 7-8 años: la máquina que, vista desde arriba, es la del plano, entre tres.
+- 5-6 años: la máquina que, vista de lado, es la del plano, entre tres. En los bloques se ven en diagonal.
+- 7-8 años: la máquina que, vista desde arriba, es la del plano, entre tres. Se reconoce por la cola: redonda, en punta o partida.
 
 | Momento | Qué pasa |
 |---|---|
@@ -113,7 +117,7 @@ Un plano desplegado en un atril y, en los bloques, tres máquinas a escala, de l
 
 ### D. Los lienzos
 
-Un patio inundado con lienzos flotantes y un pedestal con un objeto de muestra. Usa la pieza de las piedras (`piedras`). Tipo en los datos: `canvases`.
+Un patio inundado y un pedestal con un objeto de muestra. Los lienzos asoman de pie sobre el agua: se pisa el borde de arriba del marco y el dibujo se ve de frente. Usa la pieza de las piedras (`piedras`). Tipo en los datos: `canvases`.
 
 - 3-4 años: pisar los lienzos con el mismo objeto.
 - 5-6 años: pisar los lienzos con el mismo objeto, aunque se vea más cerca o más lejos.
@@ -164,6 +168,31 @@ Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`,
 | 10 | ¿Quién lo ve así? | `who-sees` | qué ve Rufo | qué ve Lalo desde arriba | quién hizo cada dibujo, entre tres puntos de vista |
 | 11 | Encuentra el cambio | `spot-difference` | un cambio grande | dos cambios | tres cambios pequeños |
 | 12 | Repaso del taller | `workshop-review` | una pregunta de tres pruebas anteriores | ídem | ídem |
+
+### Calcular y leer
+
+Desde el mundo 8, las pruebas de la bandera pueden incluir multiplicaciones, divisiones y preguntas para niños que saben leer, además de las sumas, las restas y las primeras palabras, que se permiten desde el mundo 4 (Rafael, 24 de diciembre de 2026). Aquí salen de lo que enseña la prueba: contar una mitad y su reflejo, ver un huerto desde arriba o leer quién hizo un dibujo.
+
+En las pruebas y edades de la tabla, **la tercera pregunta** es de este tipo; las otras dos son las de siempre. Un nivel lleva cuentas o lectura, no las dos cosas. De 3 a 4 años no cambia nada.
+
+| Nivel | Prueba | Qué lleva | 5-6 años | 7-8 años |
+|---|---|---|---|---|
+| 1 | Mezcla los colores | lectura | leer «verde» y elegir el color | leer «azul con amarillo» y elegir lo que sale |
+| 3 | El reflejo | cuentas | cuántas ventanas hay en dos mitades de 3, contándolas | 2 × 6 ventanas |
+| 4 | Cerca y lejos | lectura | — | leer «el pozo está más lejos» y elegir el cuadro |
+| 5 | Desde la torre | cuentas | — | un huerto visto desde arriba: 3 × 4 árboles |
+| 7 | El retrato | lectura | leer «gorra» y elegir el retrato | leer «con gorra y sin barba» y elegir el retrato |
+| 8 | La trama | cuentas | — | azulejos en filas iguales: 12 ÷ 3 |
+| 9 | El plano | cuentas | para cuántas máquinas hay ruedas, con 6 ruedas dibujadas y 2 por máquina | 8 ÷ 2 ruedas |
+| 10 | ¿Quién lo ve así? | lectura | — | leer «la veo desde arriba» y elegir quién lo dice |
+| 11 | Encuentra el cambio | lectura | — | leer «ahora falta la bandera» y elegir el cuadro |
+
+- **Cuentas**: siempre junto al dibujo de lo que se cuenta. De 5 a 6 años, grupos iguales y repartos exactos hasta 10, sin signos de multiplicar ni de dividir. De 7 a 8, multiplicar por 2, 3, 4, 5 y 10 y divisiones exactas de esas tablas, con signos.
+- **Lectura**: de 5 a 6 años, una palabra suelta; de 7 a 8, una frase de cinco palabras como mucho. En minúscula y con cosas que ya han salido en dibujo en el mundo.
+- **Se lee el contenido, nunca la consigna**: qué hay que hacer se sigue entendiendo con el dibujo y la demostración.
+- **Pista**: enseña el dibujo de la palabra o de la frase, o cuenta las cosas grupo a grupo. Nadie se queda parado por no leer.
+- «Claro y oscuro» y «La sombra del modelo» siguen sin cuentas ni lectura. En el repaso, solo la tercera pregunta puede llevarlas. Las dos preguntas del castillo siguen la misma regla: como mucho, la última.
+- El recorrido, los retos y el mapa siguen sin nada que leer.
 
 ## Enemigos
 

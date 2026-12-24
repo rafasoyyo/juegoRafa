@@ -9,7 +9,7 @@ El viento se ha llevado las 12 páginas del cuaderno del inventor. Rufo las busc
 - **Retos**: A, «El taller de pintura», B, «El puente del espejo», C, «La máquina voladora», D, «Los lienzos», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: planear con alas de tela.
 - **Enemigos**: palomas, bote de pintura, león mecánico, sobre movimientos comunes.
-- **Pruebas de la bandera**: once tipos nuevos y un repaso.
+- **Pruebas de la bandera**: once tipos nuevos y un repaso. En nueve, la tercera pregunta es de cuentas o de lectura, según la edad.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (cuaderno de 12 dibujos), el final y el castillo «El taller de la inventora».
 - **Apertura** al acabar el nivel 12 de los caballeros, sin atajo por edad.
 
