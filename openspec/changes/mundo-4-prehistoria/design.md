@@ -1,0 +1,51 @@
+# Design
+
+## Context
+
+Rumbo en `docs/MUNDO-4.md` y reglas de trabajo en `docs/MUNDOS-EN-PARALELO.md`. El mundo se monta con piezas comunes ya hechas; aquí solo se decide qué pieza usa cada cosa y qué es propio.
+
+## Goals / Non-Goals
+
+**Goals:** un mundo completo que se pueda programar por partes, sin esperar a otros mundos y sin tocar sus archivos.
+
+**Non-Goals:** ampliar el motor. Si una pieza común no llega, se amplía en su propio cambio.
+
+## Decisions
+
+### Cada reto es una pieza común con otra cara
+
+| Reto | Nombre | Tipo | Pieza | Modo |
+|---|---|---|---|---|
+| B | La puerta de las manos | `hand-door` | `pared` | elegir uno |
+| C | El mamut | `mammoth` | `transporte` | elegir uno |
+| D | Las placas de hielo | `ice-floes` | `piedras` | piedras |
+
+La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vista solo dibuja la muestra, las opciones y las dos pistas; la pieza pone el cuerpo, el hueco, el viaje y la escalera de fallos. *Alternativa descartada:* una vista entera por reto, como en los mundos 2 y 3, que repite la física en cada uno.
+
+### La novedad es un dato del nivel
+
+`penumbra` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. La sombra es una sola imagen con el hueco de luz, dibujada una vez y movida con Rufo; se mide en el nivel en penumbra más cargado.
+
+### Enemigos con movimientos del catálogo
+
+- `icicle`: movimiento «cae». Cuelga siempre en el mismo sitio; tiembla, cae en vertical, se rompe y vuelve a crecer.
+- `cave-bat`: movimiento «fila en ondas». Vuelan en fila de dos o tres; se pasa por debajo cuando suben.
+- `sabertooth`: movimiento «patrulla con parada». Camina y cada pocos pasos se para a olfatear: entonces se salta.
+
+### Cuentas y lectura solo donde miden o comparan
+
+La prehistoria admite `quizSkills: { sums: 'add', reading: 'words', max: { medium: 5, big: 10 } }`. Se suma y se resta lo que ya se mide (manos, tramos y pasos) y se leen las palabras que ya se comparan (largo, corto, los animales y lo que dura). Es la tercera pregunta de seis pruebas. *Alternativa descartada:* pruebas nuevas de cuentas, que quitarían niveles a comparar y medir.
+
+### Nombres reservados
+
+Ambientes: `cueva-pinturas`, `tundra`, `abedules`, `rio-helado`, `pradera-mamuts`, `abrigo-roca`, `ventisca`, `glaciar`, `cueva-hielo`, `cantera-silex`, `desfiladero`, `campamento-clan`. Pruebas: `cave-fit`, `longest-stick`, `whose-print`, `hand-spans`, `tool-row`, `who-is-taller`, `holds-more`, `sinking-raft`, `rolled-rope`, `lasts-longer`, `shortest-path` y `clan-review`. Meta: `hearth-stones`. Texturas, SVG y efectos llevan el prefijo `prehistoria-`. Nadie más usa estos nombres.
+
+### El mundo anterior no hace falta para programar
+
+Mientras `isla` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.
+
+## Risks / Trade-offs
+
+- [Cuevas a oscuras] → La sombra es una sola imagen con el hueco de luz, dibujada una vez y movida con Rufo; se mide en el nivel en penumbra más cargado.
+- [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 4 años entiende que el tronco del bloque es el que cae?
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.
