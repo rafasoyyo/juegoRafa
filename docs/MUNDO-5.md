@@ -1,8 +1,8 @@
 # Mundo 5: La punta de la pirámide
 
-Borrador del 24 de diciembre de 2026, pendiente de aprobar. Desarrolla el mundo 5 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-5-egipto/`.
+Aprobado por Rafael el 24 de diciembre de 2026, junto con su [boceto](https://claude.ai/artifact/LfMXmYZi5QENHSxgLMq2E5). Desarrolla el mundo 5 de `docs/PLAN-MUNDOS.md`. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-5-egipto/`.
 
-Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 5. Si algo discrepa, se pregunta antes de cambiarlo.
+Este documento manda sobre las specs de `openspec/specs/` en lo que toca al mundo 5. Si algo discrepa, se pregunta antes de cambiarlo.
 
 ## La idea
 
@@ -38,13 +38,17 @@ De Rafael (24 de diciembre de 2026):
 - El tema, lo que se aprende y su lugar en el orden de los mundos.
 - **Sin atajo por edad**: se abre al terminar el nivel 12 de la prehistoria, para todas las edades.
 - **Dibujo para 7-8 años**: proporciones reales y sin caras sonrientes en objetos ni animales.
+- **Cálculo y lectura en la bandera**: desde el mundo 4, las pruebas de la bandera pueden incluir sumas, restas y pruebas para niños que empiezan a leer.
 
-Propuestas de este borrador, a confirmar al aprobarlo:
+Propuestas aprobadas ese mismo día con el boceto:
 
 - **Nombre**: «La punta de la pirámide».
 - **Signos propios**: un repertorio cerrado de 12 signos dibujados para el juego (sol, agua, ave, ojo, pan, barca, junco, estrella, mano, casa, pez y flor). No son jeroglíficos reales ni forman palabras.
 - **Números egipcios simplificados**: un palito vale 1 y un asa vale 10, como en los de verdad.
 - **Sin tumbas, momias ni maldiciones**: la pirámide es una obra en marcha.
+- **El signo girado no vale**: en «El mismo signo», a los 7-8 años, es una trampa; la respuesta es el que está derecho.
+- **Parejas que forman otra cosa**: casa y agua hacen barca; sol y junco hacen flor.
+- **Regla de la pirámide**: en «La pirámide de bloques», a los 7-8 años, dos signos iguales suben igual y dos distintos suben como estrella.
 
 ## Dirección de arte
 
@@ -148,7 +152,7 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 ## Las pruebas de la bandera
 
-Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`, `AgeBand`, `Rng`). Tres preguntas por prueba.
+Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`, `AgeBand`, `Rng`). Tres preguntas por prueba. En seis de ellas, la tercera puede ser de cuentas o de lectura.
 
 | Nivel | Prueba | Tipo | 3-4 años | 5-6 años | 7-8 años |
 |---|---|---|---|---|---|
@@ -164,6 +168,24 @@ Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`,
 | 10 | El código secreto | `secret-code` | cambiar un color por un signo | cambiar dos dibujos por sus signos | leer tres signos con una leyenda nueva |
 | 11 | La pirámide de bloques | `pyramid-rows` | completar la fila de abajo | qué bloque sigue la regla de la fila | qué signo va arriba según los dos de abajo |
 | 12 | Repaso de Egipto | `egypt-review` | una pregunta de tres pruebas anteriores | ídem | ídem |
+
+### Cuentas y primeras palabras
+
+En seis niveles, la tercera pregunta es de cuentas o de lectura, nunca de las dos cosas. Las dos primeras son siempre las de la tabla de arriba. A los 3-4 años no cambia nada.
+
+| Nivel | Prueba | 5-6 años | 7-8 años |
+|---|---|---|---|
+| 2 | ¿Qué significa? | — | leer: qué palabra, entre tres, dice lo mismo que el signo |
+| 3 | El número de los palitos | sumar los palitos de dos losas, hasta 10 | sumar asas y palitos de dos losas, hasta 20 |
+| 6 | La carga del barco | — | restar: cuánta carga queda al bajar una parte, hasta 20 |
+| 9 | Escribe el mensaje | leer: poner la primera sílaba de una palabra con su dibujo al lado | leer dos palabras sin dibujo y poner sus signos en orden |
+| 10 | El código secreto | — | leer: cada signo vale una sílaba; leer la palabra y elegir su dibujo |
+| 11 | La pirámide de bloques | sumar: el bloque de arriba vale los dos de abajo, hasta 10 | sumar o restar: el bloque que falta en una pirámide de números, hasta 20 |
+
+- Las palabras van en mayúsculas y nombran cosas del mundo: a los 5-6 años, de dos sílabas y junto a su dibujo (CASA, MANO, OJO); a los 7-8, de hasta tres y sin dibujo (ESTRELLA).
+- Se lee el contenido, nunca la consigna: lo que hay que hacer se entiende por el dibujo, el pictograma y Lalo.
+- La pista enseña el dibujo de la palabra o las cosas que se cuentan.
+- También pueden salir en el repaso del nivel 12 y en las preguntas del castillo. Los retos del recorrido no llevan letras ni operaciones.
 
 ## Enemigos
 

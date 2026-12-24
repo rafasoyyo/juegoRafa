@@ -33,6 +33,10 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 - `cobra`: movimiento «asoma». Sale de un cesto siempre en el mismo sitio; antes, el cesto tiembla.
 - `dust-devil`: movimiento «patrulla con parada». Avanza girando y cada poco se para y se encoge: entonces se salta.
 
+### Las cuentas y la lectura van dentro de las pruebas
+
+Son una variante de la tercera pregunta en seis tipos de este mundo, no tipos aparte: el generador recibe la franja y el número de pregunta y decide. Las palabras salen de una lista cerrada en `src/learning/`, con su dibujo. *Alternativa descartada:* pruebas propias de cuentas y de lectura, que dejarían niveles sin la idea del mundo. La regla general de los mundos 4 a 12 va en un cambio común; aquí solo está el reparto de este mundo.
+
 ### Nombres reservados
 
 Ambientes: `delta-nilo`, `papiros`, `aldea-adobe`, `palmeral`, `cantera-caliza`, `embarcadero-nilo`, `desierto-rojo`, `templo-columnas`, `jardin-templo`, `taller-escriba`, `rampa-obra`, `pie-piramide`. Pruebas: `sign-pairs`, `sign-legend`, `egypt-count`, `sign-order`, `missing-sign`, `boat-load`, `two-for-one`, `sign-hunt`, `write-message`, `secret-code`, `pyramid-rows` y `egypt-review`. Meta: `pyramid-blocks`. Texturas, SVG y efectos llevan el prefijo `egipto-`. Nadie más usa estos nombres.
