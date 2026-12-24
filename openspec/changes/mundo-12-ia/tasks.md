@@ -10,22 +10,22 @@ Cada grupo es una rama y una PR contra `mundo12`. Los que dicen «en paralelo» 
 ## 2. Reto A: enséñale al robot (rama `mundo12-reto-teach-robot`, en paralelo)
 
 - [ ] 2.1 `src/learning/challenges/teach-robot.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/teach-robot.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 2.2 Vista sobre la pieza `pared` y alta en los archivos `mundo-12.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 2.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-12/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 3. Reto B: ¿Dónde se ha equivocado? (rama `mundo12-reto-fix-robot`, en paralelo)
 
 - [ ] 3.1 `src/learning/challenges/fix-robot.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/fix-robot.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 3.2 Vista sobre la pieza `hueco` y alta en los archivos `mundo-12.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 3.2 Vista sobre la pieza `hueco` y alta en `src/game/mechanics/mundo-12/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 4. Reto C: ¿Qué dirá el robot? (rama `mundo12-reto-predict-robot`, en paralelo)
 
 - [ ] 4.1 `src/learning/challenges/predict-robot.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/predict-robot.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 4.2 Vista sobre la pieza `transporte` y alta en los archivos `mundo-12.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 4.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-12/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 5. Reto D: la regla secreta (rama `mundo12-reto-secret-rule`, en paralelo)
 
 - [ ] 5.1 `src/learning/challenges/secret-rule.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/secret-rule.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 5.2 Vista sobre la pieza `piedras` y alta en los archivos `mundo-12.ts` de retos. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [ ] 5.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-12/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 6. Novedad: el robot que imita (rama `mundo12-companero`, en paralelo)
 

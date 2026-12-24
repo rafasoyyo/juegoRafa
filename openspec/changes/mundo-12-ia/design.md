@@ -45,4 +45,4 @@ Mientras `universo` no esté en la rama, el mundo se abre en desarrollo sin cand
 
 - [El robot que imita] → El retardo puede confundir a los de 3 y 4 años: en su franja el botón es más ancho y se ilumina cuando toca saltar.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 5 años dice qué tienen en común los ejemplos o elige la tarjeta que más le gusta?
-- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.
