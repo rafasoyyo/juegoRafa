@@ -1,0 +1,54 @@
+# Design
+
+## Context
+
+Rumbo en `docs/MUNDO-6.md` y reglas de trabajo en `docs/MUNDOS-EN-PARALELO.md`. El mundo se monta con piezas comunes ya hechas; aquí solo se decide qué pieza usa cada cosa y qué es propio.
+
+## Goals / Non-Goals
+
+**Goals:** un mundo completo que se pueda programar por partes, sin esperar a otros mundos y sin tocar sus archivos.
+
+**Non-Goals:** ampliar el motor. Si una pieza común no llega, se amplía en su propio cambio.
+
+## Decisions
+
+### Cada reto es una pieza común con otra cara
+
+| Reto | Nombre | Tipo | Pieza | Modo |
+|---|---|---|---|---|
+| A | La legión en filas | `legion-rows` | `pared` | elegir uno |
+| B | Los arcos del acueducto | `arch-stones` | `hueco` | elegir uno |
+| C | El carro del mercado | `market-cart` | `transporte` | elegir uno |
+| D | Las losas de la calzada | `road-slabs` | `piedras` | piedras |
+
+La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vista solo dibuja la muestra, las opciones y las dos pistas; la pieza pone el cuerpo, el hueco, el viaje y la escalera de fallos. *Alternativa descartada:* una vista entera por reto, como en los mundos 2 y 3, que repite la física en cada uno.
+
+### La novedad es un dato del nivel
+
+`caminos` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. El recuento de galletas de la fase cambia: las parejas cuentan una vez, y se prueba con los dos caminos.
+
+### Enemigos con movimientos del catálogo
+
+- `goose`: movimiento «patrulla». Pasea de lado a lado y grazna al darse la vuelta.
+- `amphora`: movimiento «rueda». Rueda por un tramo corto; antes se balancea.
+- `boar`: movimiento «patrulla con parada». Trota y cada poco se para a escarbar: entonces se salta.
+
+### Nombres reservados
+
+Ambientes: `puerto-romano`, `calzada`, `mercado-romano`, `olivares`, `campamento`, `alfareria`, `puente-romano`, `acueducto-obras`, `colina-pinos`, `termas`, `foro`, `plaza-fuente`. Pruebas: `equal-rows`, `count-pairs`, `fives`, `same-boxes`, `tens-ones`, `how-many-groups`, `arch-pattern`, `mosaic-count`, `leftover`, `roman-signs`, `water-jars` y `roman-review`. Meta: `aqueduct`. Texturas, SVG y efectos llevan el prefijo `roma-`. Nadie más usa estos nombres.
+
+### El mundo anterior no hace falta para programar
+
+Mientras `egipto` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.
+
+### Sumar, restar y leer van dentro de cada prueba
+
+La tercera pregunta la crea el mismo generador de la prueba, según la franja; no hay tipos nuevos en el registro. Así el repaso puede usarlas y cada operación habla de lo que se acaba de contar. *Alternativa descartada:* una prueba suelta de cálculo o de lectura, que quitaría un nivel a lo que enseña el mundo.
+
+## Risks / Trade-offs
+
+- [Dos caminos a la vez] → El recuento de galletas de la fase cambia: las parejas cuentan una vez, y se prueba con los dos caminos.
+- [La regla general de `flag-quiz` pide que todo se entienda sin leer] → La regla común para los mundos 4 en adelante va en su propio cambio contra `dev`; tiene que estar fusionada antes de programar las palabras.
+- [Hay niños de 7 años que aún no leen] → Es una pregunta de tres, con respuestas dibujadas y una pista que enseña el dibujo de la palabra.
+- [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 6 años cuenta los grupos de un vistazo o vuelve a contar de uno en uno?
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.
