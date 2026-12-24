@@ -18,6 +18,7 @@ import { cookieCounter, fixToCamera } from '../ui/widgets';
 import { WorldSelector, type SelectorEntry } from '../ui/world-selector';
 import { castleTexture, medalTexture } from '../castle/castle';
 import { DRAFTS_OPEN } from '../worlds/drafts';
+import { loadWorld, mapSkyKey } from '../worlds/load-world';
 import { hasNextWorld, opensAfter, worldAccess, type WorldAccess } from '../worlds/access';
 import { showWorld, shownWorld, UPCOMING, WORLDS, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
@@ -80,6 +81,10 @@ export class MapScene extends Phaser.Scene {
     // Un mundo que el perfil no puede abrir (p. ej. tras cambiar de perfil) deja paso al primero.
     this.def = this.access(asked) === 'open' ? asked : WORLDS[0]!;
     showWorld(this.def.id);
+  }
+
+  preload(): void {
+    loadWorld(this, this.def);
   }
 
   create(): void {
@@ -276,7 +281,7 @@ export class MapScene extends Phaser.Scene {
    * estira a todo el camino.
    */
   private skylineTexture(skyline: readonly SkyStop[], screens: number): string {
-    const key = `map-sky-${this.def.id}`;
+    const key = mapSkyKey(this.def);
     if (this.textures.exists(key)) return key;
     const tex = this.textures.createCanvas(key, SKY_TEX_W, SKY_TEX_H);
     if (!tex) return this.def.map.sky;

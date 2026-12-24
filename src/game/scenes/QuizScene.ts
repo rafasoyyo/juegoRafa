@@ -26,6 +26,7 @@ import { digits, fitImage, RoundButton } from '../ui/round-button';
 import { enter, goTo, onResize } from '../ui/transition';
 import { addSky } from '../ui/widgets';
 import { castleQuizPools, castleTexture } from '../castle/castle';
+import { loadWorld } from '../worlds/load-world';
 import { clampLevel, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
 import {
@@ -177,6 +178,10 @@ export class QuizScene extends Phaser.Scene {
     this.drawResult = null;
     this.shownIndex = -1;
     this.demoDone = new Set();
+  }
+
+  preload(): void {
+    loadWorld(this, this.def);
   }
 
   create(): void {

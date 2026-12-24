@@ -40,6 +40,7 @@ import { activeAge, saveActive } from '../profile/active';
 import { session } from '../state';
 import { Prologue } from '../story/prologue';
 import { markSeen, shouldPlayPrologue } from '../story/story';
+import { loadWorld } from '../worlds/load-world';
 import { clampLevel, levelData, showWorld, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
 import type { QuizData } from './QuizScene';
@@ -274,6 +275,10 @@ export class LevelScene extends Phaser.Scene {
     this.legsHidden = false;
     this.blockImages = [];
     this.forcePrologue = data?.prologue === true && !this.castle;
+  }
+
+  preload(): void {
+    loadWorld(this, this.def);
   }
 
   create(): void {

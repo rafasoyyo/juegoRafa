@@ -32,4 +32,6 @@ export interface SvgAsset {
   key?: string;
   width: number;
   height?: number;
+  /** Se ve también fuera de su mundo (la medalla y el icono del selector): se carga al arrancar. */
+  common?: boolean;
 }
