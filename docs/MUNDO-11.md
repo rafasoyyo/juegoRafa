@@ -1,8 +1,8 @@
 # Mundo 11: El universo
 
-Borrador del 27 de noviembre de 2026, puesto al día el 24 de diciembre y pendiente de aprobar. Versión visual, con el mapa, las escenas de los retos y el plan: <https://claude.ai/artifact/JHjimaQVpKcGDsMCLuQxvy>. Rafael eligió el universo como mundo 11, entre los inventos (mundo 10) y la inteligencia artificial (mundo 12); el resto de este documento es una propuesta que se ajusta antes de empezar el plan.
+Aprobado por Rafael el 24 de diciembre de 2026, sobre un borrador del 27 de noviembre. Versión visual, con el mapa, las escenas de los retos y el plan: <https://claude.ai/artifact/JHjimaQVpKcGDsMCLuQxvy>. Rafael eligió el universo como mundo 11, entre los inventos (mundo 10) y la inteligencia artificial (mundo 12); los valores se ajustan en las pruebas con niños.
 
-Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 11. Si algo discrepa, se pregunta antes de cambiarlo.
+Este documento manda sobre las specs de `openspec/specs/` en lo que toca al mundo 11. Si algo discrepa, se pregunta antes de cambiarlo.
 
 ## La idea
 
@@ -45,7 +45,7 @@ Respuesta del usuario:
 - **Sin atajo por edad** (24 de diciembre de 2026): se abre al completar el nivel 12 del mundo 10, para todas las edades, como los demás mundos del 4 al 12.
 - **Cálculo y lectura en las pruebas de la bandera** (24 de diciembre de 2026): desde el mundo 4 pueden incluir sumas, restas y preguntas para niños que empiezan a leer; desde el mundo 8, también multiplicaciones, divisiones y preguntas para niños que saben leer.
 
-Propuestas de este borrador, a confirmar al aprobarlo (se ajustan si la prueba con niños dice otra cosa):
+Propuestas aprobadas con el documento (se ajustan si la prueba con niños dice otra cosa):
 
 - **Nombre**: «El universo». Otras opciones: «El viaje a las estrellas» o «La constelación de Rufo».
 - **Lógica y orientación** como tema: direcciones, programas de flechas, secuencias y deducción por pistas.
