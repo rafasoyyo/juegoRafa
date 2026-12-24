@@ -33,7 +33,7 @@ El final del mundo 3 está pensado para llevar a Rufo a una cueva con pinturas. 
 
 ## Cuentas y lectura en la bandera
 
-Rafael decidió que las pruebas puedan incluirlas; cómo se reparten es una propuesta, pendiente de su revisión.
+Rafael decidió que las pruebas puedan incluirlas; y aprobó este reparto el 24 de diciembre de 2026.
 
 | Edad | Mundos 1 a 3 | Mundos 4 a 7 | Mundos 8 a 12 |
 | --- | --- | --- | --- |
