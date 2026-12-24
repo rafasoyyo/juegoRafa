@@ -45,4 +45,4 @@ Mientras `caballeros` no esté en la rama, el mundo se abre en desarrollo sin ca
 
 - [Planear con alas de tela] → Un niño de 3 o 4 años puede no mantener el botón: en su franja los huecos del tramo llevan debajo un toldo que lo devuelve arriba.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 6 años sabe qué color falta o prueba los tres botes?
-- [Se programa a la vez que otros mundos] → Solo se tocan los archivos de altas propios; lo que falte en una pieza común se pide en un cambio contra `dev`.
+- [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.

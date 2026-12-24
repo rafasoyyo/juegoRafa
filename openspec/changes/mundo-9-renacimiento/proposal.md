@@ -39,7 +39,7 @@ Ninguna.
 
 **Propio del mundo** (nadie más lo toca): `src/game/worlds/renacimiento/`, `content/levels/renacimiento/`, y los archivos nuevos con su prefijo en `src/learning/`, `src/game/challenges/`, `src/game/enemies/` y `public/assets/svg/`.
 
-**Compartido** (spec `world-isolation`): solo sus archivos de altas (`mundo-9.ts` en retos, enemigos, pruebas, ambientes y efectos, que `altas-por-mundo` deja creados y vacíos), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
+**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-9/` y `src/learning/quiz/worlds/mundo-9/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con planear con alas de tela.
 
