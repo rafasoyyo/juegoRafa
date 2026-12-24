@@ -1,0 +1,102 @@
+# Spec Delta
+
+## ADDED Requirements
+
+### Requirement: La puerta de las manos
+El reto B de la prehistoria (`hand-door`) SHALL mostrar una losa que cierra el paso, con una fila de manos pintadas de pequeña a grande a la que le faltan una o dos; los bloques llevan manos de distinto tamaño. Golpear el bloque correcto SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
+
+#### Scenario: Resolverlo
+- **WHEN** en la fila falta la tercera de cuatro manos y un niño de 6 años golpea el bloque de ese tamaño
+- **THEN** la mano se estampa y la losa se aparta
+
+#### Scenario: En el móvil
+- **WHEN** el niño llega al reto en un móvil horizontal de 844×390
+- **THEN** ve la muestra y todos los bloques sin que los tapen los controles
+
+### Requirement: La puerta de las manos: según la edad
+El reto «La puerta de las manos» SHALL pedir, de 3 a 4 años: completar una fila de tres a la que le falta la más grande; de 5 a 6: completar una fila de cuatro a la que le falta una de en medio; de 7 a 8: completar una fila de cinco con dos huecos, que se llenan de izquierda a derecha. Siempre SHALL haber una sola solución.
+
+#### Scenario: Perfil de 4 años
+- **WHEN** un perfil de 4 años llega a «La puerta de las manos»
+- **THEN** el reto pide completar una fila de tres a la que le falta la más grande
+
+#### Scenario: Perfil de 8 años
+- **WHEN** un perfil de 8 años llega a «La puerta de las manos»
+- **THEN** el reto pide completar una fila de cinco con dos huecos, que se llenan de izquierda a derecha
+
+### Requirement: La puerta de las manos: acierto y fallos
+Al acertar SHALL verse cómo la mano se estampa con un soplo de ocre y la losa se aparta. Al primer fallo, cómo la mano se posa en el hueco, sobresale o se queda corta y vuelve a su bloque; al segundo, cómo una línea une las puntas de los dedos y dibuja la escalera, con su escalón vacío. Al tercero, Lalo SHALL señalar la respuesta y SHALL verse cómo la mano correcta se coloca sola. Fallar SHALL NOT quitar galletas.
+
+#### Scenario: Segundo fallo
+- **WHEN** el niño falla por segunda vez en «La puerta de las manos»
+- **THEN** una línea une las puntas de los dedos y dibuja la escalera, con su escalón vacío
+
+#### Scenario: Tercer fallo
+- **WHEN** el niño falla por tercera vez en «La puerta de las manos»
+- **THEN** la mano correcta se coloca sola, el paso queda libre y el contador de galletas no baja
+
+### Requirement: El mamut
+El reto C de la prehistoria (`mammoth`) SHALL mostrar un mamut junto a un río con placas de hielo y un cesto con una marca de ocre; los bloques llevan cestos con más o menos hierba. Golpear el bloque correcto SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
+
+#### Scenario: Resolverlo
+- **WHEN** la marca está a media altura y un niño de 5 años golpea el cesto lleno hasta la mitad
+- **THEN** el mamut come y cruza el río con Rufo
+
+#### Scenario: En el móvil
+- **WHEN** el niño llega al reto en un móvil horizontal de 844×390
+- **THEN** ve la muestra y todos los bloques sin que los tapen los controles
+
+### Requirement: El mamut: según la edad
+El reto «El mamut» SHALL pedir, de 3 a 4 años: el cesto lleno, entre uno lleno y uno vacío; de 5 a 6: el cesto que llega a la marca, entre tres cestos iguales con distinta cantidad; de 7 a 8: el cesto que lleva los puñados de la marca, entre tres de forma distinta. Siempre SHALL haber una sola solución.
+
+#### Scenario: Perfil de 4 años
+- **WHEN** un perfil de 4 años llega a «El mamut»
+- **THEN** el reto pide el cesto lleno, entre uno lleno y uno vacío
+
+#### Scenario: Perfil de 8 años
+- **WHEN** un perfil de 8 años llega a «El mamut»
+- **THEN** el reto pide el cesto que lleva los puñados de la marca, entre tres de forma distinta
+
+### Requirement: El mamut: acierto y fallos
+Al acertar SHALL verse cómo el mamut come, dobla la pata para que Rufo suba y cruza despacio. Al primer fallo, cómo la hierba queda por debajo o por encima de la marca y el mamut la devuelve; al segundo, cómo la marca de ocre se alarga hasta los bloques, para comparar a la misma altura. Al tercero, Lalo SHALL señalar la respuesta y SHALL verse cómo el cesto correcto se llena solo. Fallar SHALL NOT quitar galletas.
+
+#### Scenario: Segundo fallo
+- **WHEN** el niño falla por segunda vez en «El mamut»
+- **THEN** la marca de ocre se alarga hasta los bloques, para comparar a la misma altura
+
+#### Scenario: Tercer fallo
+- **WHEN** el niño falla por tercera vez en «El mamut»
+- **THEN** el cesto correcto se llena solo, el paso queda libre y el contador de galletas no baja
+
+### Requirement: Las placas de hielo
+El reto D de la prehistoria (`ice-floes`) SHALL mostrar un lago helado roto en placas de distinto tamaño, de una baldosa y media como mínimo, y una piedra pintada con una huella. Cruzar pisando solo lo que pide la muestra SHALL resolverlo. Nada SHALL exigir leer.
+
+#### Scenario: Pisar una mala
+- **WHEN** un niño de 5 años pisa una placa más pequeña que la huella
+- **THEN** la placa se hunde despacio y Rufo vuelve a la anterior sin perder galletas
+
+#### Scenario: En el móvil
+- **WHEN** el niño llega al reto en un móvil horizontal de 844×390
+- **THEN** ve la muestra y las primeras piedras sin que los tapen los controles
+
+### Requirement: Las placas de hielo: según la edad
+El reto «Las placas de hielo» SHALL pedir, de 3 a 4 años: pisar las placas mayores que la huella, con placas muy grandes o muy pequeñas; de 5 a 6: pisar las placas mayores que la huella, con una diferencia menor; de 7 a 8: pisar las placas mayores que una huella y menores que otra. Siempre SHALL haber una sola solución y un camino que se pueda saltar.
+
+#### Scenario: Perfil de 4 años
+- **WHEN** un perfil de 4 años llega a «Las placas de hielo»
+- **THEN** el reto pide pisar las placas mayores que la huella, con placas muy grandes o muy pequeñas
+
+#### Scenario: Perfil de 8 años
+- **WHEN** un perfil de 8 años llega a «Las placas de hielo»
+- **THEN** el reto pide pisar las placas mayores que una huella y menores que otra
+
+### Requirement: Las placas de hielo: acierto y fallos
+Al acertar SHALL verse cómo cada placa buena suena al pisarla. Al primer fallo, cómo la huella de la piedra se ilumina; al segundo, cómo la huella aparece un momento dibujada sobre cada placa. Al tercero, Lalo SHALL volar sobre el camino bueno y SHALL verse cómo las placas pequeñas se hunden del todo y queda el camino bueno. Fallar SHALL NOT quitar galletas.
+
+#### Scenario: Segundo fallo
+- **WHEN** el niño falla por segunda vez en «Las placas de hielo»
+- **THEN** la huella aparece un momento dibujada sobre cada placa
+
+#### Scenario: Tercer fallo
+- **WHEN** el niño falla por tercera vez en «Las placas de hielo»
+- **THEN** las placas pequeñas se hunden del todo y queda el camino bueno, el paso queda libre y el contador de galletas no baja
