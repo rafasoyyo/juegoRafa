@@ -11,13 +11,14 @@ import type { WorldDef } from './types';
 export type WorldAccess = 'open' | 'locked' | 'soon';
 
 /**
- * `dev`: con `npm run dev` y en las previews. Ahí, un mundo cuyo mundo anterior no está en esta versión
- * (`worlds`) se abre sin candado, para probarlo en su rama; en el juego publicado sigue cerrado.
+ * `dev`: con `npm run dev` y en las previews. Ahí, un mundo en construcción se abre sin candado, para
+ * probarlo sin jugar antes los anteriores, y también uno cuyo mundo anterior no está en esta versión
+ * (`worlds`). En el juego publicado siguen cerrados.
  */
 export function worldAccess(def: WorldDef, state: GameState, age: number | undefined, dev: boolean, worlds: readonly WorldDef[] = WORLDS): WorldAccess {
   const gate = def.gate;
   if (!gate) return 'open';
-  if (gate.devOnly && !dev) return 'soon';
+  if (gate.devOnly) return dev ? 'open' : 'soon';
   if (gate.openAge !== undefined && age !== undefined && age >= gate.openAge) return 'open';
   if (gate.after) {
     const { world } = gate.after;

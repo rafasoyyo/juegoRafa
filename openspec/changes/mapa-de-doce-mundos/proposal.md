@@ -9,7 +9,7 @@ El selector está hecho para 4 mundos: con 12 botones no cabe en un móvil. Adem
 - Selector que se desliza, con el mundo actual centrado.
 - Metas del mapa y finales por registro: cada mundo aporta los suyos.
 - La última parte de un final, la que abre el mundo siguiente, se ve solo si ese mundo se puede abrir.
-- En desarrollo, un mundo cuyo anterior no está en la rama se abre sin candado.
+- En desarrollo, un mundo cuyo anterior no está en la rama se abre sin candado. También uno en construcción (`devOnly`), aunque el anterior esté.
 
 Habilidad educativa: ninguna; prepara el motor.
 
