@@ -43,6 +43,7 @@ Respuesta del usuario:
 
 - **El universo** como mundo 11, después de los inventos y antes de la inteligencia artificial. Se aprovecha de la idea de la nave la parte de lógica y programación sencilla, que prepara el mundo 12.
 - **Sin atajo por edad** (24 de diciembre de 2026): se abre al completar el nivel 12 del mundo 10, para todas las edades, como los demás mundos del 4 al 12.
+- **Cálculo y lectura en las pruebas de la bandera** (24 de diciembre de 2026): desde el mundo 4 pueden incluir sumas, restas y preguntas para niños que empiezan a leer; desde el mundo 8, también multiplicaciones, divisiones y preguntas para niños que saben leer.
 
 Propuestas de este borrador, a confirmar al aprobarlo (se ajustan si la prueba con niños dice otra cosa):
 
@@ -52,6 +53,8 @@ Propuestas de este borrador, a confirmar al aprobarlo (se ajustan si la prueba c
 - **12 niveles** con su bandera y el castillo como parada propia después del nivel 12.
 - **Mismo motor que el río y la isla**: los retos cortan el paso, nunca atascan (al tercer fallo, Lalo lo resuelve) y fallar no quita galletas. Solo el pinchazo cuesta una.
 - **Estrellas como en todos los mundos**: por las galletas de la fase y los aciertos de la prueba de la bandera (`estrellas-por-objetivos`, ver `docs/PROPUESTA.md`).
+- **Cálculo y lectura, sin sustituir el tema**: como mucho una pregunta de las tres, la tercera, solo en seis niveles y nunca a los 3-4 años (ver «Preguntas de calcular y de leer»).
+- **Al dibujar el boceto** (24 de diciembre de 2026): cada luz de la nave lleva también una forma, para no depender solo del color; los gorros y las gafas de la tienda se ven dentro del casco de burbuja; la pantalla de la bandera sale de noche, porque usa el cielo del nivel; y el robot del final es el mismo que el del mundo 12.
 - **Siguen los bloques «?»** con galletas y fresa entre reto y reto.
 - **Demostración de Lalo** la primera vez que aparece cada reto.
 - **De 3 a 5 retos por nivel** y niveles de 90 a 150 s.
@@ -93,6 +96,7 @@ Cada concepto se adapta a la edad del perfil, igual que en el río y la isla. Ya
 | Secuencias y memoria | El orden importa y se puede recordar | 2 luces | 3 luces | 4 luces, o al revés |
 | Deducción | Con pistas se descarta hasta que solo queda uno | 1 pista («tiene antenas») | 2 pistas | 2 pistas con un «no» («no es verde») |
 | Ordenar y clasificar | Poner en fila por un rasgo y agrupar con una regla | el más grande; por color | 3 de pequeño a grande; por forma | dos rasgos a la vez; lo que va en las dos cajas |
+| Calcular y leer | Solo en las pruebas de la bandera, aplicado a cosas del espacio | — | sumas y restas hasta 10; una palabra corta | multiplicar y dividir con grupos pequeños; frases cortas |
 
 ## Los retos del recorrido
 
@@ -193,6 +197,25 @@ Once tipos nuevos (niveles 1 a 11) y el repaso del nivel 12, con el mismo contra
 | 11 | El laberinto del cometa | 2 caminos: ¿cuál llega? | 3 salidas | con una regla: solo por las estrellas azules |
 | 12 | Repaso del espacio | una pregunta de tres pruebas anteriores | ídem | ídem |
 
+### Preguntas de calcular y de leer
+
+En seis niveles, la tercera pregunta puede ser de esta tabla. Cada nivel lleva cuentas o lectura, no las dos cosas. Las otras dos preguntas son siempre las de la tabla anterior, que es lo que enseña este mundo. A los 3-4 años no hay ninguna.
+
+| Nivel | Prueba | 5-6 años | 7-8 años |
+|---|---|---|---|
+| 1 | ¿Hacia dónde va el cohete? | restar: la cuenta atrás apaga luces de la torre (7 − 2) | — |
+| 3 | El camino del robot | — | leer: el programa va escrito («derecha, derecha, arriba») |
+| 5 | Los planetas en fila | sumar: las lunas de dos planetas (3 + 2) | multiplicar: 3 planetas con 4 lunas cada uno (3 × 4) |
+| 6 | ¿Quién es el alienígena? | empezar a leer: una de las dos pistas es una palabra corta («verde») | leer: las pistas son dos frases («Tiene tres ojos. No es verde.») |
+| 8 | Las viñetas del despegue | — | leer: ordenar tres frases cortas en vez de viñetas |
+| 9 | Cada cosa en su caja | — | dividir: 12 piezas en 3 cajas, con las mismas en cada una (12 ÷ 3) |
+
+- **Siempre con dibujo**: las cuentas se ven también con luces, lunas o piezas que se pueden contar.
+- **Se lee el contenido, nunca la consigna**: lo que hay que hacer se sigue entendiendo por el dibujo. Las frases tienen cinco palabras como mucho y van en minúscula, con su mayúscula inicial.
+- **La ayuda no deja a nadie atrás**: al segundo fallo, cada palabra enseña su dibujo y, en las cuentas, se iluminan los grupos para contarlos.
+- **Números pequeños**: sumas y restas hasta 10; multiplicaciones por 2, 3, 4, 5 y 10 y sus divisiones exactas, hasta 20 para que las cosas quepan dibujadas. Los signos × y ÷ solo salen a los 7-8 años.
+- El repaso del nivel 12 y las dos preguntas de bandera del castillo también pueden sacar una de estas.
+
 ## Estrellas
 
 Como en todos los mundos (`estrellas-por-objetivos`, detalle en `docs/PROPUESTA.md`): 1 estrella por llegar a la bandera con al menos el 50 % de las galletas de la fase, otra por acertar al menos 1 de las 3 preguntas de la prueba, y las 3 con el 80 % de las galletas y las 3 preguntas. Con 0 se repite la fase. Los retos del recorrido (también el D) dan galletas si su mecánica las da, pero acertarlos a la primera no da estrellas. Las estrellas de la constelación del mapa no tienen nada que ver con las de puntuación: se encienden por nivel terminado, como los gajos y las manchas.
@@ -230,7 +253,7 @@ Cada mundo guarda su propio progreso.
 
 ## Fuera de este mundo
 
-- La voz grabada: todo se explica con dibujos, animación y Lalo.
+- La voz grabada: todo se explica con dibujos, animación y Lalo. Solo hay que leer en las preguntas de lectura de la bandera.
 - Los mundos 4 a 10 y 12. Este documento solo supone que el 10 acaba con el cohete y que el 12 empieza con el robot del observatorio.
 - La dificultad adaptativa invisible y el repaso de lo fallado. El «Repaso del espacio» del nivel 12 usa pruebas fijas.
 - Cambiar los mundos 1 a 3.
