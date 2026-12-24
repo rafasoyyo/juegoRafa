@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { COLORS, FONT, INK_CSS } from '../config';
-import { hatFit, type HatId, type WornHatId } from '../hats';
+import { hatFit, type ItemId, type Outfit, type Slot, type WornGlassesId, type WornHatId } from '../outfit';
 import { fitImage, RoundButton } from './round-button';
 
 export type FoxPose = 'idle' | 'run' | 'jump' | 'celebrate';
@@ -27,54 +27,110 @@ export function foxTexture(pose: FoxPose, size: number): string {
   return size >= LARGE_FROM ? `fox-${pose}-l` : `fox-${pose}`;
 }
 
-export function hatTexture(hat: WornHatId, size: number): string {
-  return size >= LARGE_FROM ? `hat-${hat}-l` : `hat-${hat}`;
-}
+/** Punto entre los ojos en cada pose, donde van las gafas (unidades y origen como en `HAT_OFFSETS`). */
+const EYES_Y: Readonly<Record<FoxPose, number>> = { idle: -70, run: -80, jump: -70, celebrate: -72 };
+/** Ancho de la caja de las gafas, en unidades del zorro. */
+const GLASSES_UNITS = 64;
 
-/** Crea la imagen del gorro (invisible si no lleva) para colocarla luego con `placeHat`. */
-export function makeHat(scene: Phaser.Scene, hat: HatId, foxSize: number): Phaser.GameObjects.Image {
-  if (hat === 'none') return scene.add.image(0, 0, '__DEFAULT').setVisible(false).setData('hat', hat);
-  const fit = hatFit(hat);
-  return scene.add
-    .image(0, 0, hatTexture(hat, foxSize))
-    .setOrigin(0.5, fit.base / 64)
-    .setData('hat', hat);
+/** Textura de un complemento (no «sin nada») para un zorro de `size` px. */
+export function itemTexture(slot: Slot, id: Exclude<ItemId, 'none'>, size: number): string {
+  return size >= LARGE_FROM ? `${slot}-${id}-l` : `${slot}-${id}`;
 }
 
 /**
- * Coloca el gorro sobre la cabeza del zorro copiando su posición, giro y escala.
- * `fox` debe tener origen (0.5, 1). `faceLeft` voltea el gorro (la visera mira hacia donde va).
+ * Lo que lleva puesto un zorro, como imágenes aparte que lo siguen con `place`. Lo que no lleva no crea
+ * nada. Los cambios de aspecto (alfa, tinte, visible) van a todas a la vez.
  */
-export function placeHat(hatImg: Phaser.GameObjects.Image, fox: Phaser.GameObjects.Image, pose: FoxPose, faceLeft = false): void {
-  const hat = hatImg.getData('hat') as HatId;
-  if (hat === 'none') return;
-  const fit = hatFit(hat);
-  const off = HAT_OFFSETS[pose];
-  const ux = fox.displayWidth / FOX_UNITS;
-  const uy = fox.displayHeight / FOX_UNITS;
-  const dir = faceLeft ? -1 : 1;
-  const lx = off.x * ux * dir;
-  const ly = off.y * uy;
+export class FoxWear {
+  /** De atrás adelante: las gafas, debajo del ala del gorro. */
+  readonly images: Phaser.GameObjects.Image[] = [];
+  private readonly glasses?: Phaser.GameObjects.Image;
+  private readonly hat?: { img: Phaser.GameObjects.Image; id: WornHatId };
+
+  constructor(scene: Phaser.Scene, outfit: Readonly<Outfit>, foxSize: number) {
+    const add = (slot: Slot, id: WornHatId | WornGlassesId): Phaser.GameObjects.Image => {
+      const img = scene.add.image(0, 0, itemTexture(slot, id, foxSize));
+      this.images.push(img);
+      return img;
+    };
+    if (outfit.glasses !== 'none') this.glasses = add('glasses', outfit.glasses);
+    if (outfit.hat !== 'none') this.hat = { id: outfit.hat, img: add('hat', outfit.hat).setOrigin(0.5, hatFit(outfit.hat).base / 64) };
+  }
+
+  /**
+   * Coloca todo sobre el zorro copiando su posición, giro y escala. `fox` debe tener origen (0.5, 1).
+   * `faceLeft` voltea el gorro (la visera mira hacia donde va).
+   */
+  place(fox: Phaser.GameObjects.Image, pose: FoxPose, faceLeft = false): this {
+    const ux = fox.displayWidth / FOX_UNITS;
+    const uy = fox.displayHeight / FOX_UNITS;
+    const dir = faceLeft ? -1 : 1;
+    if (this.glasses) {
+      const k = GLASSES_UNITS / this.glasses.frame.width;
+      pin(this.glasses, fox, 0, EYES_Y[pose] * uy)
+        .setScale(ux * k, uy * k)
+        .setFlipX(faceLeft);
+    }
+    if (this.hat) {
+      const { img, id } = this.hat;
+      const fit = hatFit(id);
+      const off = HAT_OFFSETS[pose];
+      const k = 64 / img.frame.width;
+      pin(img, fox, off.x * ux * dir, off.y * uy)
+        .setRotation(fox.rotation + Phaser.Math.DegToRad(off.angle * dir))
+        .setScale(fit.sx * ux * k, fit.sy * uy * k)
+        .setFlipX(faceLeft);
+    }
+    return this;
+  }
+
+  setDepth(depth: number): this {
+    for (const img of this.images) img.setDepth(depth);
+    return this;
+  }
+
+  setVisible(visible: boolean): this {
+    for (const img of this.images) img.setVisible(visible);
+    return this;
+  }
+
+  setAlpha(alpha: number): this {
+    for (const img of this.images) img.setAlpha(alpha);
+    return this;
+  }
+
+  setTint(color: number): this {
+    for (const img of this.images) img.setTint(color);
+    return this;
+  }
+
+  setTintMode(mode: Phaser.TintModes): this {
+    for (const img of this.images) img.setTintMode(mode);
+    return this;
+  }
+
+  clearTint(): this {
+    for (const img of this.images) img.clearTint();
+    return this;
+  }
+}
+
+/** Pone `img` en el punto (`lx`, `ly`) del zorro, en px desde sus pies, girado con él. */
+function pin(img: Phaser.GameObjects.Image, fox: Phaser.GameObjects.Image, lx: number, ly: number): Phaser.GameObjects.Image {
   const cos = Math.cos(fox.rotation);
   const sin = Math.sin(fox.rotation);
-  const texScale = 64 / hatImg.frame.width;
-  hatImg
-    .setPosition(fox.x + lx * cos - ly * sin, fox.y + lx * sin + ly * cos)
-    .setRotation(fox.rotation + Phaser.Math.DegToRad(off.angle * dir))
-    .setScale(fit.sx * ux * texScale, fit.sy * uy * texScale)
-    .setFlipX(faceLeft);
+  return img.setPosition(fox.x + lx * cos - ly * sin, fox.y + lx * sin + ly * cos).setRotation(fox.rotation);
 }
 
 /**
- * Zorro estático con gorro, para el mapa, la celebración, el armario y el inicio.
+ * Zorro estático con lo que lleva puesto, para el mapa, la celebración, la tienda y el inicio.
  * (x, y) es el centro de la base de los pies; `size` es el lado del dibujo en px.
  */
-export function drawFox(scene: Phaser.Scene, x: number, y: number, pose: FoxPose, hat: HatId, size: number): Phaser.GameObjects.Container {
+export function drawFox(scene: Phaser.Scene, x: number, y: number, pose: FoxPose, outfit: Readonly<Outfit>, size: number): Phaser.GameObjects.Container {
   const fox = scene.add.image(0, 0, foxTexture(pose, size)).setOrigin(0.5, 1);
   fox.setScale(size / fox.width);
-  const hatImg = makeHat(scene, hat, size);
-  placeHat(hatImg, fox, pose);
-  return scene.add.container(x, y, [fox, hatImg]);
+  const wear = new FoxWear(scene, outfit, size).place(fox, pose);
+  return scene.add.container(x, y, [fox, ...wear.images]);
 }
 
 /**

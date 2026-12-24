@@ -35,7 +35,7 @@ export class TitleScene extends Phaser.Scene {
     this.add.image(width * 0.9, GROUND_TOP + 4, 'tree').setOrigin(0.5, 1).setScale(1.4);
     drawGround(this, 0, MAX_W, GROUND_TOP);
 
-    const fox = drawFox(this, width * 0.32, GROUND_TOP + 10, 'idle', session.hat, 340);
+    const fox = drawFox(this, width * 0.32, GROUND_TOP + 10, 'idle', session.outfit, 340);
     this.tweens.add({ targets: fox, scaleY: 1.03, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 
     const play = new RoundButton(this, width * 0.66, 330, {
