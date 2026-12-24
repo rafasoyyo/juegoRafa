@@ -98,10 +98,11 @@ export class OrderView extends ViewBase implements QuizView {
     const b = this.copy(other.visual, 90).setPosition(cx + 90, y);
     const ring = this.scene.add.circle(cx - 90, y, 54, COLORS.yellow, 0.6);
     this.host.top.add([ring, a, b]);
+    for (const o of [card, ring, a, b]) this.temp(o);
     this.glow(cx - 90, y, 60, 1500);
     await this.sleep(1900);
     if (!this.alive) return;
-    this.scene.tweens.add({ targets: [card, ring, a, b], alpha: 0, duration: 300, onComplete: () => [card, ring, a, b].forEach((o) => o.destroy()) });
+    void this.tween({ targets: [card, ring, a, b], alpha: 0, duration: 300 }).then(() => [card, ring, a, b].forEach((o) => o.destroy()));
     await this.sleep(320);
   }
 

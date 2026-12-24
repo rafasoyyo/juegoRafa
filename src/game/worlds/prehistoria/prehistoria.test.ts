@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import { recipe } from '../../audio/sfx';
+import { NORMAL_JUMP } from '../../levels/jump';
+import { CHALLENGE_SHAPES } from '../../levels/challenge-shapes';
+import { validateLevel } from '../../levels/validate';
+import { completeLevel, createGameState } from '../../state';
+import { worldAccess } from '../access';
+import { PREHISTORIA } from '.';
+
+const [level] = PREHISTORIA.levels;
+
+describe('la prehistoria en construcción', () => {
+  it('publicada, aún no existe para nadie, tampoco con 8 años y la isla hecha', () => {
+    const done = createGameState();
+    completeLevel(done, 'isla', 12, 3, 0);
+    for (const age of [3, 5, 8, undefined]) expect(worldAccess(PREHISTORIA, done, age, false)).toBe('soon');
+  });
+
+  it('en desarrollo y en las previews se abre sin candado, sin haber jugado la isla', () => {
+    for (const age of [3, 5, 8, undefined]) expect(worldAccess(PREHISTORIA, createGameState(), age, true)).toBe('open');
+  });
+
+  it('terminada, se abrirá al llegar al nivel 12 de la isla, sin atajo por edad', () => {
+    const finished = { ...PREHISTORIA, gate: { ...PREHISTORIA.gate, devOnly: false } };
+    const state = createGameState();
+    expect(worldAccess(finished, state, 8, false)).toBe('locked');
+    completeLevel(state, 'isla', 12, 1, 0);
+    expect(worldAccess(finished, state, 4, false)).toBe('open');
+  });
+});
+
+describe('el tronco en el nivel', () => {
+  it('el nivel 1 lleva tres, y el primero lo enseña Lalo', () => {
+    expect(level!.challenges.map((c) => [c.kind, c.demo])).toEqual([['trunk', true], ['trunk', false], ['trunk', false]]);
+  });
+
+  it('el barranco no se salta, ni desde el suelo ni desde el último bloque', () => {
+    expect(CHALLENGE_SHAPES.trunk.holds!(NORMAL_JUMP)).toBe(true);
+  });
+
+  it('un escalón dentro de su zona se avisa con el nivel y el reto', () => {
+    const { x } = level!.challenges[1]!;
+    const errors = validateLevel({ ...level!, steps: [{ x: x - 4, width: 2, height: 1 }] });
+    expect(errors.some((e) => e.includes('nivel-1') && e.includes('challenges[1]'))).toBe(true);
+  });
+
+  it('cada palmo suena más agudo que el anterior', () => {
+    const pitch = (index: number): number => {
+      const layer = recipe('prehistoria-palmo', { index }).layers[0]!;
+      return layer.kind === 'tone' ? (layer.freq as number) : 0;
+    };
+    for (let i = 1; i < 5; i++) expect(pitch(i)).toBeGreaterThan(pitch(i - 1));
+  });
+});

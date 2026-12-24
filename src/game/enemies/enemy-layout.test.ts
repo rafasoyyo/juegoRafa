@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { toWorld } from '../levels/parse';
-import { challengeZone, TILE } from '../levels/types';
+import { challengeZone } from '../levels/challenge-shapes';
+import { TILE } from '../levels/types';
 import { ARCOIRIS, ENEMIES } from '../worlds/arcoiris';
 import { ENEMIES as RIO_ENEMIES, RIO } from '../worlds/rio';
 import {
@@ -60,6 +61,8 @@ describe('layoutEnemies', () => {
     }
   });
 
+  // Son cientos de miles de comprobaciones: `expect` y su mensaje solo se usan al fallar, o la prueba tarda
+  // segundos y en un equipo cargado pasa del límite.
   it('respeta las zonas seguras de la salida, la bandera, los bloques, los escalones, las plataformas y los pinchos', () => {
     for (const level of LEVEL_NUMBERS) {
       const c = course(level);
@@ -72,7 +75,7 @@ describe('layoutEnemies', () => {
             const left = z.x - z.width / 2 - BLOCK_CLEAR;
             const right = z.x + z.width / 2 + BLOCK_CLEAR;
             const clear = r.to + HALF_BODY <= left || r.from - HALF_BODY >= right;
-            expect(clear, `nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] junto a la zona ${z.x}`).toBe(true);
+            if (!clear) expect.fail(`nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] junto a la zona ${z.x}`);
           }
         }
       }
@@ -88,7 +91,7 @@ describe('layoutEnemies', () => {
           const r = reach(e);
           for (const z of zones) {
             const clear = r.to + HALF_BODY <= z.from || r.from - HALF_BODY >= z.to;
-            expect(clear, `nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] sobre o bajo [${z.from}, ${z.to}]`).toBe(true);
+            if (!clear) expect.fail(`nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] sobre o bajo [${z.from}, ${z.to}]`);
           }
         }
       }
@@ -105,7 +108,7 @@ describe('layoutEnemies', () => {
           const r = reach(e);
           for (const z of zones) {
             const clear = r.to + HALF_BODY <= z.from || r.from - HALF_BODY >= z.to;
-            expect(clear, `nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] junto a los pinchos [${z.from}, ${z.to}]`).toBe(true);
+            if (!clear) expect.fail(`nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] junto a los pinchos [${z.from}, ${z.to}]`);
           }
         }
       }

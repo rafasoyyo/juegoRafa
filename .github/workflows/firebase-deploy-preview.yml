@@ -1,12 +1,12 @@
 # Despliegue de una preview en Firebase Hosting, un canal por rama de integración.
-# Se lanza automáticamente con cada push o merge a dev, mundo1, mundo2, mundo3,
-# mundo4 o mundo5 (y a mano). El canal se llama igual que la rama, su URL es
+# Se lanza automáticamente con cada push o merge a dev y a mundo1 … mundo12 (y a
+# mano). Los mundos en construcción se pueden abrir en ella (VITE_DRAFT_WORLDS). El canal se llama igual que la rama, su URL es
 # fija y aparece en el resumen del job.
 name: Despliegue de preview (Firebase)
 
 on:
   push:
-    branches: [dev, mundo1, mundo2, mundo3, mundo4, mundo5]
+    branches: [dev, mundo1, mundo2, mundo3, mundo4, mundo5, mundo6, mundo7, mundo8, mundo9, mundo10, mundo11, mundo12]
   workflow_dispatch:
 
 # Un despliegue nuevo cancela el anterior de la misma rama, no el de otras.
@@ -21,7 +21,7 @@ permissions:
 jobs:
   preview:
     # A mano solo se publica desde una de las ramas de integración.
-    if: contains(fromJSON('["dev","mundo1","mundo2","mundo3","mundo4","mundo5"]'), github.ref_name)
+    if: contains(fromJSON('["dev","mundo1","mundo2","mundo3","mundo4","mundo5","mundo6","mundo7","mundo8","mundo9","mundo10","mundo11","mundo12"]'), github.ref_name)
     runs-on: ubuntu-latest
     environment:
       name: preview
@@ -41,6 +41,9 @@ jobs:
 
       - name: Compilar
         run: npm run build
+        env:
+          # Solo aquí: el despliegue a producción no la lleva.
+          VITE_DRAFT_WORLDS: '1'
 
       - name: Publicar preview en Firebase Hosting
         id: firebase

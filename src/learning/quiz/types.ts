@@ -5,6 +5,8 @@
  * la respuesta (`answer`). La escena traduce cada `Visual` a dibujo; aquí no se sabe nada de píxeles.
  */
 
+import { WORLD_QUIZ_KINDS, WORLD_VISUAL_KEYS, type WorldHint, type WorldScene, type WorldVisual } from './worlds/kinds';
+
 export const QUIZ_KINDS = [
   'count',
   'compare',
@@ -44,6 +46,8 @@ export const QUIZ_KINDS = [
   'roll-or-not',
   'hidden-triangles',
   'island-review',
+  // Los de los mundos 4 en adelante, en su carpeta (`worlds/mundo-N/`).
+  ...WORLD_QUIZ_KINDS,
 ] as const;
 export type QuizKind = (typeof QUIZ_KINDS)[number];
 
@@ -171,7 +175,8 @@ export type Visual =
   | { type: 'ramp'; ask: 'roll' | 'stay' }
   | { type: 'figure'; figure: FigureId }
   /** Formas sueltas de colores, para contar los triángulos entre ellas. */
-  | { type: 'mix'; shapes: { shape: ShapeId; color: number }[] };
+  | { type: 'mix'; shapes: { shape: ShapeId; color: number }[] }
+  | WorldVisual;
 
 /**
  * Cómo se dibuja la parte de arriba de la pregunta:
@@ -221,7 +226,8 @@ export type SceneData =
   | { kind: 'train'; wagons: number; target: number; objects: ObjectId[] }
   /** Calcetines: pares y nones (`socks` colores en fila) o buscar la pareja de `model`. */
   | { kind: 'socks'; mode: 'parity'; socks: number[] }
-  | { kind: 'socks'; mode: 'match'; model: number };
+  | { kind: 'socks'; mode: 'match'; model: number }
+  | WorldScene;
 
 export interface Prompt {
   layout: PromptLayout;
@@ -275,7 +281,8 @@ export type HintKind =
   | 'swap-fruit'
   | 'fold'
   | 'peek'
-  | 'hop';
+  | 'hop'
+  | WorldHint;
 
 export interface Question {
   kind: QuizKind;
@@ -378,7 +385,14 @@ export function visualKey(v: Visual): string {
       return `figure:${v.figure}`;
     case 'mix':
       return `mix:${v.shapes.map((x) => x.shape).join(',')}`;
+    default:
+      return worldVisualKey(v);
   }
+}
+
+function worldVisualKey(v: WorldVisual): string {
+  const { type } = v as { type: string };
+  return (WORLD_VISUAL_KEYS as Record<string, (v: WorldVisual) => string>)[type]!(v);
 }
 
 function cellsKey(cells: readonly GridCell[]): string {

@@ -4,7 +4,7 @@ import { castleQuizKinds } from '../../learning/quiz/castle-quiz';
 import { courseFor, freeStretches } from '../enemies/enemy-layout';
 import { estimateDuration } from '../levels/duration';
 import { toWorld } from '../levels/parse';
-import { challengeZone } from '../levels/types';
+import { challengeZone } from '../levels/challenge-shapes';
 import { validateLevel } from '../levels/validate';
 import { WORLDS } from '../worlds/registry';
 import { castleChallenges, castleCourse, castleQuizPools, medalTexture, type CastleDef } from './castle';

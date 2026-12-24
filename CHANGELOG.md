@@ -1,0 +1,40 @@
+# Cambios
+
+Qué trae cada versión del juego, la más reciente primero. El número es el de `package.json` y se ve en la esquina de la pantalla de inicio.
+
+## 1.0.0 (24 de diciembre de 2026)
+
+Primera versión con número: tres mundos completos, con 36 niveles y 3 castillos.
+
+### Mundos
+
+- **El camino del arcoíris** (contar): 12 niveles de la madriguera de Rufo a las nubes. Cada nivel terminado pinta un gajo del arcoíris del mapa. Abierto desde el principio.
+- **El río de los números** (cómo está hecho un número hasta el 10): 12 niveles del manantial al mar, con bloques que cuentan, el puente de los números y la barca de diez. Abierto con 6 años o más, o al llegar al nivel 12 del arcoíris.
+- **La isla de los dinosaurios** (patrones y formas): 12 niveles hasta el cráter del volcán, con el camino de huellas, la puerta de la cueva, el paseo en braquiosaurio y las piedras del géiser. Abierto con 7 años o más, o al llegar al nivel 12 del río.
+- Un castillo al final de cada mundo, con 5 retos y una medalla.
+
+### Juego
+
+- Prueba de 3 preguntas en la bandera de cada nivel: 36 tipos, adaptados a la edad (3-4, 5-6 y 7-8 años) y explicados con dibujos y con Lalo el búho.
+- De 0 a 3 estrellas por nivel, según las galletas recogidas y las preguntas acertadas. Sin vidas ni derrota.
+- Tienda de Rufo: gorros, gafas, capas y colores que se pagan con galletas.
+- Erizos, abejas, ranas, cangrejos, pterosaurios, volcancitos y un tiranosaurio; fosos de pinchos y una fresa que hace invencible a Rufo un rato.
+- Varios perfiles de niño, guardados solo en el dispositivo.
+- Música y efectos propios, con botón de silencio.
+- Se instala en el móvil o la tablet y funciona sin conexión.
+
+### Novedades para quien ya jugaba
+
+Respecto a lo publicado el 28 de noviembre de 2026:
+
+- La tienda de Rufo se entiende sin leer y estrena seis gorros, gafas, capas y colores. El mapa avisa cuando hay galletas para comprar algo.
+- Tocar una respuesta corta la ayuda en las preguntas de la bandera.
+- Rufo ya no se queda hundido en el suelo si el juego se congela un instante.
+- Los retos con pared o hueco ya no se pueden saltar sin resolverlos.
+- El cuarto botón del mapa anuncia la prehistoria, el próximo mundo, en lugar de las letras.
+- La pantalla de inicio muestra el número de versión.
+
+### Todavía no
+
+- El progreso no pasa de un dispositivo a otro.
+- No hay panel de padres ni voz grabada.

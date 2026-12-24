@@ -3,6 +3,8 @@
  * TypeScript puro (sin Phaser) para poder probarlo en Vitest.
  */
 
+import type { FeatureReader, FeatureShape } from '../features/feature';
+import { countedBlocks, FEATURES, featureZones, type LevelFeature } from '../features/registry';
 import {
   AMBIENT_IDS,
   BLOCK_ROWS,
@@ -46,9 +48,10 @@ function isObject(v: unknown): v is Record<string, unknown> {
 
 /**
  * Comprueba la forma del JSON de un nivel y lo devuelve tipado. Lanza `LevelFormatError` con el
- * nivel y el elemento si falta un campo o tiene un tipo o valor que no se entiende.
+ * nivel y el elemento si falta un campo o tiene un tipo o valor que no se entiende. `known` son las
+ * novedades que puede llevar.
  */
-export function parseLevel(id: string, json: unknown): LevelData {
+export function parseLevel(id: string, json: unknown, known: Readonly<Record<string, FeatureShape>> = FEATURES): LevelData {
   const fail = (where: string, problem: string): never => {
     throw new LevelFormatError(id, where, problem);
   };
@@ -117,7 +120,19 @@ export function parseLevel(id: string, json: unknown): LevelData {
     return { kind: c.kind as ChallengeKind, x: num(c, 'x', where), show: show as QuantityShowId, reverse: flag('reverse'), demo: flag('demo') };
   });
 
-  return { id, ambient: ambient as AmbientId, length, steps, platforms, blocks, spikes, challenges };
+  const read: FeatureReader = {
+    fail,
+    list: (value, where, keys) => {
+      if (!Array.isArray(value)) return fail(where, 'no es una lista');
+      return value.map((item, i) => {
+        if (!isObject(item)) return fail(`${where}[${i}]`, 'no es un objeto');
+        return Object.fromEntries(keys.map((k) => [k, num(item, k, `${where}[${i}]`, false)])) as Record<(typeof keys)[number], number>;
+      });
+    },
+  };
+  const features = Object.entries(known).flatMap(([kind, shape]): LevelFeature[] => (json[kind] === undefined ? [] : [{ kind, shape, data: shape.parse(json[kind], read) }]));
+
+  return { id, ambient: ambient as AmbientId, length, steps, platforms, blocks, spikes, challenges, ...(features.length > 0 ? { features } : {}) };
 }
 
 /** Superficie sobre la que se puede estar: tramo horizontal en baldosas y altura en px sobre el suelo. */
@@ -198,5 +213,8 @@ export function toWorld(level: LevelData): WorldLevel {
     blocks,
     spikes: level.spikes.map((z, index): WorldSpike => ({ index, x: z.x * TILE, width: z.width * TILE })),
     challenges: level.challenges.map((c, index) => ({ ...c, index, x: c.x * TILE })),
+    features: level.features ?? [],
+    featureZones: featureZones(level).filter((z) => !z.everywhere).map((z) => ({ from: z.from * TILE, to: z.to * TILE })),
+    blocksTotal: countedBlocks(level),
   };
 }

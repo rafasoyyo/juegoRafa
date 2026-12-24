@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buyHat, canPlay, castleStatus, winMedal, completeLevel, createGameState, currentLevel, finishWithoutStars, HAT_PRICES, isUnlocked, levelStatus, wearHat, worldProgress, type GameState } from './state';
+import { itemPrice } from './outfit';
+import { buyItem, canBuySomething, canPlay, castleStatus, winMedal, completeLevel, createGameState, currentLevel, finishWithoutStars, isUnlocked, levelStatus, savedShare, wearItem, worldProgress, type GameState } from './state';
 
 /** Pendiente de un perfil antiguo (antes de las estrellas por objetivos ya no se crean). */
 function legacyPending(s: GameState, world: string, level: number): void {
@@ -108,45 +109,85 @@ describe('nivel completado', () => {
 describe('mi personaje', () => {
   it('empieza con la gorra azul puesta y «sin gorro» conseguido', () => {
     const s = createGameState();
-    expect(s.hat).toBe('cap');
-    expect(s.ownedHats.has('cap')).toBe(true);
-    expect(s.ownedHats.has('none')).toBe(true);
-    expect(s.ownedHats.size).toBe(2);
+    expect(s.outfit.hat).toBe('cap');
+    expect(s.owned.hat.has('cap')).toBe(true);
+    expect(s.owned.hat.has('none')).toBe(true);
+    expect(s.owned.hat.size).toBe(2);
   });
 
   it('con 12 galletas compra un gorro de 10 y le quedan 2', () => {
     const s = createGameState();
     s.cookies = 12;
-    expect(HAT_PRICES.wool).toBe(10);
-    expect(buyHat(s, 'wool')).toBe(true);
+    expect(itemPrice('hat', 'wool')).toBe(10);
+    expect(buyItem(s, 'hat', 'wool')).toBe(true);
     expect(s.cookies).toBe(2);
-    expect(s.ownedHats.has('wool')).toBe(true);
-    expect(s.hat).toBe('wool');
+    expect(s.owned.hat.has('wool')).toBe(true);
+    expect(s.outfit.hat).toBe('wool');
   });
 
   it('con 3 galletas no puede comprar un gorro de 10 y nada cambia', () => {
     const s = createGameState();
     s.cookies = 3;
-    expect(buyHat(s, 'wool')).toBe(false);
+    expect(buyItem(s, 'hat', 'wool')).toBe(false);
     expect(s.cookies).toBe(3);
-    expect(s.ownedHats.has('wool')).toBe(false);
-    expect(s.hat).toBe('cap');
+    expect(s.owned.hat.has('wool')).toBe(false);
+    expect(s.outfit.hat).toBe('cap');
+  });
+
+  it('sabe qué parte del precio cubren las galletas', () => {
+    const s = createGameState();
+    s.cookies = 15;
+    expect(savedShare(s, 'hat', 'crown')).toBe(0.5);
+    expect(savedShare(s, 'hat', 'helmet')).toBeLessThan(1);
+    expect(savedShare(s, 'hat', 'party')).toBe(1);
+    expect(savedShare(s, 'hat', 'wool')).toBe(1);
+    s.cookies = 0;
+    expect(savedShare(s, 'hat', 'wool')).toBe(0);
+    expect(savedShare(s, 'hat', 'cap')).toBe(1);
+    expect(savedShare(s, 'hat', 'none')).toBe(1);
+  });
+
+  it('avisa solo si alcanza para un gorro que no se tiene', () => {
+    const s = createGameState();
+    s.cookies = 9;
+    expect(canBuySomething(s)).toBe(false);
+    s.cookies = 10;
+    expect(canBuySomething(s)).toBe(true);
+    s.owned.hat.add('wool');
+    expect(canBuySomething(s)).toBe(false);
   });
 
   it('cambiar a un gorro conseguido no cuesta nada', () => {
     const s = createGameState();
     s.cookies = 4;
-    expect(buyHat(s, 'none')).toBe(true);
-    expect(s.hat).toBe('none');
-    expect(buyHat(s, 'cap')).toBe(true);
-    expect(s.hat).toBe('cap');
+    expect(buyItem(s, 'hat', 'none')).toBe(true);
+    expect(s.outfit.hat).toBe('none');
+    expect(buyItem(s, 'hat', 'cap')).toBe(true);
+    expect(s.outfit.hat).toBe('cap');
     expect(s.cookies).toBe(4);
+  });
+
+  it('las gafas se compran aparte y se llevan con el gorro', () => {
+    const s = createGameState();
+    s.cookies = 20;
+    expect(buyItem(s, 'glasses', 'round')).toBe(true);
+    expect(s.outfit).toMatchObject({ hat: 'cap', glasses: 'round' });
+    expect(s.cookies).toBe(5);
+    expect(wearItem(s, 'glasses', 'none')).toBe(true);
+    expect(s.outfit).toMatchObject({ hat: 'cap', glasses: 'none' });
+  });
+
+  it('un complemento de otro hueco no vale', () => {
+    const s = createGameState();
+    s.cookies = 100;
+    expect(buyItem(s, 'glasses', 'crown')).toBe(false);
+    expect(s.cookies).toBe(100);
   });
 
   it('no se puede poner un gorro no conseguido', () => {
     const s = createGameState();
-    expect(wearHat(s, 'crown')).toBe(false);
-    expect(s.hat).toBe('cap');
+    expect(wearItem(s, 'hat', 'crown')).toBe(false);
+    expect(s.outfit.hat).toBe('cap');
   });
 });
 

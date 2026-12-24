@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { FONT, INK_CSS } from '../config';
+import { bakeShared } from './bake';
 
 export interface RoundButtonOptions {
   /** Ancho en px lógicos. Sin `height` ni `radius` el botón es un círculo. */
@@ -21,6 +22,8 @@ export interface RoundButtonOptions {
   onTap?: () => void;
   /** `false` para botones que controla otra lógica (p. ej. `TouchControls`). */
   interactive?: boolean;
+  /** `true` para dibujar el fondo una sola vez en una textura: para pantallas con muchos botones. */
+  baked?: boolean;
   /** `false` para no sonar con el «pop» al pulsarlo. */
   sound?: boolean;
 }
@@ -47,20 +50,28 @@ export class RoundButton extends Phaser.GameObjects.Container {
     this.btnHeight = h;
     this.depthPx = opts.shadowDepth ?? 8;
 
-    const shadow = scene.add.graphics();
-    shadow.fillStyle(opts.shadowColor);
-    fillShape(shadow, w, h, r, this.depthPx);
+    const plate = (id: string, draw: (g: Phaser.GameObjects.Graphics) => void): Phaser.GameObjects.Graphics | Phaser.GameObjects.Image => {
+      if (opts.baked) return bakeShared(scene, `button-${w}x${h}x${r}-${id}`, { x: -w / 2 - 2, y: -h / 2 - 2, width: w + 4, height: h + this.depthPx + 4 }, draw);
+      const g = scene.add.graphics();
+      draw(g);
+      return g;
+    };
+    const shadow = plate(`shadow-${opts.shadowColor}-${this.depthPx}`, (g) => {
+      g.fillStyle(opts.shadowColor);
+      fillShape(g, w, h, r, this.depthPx);
+    });
 
     this.face = scene.add.container(0, 0);
-    const faceGfx = scene.add.graphics();
-    faceGfx.fillStyle(opts.color);
-    fillShape(faceGfx, w, h, r, 0);
-    if (opts.border) {
-      const bw = opts.border.width;
-      faceGfx.lineStyle(bw, opts.border.color);
-      if (isCircle(w, h, r)) faceGfx.strokeCircle(0, 0, w / 2 - bw / 2);
-      else faceGfx.strokeRoundedRect(-w / 2 + bw / 2, -h / 2 + bw / 2, w - bw, h - bw, Math.max(0, r - bw / 2));
-    }
+    const faceGfx = plate(`face-${opts.color}-${opts.border ? `${opts.border.width}-${opts.border.color}` : ''}`, (g) => {
+      g.fillStyle(opts.color);
+      fillShape(g, w, h, r, 0);
+      if (opts.border) {
+        const bw = opts.border.width;
+        g.lineStyle(bw, opts.border.color);
+        if (isCircle(w, h, r)) g.strokeCircle(0, 0, w / 2 - bw / 2);
+        else g.strokeRoundedRect(-w / 2 + bw / 2, -h / 2 + bw / 2, w - bw, h - bw, Math.max(0, r - bw / 2));
+      }
+    });
     this.face.add(faceGfx);
 
     if (opts.icon) {
