@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
-import { COLORS, MAX_W } from '../config';
+import { COLORS, FONT, GAME_H, INK_CSS, MAX_W, VERSION } from '../config';
 import { savedProfiles } from '../profile/active';
 import { session } from '../state';
 import { drawFox } from '../ui/characters';
@@ -34,6 +34,12 @@ export class TitleScene extends Phaser.Scene {
     drawHills(this, GROUND_TOP + 30, 200, MAX_W + 400, 820, COLORS.hill);
     this.add.image(width * 0.9, GROUND_TOP + 4, 'tree').setOrigin(0.5, 1).setScale(1.4);
     drawGround(this, 0, MAX_W, GROUND_TOP);
+
+    // Número de versión, para el adulto: pequeño, sobre la tierra y sin ser un botón.
+    this.add
+      .text(28, GAME_H - 16, VERSION, { fontFamily: FONT, fontStyle: '800', fontSize: '24px', color: INK_CSS, padding: { top: 2, bottom: 2 } })
+      .setOrigin(0, 1)
+      .setAlpha(0.6);
 
     const fox = drawFox(this, width * 0.32, GROUND_TOP + 10, 'idle', session.outfit, 340);
     this.tweens.add({ targets: fox, scaleY: 1.03, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });

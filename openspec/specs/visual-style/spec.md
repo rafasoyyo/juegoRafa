@@ -43,8 +43,8 @@ sólida, y SHALL hundirse visiblemente mientras se pulsa.
 - **THEN** el botón baja y su sombra se reduce mientras el dedo está encima
 
 ### Requirement: Sin texto que leer
-Ninguna pantalla SHALL mostrar palabras. Solo se permiten iconos, dibujos, dígitos y los símbolos de
-los mundos (`123`, `Aa`).
+Ninguna pantalla SHALL mostrar palabras. Solo se permiten iconos, dibujos, dígitos y el símbolo del
+mundo de los números (`123`).
 
 #### Scenario: Celebración
 - **WHEN** el niño completa un nivel

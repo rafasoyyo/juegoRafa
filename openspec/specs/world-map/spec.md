@@ -84,14 +84,14 @@ y SHALL hacer que el candado tiemble.
 - **THEN** el candado tiembla y el mapa sigue abierto
 
 ### Requirement: Selector de mundos
-El mapa SHALL mostrar abajo un selector con 4 mundos en este orden: números (`123`), el río (con un marco de diez como icono), formas y letras (`Aa`), con el mundo mostrado resaltado. Tocar un mundo abierto SHALL abrir su mapa. Tocar un mundo con candado o que aún no existe SHALL hacer que su botón tiemble sin cambiar el mapa. Letras SHALL mostrarse como un mundo que aún no existe; formas, también, mientras su interruptor de desarrollo esté apagado (ver «La isla en construcción»).
+El mapa SHALL mostrar abajo un selector con 4 mundos en este orden: números (`123`), el río (con un marco de diez como icono), formas y la prehistoria (con una hoguera como icono), con el mundo mostrado resaltado. Tocar un mundo abierto SHALL abrir su mapa. Tocar un mundo con candado o que aún no existe SHALL hacer que su botón tiemble sin cambiar el mapa. La prehistoria SHALL mostrarse como un mundo que aún no existe.
 
 #### Scenario: Orden del selector
 - **WHEN** se abre el mapa en un móvil horizontal de 844×390
-- **THEN** abajo se ven, de izquierda a derecha, `123`, el marco de diez, las formas y `Aa`, sin tapar las estrellas de los niveles
+- **THEN** abajo se ven, de izquierda a derecha, `123`, el marco de diez, las formas y la hoguera, sin tapar las estrellas de los niveles
 
 #### Scenario: Mundo no disponible
-- **WHEN** el niño toca formas o `Aa`
+- **WHEN** el niño toca la hoguera
 - **THEN** el botón tiembla y el mapa no cambia
 
 #### Scenario: Cambiar de mundo
@@ -185,7 +185,7 @@ Un mundo en construcción SHALL estar detrás de un interruptor que solo se acti
 
 #### Scenario: En desarrollo
 - **WHEN** un mundo tiene el interruptor apagado (como en el juego publicado) y un perfil de 8 años lo toca
-- **THEN** el botón tiembla como formas y `Aa`, y el mapa no cambia
+- **THEN** el botón tiembla como el de un mundo que aún no existe, y el mapa no cambia
 
 ### Requirement: Mapa de cada mundo
 Cada mundo SHALL tener su propio mapa, con su camino, sus adornos y sus niveles, y el mapa SHALL abrirse en el último mundo que se jugó en la sesión si sigue abierto para el perfil; si no, en el mundo de los números.
