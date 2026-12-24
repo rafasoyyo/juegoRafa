@@ -1,6 +1,6 @@
 # Mundo 11: El universo
 
-Borrador del 27 de noviembre de 2026, pendiente de aprobar. Versión visual, con el mapa, las escenas de los retos y el plan: <https://claude.ai/artifact/JHjimaQVpKcGDsMCLuQxvy>. Rafael eligió el universo como mundo 11, entre los inventos (mundo 10) y la inteligencia artificial (mundo 12); el resto de este documento es una propuesta que se ajusta antes de empezar el plan.
+Borrador del 27 de noviembre de 2026, puesto al día el 24 de diciembre y pendiente de aprobar. Versión visual, con el mapa, las escenas de los retos y el plan: <https://claude.ai/artifact/JHjimaQVpKcGDsMCLuQxvy>. Rafael eligió el universo como mundo 11, entre los inventos (mundo 10) y la inteligencia artificial (mundo 12); el resto de este documento es una propuesta que se ajusta antes de empezar el plan.
 
 Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 11. Si algo discrepa, se pregunta antes de cambiarlo.
 
@@ -13,7 +13,7 @@ Al final de los inventos, en el taller donde se ha construido el primer **cohete
 - **Gravedad baja** como novedad de juego: en la luna y en los asteroides los saltos son más altos, más largos y más lentos.
 - 3 franjas de edad: 3-4, 5-6 y 7-8.
 
-El mundo 10, «Inventos y revolución industrial», aún no tiene documento. Este mundo cuenta con que acabe en un taller con un cohete y una estrellita caída; si su diseño cambia, se ajusta el principio de este.
+El plan de los mundos 4 a 12 ([PLAN-MUNDOS.md](PLAN-MUNDOS.md)) ya cuenta con este principio: al acabar el mundo 10, «Inventos y revolución industrial», se abre el taller con el primer cohete y cae una estrellita. Si eso cambia, se ajusta el principio de este.
 
 ## El hilo de los mundos
 
@@ -24,10 +24,10 @@ Cada mundo termina abriendo el siguiente con algo que el niño ve, sin leer nada
 | 1. El camino del arcoíris | El arcoíris crece al fondo | Rufo sale de la madriguera | La nube llueve sobre la montaña y nace el manantial |
 | 2. El río de los números | El río baja hacia el mar | El manantial | La desembocadura y la barca |
 | 3. La isla de los dinosaurios | El huevo se pinta mancha a mancha | La barca llega a la playa negra y aparece el huevo | El huevo se abre en el nido y el bebé lleva a Rufo a una cueva con dibujos |
-| 4 a 9. Prehistoria, egipcios, romanos, árabes, caballeros y renacimiento | Por diseñar | — | — |
-| 10. Inventos y revolución industrial | Por diseñar | — | Un taller con el primer cohete y una estrellita que cae del cielo |
+| 4 a 9. Prehistoria, egipcios, romanos, árabes, caballeros y renacimiento | Ver [PLAN-MUNDOS.md](PLAN-MUNDOS.md) | — | — |
+| 10. Inventos y revolución industrial | Un gran reloj con 12 horas | El engranaje del cuaderno del Renacimiento empieza a girar | Dan las doce, se abre el taller con el primer cohete y cae una estrellita |
 | 11. El universo | La constelación de Rufo se enciende estrella a estrella | El cohete despega del taller | La estrellita vuelve a su sitio y, en el observatorio, un pequeño robot se despierta |
-| 12. Inteligencia artificial | Por diseñar | El robot del observatorio | — |
+| 12. Inteligencia artificial | Los 12 recuerdos del robot | El robot del observatorio | El robot proyecta un arcoíris sobre la madriguera de Rufo |
 
 Orden de los mundos fijado por Rafael el 27 de noviembre de 2026: dinosaurios (3), prehistoria (4), egipcios (5), romanos (6), árabes (7), caballeros (8), renacimiento (9), inventos y revolución industrial (10), universo (11) e inteligencia artificial (12).
 
@@ -42,6 +42,7 @@ Arriba hay una **constelación con la silueta de Rufo**, de 12 estrellas, que ha
 Respuesta del usuario:
 
 - **El universo** como mundo 11, después de los inventos y antes de la inteligencia artificial. Se aprovecha de la idea de la nave la parte de lógica y programación sencilla, que prepara el mundo 12.
+- **Sin atajo por edad** (24 de diciembre de 2026): se abre al completar el nivel 12 del mundo 10, para todas las edades, como los demás mundos del 4 al 12.
 
 Propuestas de este borrador, a confirmar al aprobarlo (se ajustan si la prueba con niños dice otra cosa):
 
@@ -49,7 +50,6 @@ Propuestas de este borrador, a confirmar al aprobarlo (se ajustan si la prueba c
 - **Lógica y orientación** como tema: direcciones, programas de flechas, secuencias y deducción por pistas.
 - **La estrellita caída** como meta, y la constelación de Rufo como final.
 - **12 niveles** con su bandera y el castillo como parada propia después del nivel 12.
-- **Desbloqueo**: al completar el nivel 12 del mundo 10. Si los mundos 4 a 12 tienen atajo por edad, como los mundos 2 y 3, se decide al planificar la ruta completa.
 - **Mismo motor que el río y la isla**: los retos cortan el paso, nunca atascan (al tercer fallo, Lalo lo resuelve) y fallar no quita galletas. Solo el pinchazo cuesta una.
 - **Estrellas como en todos los mundos**: por las galletas de la fase y los aciertos de la prueba de la bandera (`estrellas-por-objetivos`, ver `docs/PROPUESTA.md`).
 - **Siguen los bloques «?»** con galletas y fresa entre reto y reto.
@@ -163,16 +163,16 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 | 3 | Invernadero de la estación | Normal | A ×3 (3 flechas, falta una) | El camino del robot: el programa en la cuadrícula | Aparecen los satélites |
 | 4 | Cráteres de la luna | Baja | A ×2, B ×2 | Izquierda y derecha del astronauta | Gravedad baja con demostración; reto B con demostración; primeros cráteres con cristales |
 | 5 | Cara oculta de la luna, con la Tierra al fondo | Baja | B ×4 (3 luces) | Los planetas en fila: ordenar por tamaño | Aparecen los meteoritos |
-| 6 | Cinturón de asteroides | Baja | A ×2, B ×2 | ¿Quién es el alienígena? (pistas) | Plataformas que flotan y se mueven |
+| 6 | Cinturón de asteroides | Baja | A ×2, B ×2 | ¿Quién es el alienígena? (pistas) | Primeras plataformas: flotan y se mueven |
 | 7 | Planeta rojo: dunas y cañones | Normal | C ×2, A ×2 | La constelación: copiar las estrellas en la cuadrícula | Reto C con demostración; aparece el robot patrulla |
-| 8 | Luna de hielo | Normal | B ×2, C ×2 | Las viñetas del despegue: ¿qué pasa antes? | Suelo de hielo que resbala un poco al frenar |
+| 8 | Luna de hielo | Normal | B ×2, C ×2 | Las viñetas del despegue: ¿qué pasa antes? | — |
 | 9 | Planeta de anillos | Baja | A, B, C ×2, D | Cada cosa en su caja: clasificar con una regla | Reto D con demostración |
 | 10 | Nebulosa de colores | Baja | B ×2, C ×2, D (mayores: luces al revés) | La nave vista desde arriba | — |
 | 11 | Cola del cometa | Baja | A, B, C, D ×2 | El laberinto del cometa | Los cráteres con cristales más largos |
 | 12 | Puerta de las constelaciones | Baja | A, B, C ×2, D | Repaso del espacio: una pregunta de tres pruebas anteriores | La estrellita brilla cada vez más; termina en la bandera, como todos |
 | Castillo | El observatorio de las estrellas | Baja | — | Parada propia tras el nivel 12: 5 retos y medalla | Final del mundo |
 
-El suelo de hielo del nivel 8 es opcional: si en la prueba con niños frustra a los de 3 y 4 años, se queda solo en el dibujo.
+El hielo del nivel 8 es solo dibujo: el suelo no resbala. La novedad de juego de este mundo es la gravedad baja.
 
 ## Las pruebas de la bandera
 
@@ -207,7 +207,7 @@ Se ve una vez por perfil, al volver al mapa después de terminar el nivel 12 por
 2. El cohete sube hasta el hueco de la constelación, Rufo abre la escotilla y la estrellita vuela a su sitio: es el ojo de la silueta y brilla más que ninguna.
 3. La constelación entera parpadea, como si guiñara un ojo, y el cohete aterriza junto al observatorio.
 
-Como el del arcoíris y el del huevo, el final es una animación de `story/finale.ts`: se añade un tipo nuevo (`constellation`) a `WorldDef.finale`. Cuando exista el mundo 12, se añade un paso 4: en el observatorio, un pequeño robot abre los ojos y saluda a Rufo. Así se abre la inteligencia artificial.
+Como el del arcoíris y el del huevo, el final es una animación propia: el tipo `constellation`, que el mundo da de alta en su carpeta (`FINALE_KINDS` y `FINALES`). Cuando exista el mundo 12, se añade un paso 4: en el observatorio, un pequeño robot abre los ojos y saluda a Rufo. Así se abre la inteligencia artificial.
 
 ### El castillo: el observatorio de las estrellas
 
@@ -224,7 +224,7 @@ Se suman al erizo, la abeja, la rana, el cangrejo, el tiranosaurio, los pterosau
 
 ### Selector y desbloqueo
 
-El botón del universo (un cohete) es el undécimo del selector. Con candado hasta completar el nivel 12 del mundo 10; al tocarlo, el botón tiembla como ahora. El atajo por edad, si lo hay, se decide con la ruta completa.
+El botón del universo (un cohete) es el undécimo del selector. Con candado hasta completar el nivel 12 del mundo 10; al tocarlo, el botón tiembla como ahora. No hay atajo por edad.
 
 Cada mundo guarda su propio progreso.
 
@@ -237,26 +237,11 @@ Cada mundo guarda su propio progreso.
 - Sincronizar el progreso fuera del dispositivo.
 - Programación con bucles o condiciones escritas: los programas son tiras cortas de flechas dibujadas.
 
-## Plan con OpenSpec: de boceto a mundo jugable en once pasos
+## Cómo se programa
 
-Este mundo se monta sobre el motor del río y de la isla, así que empieza cuando la isla esté en `dev`. Puede adelantarse a los mundos 4 a 10: mientras no existan, en desarrollo se abre sin candado. Como en los otros, el universo queda oculto tras un interruptor que solo se activa en desarrollo hasta el paso 10. Cada mundo es independiente: lo propio del universo va en `src/game/worlds/universo/` y `content/levels/universo/`, y lo que el motor necesite de nuevo (gravedad por nivel, enemigo que gira, final de la constelación, reto de golpes en orden) entra como pieza común configurable desde los datos, sin preguntar en qué mundo está. Cada cambio, también este documento, va en una rama `mundo11-<nombre del cambio>` nacida de `mundo11`, con su PR contra `mundo11`.
+El plan por pasos está en la propuesta de OpenSpec, `openspec/changes/mundo-11-universo/`: sus tareas (`tasks.md`) dicen qué rama lleva cada parte, qué se puede hacer a la vez y cómo se comprueba. Las reglas para trabajar en paralelo con los demás mundos están en [MUNDOS-EN-PARALELO.md](MUNDOS-EN-PARALELO.md). Si la propuesta y este documento discrepan, se pregunta.
 
-Ciclo de cada cambio: `openspec-explore` (si hay dudas) → `openspec-propose` → `openspec-apply-change` → `npm test`, `npm run build`, móvil a 844×390 y la medida de `openspec/specs/performance` en el nivel más cargado → `openspec-sync-specs` → `openspec-archive-change`.
+Lo que hay que mirar con niños:
 
-| Paso | Cambio | Qué hace | Specs y código | Verificación | Estado |
-|---|---|---|---|---|---|
-| 0 | Documento de rumbo (no es un cambio de OpenSpec) | Este archivo y las líneas de estado en `docs/PROPUESTA.md`, `AGENTS.md` y `openspec/config.yaml`. | — | Revisión del texto. A partir de aquí, cada `openspec-propose` enlaza a este documento. | Borrador |
-| 1 | `reto-robot-flechas` | El reto A: generador de programas de flechas con semilla y franja de edad en `src/learning/` (partiendo de `tracks.ts`), el robot en la pantalla de la puerta y la puerta que sube. Crea el borrador del mundo `universo` tras el interruptor `mundo-11-universo`. | `course-challenges`, `level-courses` | Pruebas del generador (1 flecha, falta una, tres tiras con una sola buena que no pisa cráter). Nivel 1 del espacio en borrador a 844×390. | |
-| ★ | Prueba con niños del reto A | ¿Un niño de 4 años entiende que la flecha mueve al robot? ¿Un niño de 6 lee una tira de 3 flechas en orden? Lo que salga se ajusta antes de construir B, C y D. | — | Notas de la prueba. | |
-| 2 | `reto-luces-nave` | El reto B: generador de secuencias de luces, los golpes en orden sobre varios bloques, la repetición más lenta y la compuerta. | `course-challenges`, `game-audio` | Pruebas del generador por franja (2, 3, 4 luces y al revés). Un fallo en cualquier luz cuenta un intento. Revisión a 844×390. | |
-| 3 | `reto-lanzadera` | El reto C: generador de alienígenas por rasgos y pistas (con «no») que garantiza una sola respuesta, y la lanzadera como plataforma que se mueve, reutilizando la barca y el braquiosaurio. | `course-challenges`, `platformer-level` | Pruebas del generador: siempre exactamente un alienígena cumple las pistas. Rufo no puede caerse de la lanzadera en marcha. | |
-| 4 | `gravedad-baja` (antes del paso 5) | La gravedad como dato del recorrido (`gravedad: baja`), la física del salto a partir de ella y la validación de huecos, fosos y duración con el alcance de cada nivel. La demostración de Lalo y el polvo al aterrizar. | `platformer-level`, `level-courses`, `spike-zones` | Pruebas de alcance y tiempo en el aire con las dos gravedades. Los niveles de los mundos 1 a 3 no cambian (mismas pruebas en verde). En el móvil, el salto no se sale de la pantalla. | |
-| 5 | `reto-asteroides` | El reto D: asteroides a dos alturas, baliza con flechas, los malos que se alejan, el rebote suave al anterior y el registro de «a la primera», sobre la pieza del géiser. | `course-challenges`, `platformer-level` | Pruebas del generador por franja. Siempre hay un camino bueno que se puede saltar con la gravedad baja. Revisión a 844×390. | |
-| 6 | `enemigos-del-espacio` (en paralelo con 1 a 5) | Satélites en órbita, meteoritos con sombra y robot patrulla. Solo toca `level-enemies`. | `level-enemies` (movimiento circular, aviso y colocación lejos de los retos y con más margen en gravedad baja); arte en `public/assets/svg`, anotado en `LICENSES.md` | Pruebas de movimiento y de colocación. El meteorito nunca sale de su columna. Los avisos se ven venir, comprobado en el móvil. | |
-| 7 | `pruebas-bandera-espacio` (en paralelo con 1 a 5) | Once tipos de prueba nuevos (niveles 1 a 11), el repaso del nivel 12 y el catálogo del mundo 11, partiendo de `tracks.ts`, `order.ts` y `memory.ts`. TypeScript puro con el mismo contrato (`Question`, `AgeBand`, `Rng`). | `flag-quiz` | Pruebas deterministas con semilla para cada prueba y franja. Cada prueba revisada en la pantalla de la bandera a 844×390. | |
-| 8 | `constelacion-del-mapa` | Las 12 estrellas de la constelación de Rufo, la línea de luz de la estrella nueva y el final `constellation`. | `world-map`, `mascot-guide`, `child-profile` | Función pura de estrellas encendidas según el progreso (0, una pendiente, 12). El final se ve una vez y se salta tocando. | |
-| 9 | `castillo-del-observatorio` | El observatorio con la pieza `world-castle` y la medalla del cohete. | `world-castle`, `world-map` | Siempre da medalla y se ve en el selector. | |
-| 10 | `mundo-11-universo` | El contenido: 12 ambientes (con los cráteres de cristales como dibujo de los fosos), 12 recorridos en JSON con sus retos y su gravedad, el mapa de las estrellas, el desbloqueo al acabar el mundo 10 y la apertura del mundo (se quita el interruptor de desarrollo). | `level-courses`, `world-map`, `visual-style` (paleta y ambiente del mundo 4, bloques de panel) | `validate.ts` y `duration.ts` pasan con los 12 niveles. El universo tiembla con candado hasta acabar el mundo 10. Presupuesto de `performance` medido en el nivel más largo y en la nebulosa. Recorrido completo del mundo en el móvil. | |
-| 11 | Prueba final con niños y ajustes | Rangos por edad, cuánto flota el salto, el hielo del nivel 8 y si los programas de 4 flechas son demasiado para los de 7 y 8 años. Los ajustes de valores no necesitan un cambio formal. Después, actualizar el estado en README y AGENTS.md y desplegar cuando se decida. | — | Notas de la prueba. | |
-
-Para empezar cada paso: `openspec-propose` con el nombre del cambio y una frase como «sigue docs/MUNDO-11.md, sección A. El robot de las flechas», para que la propuesta parta de lo aprobado y no lo vuelva a inventar.
+- **Con el reto A, antes de cerrar los valores de los demás retos**: ¿un niño de 4 años entiende que la flecha mueve al robot? ¿Uno de 6 lee una tira de 3 flechas en orden?
+- **Con el mundo entero**: los rangos por edad, cuánto flota el salto y si los programas de 4 flechas son demasiado para los de 7 y 8 años.
