@@ -11,7 +11,7 @@ La hoguera de un clan se ha apagado y Rufo le lleva una brasa. Aquí el niño ap
 - **Retos**: B, «La puerta de las manos», C, «El mamut», D, «Las placas de hielo», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: cuevas a oscuras.
 - **Enemigos**: carámbano, murciélagos, dientes de sable, sobre movimientos comunes.
-- **Pruebas de la bandera**: once tipos nuevos y un repaso.
+- **Pruebas de la bandera**: once tipos nuevos y un repaso. Desde los 5 años, seis llevan una pregunta de sumas, restas o primeras palabras.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (hogar de 12 piedras), el final y el castillo «El gran hogar».
 - **Apertura** al acabar el nivel 12 de la isla, sin atajo por edad.
 
@@ -45,6 +45,6 @@ Ninguna.
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con cuevas a oscuras.
 
-**Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
+**Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. Las pruebas de la bandera esperan además a `cuentas-y-lectura-en-la-bandera`. No depende del código de ningún otro mundo.
 
 **Excepción:** la escena de la cueva, al final de la isla, se añade en `src/game/worlds/isla/` y en su final. La hace este cambio, porque el mundo 3 ya está terminado.

@@ -187,6 +187,21 @@ Once tipos nuevos (niveles 1 a 11) y el repaso del nivel 12, con el mismo contra
 | 11 | El camino más corto | dos caminos, uno recto | tres caminos | contar pasos en cada camino |
 | 12 | Repaso del clan | una pregunta de tres pruebas anteriores | ídem | ídem |
 
+### Cuentas y primeras palabras
+
+Rafael decidió el 24 de diciembre de 2026 que, a partir del mundo 4, estas pruebas puedan incluir sumas, restas y pruebas para niños que empiezan a leer. En seis de ellas, la tercera pregunta es distinta para los de 5 a 8 años; las otras dos siguen como en la tabla, y para los de 3 y 4 años no cambia nada. Las reglas comunes están en «Cuentas y lectura en la bandera» de `docs/PLAN-MUNDOS.md`.
+
+| Nivel | Prueba | Qué practica | 5-6 años | 7-8 años |
+|---|---|---|---|---|
+| 2 | El bastón más largo | Leer | LARGO con su dibujo: tocar el más largo | LARGO o CORTO, sin dibujo: tocar el que dice |
+| 3 | ¿De quién es la huella? | Leer | la huella y el animal: tocar su nombre, MAMUT o RENO | solo la huella: tocar el nombre entre MAMUT, RENO y LIEBRE |
+| 4 | ¿Cuántas manos mide? | Sumar | dos palos juntos, 3 + 2 manos, hasta 5 | dos palos juntos, 6 + 3 manos, hasta 10 |
+| 9 | La cuerda estirada y la enrollada | Restar | se cortan tramos que se ven: 5 − 2, hasta 5 | 9 − 4, hasta 10 |
+| 10 | ¿Qué dura más? | Leer | SALTO y NOCHE con su dibujo: tocar lo que dura más | SALTO, NOCHE e INVIERNO, sin dibujo: tocar lo que dura más |
+| 11 | El camino más corto | Sumar | un camino en dos partes, 2 + 3 pasos, hasta 5 | dos caminos en dos partes, 3 + 4 y 2 + 6: tocar el más corto, hasta 10 |
+
+Al fallar, la pista enseña el dibujo de la palabra, o las manos, los tramos y los pasos para contarlos. En el repaso y en el castillo, como mucho la última pregunta es de este tipo.
+
 ## Estrellas
 
 Como en todos los mundos (`estrellas-por-objetivos`, detalle en `docs/PROPUESTA.md`): 1 estrella por llegar a la bandera con al menos el 50 % de las galletas de la fase, otra por acertar al menos 1 de las 3 preguntas de la prueba, y las 3 con el 80 % de las galletas y las 3 preguntas. Con 0 se repite la fase. Acertar los retos a la primera no da estrellas.

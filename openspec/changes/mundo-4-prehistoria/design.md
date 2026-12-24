@@ -32,6 +32,10 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 - `cave-bat`: movimiento «fila en ondas». Vuelan en fila de dos o tres; se pasa por debajo cuando suben.
 - `sabertooth`: movimiento «patrulla con parada». Camina y cada pocos pasos se para a olfatear: entonces se salta.
 
+### Cuentas y lectura solo donde miden o comparan
+
+La prehistoria admite `quizSkills: { sums: 'add', reading: 'words', max: { medium: 5, big: 10 } }`. Se suma y se resta lo que ya se mide (manos, tramos y pasos) y se leen las palabras que ya se comparan (largo, corto, los animales y lo que dura). Es la tercera pregunta de seis pruebas. *Alternativa descartada:* pruebas nuevas de cuentas, que quitarían niveles a comparar y medir.
+
 ### Nombres reservados
 
 Ambientes: `cueva-pinturas`, `tundra`, `abedules`, `rio-helado`, `pradera-mamuts`, `abrigo-roca`, `ventisca`, `glaciar`, `cueva-hielo`, `cantera-silex`, `desfiladero`, `campamento-clan`. Pruebas: `cave-fit`, `longest-stick`, `whose-print`, `hand-spans`, `tool-row`, `who-is-taller`, `holds-more`, `sinking-raft`, `rolled-rope`, `lasts-longer`, `shortest-path` y `clan-review`. Meta: `hearth-stones`. Texturas, SVG y efectos llevan el prefijo `prehistoria-`. Nadie más usa estos nombres.
