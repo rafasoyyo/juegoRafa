@@ -9,7 +9,7 @@ La fuente de la ciudad está seca. Rufo sigue la calzada hasta el manantial y ay
 - **Retos**: A, «La legión en filas», B, «Los arcos del acueducto», C, «El carro del mercado», D, «Las losas de la calzada», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: dos caminos a la vez.
 - **Enemigos**: oca, ánfora, jabalí, sobre movimientos comunes.
-- **Pruebas de la bandera**: once tipos nuevos y un repaso.
+- **Pruebas de la bandera**: once tipos nuevos y un repaso. En diez de ellos, la tercera pregunta es de sumar, restar o leer una palabra corta, según la edad.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (acueducto de 12 arcos), el final y el castillo «La casa del agua».
 - **Apertura** al acabar el nivel 12 de Egipto, sin atajo por edad.
 

@@ -1,8 +1,8 @@
 # Mundo 6: El agua de Roma
 
-Borrador del 24 de diciembre de 2026, pendiente de aprobar. Desarrolla el mundo 6 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-6-roma/`.
+Diseño y [boceto](https://claude.ai/artifact/5i31mAK9sgEA7LAqMAiRpP) aprobados por Rafael el 24 de diciembre de 2026. Desarrolla el mundo 6 de `docs/PLAN-MUNDOS.md`, que Rafael aprobó ese día. Las piezas comunes, el orden y el reparto entre agentes están en `docs/MUNDOS-EN-PARALELO.md`; los requisitos, en `openspec/changes/mundo-6-roma/`.
 
-Cuando se apruebe, este documento mandará sobre las specs de `openspec/specs/` en lo que toca al mundo 6. Si algo discrepa, se pregunta antes de cambiarlo.
+Este documento manda sobre las specs de `openspec/specs/` en lo que toca al mundo 6. Si algo discrepa, se pregunta antes de cambiarlo.
 
 ## La idea
 
@@ -39,17 +39,19 @@ De Rafael (24 de diciembre de 2026):
 - **Sin atajo por edad**: se abre al terminar el nivel 12 de Egipto, para todas las edades.
 - **Dibujo para 7-8 años**: proporciones reales y sin caras sonrientes en objetos ni animales.
 
-Propuestas de este borrador, a confirmar al aprobarlo:
+Aprobadas con el boceto el mismo día:
 
 - **Nombre**: «El agua de Roma».
 - **Las legiones construyen**: hacen calzadas y puentes. No hay batallas, gladiadores ni armas en uso.
 - **I, V y X son dibujos de grupos** (1, 5 y 10) y solo aparecen con 7-8 años, junto a su cantidad.
 - **Los grupos se ven siempre**: cada grupo va en su caja, su fila o su cesta, para contarlo de un vistazo.
+- **Un color de marco por tamaño de grupo**: 2 verde, 3 ocre, 5 teja y 10 azul, siempre iguales en retos, pruebas y castillo.
+- **En el castillo, las cajas viajan en barca**: es el carro del mercado sobre el agua del depósito, con las mismas reglas.
 
 ## Dirección de arte
 
 - **Paleta y luz**: piedra clara, terracota, rojo de teja y verde olivo, con luz de tarde mediterránea.
-- **Grupos**: mismo marco para el mismo tamaño de grupo, para que 5 siempre se reconozca igual.
+- **Grupos**: mismo marco para el mismo tamaño de grupo, para que 5 siempre se reconozca igual: 2 verde olivo `#6E7F3A`, 3 ocre `#C4872B`, 5 teja `#B5432E` y 10 azul de agua `#2F6D86`.
 - **Personajes**: la ingeniera, con túnica corta, compás y plano, y una legión de constructores con palas.
 - **Sonido**: pasos en fila, martillos, agua que corre y flauta.
 - **Todo es dibujo propio**, plano y sin contornos negros, anotado en `public/assets/LICENSES.md`.
@@ -164,6 +166,31 @@ Once tipos nuevos y un repaso, con el mismo contrato que las demás (`Question`,
 | 10 | I, V y X | `roman-signs` | uno o muchos | un grupo de 5 y uno suelto | leer I, V y X hasta 20 |
 | 11 | Las jarras del agua | `water-jars` | llenar 2 jarras iguales | cuántas jarras con 2 cubos cada una | cuántos cubos para 4 jarras |
 | 12 | Repaso de Roma | `roman-review` | una pregunta de tres pruebas anteriores | ídem | ídem |
+
+### Sumas, restas y primeras palabras
+
+Regla de Rafael (24 de diciembre de 2026): desde el mundo 4, las pruebas de la bandera pueden incluir sumas, restas y preguntas para niños que empiezan a leer. Aquí se añaden sin quitar lo que enseña cada nivel: como mucho una de las tres preguntas, la **tercera**. Un nivel lleva cuentas o lectura, no las dos.
+
+| Nivel | Clase | 5-6 años | 7-8 años |
+|---|---|---|---|
+| 1 | cuentas | — | a la fila de 8 le faltan: 8 − 5 |
+| 2 | cuentas | sumar parejas: 2 + 2 + 2 | — |
+| 3 | cuentas | 5 y sueltos: 5 + 3 | — |
+| 4 | lectura | ver el dibujo y tocar su palabra: CUBO | leer la palabra de la caja: GRANADA |
+| 5 | cuentas | — | una decena y sueltos: 10 + 4 |
+| 6 | cuentas | quitar: 6 − 2 | quitar un grupo: 12 − 3 |
+| 8 | lectura | ver el dibujo y tocar su palabra: OCA | leer la palabra del mosaico: JABALÍ |
+| 9 | cuentas | quitar las parejas: 7 − 6 | quitar los grupos: 11 − 9 |
+| 10 | cuentas | — | sumar signos: X + V |
+| 11 | lectura | ver el dibujo y tocar su palabra: JARRA | leer LLENA o VACÍA y tocar la jarra |
+
+- **3-4 años**: sin cambios, ni operaciones escritas ni palabras.
+- **5-6 años**: sumas o restas hasta 10, con dibujos y signos; palabras de dos sílabas en mayúsculas, junto a un dibujo.
+- **7-8 años**: sumas o restas hasta 20, en cifras; palabras de hasta tres sílabas en mayúsculas, sin dibujo al lado. Se responde tocando un dibujo.
+- **Se lee el contenido, nunca la consigna.** La pista de Lalo enseña las cosas que se cuentan o el dibujo de la palabra.
+- El nivel 7 no cambia. El repaso lleva como mucho una de estas preguntas, también la tercera.
+- Vale también para las dos preguntas del castillo: solo la segunda puede ser de sumar, restar o leer. Los retos del recorrido no cambian.
+- Multiplicar y dividir queda para el mundo 8 en adelante.
 
 ## Enemigos
 

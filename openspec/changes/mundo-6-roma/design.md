@@ -41,8 +41,14 @@ Ambientes: `puerto-romano`, `calzada`, `mercado-romano`, `olivares`, `campamento
 
 Mientras `egipto` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.
 
+### Sumar, restar y leer van dentro de cada prueba
+
+La tercera pregunta la crea el mismo generador de la prueba, según la franja; no hay tipos nuevos en el registro. Así el repaso puede usarlas y cada operación habla de lo que se acaba de contar. *Alternativa descartada:* una prueba suelta de cálculo o de lectura, que quitaría un nivel a lo que enseña el mundo.
+
 ## Risks / Trade-offs
 
 - [Dos caminos a la vez] → El recuento de galletas de la fase cambia: las parejas cuentan una vez, y se prueba con los dos caminos.
+- [La regla general de `flag-quiz` pide que todo se entienda sin leer] → La regla común para los mundos 4 en adelante va en su propio cambio contra `dev`; tiene que estar fusionada antes de programar las palabras.
+- [Hay niños de 7 años que aún no leen] → Es una pregunta de tres, con respuestas dibujadas y una pista que enseña el dibujo de la palabra.
 - [El reto A no se entiende] → Prueba con niños antes de cerrar valores: ¿Un niño de 6 años cuenta los grupos de un vistazo o vuelve a contar de uno en uno?
 - [Se programa a la vez que otros mundos] → Solo se tocan las carpetas de altas propias; lo que falte en una pieza común se pide en un cambio contra `dev`.
