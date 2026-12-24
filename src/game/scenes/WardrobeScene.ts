@@ -2,9 +2,11 @@ import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { COLORS, GAME_H, MAX_W } from '../config';
 import { saveActive } from '../profile/active';
-import { buyHat, HAT_PRICES, HATS, savedShare, session, wearHat, type HatId } from '../state';
+import { hatPrice, HATS, type HatId } from '../hats';
+import { buyHat, savedShare, session, wearHat } from '../state';
 import { drawFox, hatTexture } from '../ui/characters';
 import { digits, fitImage, RoundButton } from '../ui/round-button';
+import { SHOP_GAP, shopGrid } from '../ui/shop-grid';
 import { enter, goTo, onResize } from '../ui/transition';
 import { cookieCounter, type CookieCounter } from '../ui/widgets';
 
@@ -40,6 +42,8 @@ export class WardrobeScene extends Phaser.Scene {
   private trying: HatId | null = null;
   /** Durante la celebración de una compra no se atienden toques. */
   private celebrating = false;
+  /** Página de la rejilla, si no caben todos los gorros. */
+  private page = 0;
   private counter!: CookieCounter;
 
   constructor() {
@@ -50,6 +54,7 @@ export class WardrobeScene extends Phaser.Scene {
     this.trying = null;
     this.celebrating = false;
     this.input.enabled = true;
+    this.page = this.pageOf(session.hat);
     enter(this);
     audio.playMusic('map');
     this.build(this.scale.width);
@@ -122,7 +127,7 @@ export class WardrobeScene extends Phaser.Scene {
       onTap: () => (ready ? this.buy(hat) : btn.shake()),
     });
     if (!ready) btn.addContent(pill(this, 0, 0, w - 24, h - 24, share));
-    btn.addContent(fitImage(this.add.image(-46, 0, 'cookie'), 62), digits(this, 36, 2, String(HAT_PRICES[hat]), 56));
+    btn.addContent(fitImage(this.add.image(-46, 0, 'cookie'), 62), digits(this, 36, 2, String(hatPrice(hat)), 56));
     if (ready) this.tweens.add({ targets: btn, scale: 1.05, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
@@ -148,15 +153,15 @@ export class WardrobeScene extends Phaser.Scene {
   }
 
   private buildGrid(width: number): void {
-    const gap = 20;
-    const avail = width - 28 - COL_X;
-    const cellW = Math.min(200, Math.floor((avail - gap * 2) / 3));
+    const { cols, cellW, perPage, pages } = shopGrid(width - 28 - COL_X, HATS.length);
     const cellH = 170;
     const top = 164;
+    this.page = Math.min(this.page, pages - 1);
+    if (pages > 1) this.buildPageArrows(pages);
 
-    HATS.forEach((hat, i) => {
-      const x = COL_X + cellW / 2 + (i % 3) * (cellW + gap);
-      const y = top + cellH / 2 + Math.floor(i / 3) * (cellH + gap + 6);
+    HATS.slice(this.page * perPage, (this.page + 1) * perPage).forEach((hat, i) => {
+      const x = COL_X + cellW / 2 + (i % cols) * (cellW + SHOP_GAP);
+      const y = top + cellH / 2 + Math.floor(i / cols) * (cellH + SHOP_GAP + 6);
       const owned = session.ownedHats.has(hat);
       const worn = session.hat === hat;
       const share = savedShare(session, hat);
@@ -184,9 +189,33 @@ export class WardrobeScene extends Phaser.Scene {
       }
       if (!owned) {
         const py = cellH / 2 - 14 - 22;
-        cell.addContent(pill(this, 0, py, 116, 44, share), fitImage(this.add.image(-24, py, 'cookie'), 30), digits(this, 16, py + 1, String(HAT_PRICES[hat]), 30));
+        cell.addContent(pill(this, 0, py, 116, 44, share), fitImage(this.add.image(-24, py, 'cookie'), 30), digits(this, 16, py + 1, String(hatPrice(hat)), 30));
       }
     });
+  }
+
+  private pageOf(hat: HatId): number {
+    return Math.floor(HATS.indexOf(hat) / shopGrid(this.scale.width - 28 - COL_X, HATS.length).perPage);
+  }
+
+  /** Flechas para pasar de página, bajo la rejilla; solo se ve la que lleva a algún sitio. */
+  private buildPageArrows(pages: number): void {
+    const arrow = (x: number, icon: string, step: number): void => {
+      if (this.page + step < 0 || this.page + step >= pages) return;
+      new RoundButton(this, x, GAME_H - 28 - 8 - 50, {
+        width: 96,
+        color: COLORS.white,
+        shadowColor: SHADOW,
+        icon,
+        iconSize: 50,
+        onTap: () => {
+          this.page += step;
+          this.rebuild();
+        },
+      });
+    };
+    arrow(COL_X + 48, 'icon-arrow-left', -1);
+    arrow(COL_X + 48 + 112, 'icon-arrow-right', 1);
   }
 
   /** Un gorro conseguido se pone al instante; uno sin conseguir solo se prueba. */

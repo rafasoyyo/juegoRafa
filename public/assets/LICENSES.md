@@ -33,9 +33,15 @@ Licencia: la del repositorio.
 | `svg/fox-jump.svg` | derivado del zorro del lienzo (pose de salto) |
 | `svg/fox-run.svg` | derivado de `fox-idle.svg`: cuerpo sin pies y algo más alto, para correr con las piernas dibujadas por código |
 | `svg/hat-cap.svg` | lienzo de diseño |
+| `svg/hat-captain.svg` | propio: gorra de capitán, en la paleta y el estilo del lienzo |
+| `svg/hat-chef.svg` | propio: gorro de cocinero |
 | `svg/hat-crown.svg` | lienzo de diseño |
+| `svg/hat-egg.svg` | propio: cáscara de huevo con manchas |
+| `svg/hat-flowers.svg` | propio: corona de flores |
 | `svg/hat-helmet.svg` | lienzo de diseño |
 | `svg/hat-party.svg` | lienzo de diseño |
+| `svg/hat-straw.svg` | propio: sombrero de paja |
+| `svg/hat-wizard.svg` | propio: sombrero de mago |
 | `svg/hat-wool.svg` | lienzo de diseño |
 | `svg/hedgehog.svg` | derivado: erizo de pinchos propio (enemigo), en la paleta y el estilo del lienzo |
 | `svg/icon-arrow-left.svg` | flechas del lienzo |

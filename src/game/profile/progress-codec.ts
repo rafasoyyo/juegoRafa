@@ -5,7 +5,8 @@
  * (estrellas y pendientes sueltos) pasa al mundo en el que se jugó, `LEGACY_WORLD`.
  */
 
-import { HATS, createGameState, worldProgress, type GameState, type HatId, type WorldShape } from '../state';
+import { HATS, type HatId } from '../hats';
+import { createGameState, worldProgress, type GameState, type WorldShape } from '../state';
 import { LEGACY_WORLD, WORLDS } from '../worlds/registry';
 
 export interface SavedWorldProgress {

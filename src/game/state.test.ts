@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buyHat, canPlay, castleStatus, winMedal, completeLevel, createGameState, currentLevel, finishWithoutStars, HAT_PRICES, isUnlocked, levelStatus, savedShare, wearHat, worldProgress, type GameState } from './state';
+import { hatPrice } from './hats';
+import { buyHat, canBuySomething, canPlay, castleStatus, winMedal, completeLevel, createGameState, currentLevel, finishWithoutStars, isUnlocked, levelStatus, savedShare, wearHat, worldProgress, type GameState } from './state';
 
 /** Pendiente de un perfil antiguo (antes de las estrellas por objetivos ya no se crean). */
 function legacyPending(s: GameState, world: string, level: number): void {
@@ -117,7 +118,7 @@ describe('mi personaje', () => {
   it('con 12 galletas compra un gorro de 10 y le quedan 2', () => {
     const s = createGameState();
     s.cookies = 12;
-    expect(HAT_PRICES.wool).toBe(10);
+    expect(hatPrice('wool')).toBe(10);
     expect(buyHat(s, 'wool')).toBe(true);
     expect(s.cookies).toBe(2);
     expect(s.ownedHats.has('wool')).toBe(true);
@@ -144,6 +145,16 @@ describe('mi personaje', () => {
     expect(savedShare(s, 'wool')).toBe(0);
     expect(savedShare(s, 'cap')).toBe(1);
     expect(savedShare(s, 'none')).toBe(1);
+  });
+
+  it('avisa solo si alcanza para un gorro que no se tiene', () => {
+    const s = createGameState();
+    s.cookies = 9;
+    expect(canBuySomething(s)).toBe(false);
+    s.cookies = 10;
+    expect(canBuySomething(s)).toBe(true);
+    s.ownedHats.add('wool');
+    expect(canBuySomething(s)).toBe(false);
   });
 
   it('cambiar a un gorro conseguido no cuesta nada', () => {

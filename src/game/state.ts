@@ -6,6 +6,8 @@
  * gorros son del perfil, compartidos por todos los mundos.
  */
 
+import { HATS, hatPrice, type HatId } from './hats';
+
 /** Identificador de un mundo (p. ej. `arcoiris`); los mundos se registran en `src/game/worlds/`. */
 export type WorldId = string;
 
@@ -15,18 +17,6 @@ export interface WorldShape {
   levelCount: number;
 }
 
-export const HATS = ['cap', 'wool', 'party', 'helmet', 'crown', 'none'] as const;
-export type HatId = (typeof HATS)[number];
-
-/** Precios provisionales en galletas; se ajustarán tras jugarlo. */
-export const HAT_PRICES: Readonly<Record<HatId, number>> = {
-  cap: 0,
-  wool: 10,
-  party: 15,
-  helmet: 20,
-  crown: 30,
-  none: 0,
-};
 
 export type LevelStatus = 'done' | 'pending' | 'current' | 'locked';
 
@@ -159,8 +149,13 @@ export function wearHat(state: GameState, hat: HatId): boolean {
  */
 export function savedShare(state: GameState, hat: HatId): number {
   if (state.ownedHats.has(hat)) return 1;
-  const price = HAT_PRICES[hat];
+  const price = hatPrice(hat);
   return price <= 0 ? 1 : Math.min(1, state.cookies / price);
+}
+
+/** Si hay galletas para algún gorro que todavía no se tiene (el mapa lo avisa). */
+export function canBuySomething(state: GameState): boolean {
+  return HATS.some((hat) => !state.ownedHats.has(hat) && savedShare(state, hat) >= 1);
 }
 
 /**
@@ -169,7 +164,7 @@ export function savedShare(state: GameState, hat: HatId): number {
  */
 export function buyHat(state: GameState, hat: HatId): boolean {
   if (state.ownedHats.has(hat)) return wearHat(state, hat);
-  const price = HAT_PRICES[hat];
+  const price = hatPrice(hat);
   if (state.cookies < price) return false;
   state.cookies -= price;
   state.ownedHats.add(hat);
