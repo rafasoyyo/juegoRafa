@@ -27,8 +27,9 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 ## 5. Novedad: cuevas a oscuras (rama `mundo4-penumbra`, en paralelo)
 
-- [ ] 5.1 Lectura, validación y duración de `penumbra` en la parte pura. Verificar con `npx vitest run src/game/levels`, con un caso mal colocado que falla y dice por qué.
-- [ ] 5.2 Comportamiento en el juego. Verificar con `npm run dev` a 844×390 la escena de la spec, que no permite saltarse un reto y que se mueve igual a 60 y a 120 Hz.
+- [x] 5.1 Lectura, validación y duración de `penumbra` en la parte pura. Verificar con `npx vitest run src/game/levels`, con un caso mal colocado que falla y dice por qué.
+- [x] 5.2 Comportamiento en el juego. Verificar con `npm run dev` a 844×390 la escena de la spec, que no permite saltarse un reto y que se mueve igual a 60 y a 120 Hz.
+- [x] 5.3 Nivel 5 provisional del borrador en penumbra, con antorchas y pinturas. Lo sustituye 10.2. Verificar con `npx vitest run src/game/worlds`.
 
 ## 6. Enemigos (rama `mundo4-enemigos`, en paralelo)
 

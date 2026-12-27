@@ -7,6 +7,7 @@ import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KIN
 import { HAND_DOOR } from './hand-door';
 import { ICE_FLOES } from './ice-floes';
 import { MAMMOTH } from './mammoth';
+import { penumbra } from './penumbra';
 import { TRUNK } from './trunk';
 
 /** Un palmo de la mano de ocre: cada uno, una nota más arriba. */
@@ -24,7 +25,9 @@ export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
 export const ENEMIES: EnemyLayouts<(typeof ENEMY_KINDS)[number], EnemySpawn> = {};
 
 /** Lectura, reglas y salto de cada novedad de nivel. */
-export const FEATURES: FeatureShapes<(typeof FEATURE_KINDS)[number]> = {};
+export const FEATURES: FeatureShapes<(typeof FEATURE_KINDS)[number]> = {
+  penumbra: penumbra((c) => CHALLENGES[c.kind as (typeof CHALLENGE_KINDS)[number]].zone(c.x)),
+};
 
 export const AMBIENTS: AmbientDefs<(typeof AMBIENT_IDS)[number]> = {};
 
@@ -75,6 +78,14 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
       { kind: 'noise', start: 0, dur: 0.05, attack: 0.006, gain: 0.14, filterHz: 3800, q: 1 },
     ],
   }),
+  // Antorcha que prende: soplo que crece y dos chasquidos.
+  'prehistoria-llama': () => ({
+    layers: [
+      { kind: 'noise', start: 0, dur: 0.4, attack: 0.12, gain: 0.24, filterHz: 900, q: 0.7 },
+      { kind: 'noise', start: 0.2, dur: 0.05, attack: 0.006, gain: 0.2, filterHz: 3000, q: 1.2 },
+      { kind: 'noise', start: 0.33, dur: 0.04, attack: 0.006, gain: 0.16, filterHz: 2400, q: 1.2 },
+    ],
+  }),
   // El reno se sacude la nieve: roces blandos y seguidos.
   'prehistoria-nieve': () => ({
     layers: [0, 0.14, 0.28, 0.42].map((start) => ({ kind: 'noise' as const, start, dur: 0.12, attack: 0.03, gain: 0.18, filterHz: 1700, q: 0.6 })),
@@ -86,4 +97,6 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'prehistoria-mamut', width: 413, height: 313 },
   { file: 'prehistoria-trompa', width: 131, height: 196 },
   { file: 'prehistoria-reno', width: 348, height: 404 },
+  { file: 'prehistoria-bisonte', width: 460, height: 300 },
+  { file: 'prehistoria-cuerno', width: 132, height: 114 },
 ];
