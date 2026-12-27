@@ -20,8 +20,10 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 ## 4. Reto D: las placas de hielo (rama `mundo4-reto-ice-floes`, en paralelo)
 
-- [ ] 4.1 `src/learning/challenges/ice-floes.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/ice-floes.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 4.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 4.1 `src/learning/challenges/ice-floes.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/ice-floes.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [x] 4.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 4.3 Nivel 4 provisional del borrador con tres lagos, el primero con demostración. Lo sustituye 10.2. Verificar con `npx vitest run src/game/worlds`.
+- [ ] 4.4 Crujido del hielo cuando se hunde una placa. Hoy suena el aviso de fallo común: la pieza `piedras` no avisa a la vista al pisar mal, y ese cambio va en `dev`. Verificar pisando una mala a 844×390.
 
 ## 5. Novedad: cuevas a oscuras (rama `mundo4-penumbra`, en paralelo)
 

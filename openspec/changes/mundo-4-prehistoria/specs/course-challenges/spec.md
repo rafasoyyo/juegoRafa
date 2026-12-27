@@ -115,6 +115,8 @@ El reto D de la prehistoria (`ice-floes`) SHALL mostrar un lago helado roto en p
 ### Requirement: Las placas de hielo: según la edad
 El reto «Las placas de hielo» SHALL pedir, de 3 a 4 años: pisar las placas mayores que la huella, con placas muy grandes o muy pequeñas; de 5 a 6: pisar las placas mayores que la huella, con una diferencia menor; de 7 a 8: pisar las placas mayores que una huella y menores que otra. Siempre SHALL haber una sola solución y un camino que se pueda saltar.
 
+Sobre una placa demasiado grande para saltarla SHALL haber otra buena, más arriba, a la que se llega con el salto normal.
+
 #### Scenario: Perfil de 4 años
 - **WHEN** un perfil de 4 años llega a «Las placas de hielo»
 - **THEN** el reto pide pisar las placas mayores que la huella, con placas muy grandes o muy pequeñas
@@ -124,7 +126,7 @@ El reto «Las placas de hielo» SHALL pedir, de 3 a 4 años: pisar las placas ma
 - **THEN** el reto pide pisar las placas mayores que una huella y menores que otra
 
 ### Requirement: Las placas de hielo: acierto y fallos
-Al acertar SHALL verse cómo cada placa buena suena al pisarla. Al primer fallo, cómo la huella de la piedra se ilumina; al segundo, cómo la huella aparece un momento dibujada sobre cada placa. Al tercero, Lalo SHALL volar sobre el camino bueno y SHALL verse cómo las placas pequeñas se hunden del todo y queda el camino bueno. Fallar SHALL NOT quitar galletas.
+Al acertar SHALL verse cómo cada placa buena suena al pisarla. Al primer fallo, cómo la huella de la piedra se ilumina; al segundo, cómo la huella aparece un momento dibujada sobre cada placa. Al tercero, Lalo SHALL volar sobre el camino bueno y SHALL verse cómo las placas que no valen se hunden del todo y queda el camino bueno. Fallar SHALL NOT quitar galletas.
 
 #### Scenario: Segundo fallo
 - **WHEN** el niño falla por segunda vez en «Las placas de hielo»
@@ -132,4 +134,4 @@ Al acertar SHALL verse cómo cada placa buena suena al pisarla. Al primer fallo,
 
 #### Scenario: Tercer fallo
 - **WHEN** el niño falla por tercera vez en «Las placas de hielo»
-- **THEN** las placas pequeñas se hunden del todo y queda el camino bueno, el paso queda libre y el contador de galletas no baja
+- **THEN** las placas que no valen se hunden del todo y queda el camino bueno, el paso queda libre y el contador de galletas no baja

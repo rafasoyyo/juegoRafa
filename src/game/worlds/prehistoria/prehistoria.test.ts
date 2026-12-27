@@ -1,16 +1,20 @@
 import { describe, expect, it } from 'vitest';
+import { iceFloesChallenge } from '../../../learning/challenges/ice-floes';
+import { createRng } from '../../../learning/quiz/rng';
 import { recipe } from '../../audio/sfx';
 import { NORMAL_JUMP } from '../../levels/jump';
 import { CHALLENGE_SHAPES } from '../../levels/challenge-shapes';
 import { validateLevel } from '../../levels/validate';
+import { stoneErrors } from '../../challenges/pieces/stones';
 import { TILE } from '../../levels/types';
 import { FAR_BANK, MAMMOTH } from '../../mechanics/mundo-4/mammoth';
 import { ROCK_SIDE, SLAB_W } from '../../mechanics/mundo-4/hand-door';
+import { ICE_FLOES, REINDEER_W, REINDEER_X } from '../../mechanics/mundo-4/ice-floes';
 import { completeLevel, createGameState } from '../../state';
 import { worldAccess } from '../access';
 import { PREHISTORIA } from '.';
 
-const [level, doors, rides] = PREHISTORIA.levels;
+const [level, doors, rides, lakes] = PREHISTORIA.levels;
 
 describe('la prehistoria en construcción', () => {
   it('publicada, aún no existe para nadie, tampoco con 8 años y la isla hecha', () => {
@@ -81,5 +85,22 @@ describe('el mamut en el nivel', () => {
 
   it('la otra orilla que se dibuja queda dentro de su zona', () => {
     expect((CHALLENGE_SHAPES.mammoth.zone(0).to - MAMMOTH.lake!) * TILE).toBeGreaterThanOrEqual(FAR_BANK);
+  });
+});
+
+describe('las placas de hielo en el nivel', () => {
+  it('el nivel 4 lleva tres, y las primeras las enseña Lalo', () => {
+    expect(lakes!.challenges.map((c) => [c.kind, c.demo])).toEqual([['ice-floes', true], ['ice-floes', false], ['ice-floes', false]]);
+  });
+
+  it('el lago no se salta, y siempre hay un camino de placas buenas con saltos cómodos', () => {
+    expect(CHALLENGE_SHAPES['ice-floes'].holds!(NORMAL_JUMP)).toBe(true);
+    for (const band of ['small', 'medium', 'big'] as const) {
+      for (let seed = 1; seed <= 300; seed++) expect(stoneErrors(iceFloesChallenge(band, createRng(seed)).floes, ICE_FLOES.lake)).toEqual([]);
+    }
+  });
+
+  it('el reno queda dentro de su zona', () => {
+    expect((CHALLENGE_SHAPES['ice-floes'].zone(0).to - ICE_FLOES.lake) * TILE).toBeGreaterThanOrEqual(REINDEER_X + REINDEER_W / 2);
   });
 });
