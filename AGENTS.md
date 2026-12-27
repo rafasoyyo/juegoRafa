@@ -9,7 +9,7 @@ Plataformas 2D web para niños de 4 a 6 años que no leen ni suman. Rufo el zorr
 ## Restricciones no negociables
 
 1. **Móvil y táctil primero**, horizontal. El teclado es solo para desarrollar.
-2. **Nada que el niño deba leer**: consignas con dibujo (y voz cuando exista). Los textos para adultos van en el bocadillo de Lalo.
+2. **Nada que el niño deba leer para saber qué hacer**: consignas con dibujo (y voz cuando exista). Los textos para adultos van en el bocadillo de Lalo. Única excepción (Rafael, 24-12-2026): en las pruebas de la bandera, y en las preguntas del castillo que salen de ellas, puede haber cuentas y palabras como contenido de la pregunta desde los 5 años; sumas, restas y primeras palabras a partir del mundo 4, y multiplicaciones, divisiones y frases cortas a partir del 8. Reglas en [docs/PLAN-MUNDOS.md](docs/PLAN-MUNDOS.md).
 3. **Sin vidas ni «game over»**. Fallar = rebote suave + pista. Estrellas de 0 a 3 por objetivos (galletas y prueba de la bandera); con 0 se vuelve a empezar la fase, sin pantalla de derrota. El pinchazo solo resta una galleta del nivel (nunca baja de 0).
 4. **Sin material de terceros con copyright** (ni Nintendo, ni Mario). Arte propio o CC0, anotado en `public/assets/LICENSES.md` en el mismo commit que lo añade.
 5. **Se publica y es para menores**: sin publicidad, sin analítica con identificadores personales, datos mínimos (alias, edad, avatar, progreso), sin enlaces externos ni chat. RGPD (menores de 14) y COPPA (menores de 13).
@@ -32,7 +32,7 @@ Antes de dar un cambio por terminado: `npm test` y `npm run build` deben pasar. 
 
 - `src/main.ts`: configuración de Phaser y lista de escenas.
 - `src/game/`: motor. `scenes/` (Boot, Title, Profiles, NewProfile, Map, Level, Quiz, LevelComplete, Wardrobe), `ui/`, `audio/` (sintetizado, sin archivos), `enemies/` (los de los mundos 4 en adelante, con el catálogo de `enemies/motions/`), `challenges/` (retos; los de los mundos 4 en adelante, sobre las piezas de `challenges/pieces/`), `features/` (novedades de nivel), `levels/` (parseo, validación, ambientes, pinchos), `power/` (fresa), `profile/` (perfiles y progreso en `localStorage`), `worlds/` (definición de cada mundo, registro y `load-world.ts`, que carga las texturas de un mundo al abrirlo y suelta las del anterior; un SVG de un mundo que se vea fuera de él lleva `common: true`), `state.ts`, `config.ts`.
-- `src/learning/`: lógica pedagógica pura. `quiz/` tiene un archivo por tipo de prueba (`count`, `compare`, `series`, `shapes`, `share`, `order`, `cable-car`, `tracks`, `balance`, `mirror`…), el catálogo, la adaptación por edad y los generadores con semilla (`rng.ts`). `scoring.ts` calcula estrellas.
+- `src/learning/`: lógica pedagógica pura. `quiz/` tiene un archivo por tipo de prueba (`count`, `compare`, `series`, `shapes`, `share`, `order`, `cable-car`, `tracks`, `balance`, `mirror`…), las cuentas y la lectura de la tercera pregunta desde el mundo 4 (`sums`, `words` y sus límites en `skills`), el catálogo, la adaptación por edad y los generadores con semilla (`rng.ts`). `scoring.ts` calcula estrellas.
 - `content/levels/<mundo>/nivel-N.json`: los recorridos de cada mundo (ambiente, longitud, bloques, escalones, plataformas, pinchos); el mundo 1 está en `arcoiris/`. Se validan con `src/game/levels/validate.ts` y las tablas de su mundo (`src/game/worlds/worlds.test.ts`).
 - `src/game/worlds/`: cada mundo en su carpeta (`arcoiris/index.ts`) con sus niveles, prueba de la bandera por nivel, enemigos, reglas de diseño, mapa y botón del selector; `registry.ts` los ordena. Un nivel se identifica por mundo y número, y el progreso se guarda por mundo.
 - `public/`: SVG, fuentes e iconos. `scripts/make-icons.mjs` genera los iconos.
@@ -58,7 +58,7 @@ Cambios no triviales (comportamiento nuevo o modificado) siguen OpenSpec:
 3. `openspec-apply-change`: implementar las tareas.
 4. `openspec-sync-specs` y `openspec-archive-change`: pasar los deltas a `openspec/specs/` y archivar.
 
-Reglas de `openspec/config.yaml`: artefactos en español, encabezados estructurales y SHALL/MUST en inglés, cada tarea acaba con una verificación concreta, ningún requisito exige leer al niño. Los arreglos pequeños (typos, ajustes de valores) no necesitan cambio formal.
+Reglas de `openspec/config.yaml`: artefactos en español, encabezados estructurales y SHALL/MUST en inglés, cada tarea acaba con una verificación concreta, ningún requisito exige leer al niño para saber qué hacer. Los arreglos pequeños (typos, ajustes de valores) no necesitan cambio formal.
 
 ## Qué no hacer
 

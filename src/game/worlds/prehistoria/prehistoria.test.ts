@@ -3,11 +3,13 @@ import { recipe } from '../../audio/sfx';
 import { NORMAL_JUMP } from '../../levels/jump';
 import { CHALLENGE_SHAPES } from '../../levels/challenge-shapes';
 import { validateLevel } from '../../levels/validate';
+import { TILE } from '../../levels/types';
+import { ROCK_SIDE, SLAB_W } from '../../mechanics/mundo-4/hand-door';
 import { completeLevel, createGameState } from '../../state';
 import { worldAccess } from '../access';
 import { PREHISTORIA } from '.';
 
-const [level] = PREHISTORIA.levels;
+const [level, doors] = PREHISTORIA.levels;
 
 describe('la prehistoria en construcción', () => {
   it('publicada, aún no existe para nadie, tampoco con 8 años y la isla hecha', () => {
@@ -50,5 +52,19 @@ describe('el tronco en el nivel', () => {
       return layer.kind === 'tone' ? (layer.freq as number) : 0;
     };
     for (let i = 1; i < 5; i++) expect(pitch(i)).toBeGreaterThan(pitch(i - 1));
+  });
+});
+
+describe('la puerta de las manos en el nivel', () => {
+  it('el nivel 2 lleva tres, y la primera la enseña Lalo', () => {
+    expect(doors!.challenges.map((c) => [c.kind, c.demo])).toEqual([['hand-door', true], ['hand-door', false], ['hand-door', false]]);
+  });
+
+  it('la losa no se salta, tampoco desde un bloque', () => {
+    expect(CHALLENGE_SHAPES['hand-door'].holds!(NORMAL_JUMP)).toBe(true);
+  });
+
+  it('todo el dibujo de la losa queda dentro de su zona', () => {
+    expect(CHALLENGE_SHAPES['hand-door'].zone(0).to * TILE).toBeGreaterThanOrEqual(SLAB_W + ROCK_SIDE);
   });
 });

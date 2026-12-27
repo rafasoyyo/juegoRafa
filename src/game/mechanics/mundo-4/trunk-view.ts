@@ -11,9 +11,9 @@ import { CHALLENGE_DEPTH as DEPTH } from '../../challenges/challenge-view';
 import type { ChallengeMechanic } from '../../challenges/mechanic';
 import { hueco, type GapStage } from '../../challenges/pieces/hueco';
 import type { PieceLook } from '../../challenges/pieces/piece-view';
-import { BLOCK_SIZE } from '../../level-course';
 import { TILE } from '../../levels/types';
-import { bakePiece, bakeShape, bakeShared } from '../../ui/bake';
+import { bakePiece, bakeShape } from '../../ui/bake';
+import { drawBlock, OCHRE, paintHand, SNOW, SNOW_SHADE, STONE_DARK, STONE_LIGHT } from './art';
 import { HAND_TILES, TRUNK } from './trunk';
 
 const HAND = HAND_TILES * TILE;
@@ -22,18 +22,11 @@ const SMALL_HAND = 15;
 /** Una mano del cartel de los mayores, a otra escala. */
 const SIGN_HAND = 24;
 
-const STONE = 0x9aa3b2;
-const STONE_DARK = 0x737d8f;
-const STONE_LIGHT = 0xb7bfcb;
-const OCHRE = 0xb5482a;
-const OCHRE_LIGHT = 0xe08a4a;
 const WOOD = 0xa8703f;
 const WOOD_DARK = 0x7a4d2a;
 const WOOD_LIGHT = 0xd9ab74;
 const PIT = 0x4c6485;
 const PIT_DARK = 0x3d5270;
-const SNOW = 0xf7fbff;
-const SNOW_SHADE = 0xd3e1f0;
 
 const TRUNK_H = 50;
 /** Alto del tronco dentro del bloque: más grueso que a escala, para que se vea bien. */
@@ -63,20 +56,6 @@ function paintTrunk(g: Phaser.GameObjects.Graphics, w: number, h: number, hands:
   if (!marks) return;
   g.fillStyle(SNOW);
   for (let i = 0; i < hands; i++) g.fillCircle(((i + 0.5) * w) / hands, h * 0.53, h * 0.17);
-}
-
-/** Mano en ocre de `s` px de alto, centrada en (s / 2, s / 2). */
-function paintHand(g: Phaser.GameObjects.Graphics, s: number): void {
-  g.fillStyle(OCHRE_LIGHT).fillRoundedRect(s * 0.27, s * 0.44, s * 0.48, s * 0.48, s * 0.16);
-  for (const [x, top] of [
-    [0.27, 0.16],
-    [0.395, 0.07],
-    [0.52, 0.1],
-    [0.645, 0.2],
-  ] as const) {
-    g.fillRoundedRect(s * x, s * top, s * 0.105, s * 0.5, s * 0.05);
-  }
-  g.fillPoints([{ x: s * 0.28, y: s * 0.78 }, { x: s * 0.07, y: s * 0.52 }, { x: s * 0.14, y: s * 0.44 }, { x: s * 0.36, y: s * 0.6 }] as Phaser.Math.Vector2[], true);
 }
 
 function drawPit(stage: GapStage): void {
@@ -109,16 +88,6 @@ function drawSign(stage: GapStage, plan: TrunkChallenge, hand: string): void {
   bakePiece(scene, g, { x: -SIGN_W / 2, y: -SIGN_H / 2, width: SIGN_W, height: SIGN_UP + SIGN_H / 2 });
   if (!plan.marks) return;
   for (let i = 0; i < plan.width; i++) scene.add.image(sampleX - half + (i + 0.5) * SIGN_HAND, ground - SIGN_UP, hand).setDisplaySize(SIGN_HAND, SIGN_HAND).setTint(OCHRE).setDepth(DEPTH - 1);
-}
-
-function drawBlock(scene: Phaser.Scene): Phaser.GameObjects.Image {
-  const s = BLOCK_SIZE;
-  return bakeShared(scene, 'ocre', { x: -s / 2, y: -s / 2, width: s, height: s + 6 }, (g) => {
-    g.fillStyle(STONE_DARK).fillRoundedRect(-s / 2, -s / 2 + 6, s, s, 18);
-    g.fillStyle(STONE_LIGHT).fillRoundedRect(-s / 2, -s / 2, s, s, 18);
-    g.fillStyle(STONE).fillRoundedRect(-s / 2 + 8, s / 2 - 20, s - 16, 12, 6);
-    g.fillStyle(OCHRE).fillRoundedRect(-s / 2 + 12, s / 2 - 17, s - 24, 6, 3);
-  });
 }
 
 function look(stage: GapStage, plan: TrunkChallenge): PieceLook {

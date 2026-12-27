@@ -22,6 +22,12 @@ Rumbo en `docs/MUNDO-4.md` y reglas de trabajo en `docs/MUNDOS-EN-PARALELO.md`. 
 
 La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vista solo dibuja la muestra, las opciones y las dos pistas; la pieza pone el cuerpo, el hueco, el viaje y la escalera de fallos. *Alternativa descartada:* una vista entera por reto, como en los mundos 2 y 3, que repite la física en cada uno.
 
+### La puerta de las manos lleva su propia cuenta de huecos
+
+`docs/MUNDO-4.md` pide que cada hueco cuente sus fallos por separado, y el modo `orden` de las piezas cuenta uno solo por respuesta completa y borra lo golpeado. Por eso `hand-door` amplía `PieceView` en la carpeta del mundo: el primer hueco lo lleva la vista del reto y el último, la pieza de siempre. Las medidas y la regla de no saltarse salen de `paredShape`. *Alternativas descartadas:* el modo `orden`, que no responde hasta el segundo golpe y contradice el documento, y un modo nuevo en la pieza común, que tocaría a los demás mundos y de momento solo usa este.
+
+Los tamaños son niveles enteros. Los bloques equivocados se eligen con la misma regla con la que se mira la fila (entre la vecina menor y la mayor), así que nunca hay dos soluciones. Los dos huecos de los mayores nunca van seguidos: si lo fueran, valdrían dos manos en el primero.
+
 ### La novedad es un dato del nivel
 
 `penumbra` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. La sombra es una sola imagen con el hueco de luz, dibujada una vez y movida con Rufo; se mide en el nivel en penumbra más cargado.

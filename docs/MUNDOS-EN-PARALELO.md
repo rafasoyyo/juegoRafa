@@ -26,6 +26,7 @@ Sin las oleadas 0 y 1, los nueve mundos tocarían las mismas líneas de los mism
 | `piezas-de-reto` | Puerta, hueco, transporte y piedras, con su escalera de fallos | Todos |
 | `movimientos-de-enemigo` | Ocho movimientos con aviso | Todos |
 | `carga-por-mundo` | El juego no tarda más en arrancar por tener 12 mundos | Todos |
+| `cuentas-y-lectura-en-la-bandera` | Operaciones y palabras en la prueba de la bandera, con las mismas reglas, dibujo y pista en todos | Todos, antes de su grupo de pruebas |
 | `previews-de-los-doce-mundos` | Probar cada mundo en la tablet desde su enlace | Todos |
 
 En la oleada 1, `mapa-de-doce-mundos` y `carga-por-mundo` tocan los dos el registro de mundos, y `novedades-de-nivel` y `piezas-de-reto` leen los dos la zona de los retos. Son cruces pequeños: el segundo en fusionarse trae `dev` antes.
@@ -46,6 +47,18 @@ En la oleada 1, `mapa-de-doce-mundos` y `carga-por-mundo` tocan los dos el regis
 
 Los nombres de esta tabla, y los de ambientes y pruebas del `design.md` de cada mundo, están reservados. Se ha comprobado que ninguno se repite entre mundos ni con los del juego actual. Un nombre nuevo lleva delante el de su mundo.
 
+## Cuentas y lectura en una prueba
+
+La tercera pregunta de una prueba se monta con las piezas comunes:
+
+- En la definición del mundo, `quizSkills`: por ejemplo, `{ sums: 'add', reading: 'words', max: { medium: 5, big: 10 } }`.
+- **Cuentas** (`src/learning/quiz/sums.ts`): `makeOperation` saca una cuenta dentro de los límites y `operationQuestion` monta la pregunta con la cosa que se cuenta.
+- **Lectura** (`words.ts`): `readingQuestion` con la lista cerrada de la prueba, de textos en minúscula y su dibujo.
+- **Vista propia o respuestas con cuentas**: usar los dibujos `operation` y `word` y la pista `reveal`. La vista se dibuja con `revealQuestion` cuando `state().revealed` es cierto.
+- **Repasos**: `reviewQuestion(preguntas, esLaUltima)` elige la pregunta que entra (`skills.ts`). En el castillo ya está puesto.
+- `src/game/worlds/quiz-skills.test.ts` comprueba los límites de cada mundo registrado.
+- Para verlas: `npm run dev` y, en la consola, `__cuentas()`, `__cuentas('medium')`, `__lectura()` o `__lectura('medium')`.
+
 ## Ramas
 
 - Cada mundo tiene su rama, con su nombre: `mundo4`, `mundo5`… hasta `mundo12`.
@@ -65,6 +78,7 @@ Cada grupo de `tasks.md` es una rama y una PR. Un agente puede hacer el mundo en
 ## Reglas para cada agente
 
 1. Leer `AGENTS.md`, esta guía, `docs/MUNDO-N.md` y `openspec/changes/mundo-N-<id>/`.
+   En las pruebas de la bandera, seguir «Cuentas y lectura en la bandera» de `docs/PLAN-MUNDOS.md`.
 2. Tocar solo la carpeta de su mundo, sus archivos nuevos, sus carpetas de altas (`src/game/mechanics/mundo-N/` y `src/learning/quiz/worlds/mundo-N/`), su línea de `registry.ts` y su apartado de `LICENSES.md`.
 3. Si falta algo en una pieza común, no arreglarlo en la rama del mundo: PR pequeña contra `dev`, y avisar.
 4. No importar nada de otro mundo ni esperar a que exista.

@@ -1,9 +1,10 @@
 /** Altas del mundo 4: los datos de sus mecánicas. TypeScript puro (sin Phaser). */
 
 import { hz, tone } from '../../audio/layers';
-import { huecoShape } from '../../challenges/pieces/geometry';
+import { huecoShape, paredShape } from '../../challenges/pieces/geometry';
 import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset } from '../entry';
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES } from './kinds';
+import { HAND_DOOR } from './hand-door';
 import { TRUNK } from './trunk';
 
 /** Un palmo de la mano de ocre: cada uno, una nota más arriba. */
@@ -12,6 +13,7 @@ const PALM_NOTES = ['G4', 'A4', 'C5', 'D5', 'E5'];
 /** Zona y tiempo de calma de cada reto. */
 export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
   trunk: huecoShape(TRUNK.size),
+  'hand-door': paredShape(HAND_DOOR),
 };
 
 /** Colocación y alcance de cada enemigo. */
@@ -33,6 +35,13 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
   // `index`: el palmo que se mide (0, 1, 2…).
   'prehistoria-palmo': ({ index = 0 }) => ({
     layers: [tone(0, 0.16, 'sine', hz(PALM_NOTES[Math.max(0, Math.min(PALM_NOTES.length - 1, Math.round(index)))]!), 0.3, 0.006)],
+  }),
+  // Soplo de ocre que estampa una mano en la piedra: aire suave y un toque grave.
+  'prehistoria-soplo': () => ({
+    layers: [
+      { kind: 'noise', start: 0, dur: 0.22, attack: 0.03, gain: 0.3, filterHz: 1500, q: 0.8 },
+      tone(0.02, 0.12, 'sine', [[0, 240], [0.1, 170]], 0.35, 0.005),
+    ],
   }),
 };
 

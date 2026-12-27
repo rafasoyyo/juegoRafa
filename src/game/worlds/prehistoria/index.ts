@@ -1,6 +1,6 @@
 /**
- * Mundo 4, «La hoguera del clan» (`docs/MUNDO-4.md`), en construcción: de momento, un nivel de prueba con el
- * reto del tronco sobre un paisaje que ya existía. TypeScript puro (sin Phaser).
+ * Mundo 4, «La hoguera del clan» (`docs/MUNDO-4.md`), en construcción: de momento, un nivel de prueba
+ * por reto (el tronco y la puerta de las manos) sobre un paisaje que ya existía. TypeScript puro (sin Phaser).
  */
 
 import type { EnemyRules } from '../../enemies/enemy-layout';
@@ -10,7 +10,7 @@ import type { CourseRules, WorldDef, WorldMap } from '../types';
 const LEVELS = levelsFrom('prehistoria', import.meta.glob('../../../../content/levels/prehistoria/nivel-*.json', { eager: true, import: 'default' }));
 
 const ENEMIES: EnemyRules = {
-  perLevel: [2],
+  perLevel: [2, 2],
   kinds: [
     { kind: 'hedgehog', fromLevel: 1 },
     { kind: 'bee', fromLevel: 1 },
@@ -19,7 +19,7 @@ const ENEMIES: EnemyRules = {
 
 const COURSE: CourseRules = {
   blockLimits: () => ({ min: 12, max: 25 }),
-  spikesPerLevel: [0],
+  spikesPerLevel: [0, 0],
   narrowSpikesUntil: 6,
   durationLimits: () => ({ minFastS: 35, minCalmS: 90, maxCalmS: 150 }),
 };
@@ -31,7 +31,10 @@ const MAP: WorldMap = {
     { x: 1180, ambient: 'nieve' },
   ],
   screens: 1,
-  nodes: [[300, 500]],
+  nodes: [
+    [300, 500],
+    [470, 560],
+  ],
   decor: [
     { at: [620, 420], key: 'decor-peak', size: 260 },
     { at: [880, 520], key: 'decor-pine-snow', size: 130 },
