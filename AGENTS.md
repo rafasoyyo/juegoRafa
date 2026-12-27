@@ -36,6 +36,7 @@ Antes de dar un cambio por terminado: `npm test` y `npm run build` deben pasar. 
 - `content/levels/<mundo>/nivel-N.json`: los recorridos de cada mundo (ambiente, longitud, bloques, escalones, plataformas, pinchos); el mundo 1 está en `arcoiris/`. Se validan con `src/game/levels/validate.ts` y las tablas de su mundo (`src/game/worlds/worlds.test.ts`).
 - `src/game/worlds/`: cada mundo en su carpeta (`arcoiris/index.ts`) con sus niveles, prueba de la bandera por nivel, enemigos, reglas de diseño, mapa y botón del selector; `registry.ts` los ordena. Un nivel se identifica por mundo y número, y el progreso se guarda por mundo.
 - `public/`: SVG, fuentes e iconos. `scripts/make-icons.mjs` genera los iconos.
+- `scripts/version.mjs`: pone el número de versión en los workflows de `.github/workflows/`.
 - `openspec/`: specs vigentes (`specs/`), cambios en curso y archivados (`changes/`).
 
 ## Convenciones
@@ -47,6 +48,7 @@ Antes de dar un cambio por terminado: `npm test` y `npm run build` deben pasar. 
 - Contenido como datos: un nivel o reto nuevo se añade en JSON o en un generador de `learning/`, sin tocar el motor.
 - Mundos independientes: un mundo nuevo es una carpeta `content/levels/<id>/`, una definición `src/game/worlds/<id>/index.ts` y una línea en `worlds/registry.ts` (quitando su hueco de `UPCOMING`); mientras está en construcción, `gate.devOnly: true` en su definición. Nada del motor debe preguntar en qué mundo está: lo que cambie de un mundo a otro va en su `WorldDef`.
 - Los generadores de pruebas reciben una semilla para que las pruebas sean deterministas.
+- No cambies a mano la versión de `package.json`: la pone el despliegue. Si un cambio se nota al jugar, apúntalo en «Próxima versión» de `CHANGELOG.md`.
 - No metas dependencias nuevas sin necesidad: el juego debe seguir cargando ligero en tablets antiguas.
 
 ## Flujo con OpenSpec

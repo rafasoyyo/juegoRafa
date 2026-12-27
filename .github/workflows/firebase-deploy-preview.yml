@@ -39,6 +39,15 @@ jobs:
       - name: Pruebas
         run: npm test
 
+      # Solo cambia package.json aquí, en la máquina de Actions: no se hace commit.
+      - name: Poner el número de la preview
+        id: version
+        env:
+          RAMA: ${{ github.ref_name }}
+        run: |
+          numero=$(node scripts/version.mjs preview "$RAMA" "$GITHUB_RUN_NUMBER")
+          echo "numero=$numero" >> "$GITHUB_OUTPUT"
+
       - name: Compilar
         run: npm run build
         env:
@@ -55,4 +64,4 @@ jobs:
           channelId: ${{ github.ref_name }}
 
       - name: URL de la preview
-        run: echo "Preview de ${{ github.ref_name }} publicada en ${{ steps.firebase.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Preview ${{ steps.version.outputs.numero }} publicada en ${{ steps.firebase.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"
