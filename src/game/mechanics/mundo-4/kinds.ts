@@ -15,11 +15,11 @@ export type EnemySpawn = { [K in (typeof ENEMY_KINDS)[number]]: MotionSpawn<K> }
 export const FEATURE_KINDS = ['penumbra'] as const;
 
 /** Paisajes. Cada uno necesita su entrada en `data.ts`. */
-export const AMBIENT_IDS = [] as const;
+export const AMBIENT_IDS = ['cueva-pinturas', 'tundra', 'abedules', 'rio-helado', 'pradera-mamuts', 'abrigo-roca', 'ventisca', 'glaciar', 'cueva-hielo', 'cantera-silex', 'desfiladero', 'campamento-clan'] as const;
 
 /** Metas del mapa y finales, con el prefijo del mundo. Cada uno necesita su entrada en `views.ts`. */
-export const GOAL_KINDS = [] as const;
-export const FINALE_KINDS = [] as const;
+export const GOAL_KINDS = ['prehistoria-hearth-stones'] as const;
+export const FINALE_KINDS = ['prehistoria-hearth'] as const;
 
 /** Efectos de sonido, con el prefijo del mundo. Cada uno necesita su receta en `data.ts`. */
 export const SFX_NAMES = ['prehistoria-madera', 'prehistoria-palmo', 'prehistoria-soplo', 'prehistoria-hierba', 'prehistoria-resoplido', 'prehistoria-mamut', 'prehistoria-hielo', 'prehistoria-nieve', 'prehistoria-llama', 'prehistoria-crujido', 'prehistoria-rotura', 'prehistoria-olfateo'] as const;

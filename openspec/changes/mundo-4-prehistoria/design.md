@@ -62,7 +62,11 @@ En las de cantidad (niveles 7 a 11) se compara igual, y lo que se ve es verdad: 
 
 ### Nombres reservados
 
-Ambientes: `cueva-pinturas`, `tundra`, `abedules`, `rio-helado`, `pradera-mamuts`, `abrigo-roca`, `ventisca`, `glaciar`, `cueva-hielo`, `cantera-silex`, `desfiladero`, `campamento-clan`. Pruebas: `cave-fit`, `longest-stick`, `whose-print`, `hand-spans`, `tool-row`, `who-is-taller`, `holds-more`, `sinking-raft`, `rolled-rope`, `lasts-longer`, `shortest-path` y `clan-review`. Meta: `hearth-stones`. Texturas, SVG y efectos llevan el prefijo `prehistoria-`. Nadie más usa estos nombres.
+Ambientes: `cueva-pinturas`, `tundra`, `abedules`, `rio-helado`, `pradera-mamuts`, `abrigo-roca`, `ventisca`, `glaciar`, `cueva-hielo`, `cantera-silex`, `desfiladero`, `campamento-clan`. Pruebas: `cave-fit`, `longest-stick`, `whose-print`, `hand-spans`, `tool-row`, `who-is-taller`, `holds-more`, `sinking-raft`, `rolled-rope`, `lasts-longer`, `shortest-path` y `clan-review`. Meta: `prehistoria-hearth-stones`. Final: `prehistoria-hearth`. Texturas, SVG y efectos llevan el prefijo `prehistoria-`. Nadie más usa estos nombres.
+
+### El mapa se pinta con la paleta de los paisajes
+
+El cielo del mapa mezcla los colores de los 12 paisajes, así que se dan de alta ya con su paleta y sin adornos; los niveles provisionales siguen usando los que había hasta que tengan los suyos. El hogar son 12 piedras en un círculo visto desde arriba, y su leña arde en el mapa solo con las 12 encendidas. En los dos finales, lo que presenta el mundo siguiente son pasos `next`, que se saltan solos si ese mundo no se puede abrir.
 
 ### El mundo anterior no hace falta para programar
 

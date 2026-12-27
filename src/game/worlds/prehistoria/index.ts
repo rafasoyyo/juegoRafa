@@ -1,6 +1,6 @@
 /**
  * Mundo 4, «La hoguera del clan» (`docs/MUNDO-4.md`), en construcción: de momento, un nivel de prueba
- * por reto (el tronco, la puerta de las manos, el mamut y las placas de hielo), otro a oscuras, dos para los enemigos y cinco para llegar a todas las pruebas de la bandera, sobre un paisaje que ya existía. TypeScript puro (sin Phaser).
+ * por reto (el tronco, la puerta de las manos, el mamut y las placas de hielo), otro a oscuras, dos para los enemigos y cinco para llegar a todas las pruebas de la bandera, sobre un paisaje que ya existía. El mapa, el hogar y el final son los definitivos. TypeScript puro (sin Phaser).
  */
 
 import type { QuizKind } from '../../../learning/quiz';
@@ -31,33 +31,68 @@ const COURSE: CourseRules = {
 /** Prueba de la bandera de cada nivel, siempre la misma. */
 const QUIZZES: readonly QuizKind[] = ['cave-fit', 'longest-stick', 'whose-print', 'hand-spans', 'tool-row', 'who-is-taller', 'holds-more', 'sinking-raft', 'rolled-rope', 'lasts-longer', 'shortest-path', 'clan-review'];
 
+/**
+ * Mapa del valle helado (`docs/MUNDO-4.md`, «El mapa»): dos pantallas en las que el camino sale de la cueva de
+ * las pinturas y cruza los doce paisajes, en orden, hasta el campamento del clan. La última parada es la del
+ * castillo. Encima de los niveles del medio, el hogar de 12 piedras.
+ */
 const MAP: WorldMap = {
   sky: 'sky-map',
   skyline: [
-    { x: 0, ambient: 'nieve' },
-    { x: 1180, ambient: 'nieve' },
+    { x: 0, ambient: 'cueva-pinturas' },
+    { x: 120, ambient: 'cueva-pinturas' },
+    { x: 330, ambient: 'tundra' },
+    { x: 520, ambient: 'abedules' },
+    { x: 690, ambient: 'rio-helado' },
+    { x: 870, ambient: 'pradera-mamuts' },
+    { x: 1050, ambient: 'abrigo-roca' },
+    { x: 1230, ambient: 'ventisca' },
+    { x: 1400, ambient: 'glaciar' },
+    { x: 1570, ambient: 'cueva-hielo' },
+    { x: 1740, ambient: 'cantera-silex' },
+    { x: 1910, ambient: 'desfiladero' },
+    { x: 2060, ambient: 'campamento-clan' },
+    { x: 2360, ambient: 'campamento-clan' },
   ],
-  screens: 1,
+  screens: 2,
   nodes: [
-    [190, 520],
-    [290, 590],
-    [390, 520],
-    [490, 590],
-    [590, 520],
-    [690, 590],
-    [790, 520],
-    [890, 590],
-    [990, 520],
-    [1090, 590],
-    [1180, 510],
-    [1220, 400],
+    [180, 540],
+    [350, 460],
+    [520, 530],
+    [700, 440],
+    [870, 520],
+    [1050, 450],
+    [1230, 530],
+    [1400, 440],
+    [1570, 530],
+    [1740, 450],
+    [1910, 530],
+    [2060, 440],
+    // El gran hogar, junto a las cabañas.
+    [2240, 510],
   ],
+  goal: { kind: 'prehistoria-hearth-stones', center: [1230, 210], size: 220 },
   decor: [
-    { at: [620, 420], key: 'decor-peak', size: 260 },
-    { at: [880, 520], key: 'decor-pine-snow', size: 130 },
-    { at: [1010, 600], key: 'decor-pine-snow', size: 110 },
+    { at: [440, 400], key: 'prehistoria-pico', size: 330 },
+    { at: [860, 400], key: 'prehistoria-pico', size: 300 },
+    { at: [1590, 400], key: 'prehistoria-pico', size: 320 },
+    { at: [1930, 410], key: 'prehistoria-pico', size: 280 },
+    { at: [112, 506], key: 'prehistoria-cueva', size: 205 },
+    { at: [262, 408], key: 'prehistoria-reno', size: 92 },
+    { at: [450, 445], key: 'prehistoria-abedul', size: 170 },
+    { at: [505, 430], key: 'prehistoria-abedul', size: 140 },
+    { at: [590, 450], key: 'prehistoria-abedul', size: 160 },
+    { at: [900, 430], key: 'prehistoria-mamut', size: 150 },
+    { at: [780, 410], key: 'prehistoria-mamut', size: 90 },
+    { at: [1500, 440], key: 'prehistoria-glaciar', size: 150 },
+    { at: [1650, 690], key: 'prehistoria-glaciar', size: 110 },
+    { at: [2160, 390], key: 'prehistoria-choza', size: 120 },
+    { at: [2280, 430], key: 'prehistoria-choza', size: 170 },
   ],
-  clouds: [{ x: 0.5, y: 130, scale: 1 }],
+  clouds: [
+    { x: 0.45, y: 130, scale: 1 },
+    { x: 1.55, y: 120, scale: 0.8 },
+  ],
 };
 
 export const PREHISTORIA: WorldDef = {
@@ -69,6 +104,8 @@ export const PREHISTORIA: WorldDef = {
   enemies: ENEMIES,
   course: COURSE,
   horizonRainbow: false,
+  // Al encender la última piedra: la brasa llega al hogar y el clan se acerca a calentarse.
+  finale: 'prehistoria-hearth',
   map: MAP,
   selector: { color: 0xf1ecfb, shadow: 0xd9cfe0, icon: 'icon-campfire', iconSize: 72 },
   // En construcción: sin candado en desarrollo y en las previews. Al quitar `devOnly` se abrirá al llegar al

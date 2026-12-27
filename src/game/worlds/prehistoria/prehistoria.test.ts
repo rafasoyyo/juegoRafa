@@ -12,7 +12,7 @@ import { ROCK_SIDE, SLAB_W } from '../../mechanics/mundo-4/hand-door';
 import { ICE_FLOES, REINDEER_W, REINDEER_X } from '../../mechanics/mundo-4/ice-floes';
 import type { Penumbra } from '../../mechanics/mundo-4/penumbra';
 import { completeLevel, createGameState } from '../../state';
-import { worldAccess } from '../access';
+import { hasNextWorld, opensAfter, worldAccess } from '../access';
 import { PREHISTORIA } from '.';
 
 const [level, doors, rides, lakes, cave] = PREHISTORIA.levels;
@@ -34,6 +34,33 @@ describe('la prehistoria en construcción', () => {
     expect(worldAccess(finished, state, 8, false)).toBe('locked');
     completeLevel(state, 'isla', 12, 1, 0);
     expect(worldAccess(finished, state, 4, false)).toBe('open');
+  });
+});
+
+describe('el mapa y los finales', () => {
+  const { map } = PREHISTORIA;
+
+  it('dos pantallas con sitio para los 12 niveles y el castillo, de izquierda a derecha', () => {
+    expect(map.screens).toBe(2);
+    expect(map.nodes).toHaveLength(13);
+    map.nodes.slice(1).forEach(([x], i) => expect(x).toBeGreaterThan(map.nodes[i]![0]));
+    // Más abajo, el selector de mundos taparía sus estrellas.
+    for (const [, y] of map.nodes) expect(y).toBeLessThanOrEqual(540);
+  });
+
+  it('el camino cruza sus 12 paisajes, sin repetir ninguno más adelante', () => {
+    const crossed = map.skyline!.map((s) => s.ambient).filter((a, i, all) => a !== all[i - 1]);
+    expect(crossed).toHaveLength(12);
+    expect(new Set(crossed).size).toBe(12);
+  });
+
+  it('el final de la isla enseña la cueva, y abre este mundo, solo si se puede abrir en esa versión', () => {
+    expect(hasNextWorld('isla', false)).toBe(false);
+    expect(hasNextWorld('isla', true)).toBe(true);
+    expect(opensAfter(PREHISTORIA, 'isla', 8, false)).toBe(false);
+    const finished = { ...PREHISTORIA, gate: { ...PREHISTORIA.gate, devOnly: false } };
+    expect(hasNextWorld('isla', false, [finished])).toBe(true);
+    expect(opensAfter(finished, 'isla', 8, false)).toBe(true);
   });
 });
 

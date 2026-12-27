@@ -1,5 +1,6 @@
 /** Altas del mundo 4: los datos de sus mecánicas. TypeScript puro (sin Phaser). */
 
+import type { Ambient } from '../../levels/ambients';
 import { hz, tone } from '../../audio/layers';
 import { motionEnemy } from '../../enemies/motions/motions';
 import { huecoShape, paredShape, piedrasShape, transporteShape } from '../../challenges/pieces/geometry';
@@ -35,7 +36,52 @@ export const FEATURES: FeatureShapes<(typeof FEATURE_KINDS)[number]> = {
   penumbra: penumbra((c) => CHALLENGES[c.kind as (typeof CHALLENGE_KINDS)[number]].zone(c.x)),
 };
 
-export const AMBIENTS: AmbientDefs<(typeof AMBIENT_IDS)[number]> = {};
+/**
+ * Paisaje nevado de este mundo: azules de hielo y pizarra con el sol bajo. De momento solo su paleta, que
+ * es la que pinta el mapa; los adornos de cada uno llegan con los niveles.
+ */
+const snowy = <K extends (typeof AMBIENT_IDS)[number]>(id: K, sky: readonly [string, string, string], hillLight: number, hill: number, grass: number, grassDark: number, earth: number): Ambient & { id: K } => ({
+  id,
+  sky: [[0, sky[0]], [0.7, sky[1]], [1, sky[2]]],
+  hillLight,
+  hill,
+  grass,
+  grassDark,
+  earth,
+  cloud: { tint: 0xf4f8ff, alpha: 0.85 },
+  decor: 'plain',
+  platform: 'log',
+  ground: 'snow',
+  // Suelo muy claro: la pared del foso lleva más tinta para que el acero destaque.
+  pitMix: 0.52,
+});
+
+export const AMBIENTS: AmbientDefs<(typeof AMBIENT_IDS)[number]> = {
+  // La cueva de las pinturas, con la luz de la entrada.
+  'cueva-pinturas': snowy('cueva-pinturas', ['#3B3340', '#7A5F5C', '#B98B72'], 0x8a6f63, 0x6e574f, 0xe9e4e6, 0xbdb4bd, 0x5b4f52),
+  // La tundra, con el sol bajo.
+  'tundra': snowy('tundra', ['#7FA3C4', '#D9D3D6', '#FBD9BF'], 0xd3dbe6, 0xb4c1d2, 0xf4f8fc, 0xcbd9e8, 0x7b8799),
+  // El bosque de abedules.
+  'abedules': snowy('abedules', ['#8FB0CC', '#DCE3EA', '#F6E3D2'], 0xc6d3df, 0xa5b7c9, 0xf1f6fb, 0xc5d5e4, 0x74808f),
+  // El río helado.
+  'rio-helado': snowy('rio-helado', ['#6E9DC0', '#BFDCEB', '#EAF3F6'], 0xbcdbe8, 0x97c0d4, 0xeef8fc, 0xb9d8e6, 0x5f7f98),
+  // La pradera de los mamuts, al sol de la tarde.
+  'pradera-mamuts': snowy('pradera-mamuts', ['#7C93B8', '#E6C3B2', '#FFD9B0'], 0xd9c9c4, 0xb7a8ac, 0xfaf5f1, 0xdccdcb, 0x7d7580),
+  // El abrigo de roca, de noche.
+  'abrigo-roca': snowy('abrigo-roca', ['#33436A', '#62739B', '#9AA5C4'], 0x7d8db0, 0x627296, 0xc9d6e8, 0x97a9c4, 0x3c465c),
+  // La ventisca.
+  'ventisca': snowy('ventisca', ['#A9B6C4', '#D3DBE3', '#ECEFF2'], 0xd8dfe6, 0xc0cad5, 0xf9fbfd, 0xd2dbe5, 0x8793a1),
+  // El glaciar.
+  'glaciar': snowy('glaciar', ['#5C8FB8', '#A8D2E4', '#DDF0F6'], 0xa9d3e2, 0x7fb4cb, 0xe8f5fa, 0xa8cfe0, 0x4f7896),
+  // La cueva de hielo.
+  'cueva-hielo': snowy('cueva-hielo', ['#3A6A8E', '#6CA0BE', '#A6D0E0'], 0x82b4cb, 0x639ab6, 0xd4ebf4, 0x93c0d5, 0x35607e),
+  // La cantera de sílex.
+  'cantera-silex': snowy('cantera-silex', ['#6F86A4', '#C3C4CC', '#EFCFB8'], 0xa7a9b4, 0x858896, 0xeceff3, 0xb9bfca, 0x565a68),
+  // El desfiladero, al ponerse el sol.
+  'desfiladero': snowy('desfiladero', ['#4B5478', '#B48791', '#F5B48E'], 0x8f7f8e, 0x6f6476, 0xe6e6ee, 0xb3b1c4, 0x4e4a5e),
+  // El campamento del clan, al anochecer.
+  'campamento-clan': snowy('campamento-clan', ['#26324F', '#6B5D7C', '#E39A76'], 0x6d6681, 0x544f6b, 0xdde4f0, 0xa6b2cb, 0x443f57),
+};
 
 export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
   // Tronco que encaja: golpe hueco y corto, más agudo que el de piedra.
@@ -129,4 +175,9 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'prehistoria-persona', width: 198, height: 430 },
   { file: 'prehistoria-liebre', width: 138, height: 108 },
   { file: 'prehistoria-hacha', width: 146, height: 274 },
+  { file: 'prehistoria-cueva', width: 330, height: 286 },
+  { file: 'prehistoria-abedul', width: 74, height: 222 },
+  { file: 'prehistoria-choza', width: 288, height: 190 },
+  { file: 'prehistoria-glaciar', width: 248, height: 148 },
+  { file: 'prehistoria-pico', width: 420, height: 280 },
 ];
