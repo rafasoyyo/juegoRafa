@@ -58,6 +58,8 @@ La prehistoria admite `quizSkills: { sums: 'add', reading: 'words', max: { mediu
 
 Los animales, la entrada de la cueva, los bastones, las hachas y las personas llevan su medida en píxeles en la propia pregunta, y se dibujan igual de grandes arriba y en las respuestas. Así lo que se ve es lo que se compara, y las pruebas de Vitest comprueban que solo una respuesta vale. Donde la pregunta no se ve en el dibujo (el más largo, el más grande, el más alto, el que está fuera de sitio) hay una consigna dibujada, y la de «el más largo» es también el dibujo de la palabra LARGO. No llevan vista propia: usan las piezas de `QuizScene`, con la pista de apagar una respuesta, y `reveal` en las de cuentas y lectura.
 
+En las de cantidad (niveles 7 a 11) se compara igual, y lo que se ve es verdad: los cestos de los mayores traen debajo los cuencos que llenan, la balsa baja según el peso de la carga, no según su tamaño, y los caminos van por una cuadrícula para que todos los pasos midan lo mismo. En las de ordenar, la fila de arriba enseña el orden con la balsa cada vez más hundida o la barra de tiempo cada vez más larga. «Lo que dura más» solo compara cosas de duración muy distinta: la galleta y el salto nunca salen juntos, ni la hoguera y la noche.
+
 ### Nombres reservados
 
 Ambientes: `cueva-pinturas`, `tundra`, `abedules`, `rio-helado`, `pradera-mamuts`, `abrigo-roca`, `ventisca`, `glaciar`, `cueva-hielo`, `cantera-silex`, `desfiladero`, `campamento-clan`. Pruebas: `cave-fit`, `longest-stick`, `whose-print`, `hand-spans`, `tool-row`, `who-is-taller`, `holds-more`, `sinking-raft`, `rolled-rope`, `lasts-longer`, `shortest-path` y `clan-review`. Meta: `hearth-stones`. Texturas, SVG y efectos llevan el prefijo `prehistoria-`. Nadie más usa estos nombres.

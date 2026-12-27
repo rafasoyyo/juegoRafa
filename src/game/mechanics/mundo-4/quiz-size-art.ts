@@ -1,41 +1,24 @@
 /**
- * Dibujos de las pruebas de la bandera de la prehistoria (`src/learning/quiz/worlds/mundo-4/`). Lo que se
+ * Dibujos de las pruebas de comparar tamaños de la prehistoria (niveles 1 a 6). Lo que se
  * compara va siempre a la misma escala en el modelo y en las respuestas, con los pies en el suelo de su tarjeta.
  */
 
 import type Phaser from 'phaser';
-import type { Animal, AnimalId, Ask, Visual } from '../../../learning/quiz/worlds/mundo-4/kinds';
+import type { Animal, AnimalId, SizeVisual } from '../../../learning/quiz/worlds/mundo-4/kinds';
 import { adult, heightOf, young } from '../../../learning/quiz/worlds/mundo-4/animals';
-import type { QUIZ_KINDS } from '../../../learning/quiz/worlds/mundo-4/kinds';
 import { COLORS } from '../../config';
 import { bakeShared } from '../../ui/bake';
 import type { QuizLooks, VisualDrawers } from '../view-entry';
+import { card, drawAsk, FAINT, floorOf, paintPole, points, WOOD, WOOD_LIGHT, type G } from './quiz-kit';
 import { OCHRE, OCHRE_LIGHT, paintHand, SNOW, STONE, STONE_DARK, STONE_LIGHT } from './art';
 
 type C = Phaser.GameObjects.Container;
-type G = Phaser.GameObjects.Graphics;
 type Part = Phaser.GameObjects.GameObject;
 
-const WOOD = [0x8a5c3a, 0xa9713f, 0x6f4a36] as const;
-const WOOD_LIGHT = [0xb9855a, 0xd59b62, 0x9a6c50] as const;
 const BONE = 0xefe4cc;
 const CAVE = 0x8a7466;
 const CAVE_LIGHT = 0xa48d7d;
 const CAVE_DARK = 0x2a1d1e;
-const FAINT = 0xc9c2cc;
-
-const points = (...at: number[]): Phaser.Math.Vector2[] => Array.from({ length: at.length / 2 }, (_, i) => ({ x: at[2 * i]!, y: at[2 * i + 1]! })) as Phaser.Math.Vector2[];
-
-/** Suelo de una tarjeta de `h` de alto. */
-const floorOf = (h: number): number => h / 2 - 6;
-
-/** Tarjeta blanca detrás del modelo, para que se vea sobre cualquier cielo. */
-function card(scene: Phaser.Scene, w: number, h: number): G {
-  const g = scene.add.graphics();
-  g.fillStyle(COLORS.shadow).fillRoundedRect(-w / 2, -h / 2 + 8, w, h - 8, 28);
-  g.fillStyle(COLORS.white).fillRoundedRect(-w / 2, -h / 2, w, h - 8, 28);
-  return g;
-}
 
 // --- Animales ----------------------------------------------------------------------------------
 
@@ -74,7 +57,7 @@ const BODIES: Readonly<Record<AnimalId, { left: number; right: number; top: numb
 };
 
 /** Animal de `height` px de alto con los pies en (0, 0). */
-function drawAnimal(scene: Phaser.Scene, animal: AnimalId, height: number): C {
+export function drawAnimal(scene: Phaser.Scene, animal: AnimalId, height: number): C {
   const b = BODIES[animal];
   const k = height / (b.feet - b.top);
   const middle = (b.left + b.right) / 2;
@@ -128,12 +111,6 @@ function paintStick(g: G, length: number): void {
   g.fillStyle(BONE).fillRect(-11, 38 - length, 22, 6).fillRect(-11, 50 - length, 22, 6);
 }
 
-/** Palo tumbado de `x` a `x + length`, centrado en `y`. */
-function paintPole(g: G, x: number, y: number, length: number, tone: number): void {
-  g.fillStyle(WOOD[tone] ?? WOOD[0]).fillRoundedRect(x, y - 13, length, 26, 9);
-  g.fillStyle(WOOD_LIGHT[tone] ?? WOOD_LIGHT[0]).fillRoundedRect(x + 3, y - 11, length - 6, 10, 5);
-}
-
 /** Mano que ocupa `unit` de ancho, centrada en (0, 0). */
 function drawHand(scene: Phaser.Scene, unit: number, color: number = OCHRE): Phaser.GameObjects.Image {
   // La mano pintada va de 0,07 a 0,75 de su caja.
@@ -164,68 +141,6 @@ function paintRock(g: G, h: number): void {
   g.fillStyle(STONE_LIGHT).fillRoundedRect(-w, -h, w * 2, Math.min(h, 12), 6);
 }
 
-// --- Consignas ---------------------------------------------------------------------------------
-
-/** Flecha de dos puntas de `a` a `b` sobre una línea, tumbada o de pie. */
-function paintSpan(g: G, x0: number, y0: number, x1: number, y1: number): void {
-  const flat = y0 === y1;
-  const t = 13;
-  g.lineStyle(7, COLORS.coral);
-  if (flat) g.lineBetween(x0 + t, y0, x1 - t, y0);
-  else g.lineBetween(x0, y0 + t, x0, y1 - t);
-  g.fillStyle(COLORS.coral);
-  if (flat) g.fillTriangle(x0, y0, x0 + t * 1.4, y0 - t, x0 + t * 1.4, y0 + t).fillTriangle(x1, y0, x1 - t * 1.4, y0 - t, x1 - t * 1.4, y0 + t);
-  else g.fillTriangle(x0, y0, x0 - t, y0 + t * 1.4, x0 + t, y0 + t * 1.4).fillTriangle(x0, y1, x0 - t, y1 - t * 1.4, x0 + t, y1 - t * 1.4);
-}
-
-/** Dos palos, uno largo y otro corto: el que se pide, en color y con su flecha. */
-function paintLengths(g: G, long: boolean): void {
-  const pole = (y: number, length: number, on: boolean): void => {
-    if (on) paintPole(g, -100, y, length, 0);
-    else g.fillStyle(FAINT).fillRoundedRect(-100, y - 13, length, 26, 9);
-  };
-  pole(-22, 200, long);
-  pole(34, 90, !long);
-  if (long) paintSpan(g, -100, -52, 100, -52);
-  else paintSpan(g, -100, 64, -10, 64);
-}
-
-/** Muñecos de menor a mayor: el último, en color y medido de pies a cabeza. */
-function paintTallest(g: G): void {
-  [66, 88, 116].forEach((h, i) => {
-    const x = -70 + i * 58;
-    g.fillStyle(i === 2 ? OCHRE : FAINT).fillCircle(x, 60 - h + 14, 14).fillRoundedRect(x - 15, 60 - h + 31, 30, h - 31, 11);
-  });
-  paintSpan(g, 82, -58, 82, 62);
-}
-
-/** Piedras de menor a mayor con la última en color. */
-function paintBiggest(g: G): void {
-  [26, 44, 68].forEach((d, i) => g.fillStyle(i === 2 ? OCHRE : FAINT).fillEllipse([-68, -22, 48][i]!, 34 - d / 2, d, d));
-  paintSpan(g, -2, 58, 98, 58);
-}
-
-/** Barras que crecen con una que no toca, en color. */
-function paintMisplaced(g: G): void {
-  [30, 52, 100, 76, 98].forEach((h, i) => g.fillStyle(i === 2 ? OCHRE : FAINT).fillRoundedRect(-92 + i * 38, 58 - (i === 2 ? 22 : h), 28, i === 2 ? 22 : h, 7));
-}
-
-const PAINT_ASK: Readonly<Record<Ask, (g: G) => void>> = {
-  longest: (g) => paintLengths(g, true),
-  shortest: (g) => paintLengths(g, false),
-  biggest: paintBiggest,
-  misplaced: paintMisplaced,
-  tallest: paintTallest,
-};
-/** Caja de las consignas, antes de ajustarlas. */
-const ASK_W = 220;
-const ASK_H = 150;
-
-/** Consigna dibujada, ajustada a w×h. */
-function drawAsk(scene: Phaser.Scene, ask: Ask, w: number, h: number): Phaser.GameObjects.Image {
-  return bakeShared(scene, `prehistoria-pide-${ask}`, { x: -ASK_W / 2, y: -ASK_H / 2, width: ASK_W, height: ASK_H }, PAINT_ASK[ask]).setScale(Math.min(1, w / ASK_W, h / ASK_H));
-}
-
 // --- Cueva -------------------------------------------------------------------------------------
 
 /** Ancho de la entrada: por él pasan todos los que caben de alto. */
@@ -242,7 +157,7 @@ function paintCave(g: G, opening: number): void {
 
 // --- Altas -------------------------------------------------------------------------------------
 
-export const QUIZ_VISUALS: VisualDrawers<Visual> = {
+export const SIZE_VISUALS: VisualDrawers<SizeVisual> = {
   'prehistoria-animal': (scene, v, w, h) => {
     // Todos a la misma escala; solo se encoge al ir de dibujo de una palabra.
     const height = heightOf(v);
@@ -329,7 +244,7 @@ export const QUIZ_VISUALS: VisualDrawers<Visual> = {
 /** Respuestas altas, para lo que se compara de pie. */
 const TALL = { prompt: { top: 156, bottom: 306 }, options: { top: 322, bottom: 700 } } as const;
 
-export const QUIZ_LOOKS: QuizLooks<(typeof QUIZ_KINDS)[number]> = {
+export const SIZE_LOOKS: QuizLooks<'cave-fit' | 'longest-stick' | 'whose-print' | 'hand-spans' | 'tool-row' | 'who-is-taller'> = {
   'cave-fit': {
     // Cuatro respuestas de 204 caben en una fila a 4:3.
     area: { prompt: { top: 140, bottom: 400 }, options: { top: 430, bottom: 700 }, cell: [204, 220] },

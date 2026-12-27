@@ -2,17 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../../rng';
 import { hasSkill } from '../../skills';
 import { questionKey, type AgeBand, type Question, type QuizContext, type Visual } from '../../types';
+import { resultOf } from '../../sums';
 import { heightOf } from './animals';
 import type { QUIZ_KINDS } from './kinds';
+import { LASTS, MORE_LOGS } from './lasts-longer';
 import { QUIZZES } from './quizzes';
 import { OVER } from './who-is-taller';
 import { TOP } from './longest-stick';
+import { SEGMENT, WIDER } from './rolled-rope';
+import { pathSteps } from './shortest-path';
+import { WEIGHTS } from './sinking-raft';
 
 type Kind = (typeof QUIZ_KINDS)[number];
 const BANDS: readonly AgeBand[] = ['small', 'medium', 'big'];
 const SEEDS = Array.from({ length: 200 }, (_, i) => i + 1);
 /** Las que cambian la tercera pregunta desde los 5 años. */
-const WITH_SKILL: readonly Kind[] = ['longest-stick', 'whose-print', 'hand-spans'];
+const WITH_SKILL: readonly Kind[] = ['longest-stick', 'whose-print', 'hand-spans', 'rolled-rope', 'lasts-longer', 'shortest-path'];
+/** Las que ordenan con los mayores. */
+const ORDERED: readonly Kind[] = ['sinking-raft', 'lasts-longer'];
+const REVIEW: Kind = 'clan-review';
 
 const quiz = (kind: Kind, band: AgeBand, seed: number): Question[] => QUIZZES[kind].generate(band, createRng(seed), {} as QuizContext);
 
@@ -32,7 +40,7 @@ function only<T>(list: readonly T[], test: (x: T) => boolean): number {
   return list.findIndex(test);
 }
 
-describe.each(Object.keys(QUIZZES) as Kind[])('%s', (kind) => {
+describe.each((Object.keys(QUIZZES) as Kind[]).filter((k) => k !== REVIEW))('%s', (kind) => {
   it.each(BANDS)('%s: tres preguntas distintas con una sola respuesta', (band) => {
     for (const seed of SEEDS) {
       const qs = quiz(kind, band, seed);
@@ -41,6 +49,12 @@ describe.each(Object.keys(QUIZZES) as Kind[])('%s', (kind) => {
       for (const q of qs) {
         expect(q.kind).toBe(kind);
         expect(new Set(q.options.map((o) => o.key)).size).toBe(q.options.length);
+        if (band === 'big' && ORDERED.includes(kind) && !hasSkill(q)) {
+          expect(q.answer.form === 'multi' && q.answer.ordered && [...q.answer.targets].sort()).toEqual([0, 1, 2]);
+          expect(q.answer.form === 'multi' && q.answer.targets).not.toEqual([0, 1, 2]);
+          expect(q.prompt.items).toHaveLength(3);
+          continue;
+        }
         expect(q.answer.form === 'choice' && q.answer.correct).toHaveLength(1);
         expect(q.options[right(q)]).toBeDefined();
       }
@@ -197,5 +211,165 @@ describe('¿Quién es más alto?', () => {
       if (band === 'big') expect(Math.max(...heads)).toBeGreaterThanOrEqual(heads[right(q)]! + OVER);
       else expect(people.every((p) => p.stone === 0)).toBe(true);
     }
+  });
+});
+
+/** Las respuestas en el orden en que hay que tocarlas. */
+const inOrder = <T extends Visual['type']>(q: Question, type: T): Extract<Visual, { type: T }>[] => (q.answer.form === 'multi' ? q.answer.targets.map((t) => of(q.options[t]!.visual, type)) : []);
+/** Vale la respuesta con el número más alto (o más bajo), y no hay empate. */
+function wins(q: Question, amounts: readonly number[], best: (...xs: number[]) => number = Math.max): void {
+  expect(only(amounts, (a) => a === best(...amounts))).toBe(right(q));
+}
+
+describe('¿Dónde cabe más?', () => {
+  it('pequeños, lleno o vacío; medianos, el mismo cesto', () => {
+    for (const [band, n] of [['small', 2], ['medium', 3]] as const) {
+      for (const q of all('holds-more', band)) {
+        const baskets = options(q, 'prehistoria-basket');
+        expect(baskets).toHaveLength(n);
+        expect(new Set(baskets.map((b) => b.shape)).size).toBe(1);
+        if (band === 'small') expect(Math.min(...baskets.map((b) => b.fill))).toBe(0);
+        wins(q, baskets.map((b) => b.fill));
+      }
+    }
+  });
+
+  it('mayores: valen los cuencos, y nunca gana el cesto más alto', () => {
+    for (const q of all('holds-more', 'big')) {
+      const baskets = options(q, 'prehistoria-basket');
+      expect(new Set(baskets.map((b) => b.shape)).size).toBe(3);
+      wins(q, baskets.map((b) => b.bowls));
+      expect(baskets[right(q)]!.shape).not.toBe('tall');
+    }
+  });
+});
+
+describe('La balsa que se hunde', () => {
+  it.each([['small', 2, 3], ['medium', 3, 2]] as const)('%s: %i balsas y vale la más pesada', (band, n, gap) => {
+    for (const q of all('sinking-raft', band)) {
+      const weights = options(q, 'prehistoria-raft').map((r) => WEIGHTS[r.load]);
+      const sorted = [...weights].sort((a, b) => a - b);
+      expect(weights).toHaveLength(n);
+      sorted.slice(1).forEach((w, i) => expect(w - sorted[i]!).toBeGreaterThanOrEqual(gap));
+      wins(q, weights);
+    }
+  });
+
+  it('mayores: de la más ligera a la más pesada, con la hierba grande y ligera y la roca pequeña y pesada', () => {
+    for (const q of all('sinking-raft', 'big')) {
+      const loads = inOrder(q, 'prehistoria-raft').map((r) => r.load);
+      expect(loads).toEqual(expect.arrayContaining(['hay', 'rock']));
+      expect(WEIGHTS[loads[0]!] < WEIGHTS[loads[1]!] && WEIGHTS[loads[1]!] < WEIGHTS[loads[2]!]).toBe(true);
+    }
+  });
+});
+
+describe('La cuerda estirada y la enrollada', () => {
+  it('pequeños: la más larga; medianos: la misma que se enrolla', () => {
+    for (const q of all('rolled-rope', 'small')) wins(q, options(q, 'prehistoria-rope').map((r) => r.length));
+    for (const q of all('rolled-rope', 'medium')) {
+      const { length } = of(model(q), 'prehistoria-rolled');
+      expect(only(options(q, 'prehistoria-rope'), (r) => r.length === length)).toBe(right(q));
+    }
+  });
+
+  it('mayores: valen los tramos, y otra cuerda ocupa más que la más larga', () => {
+    for (const q of all('rolled-rope', 'big')) {
+      const ropes = options(q, 'prehistoria-knots');
+      wins(q, ropes.map((r) => r.segments));
+      expect(Math.max(...ropes.map((r) => r.width))).toBeGreaterThanOrEqual(ropes[right(q)]!.width + WIDER);
+      for (const r of ropes) expect(r.width).toBeLessThanOrEqual(r.segments * SEGMENT);
+    }
+  });
+
+  it('la tercera resta los tramos cortados, hasta 5 y hasta 10', () => {
+    for (const [band, max] of [['medium', 5], ['big', 10]] as const) {
+      const sums = all('rolled-rope', band, true).map((q) => of(model(q), 'operation'));
+      expect(new Set(sums.map((s) => `${s.op} ${s.thing.type}`))).toEqual(new Set(['sub prehistoria-rope-piece']));
+      expect(Math.max(...sums.map((s) => s.a))).toBe(max);
+    }
+  });
+});
+
+describe('¿Qué dura más?', () => {
+  const at = (what: (typeof LASTS)[number]): number => LASTS.indexOf(what);
+
+  it('pequeños: la noche; medianos: la hoguera con más leña', () => {
+    for (const q of all('lasts-longer', 'small')) {
+      const things = options(q, 'prehistoria-time').map((t) => t.what);
+      expect(things).toHaveLength(2);
+      expect(things[right(q)]).toBe('night');
+    }
+    for (const q of all('lasts-longer', 'medium')) {
+      const logs = options(q, 'prehistoria-fire').map((f) => f.logs);
+      wins(q, logs);
+      expect(logs.filter((n) => n > Math.max(...logs) - MORE_LOGS)).toHaveLength(1);
+    }
+  });
+
+  it('mayores: de lo que dura menos a lo que dura más, sin parejas dudosas', () => {
+    for (const q of all('lasts-longer', 'big')) {
+      const things = inOrder(q, 'prehistoria-time').map((t) => t.what);
+      expect([...things].sort((a, b) => at(a) - at(b))).toEqual(things);
+      expect(things.filter((t) => t === 'jump' || t === 'bite')).toHaveLength(1);
+      expect(things.filter((t) => t === 'fire' || t === 'night')).toHaveLength(1);
+    }
+  });
+
+  it('la tercera: SALTO y NOCHE con dibujo, o SALTO, NOCHE e INVIERNO sin él', () => {
+    for (const [band, best, n] of [['medium', 'NOCHE', 2], ['big', 'INVIERNO', 3]] as const) {
+      for (const q of all('lasts-longer', band, true)) {
+        const words = options(q, 'word');
+        expect(words).toHaveLength(n);
+        expect(words[right(q)]!.text).toBe(best);
+        expect(words.every((w) => w.show === (band === 'medium'))).toBe(true);
+      }
+    }
+  });
+});
+
+describe('El camino más corto', () => {
+  it('cuenta los pasos de un camino', () => {
+    expect(pathSteps([0, 0, 0, 0, 0])).toBe(5);
+    expect(pathSteps([1, 1, 0, 0, 0])).toBe(7);
+    expect(pathSteps([0, 2, 0, -1, -1])).toBe(11);
+  });
+
+  it.each([['small', 2], ['medium', 3], ['big', 3]] as const)('%s: %i caminos y vale el de menos pasos', (band, n) => {
+    for (const q of all('shortest-path', band)) {
+      const paths = options(q, 'prehistoria-path');
+      const steps = paths.map((p) => pathSteps(p.heights));
+      expect(steps).toHaveLength(n);
+      wins(q, steps, Math.min);
+      expect(paths.every((p) => p.steps === (band === 'big'))).toBe(true);
+      if (band === 'small') expect(Math.min(...steps)).toBe(5);
+    }
+  });
+
+  it('la tercera: una suma hasta 5, o la menor de dos sumas hasta 10', () => {
+    for (const q of all('shortest-path', 'medium', true)) expect(resultOf(of(model(q), 'operation'))).toBeLessThanOrEqual(5);
+    for (const q of all('shortest-path', 'big', true)) {
+      const totals = options(q, 'operation').map(resultOf);
+      expect(Math.max(...totals)).toBeLessThanOrEqual(10);
+      wins(q, totals, Math.min);
+    }
+  });
+});
+
+describe('Repaso del clan', () => {
+  it.each(BANDS)('%s: tres pruebas distintas, y solo la última puede ser de cuentas o de lectura', (band) => {
+    const seen = new Set<string>();
+    let skills = 0;
+    for (const seed of SEEDS) {
+      const qs = quiz(REVIEW, band, seed);
+      expect(qs).toHaveLength(3);
+      expect(new Set(qs.map((q) => q.kind)).size).toBe(3);
+      expect(qs.slice(0, 2).some(hasSkill)).toBe(false);
+      if (hasSkill(qs[2]!)) skills += 1;
+      for (const q of qs) seen.add(q.kind);
+    }
+    expect(seen.size).toBe(11);
+    expect(seen.has(REVIEW)).toBe(false);
+    expect(skills > 0).toBe(band !== 'small');
   });
 });

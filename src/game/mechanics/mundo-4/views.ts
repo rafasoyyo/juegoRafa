@@ -8,7 +8,8 @@ import { handDoor } from './hand-door-view';
 import { iceFloesMechanic } from './ice-floes-view';
 import { mammoth } from './mammoth-view';
 import { penumbraView } from './penumbra-view';
-import { QUIZ_LOOKS, QUIZ_VISUALS } from './quiz-art';
+import { AMOUNT_LOOKS, AMOUNT_VISUALS } from './quiz-amount-art';
+import { SIZE_LOOKS, SIZE_VISUALS } from './quiz-size-art';
 import { trunk } from './trunk-view';
 
 /** Mecánica de cada reto: plan, huecos y vista. */
@@ -20,10 +21,10 @@ export const ENEMIES: EnemyViews<(typeof ENEMY_KINDS)[number], EnemySpawn> = { i
 export const FEATURES: FeatureViews<(typeof FEATURE_KINDS)[number]> = { penumbra: penumbraView };
 
 /** Zonas de la pantalla, pictograma y, si la tiene, vista propia de cada prueba. */
-export const QUIZZES: QuizLooks<(typeof QUIZ_KINDS)[number]> = QUIZ_LOOKS;
+export const QUIZZES: QuizLooks<(typeof QUIZ_KINDS)[number]> = { ...SIZE_LOOKS, ...AMOUNT_LOOKS };
 
 /** Dibujo de cada `Visual` nuevo. */
-export const VISUALS: VisualDrawers<Visual> = QUIZ_VISUALS;
+export const VISUALS: VisualDrawers<Visual> = { ...SIZE_VISUALS, ...AMOUNT_VISUALS };
 
 /** Meta de 12 piezas del mapa. */
 export const GOALS: GoalDrawers<(typeof GOAL_KINDS)[number]> = {};
