@@ -137,13 +137,13 @@ Un mamut espera junto a un río con placas de hielo para llevar a Rufo a la otra
 
 Un lago helado se ha roto en placas. Una piedra pintada muestra una huella. Las placas más grandes que la huella aguantan; las más pequeñas se hunden despacio y Rufo rebota con suavidad a la anterior, sin pinchazo ni galleta menos. Siempre hay un camino de placas buenas que se puede saltar. Usa la pieza de las piedras del géiser.
 
-- 3-4 años: placas muy grandes o muy pequeñas. 5-6 años: la diferencia es menor. 7-8 años: dos huellas, y valen las placas más grandes que una y más pequeñas que la otra.
+- 3-4 años: placas muy grandes o muy pequeñas. 5-6 años: la diferencia es menor. 7-8 años: dos huellas, y valen las placas más grandes que una y más pequeñas que la otra; en la piedra, una placa pintada entre las dos lo recuerda. Encima de la que es demasiado grande, que no se podría saltar, hay una buena en lo alto de una columna de hielo.
 
 | Momento | Qué pasa |
 |---|---|
 | Acierta | Cada placa buena suena al pisarla y, al llegar a la orilla, un reno se sacude la nieve. |
 | 1.er fallo | La placa se hunde despacio con un crujido, Rufo vuelve a la anterior y la huella de la piedra se ilumina. |
-| 2.º fallo | La huella aparece un momento dibujada sobre cada placa, para ver en cuáles cabe. |
+| 2.º fallo | La huella aparece un momento dibujada sobre cada placa, para ver en cuáles cabe. Si hay dos, una detrás de otra. |
 | 3.er fallo | Lalo vuela sobre las placas buenas y las otras se hunden solas: solo queda el camino bueno. |
 
 Las placas pequeñas miden al menos una baldosa y media, para que fallar sea por elegir mal y no por no acertar con el salto.
@@ -258,7 +258,7 @@ Ciclo de cada cambio: `openspec-explore` (si hay dudas) → `openspec-propose` �
 | ★ | Prueba con niños del reto A | ¿Un niño de 4 años entiende que el tronco del bloque es el que cae? ¿Compara con el cartel o prueba al azar? Lo que salga se ajusta antes de construir B, C y D. | — | Notas de la prueba. | Pendiente. Rafael pidió seguir con el reto B sin esperarla (27-12-2026) |
 | 2 | `reto-manos` | El reto B: generador de filas por tamaño con uno o dos huecos, la mano que se estampa y la losa. | `course-challenges`, `level-courses` | Pruebas del generador por franja. La losa no se puede saltar. Revisión a 844×390. | Programado (PR #82), con un nivel 2 provisional para probarlo |
 | 3 | `reto-mamut` | El reto C: generador de cestos y el mamut como plataforma que se mueve, reutilizando el braquiosaurio. | `course-challenges`, `platformer-level`, `game-audio` | Pruebas de los cestos: uno solo llega a la marca. Rufo no puede caerse del lomo en marcha. | Programado, con un nivel 3 provisional para probarlo |
-| 4 | `reto-placas-de-hielo` | El reto D sobre la pieza del géiser, con la regla de tamaño en lugar de la forma. | `course-challenges`, `platformer-level` | Pruebas del generador por franja. Siempre hay un camino de placas buenas que se puede saltar. | |
+| 4 | `reto-placas-de-hielo` | El reto D sobre la pieza del géiser, con la regla de tamaño en lugar de la forma. | `course-challenges`, `platformer-level` | Pruebas del generador por franja. Siempre hay un camino de placas buenas que se puede saltar. | Programado, con un nivel 4 provisional para probarlo |
 | 5 | `cuevas-a-oscuras` (en paralelo con 1 a 4) | La penumbra como dato del recorrido, el círculo de luz de la brasa y las antorchas. | `platformer-level`, `level-courses`, `performance` | Nivel en penumbra dentro del presupuesto con la CPU frenada ×4. Captura a 844×390: todo reto, foso y enemigo se distingue fuera del círculo. | |
 | 6 | `enemigos-del-hielo` (en paralelo con 1 a 4) | Carámbano, murciélagos y dientes de sable, con su arte. | `level-enemies`; arte anotado en `LICENSES.md` | Pruebas de movimiento y de colocación. El carámbano nunca sale de su columna y su aviso se ve venir en el móvil. | |
 | 7 | `pruebas-bandera-prehistoria` (en paralelo con 1 a 4) | Once tipos de prueba nuevos, el repaso y su catálogo. TypeScript puro. | `flag-quiz` | Pruebas deterministas con semilla para cada prueba y franja. Cada prueba revisada en la pantalla de la bandera a 844×390. | |

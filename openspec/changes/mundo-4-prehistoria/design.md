@@ -32,6 +32,10 @@ Los tamaños son niveles enteros. Los bloques equivocados se eligen con la misma
 
 El mamut espera mirando a Rufo y sostiene su cesto con la trompa entre el último bloque y el agua, a la altura de los bloques: así la marca se compara en horizontal y se ve también en una tablet 4:3. Después de comer se da la vuelta y se agacha. Es el dibujo del boceto aprobado, en dos SVG (cuerpo y trompa) para que la trompa gire. Con los mayores, alargar la marca engañaría, porque los cestos no tienen la misma forma: la segunda pista cuenta los puñados.
 
+### Las placas se comparan a tamaño real
+
+La huella de la piedra mide lo mismo que la que sale sobre las placas en la segunda pista: cabe en las buenas y se sale de las pequeñas. Con dos huellas salen una detrás de otra, porque juntas no se distinguen. Un salto cómodo cruza unas 2,4 baldosas, así que una placa demasiado grande (3,1) no se puede saltar: encima hay una buena, en la fila de arriba de la pieza `piedras`, sobre una columna de hielo. Al pisar una buena solo se ve la huella en ella, sin dar pistas de las vecinas.
+
 ### La novedad es un dato del nivel
 
 `penumbra` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. La sombra es una sola imagen con el hueco de luz, dibujada una vez y movida con Rufo; se mide en el nivel en penumbra más cargado.

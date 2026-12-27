@@ -11,6 +11,10 @@ export const OCHRE = 0xb5482a;
 export const OCHRE_LIGHT = 0xe08a4a;
 export const SNOW = 0xf7fbff;
 export const SNOW_SHADE = 0xd3e1f0;
+export const WATER = 0x5f93b8;
+export const WATER_DARK = 0x3f6f96;
+export const ICE = 0xe3f1fa;
+export const ICE_SHADE = 0xa9cbe0;
 
 /** Mano en ocre de `s` px de alto, centrada en (s / 2, s / 2). */
 export function paintHand(g: Phaser.GameObjects.Graphics, s: number): void {

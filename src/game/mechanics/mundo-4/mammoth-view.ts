@@ -13,13 +13,9 @@ import { transporte, type RideLook, type RideStage } from '../../challenges/piec
 import { BLOCK_SIZE, GROUND_TOP } from '../../level-course';
 import { ROW_BASE } from '../../levels/types';
 import { bakePiece, bakeShape, bakeShared } from '../../ui/bake';
-import { drawBlock, OCHRE, SNOW, SNOW_SHADE, STONE_DARK, STONE_LIGHT } from './art';
+import { drawBlock, ICE, ICE_SHADE, OCHRE, SNOW, SNOW_SHADE, STONE_DARK, STONE_LIGHT, WATER, WATER_DARK } from './art';
 import { FAR_BANK, MAMMOTH } from './mammoth';
 
-const WATER = 0x5f93b8;
-const WATER_DARK = 0x3f6f96;
-const ICE = 0xe3f1fa;
-const ICE_SHADE = 0xa9cbe0;
 const WICKER = 0x8f6236;
 const WICKER_DARK = 0x5e3d22;
 const GRASS = 0x8fa352;

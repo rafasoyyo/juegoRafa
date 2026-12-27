@@ -131,6 +131,7 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 | Archivo | Origen |
 |---|---|
 | `svg/prehistoria-mamut.svg`, `svg/prehistoria-trompa.svg` | propios: el mamut del boceto del mundo 4, con la trompa aparte para moverla |
+| `svg/prehistoria-reno.svg` | propio: el reno del boceto del mundo 4 |
 
 ### Mundo 5: Egipto
 

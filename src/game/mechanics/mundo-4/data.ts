@@ -1,10 +1,11 @@
 /** Altas del mundo 4: los datos de sus mecánicas. TypeScript puro (sin Phaser). */
 
 import { hz, tone } from '../../audio/layers';
-import { huecoShape, paredShape, transporteShape } from '../../challenges/pieces/geometry';
+import { huecoShape, paredShape, piedrasShape, transporteShape } from '../../challenges/pieces/geometry';
 import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset } from '../entry';
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES } from './kinds';
 import { HAND_DOOR } from './hand-door';
+import { ICE_FLOES } from './ice-floes';
 import { MAMMOTH } from './mammoth';
 import { TRUNK } from './trunk';
 
@@ -16,6 +17,7 @@ export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
   trunk: huecoShape(TRUNK.size),
   'hand-door': paredShape(HAND_DOOR),
   mammoth: transporteShape(MAMMOTH),
+  'ice-floes': piedrasShape(ICE_FLOES),
 };
 
 /** Colocación y alcance de cada enemigo. */
@@ -66,10 +68,22 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
       tone(0, 0.6, 'sine', [[0, 98], [0.2, 165], [0.55, 131]], 0.3, 0.05),
     ],
   }),
+  // Placa que aguanta: toque limpio de hielo, cada paso una nota más arriba.
+  'prehistoria-hielo': ({ index = 0 }) => ({
+    layers: [
+      tone(0, 0.3, 'sine', hz(PALM_NOTES[Math.max(0, Math.min(PALM_NOTES.length - 1, Math.round(index)))]!) * 2, 0.26, 0.006),
+      { kind: 'noise', start: 0, dur: 0.05, attack: 0.006, gain: 0.14, filterHz: 3800, q: 1 },
+    ],
+  }),
+  // El reno se sacude la nieve: roces blandos y seguidos.
+  'prehistoria-nieve': () => ({
+    layers: [0, 0.14, 0.28, 0.42].map((start) => ({ kind: 'noise' as const, start, dur: 0.12, attack: 0.03, gain: 0.18, filterHz: 1700, q: 0.6 })),
+  }),
 };
 
 /** Dibujos de `public/assets/svg/` que solo usa este mundo, con el tamaño en que se cargan. */
 export const SVGS: readonly SvgAsset[] = [
   { file: 'prehistoria-mamut', width: 413, height: 313 },
   { file: 'prehistoria-trompa', width: 131, height: 196 },
+  { file: 'prehistoria-reno', width: 348, height: 404 },
 ];
