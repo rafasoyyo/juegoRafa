@@ -28,6 +28,7 @@ import {
   drawThing,
   drawTile,
 } from './island-art';
+import { drawOperation, drawWord, type Counted } from './skills-art';
 import type { QuizLook } from '../../mechanics/view-entry';
 import { WORLD_QUIZ_LOOKS, WORLD_VISUALS } from '../../mechanics/views';
 
@@ -238,8 +239,11 @@ export function drawPaint(scene: Phaser.Scene, size: number): C {
 
 // --- Visuales nuevos de las opciones -------------------------------------------------------------
 
-/** Dibuja los `Visual` nuevos centrados en (0, 0) dentro de w×h. Devuelve `null` si no es uno de ellos. */
-export function drawExtraVisual(scene: Phaser.Scene, v: Visual, w: number, h: number): C | null {
+/**
+ * Dibuja los `Visual` nuevos centrados en (0, 0) dentro de w×h. Devuelve `null` si no es uno de ellos.
+ * `counted` recibe lo que ilumina la pista de una cuenta o de una palabra.
+ */
+export function drawExtraVisual(scene: Phaser.Scene, v: Visual, w: number, h: number, counted?: Counted[]): C | null {
   const s = Math.min(w, h);
   switch (v.type) {
     case 'sized':
@@ -294,6 +298,10 @@ export function drawExtraVisual(scene: Phaser.Scene, v: Visual, w: number, h: nu
       return drawFigure(scene, v.figure, s * 0.9);
     case 'mix':
       return drawMix(scene, v.shapes, w * 0.95, h * 0.9);
+    case 'operation':
+      return drawOperation(scene, v, w, h, counted);
+    case 'word':
+      return drawWord(scene, v, w, h, counted);
     default:
       // Los de los mundos 4 en adelante, de su alta en `src/game/mechanics/`.
       return (WORLD_VISUALS as Partial<Record<string, (scene: Phaser.Scene, v: Visual, w: number, h: number) => C>>)[v.type]?.(scene, v, w, h) ?? null;

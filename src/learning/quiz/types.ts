@@ -104,6 +104,9 @@ export type EggPattern = 'plain' | 'spots' | 'stripes';
 /** Iconos de consigna de «¿Te acuerdas?»: de qué trata la pregunta. */
 export type TopicIcon = 'landscape' | 'block' | 'path';
 
+/** Operaciones de las preguntas de cuentas (`sums.ts`). */
+export type Operator = 'add' | 'sub' | 'mul' | 'div';
+
 /** Direcciones de las flechas de «Huellas en la nieve». */
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export interface GridCell {
@@ -176,6 +179,14 @@ export type Visual =
   | { type: 'figure'; figure: FigureId }
   /** Formas sueltas de colores, para contar los triángulos entre ellas. */
   | { type: 'mix'; shapes: { shape: ShapeId; color: number }[] }
+  /**
+   * Una cuenta con el hueco del resultado (`sums.ts`). `thing` es lo que se cuenta y `show`, qué se ve desde
+   * el principio: las cosas y los signos, solo las cosas o solo los signos. Con `help` (la pista) se ven
+   * siempre las cosas; al repartir, ya repartidas.
+   */
+  | { type: 'operation'; op: Operator; a: number; b: number; thing: Visual; show: 'both' | 'things' | 'signs'; help?: boolean }
+  /** Palabra o frase que se lee (`words.ts`) y el dibujo de lo que dice, a la vista desde el principio o solo con la pista. */
+  | { type: 'word'; text: string; picture: Visual; show: boolean }
   | WorldVisual;
 
 /**
@@ -282,6 +293,8 @@ export type HintKind =
   | 'fold'
   | 'peek'
   | 'hop'
+  /** Las cosas que se cuentan o el dibujo de la palabra: sale al primer fallo y se queda (`skills.ts`). */
+  | 'reveal'
   | WorldHint;
 
 export interface Question {
@@ -385,6 +398,10 @@ export function visualKey(v: Visual): string {
       return `figure:${v.figure}`;
     case 'mix':
       return `mix:${v.shapes.map((x) => x.shape).join(',')}`;
+    case 'operation':
+      return `operation:${v.op}:${v.a}:${v.b}`;
+    case 'word':
+      return `word:${v.text}`;
     default:
       return worldVisualKey(v);
   }
