@@ -21,7 +21,7 @@ export type DecorKind =
 export type GroundStyle = 'grass' | 'sand' | 'snow' | 'cloud';
 
 /** Las plataformas se dibujan como un tronco o como una nube mullida. */
-export type PlatformStyle = 'log' | 'cloud';
+export type PlatformStyle = 'log' | 'cloud' | 'slab';
 
 export interface Ambient {
   id: AmbientId;
@@ -43,8 +43,8 @@ export interface Ambient {
   pitMix?: number;
   /** Opacidad del arcoíris del horizonte (0 a 1); si falta, `RAINBOW_ALPHA` (`horizon-rainbow.ts`). */
   rainbowAlpha?: number;
-  /** Qué hay en el fondo de los fosos: pinchos de acero (si falta) o un charco de lava (la isla). */
-  pit?: 'spikes' | 'lava';
+  /** Qué hay en el fondo de los fosos: pinchos de acero (si falta), un charco de lava o picos de hielo (una grieta). */
+  pit?: 'spikes' | 'lava' | 'ice';
   /** Color del mar de la playa (`decor: 'beach'`); si falta, el azul claro de los mundos 1 y 2. */
   sea?: number;
   /** El gran volcán de la isla humea al fondo, detrás de las colinas. */

@@ -27,6 +27,7 @@ Sin las oleadas 0 y 1, los nueve mundos tocarían las mismas líneas de los mism
 | `movimientos-de-enemigo` | Ocho movimientos con aviso | Todos |
 | `carga-por-mundo` | El juego no tarda más en arrancar por tener 12 mundos | Todos |
 | `cuentas-y-lectura-en-la-bandera` | Operaciones y palabras en la prueba de la bandera, con las mismas reglas, dibujo y pista en todos | Todos, antes de su grupo de pruebas |
+| `musica-y-suelo-por-mundo` | Melodía de nivel propia (`music`), grietas de hielo (`pit: 'ice'`), lajas de piedra (`platform: 'slab'`) y efecto de la piedra que se hunde (`sinkSfx`) | El que lo quiera; el 4 lo usa todo |
 | `previews-de-los-doce-mundos` | Probar cada mundo en la tablet desde su enlace | Todos |
 
 En la oleada 1, `mapa-de-doce-mundos` y `carga-por-mundo` tocan los dos el registro de mundos, y `novedades-de-nivel` y `piezas-de-reto` leen los dos la zona de los retos. Son cruces pequeños: el segundo en fusionarse trae `dev` antes.

@@ -90,5 +90,16 @@ export const WORLD_SFX_NAMES = [
   ...m11.SFX_NAMES,
   ...m12.SFX_NAMES,
 ] as const;
+export const WORLD_TRACK_IDS = [
+  ...m4.TRACK_IDS,
+  ...m5.TRACK_IDS,
+  ...m6.TRACK_IDS,
+  ...m7.TRACK_IDS,
+  ...m8.TRACK_IDS,
+  ...m9.TRACK_IDS,
+  ...m10.TRACK_IDS,
+  ...m11.TRACK_IDS,
+  ...m12.TRACK_IDS,
+] as const;
 
 export type WorldEnemySpawn = m4.EnemySpawn | m5.EnemySpawn | m6.EnemySpawn | m7.EnemySpawn | m8.EnemySpawn | m9.EnemySpawn | m10.EnemySpawn | m11.EnemySpawn | m12.EnemySpawn;

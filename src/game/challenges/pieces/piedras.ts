@@ -9,6 +9,7 @@ import { failRun, passRun } from '../../../learning/challenges/ladder';
 import type { Rng } from '../../../learning/quiz/rng';
 import type { AgeBand } from '../../../learning/quiz/types';
 import { audio } from '../../audio/audio-engine';
+import type { SfxName } from '../../audio/sfx';
 import { GROUND_TOP } from '../../level-course';
 import { TILE, type WorldSpike } from '../../levels/types';
 import { ChallengeView, CHALLENGE_DEPTH, type ChallengeHooks } from '../challenge-view';
@@ -47,6 +48,8 @@ export interface StonesLook {
   onStep(i: number): void;
   /** Primer fallo: la muestra enseña lo que se buscaba. `next` es la piedra que tocaba, si van en orden. Devuelve lo que dura (ms). */
   hint1(next: number | undefined): number;
+  /** Efecto de la piedra mala al hundirse (hielo que cruje, piedra que cae…). Suena con el aviso de fallo de siempre. */
+  readonly sinkSfx?: SfxName;
   /** Rufo llega a la otra orilla. */
   onCorrect(): void;
 }
@@ -157,6 +160,7 @@ class PiedrasView<P> extends ChallengeView {
     this.hopping = true;
     const event = failRun(this.run);
     audio.sfx('nope');
+    if (this.look.sinkSfx) audio.sfx(this.look.sinkSfx);
     this.hooks.hold(true);
     const body = this.fox.body;
     body.setAllowGravity(false);

@@ -12,8 +12,8 @@ import * as m9 from './mundo-9/data';
 import * as m10 from './mundo-10/data';
 import * as m11 from './mundo-11/data';
 import * as m12 from './mundo-12/data';
-import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset } from './entry';
-import type { WORLD_AMBIENT_IDS, WORLD_CHALLENGE_KINDS, WORLD_ENEMY_KINDS, WORLD_FEATURE_KINDS, WORLD_SFX_NAMES, WorldEnemySpawn } from './kinds';
+import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset, TrackSources } from './entry';
+import type { WORLD_AMBIENT_IDS, WORLD_CHALLENGE_KINDS, WORLD_ENEMY_KINDS, WORLD_FEATURE_KINDS, WORLD_SFX_NAMES, WORLD_TRACK_IDS, WorldEnemySpawn } from './kinds';
 
 export const WORLD_CHALLENGES: ChallengeShapes<(typeof WORLD_CHALLENGE_KINDS)[number]> = {
   ...m4.CHALLENGES,
@@ -69,6 +69,17 @@ export const WORLD_SFX: SfxRecipes<(typeof WORLD_SFX_NAMES)[number]> = {
   ...m10.SFX,
   ...m11.SFX,
   ...m12.SFX,
+};
+export const WORLD_TRACKS: TrackSources<(typeof WORLD_TRACK_IDS)[number]> = {
+  ...m4.TRACKS,
+  ...m5.TRACKS,
+  ...m6.TRACKS,
+  ...m7.TRACKS,
+  ...m8.TRACKS,
+  ...m9.TRACKS,
+  ...m10.TRACKS,
+  ...m11.TRACKS,
+  ...m12.TRACKS,
 };
 export const WORLD_SVGS: readonly SvgAsset[] = [
   ...m4.SVGS,
