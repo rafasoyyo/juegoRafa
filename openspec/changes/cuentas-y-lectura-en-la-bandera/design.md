@@ -31,6 +31,22 @@ Las palabras salen de una lista cerrada por prueba, revisada a mano. Los generad
 
 Mayúsculas en los mundos 4 a 7, como el alias del perfil, y minúsculas con las frases de los mundos 8 a 12. Baloo 2, ya incluida, con las tildes y la Ñ.
 
+### La pista sale al primer fallo y se queda
+
+En las demás pruebas el primer fallo repite la demostración. Aquí la demostración no ayuda a quien no sabe leer o no conoce el signo, así que la pista (`reveal`) sale ya al primero y sigue a la vista hasta que se acaba la pregunta. *Alternativa descartada:* enseñarla un momento, que obliga a recordarla.
+
+### Al restar, una sola fila con cosas tachadas
+
+Con 5 cosas a un lado del signo y 2 al otro, contarlas da 7. Se dibujan las 5 y se tachan las 2 que se van.
+
+### Grupos y repartos, 30 cosas como mucho
+
+Son las que caben dibujadas en la pista a 844×390 y se pueden contar. De 5 a 6 años, 10. `quizSkills.max` es solo para sumas y restas.
+
+### La vigilancia busca en toda la pregunta
+
+`skillProblems` recorre el modelo, las respuestas y la escena, así que también ve las cuentas de una prueba con vista propia si usan los dibujos `operation` y `word`. Una vista propia dibuja la pista cuando `state().revealed` es cierto.
+
 ## Risks / Trade-offs
 
 - [El niño no lee todavía] → Las otras dos preguntas no piden leer, y la pista enseña el dibujo.
