@@ -9,11 +9,10 @@ import type { Rng } from '../../rng';
 import { makeOperation, operationQuestion } from '../../sums';
 import type { AgeBand, Question, Visual } from '../../types';
 import { choice } from './choice';
+import { MAX_SUM } from './sums-max';
 
 /** Colores de palo. */
 export const TONES = 3;
-/** Tope de las sumas de cada franja: el del mundo (`quizSkills.max`). */
-const MAX_SUM = { medium: 5, big: 10 } as const;
 
 function question(band: AgeBand, rng: Rng): Question {
   const tone = rng.int(0, TONES - 1);

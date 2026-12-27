@@ -1,0 +1,31 @@
+{
+  "ambient": "nieve",
+  "length": 161,
+  "steps": [],
+  "platforms": [],
+  "blocks": [
+    { "x": 13.5, "row": "low" },
+    { "x": 14.7, "row": "low" },
+    { "x": 24.0, "row": "high" },
+    { "x": 25.2, "row": "high" },
+    { "x": 57.0, "row": "low" },
+    { "x": 58.2, "row": "low" },
+    { "x": 68.0, "row": "high" },
+    { "x": 69.2, "row": "high" },
+    { "x": 79.0, "row": "low" },
+    { "x": 80.2, "row": "low" },
+    { "x": 90.0, "row": "high" },
+    { "x": 91.2, "row": "high" },
+    { "x": 127.0, "row": "low" },
+    { "x": 128.2, "row": "low" },
+    { "x": 138.0, "row": "high" },
+    { "x": 139.2, "row": "high" },
+    { "x": 149.0, "row": "low" },
+    { "x": 150.2, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "mammoth", "x": 41 },
+    { "kind": "ice-floes", "x": 107 }
+  ]
+}

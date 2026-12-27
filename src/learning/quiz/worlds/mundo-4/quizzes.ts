@@ -2,9 +2,15 @@
 
 import type { QuizEntry } from '../entry';
 import { caveFitQuiz } from './cave-fit';
+import { clanReviewQuiz } from './clan-review';
 import { handSpansQuiz } from './hand-spans';
+import { holdsMoreQuiz } from './holds-more';
 import type { QUIZ_KINDS } from './kinds';
+import { lastsLongerQuiz } from './lasts-longer';
 import { longestStickQuiz } from './longest-stick';
+import { rolledRopeQuiz } from './rolled-rope';
+import { shortestPathQuiz } from './shortest-path';
+import { sinkingRaftQuiz } from './sinking-raft';
 import { toolRowQuiz } from './tool-row';
 import { whoIsTallerQuiz } from './who-is-taller';
 import { whosePrintQuiz } from './whose-print';
@@ -56,6 +62,54 @@ export const QUIZZES: Readonly<Record<(typeof QUIZ_KINDS)[number], QuizEntry>> =
       title: '¿Quién es más alto?',
       goal: 'Comparar alturas de verdad, aunque alguien esté subido a una piedra.',
       how: 'Mira desde los pies hasta la cabeza. ¿Y si se bajan de la piedra?',
+    },
+  },
+  'holds-more': {
+    generate: holdsMoreQuiz,
+    guide: {
+      title: '¿Dónde cabe más?',
+      goal: 'Comparar cuánto cabe, sin fiarse solo de la altura.',
+      how: '¿Cuál tiene más hierba? Si hay cuencos, vamos a contarlos.',
+    },
+  },
+  'sinking-raft': {
+    generate: sinkingRaftQuiz,
+    guide: {
+      title: 'La balsa que se hunde',
+      goal: 'Comparar pesos: lo que pesa más hunde más la balsa.',
+      how: '¿Qué balsa está más metida en el agua? ¿Lo grande siempre pesa más?',
+    },
+  },
+  'rolled-rope': {
+    generate: rolledRopeQuiz,
+    guide: {
+      title: 'La cuerda estirada y la enrollada',
+      goal: 'Entender que una cuerda mide lo mismo aunque cambie de forma, y restar tramos.',
+      how: 'Si la estiramos otra vez, ¿hasta dónde llega?',
+    },
+  },
+  'lasts-longer': {
+    generate: lastsLongerQuiz,
+    guide: {
+      title: '¿Qué dura más?',
+      goal: 'Comparar cuánto duran las cosas, y leer sus nombres.',
+      how: '¿Qué se acaba antes? ¿Y qué tarda mucho en acabarse?',
+    },
+  },
+  'shortest-path': {
+    generate: shortestPathQuiz,
+    guide: {
+      title: 'El camino más corto',
+      goal: 'Comparar caminos contando pasos, y sumar sus partes.',
+      how: 'Síguelo con el dedo. ¿Cuántos pasos da Rufo hasta la hoguera?',
+    },
+  },
+  'clan-review': {
+    generate: clanReviewQuiz,
+    guide: {
+      title: 'Repaso del clan',
+      goal: 'Recordar lo aprendido: tres preguntas de pruebas anteriores.',
+      how: '¿Te acuerdas de esta? ¿Cómo lo hicimos?',
     },
   },
 };

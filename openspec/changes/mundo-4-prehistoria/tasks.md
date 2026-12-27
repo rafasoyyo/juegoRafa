@@ -39,8 +39,9 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 ## 7. Pruebas de la bandera (ramas `mundo4-pruebas-1` y `mundo4-pruebas-2`, en paralelo)
 
 - [x] 7.1 Pruebas de los niveles 1 a 6, con generador, texto para el adulto y dibujo. Verificar con sus pruebas de Vitest por franja y en la pantalla de la bandera a 844×390.
-- [ ] 7.2 Pruebas de los niveles 7 a 11 y el repaso. Verificar igual, y que el repaso no repite prueba.
-- [ ] 7.3 (hecho en los niveles 2, 3 y 4; faltan 9, 10 y 11) Tercera pregunta de lectura (niveles 2, 3 y 10) y de cuentas (4, 9 y 11), con `cuentas-y-lectura-en-la-bandera` ya en `mundo4`. Verificar con Vitest que de 3 a 4 años no aparecen y que nada pasa de 5 ni de 10 en su franja, y fallando una vez cada una a 844×390 para ver su pista.
+- [x] 7.2 Pruebas de los niveles 7 a 11 y el repaso. Verificar igual, y que el repaso no repite prueba.
+- [x] 7.3 Tercera pregunta de lectura (niveles 2, 3 y 10) y de cuentas (4, 9 y 11), con `cuentas-y-lectura-en-la-bandera` ya en `mundo4`. Verificar con Vitest que de 3 a 4 años no aparecen y que nada pasa de 5 ni de 10 en su franja, y fallando una vez cada una a 844×390 para ver su pista.
+- [x] 7.4 Niveles 8 a 12 provisionales del borrador, para llegar a todas las pruebas. Los sustituye 10.2. Verificar con `npx vitest run src/game/worlds`.
 
 ## 8. Mapa, meta y final (rama `mundo4-mapa`, en paralelo)
 
