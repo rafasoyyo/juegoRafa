@@ -1,6 +1,10 @@
 # Cambios
 
-Qué trae cada versión del juego, la más reciente primero. El número es el de `package.json` y se ve en la esquina de la pantalla de inicio.
+Qué trae cada versión del juego, la más reciente primero. El número es el de `package.json` y se ve en la esquina de la pantalla de inicio. Lo nuevo se apunta en «Próxima versión»; el número y la fecha se ponen solos al publicar.
+
+## Próxima versión
+
+- Las versiones de prueba muestran su propio número en la pantalla de inicio, con la rama y un contador.
 
 ## 1.0.0 (24 de diciembre de 2026)
 

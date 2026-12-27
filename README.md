@@ -78,12 +78,25 @@ Contenido nuevo (niveles, retos) va como datos en `content/`, sin tocar el motor
 
 ## Versiones
 
-Lo que trae cada versión está en [CHANGELOG.md](CHANGELOG.md), y su número se ve en la esquina de la pantalla de inicio. Para publicar una:
+Lo que trae cada versión está en [CHANGELOG.md](CHANGELOG.md), y su número se ve en la esquina de la pantalla de inicio. Los números los pone GitHub Actions con `scripts/version.mjs`; `package.json` no se cambia a mano.
 
-1. En `dev`, subir el número con `npm version <número> --no-git-tag-version` y añadir su apartado al `CHANGELOG.md`.
+**Previews.** Cada una lleva la versión de su rama, el nombre de la rama y un contador, por ejemplo `1.0.0-mundo4.57`. Solo existe en la preview: no deja commit ni etiqueta.
+
+**Producción:**
+
+1. Cada PR con algo que se note apunta su novedad en «Próxima versión» del `CHANGELOG.md`.
 2. Fusionar `dev` en `main` por PR. Esto no publica nada.
-3. Lanzar a mano en GitHub Actions, desde `main`, «Despliegue a producción (Firebase)», y comprobar el juego publicado.
-4. Crear la etiqueta `v<número>` y la versión de GitHub sobre el commit desplegado.
+3. Lanzar a mano en GitHub Actions, desde `main`, «Despliegue a producción (Firebase)» y elegir en el desplegable qué número sube:
+
+   | Valor | Cuándo | Desde la 1.4.2 queda |
+   | --- | --- | --- |
+   | `mayor` | un cambio grande del juego | 2.0.0 |
+   | `minor` | novedades, como un mundo | 1.5.0 |
+   | `patch` | arreglos | 1.4.3 |
+
+El workflow calcula el número, prueba, compila y publica. Después crea la etiqueta y la versión de GitHub, y deja en `dev` un commit con `package.json` y el `CHANGELOG.md` al día. `main` lo recibe en la siguiente fusión, y sin ella no deja publicar otra versión. Si falla solo el trabajo «registrar», se repite con «Re-run failed jobs».
+
+`npm run deploy` publica desde el ordenador sin poner número: mejor no usarlo para producción.
 
 ## Hoja de ruta
 
