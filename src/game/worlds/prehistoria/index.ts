@@ -1,6 +1,8 @@
 /**
- * Mundo 4, «La hoguera del clan» (`docs/MUNDO-4.md`), en construcción: de momento, un nivel de prueba
- * por reto (el tronco, la puerta de las manos, el mamut y las placas de hielo), otro a oscuras, dos para los enemigos y cinco para llegar a todas las pruebas de la bandera, sobre un paisaje que ya existía. El mapa, el hogar, el final y el castillo son los definitivos. TypeScript puro (sin Phaser).
+ * Mundo 4, «La hoguera del clan» (`docs/MUNDO-4.md`), en construcción: 12 tramos de la cueva de las
+ * pinturas al campamento del clan, con los retos del recorrido (A «El tronco del barranco», B «La puerta de las
+ * manos», C «El mamut» y D «Las placas de hielo»), una prueba de la bandera por nivel, el hogar de 12 piedras en
+ * el mapa y el gran hogar como castillo. TypeScript puro (sin Phaser).
  */
 
 import type { QuizKind } from '../../../learning/quiz';
@@ -24,7 +26,8 @@ const ENEMIES: EnemyRules = {
 
 const COURSE: CourseRules = {
   blockLimits: () => ({ min: 12, max: 25 }),
-  spikesPerLevel: [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0],
+  // Grietas desde el nivel 4; anchas, desde el 7.
+  spikesPerLevel: [0, 0, 0, 2, 2, 3, 3, 3, 4, 4, 5, 5],
   narrowSpikesUntil: 6,
   durationLimits: () => ({ minFastS: 35, minCalmS: 90, maxCalmS: 150 }),
 };

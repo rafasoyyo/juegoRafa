@@ -15,6 +15,9 @@ const ICE_LIGHT = 0xd8eff5;
 const BARK = 0xe6e2da;
 const BARK_SHADE = 0xb9b6b4;
 const BARK_DARK = 0x3a3438;
+const ROOF = 0x5f6f88;
+const ROOF_LIGHT = 0x7c8da6;
+const ROOF_DARK = 0x48566d;
 
 const smooth = (u: number): number => u * u * (3 - 2 * u);
 
@@ -58,6 +61,29 @@ function drawTree(scene: Phaser.Scene, drop: number): Phaser.GameObjects.Image {
   });
 }
 
+/** Nombre del árbol en la escena, para que `hangFromRoof` lo encuentre. */
+const TREE = 'prehistoria-rama';
+const ROOF_W = 210;
+
+/** En una cueva no hay abedules: los carámbanos ya creados pasan a colgar de la roca del techo. */
+export function hangFromRoof(scene: Phaser.Scene): void {
+  for (const tree of scene.children.list.filter((o): o is Phaser.GameObjects.Image => o.name === TREE)) {
+    const h = tree.y + 8;
+    bakeShared(scene, 'techo', { x: -ROOF_W / 2, y: 0, width: ROOF_W, height: h }, (g) => {
+      const poly = (color: number, points: readonly (readonly [number, number])[]): void => {
+        g.fillStyle(color).fillPoints(points.map(([x, y]) => ({ x: x * ROOF_W, y: y * h })) as Phaser.Math.Vector2[], true);
+      };
+      poly(ROOF, [[-0.5, 0], [0.5, 0], [0.38, 0.3], [0.3, 0.62], [0.16, 0.96], [-0.14, 0.96], [-0.24, 0.7], [-0.4, 0.42]]);
+      poly(ROOF_LIGHT, [[-0.5, 0], [-0.2, 0], [-0.16, 0.5], [-0.05, 0.96], [-0.14, 0.96], [-0.24, 0.7], [-0.4, 0.42]]);
+      poly(ROOF_DARK, [[0.28, 0], [0.5, 0], [0.38, 0.3], [0.3, 0.62], [0.16, 0.96], [0.1, 0.96], [0.22, 0.5]]);
+      g.fillStyle(SNOW).fillEllipse(0, h - 9, ROOF_W * 0.34, 14);
+    })
+      .setPosition(tree.x, 0)
+      .setDepth(tree.depth);
+    tree.destroy();
+  }
+}
+
 const icicleLook: MotionLook = {
   shadow: true,
   warnSfx: 'prehistoria-crujido',
@@ -65,6 +91,7 @@ const icicleLook: MotionLook = {
     // La base del carámbano queda metida en la nieve de la rama.
     const top = groundY - ICICLE_UP - ICICLE_H;
     drawTree(scene, groundY - top - 10)
+      .setName(TREE)
       .setPosition(spawn.x, top + 10)
       .setScale(spawn.phase < 0.5 ? 1 : -1, 1)
       .setDepth(depth - 2);

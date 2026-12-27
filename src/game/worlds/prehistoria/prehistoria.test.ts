@@ -3,12 +3,13 @@ import { ageBand, generateCastleQuiz } from '../../../learning/quiz';
 import { iceFloesChallenge } from '../../../learning/challenges/ice-floes';
 import { createRng } from '../../../learning/quiz/rng';
 import { recipe } from '../../audio/sfx';
+import { AMBIENTS } from '../../levels/ambients';
 import { NORMAL_JUMP } from '../../levels/jump';
 import { castleChallenges, castleQuizPools, medalTexture } from '../../castle/castle';
 import { CHALLENGE_SHAPES } from '../../levels/challenge-shapes';
 import { validateLevel } from '../../levels/validate';
 import { stoneErrors } from '../../challenges/pieces/stones';
-import { TILE } from '../../levels/types';
+import { TILE, type ChallengeKind } from '../../levels/types';
 import { FAR_BANK, MAMMOTH } from '../../mechanics/mundo-4/mammoth';
 import { ROCK_SIDE, SLAB_W } from '../../mechanics/mundo-4/hand-door';
 import { ICE_FLOES, REINDEER_W, REINDEER_X } from '../../mechanics/mundo-4/ice-floes';
@@ -18,7 +19,8 @@ import { hasNextWorld, opensAfter, worldAccess } from '../access';
 import { WORLD_SVGS } from '../../mechanics/data';
 import { CASTLE, PREHISTORIA } from '.';
 
-const [level, doors, rides, lakes, cave] = PREHISTORIA.levels;
+const { levels } = PREHISTORIA;
+const [first] = levels;
 
 describe('la prehistoria en construcción', () => {
   it('publicada, aún no existe para nadie, tampoco con 8 años y la isla hecha', () => {
@@ -106,18 +108,71 @@ describe('el gran hogar', () => {
   });
 });
 
-describe('el tronco en el nivel', () => {
-  it('el nivel 1 lleva tres, y el primero lo enseña Lalo', () => {
-    expect(level!.challenges.map((c) => [c.kind, c.demo])).toEqual([['trunk', true], ['trunk', false], ['trunk', false]]);
+describe('los 12 tramos (docs/MUNDO-4.md)', () => {
+  /** Primer nivel que cumple algo. */
+  const from = (has: (l: (typeof levels)[number]) => boolean): number => levels.findIndex(has) + 1;
+
+  it('cada nivel lleva los retos de la tabla', () => {
+    const K: Partial<Record<ChallengeKind, string>> = { trunk: 'A', 'hand-door': 'B', mammoth: 'C', 'ice-floes': 'D' };
+    const mix = levels.map((l) => l.challenges.map((c) => K[c.kind] ?? '-').sort().join(''));
+    expect(mix).toEqual(['AAA', 'AAA', 'AAA', 'AABB', 'BBBB', 'AABB', 'AACC', 'BBCC', 'ABCCD', 'BBCCD', 'ABCDD', 'ABCCD']);
   });
 
+  it('Lalo enseña cada reto la primera vez que sale, y solo entonces', () => {
+    const demos = levels.flatMap((l, i) => l.challenges.filter((c) => c.demo).map((c) => [i + 1, c.kind]));
+    expect(demos).toEqual([[1, 'trunk'], [4, 'hand-door'], [7, 'mammoth'], [9, 'ice-floes']]);
+    for (const [n, kind] of demos as [number, string][]) expect(levels[n - 1]!.challenges.find((c) => c.kind === kind)!.demo).toBe(true);
+  });
+
+  it('cada uno con su paisaje, los mismos y en el mismo orden que cruza el camino del mapa', () => {
+    const ambients = levels.map((l) => l.ambient);
+    expect(ambients).toEqual([
+      'cueva-pinturas', 'tundra', 'abedules', 'rio-helado', 'pradera-mamuts', 'abrigo-roca', 'ventisca', 'glaciar', 'cueva-hielo', 'cantera-silex', 'desfiladero', 'campamento-clan',
+    ]);
+    const crossed = PREHISTORIA.map.skyline!.map((s) => s.ambient);
+    expect(crossed.filter((a, i) => a !== crossed[i - 1])).toEqual(ambients);
+  });
+
+  it('los adornos de los paisajes son dibujos de este mundo que se cargan', () => {
+    const loaded = WORLD_SVGS.map((a) => a.key ?? a.file);
+    for (const l of levels) {
+      const { plants } = AMBIENTS[l.ambient];
+      expect(plants!.length, l.ambient).toBeGreaterThan(0);
+      for (const p of plants!) expect(loaded).toContain(p.key);
+    }
+  });
+
+  it('escalones desde el 2, grietas desde el 4, plataformas desde el 5 y grietas anchas desde el 7, más que nunca en el 11', () => {
+    expect(from((l) => l.steps.length > 0)).toBe(2);
+    expect(from((l) => l.spikes.length > 0)).toBe(4);
+    expect(from((l) => l.platforms.length > 0)).toBe(5);
+    expect(from((l) => l.spikes.some((z) => z.width === 2))).toBe(7);
+    const wide = levels.map((l) => l.spikes.filter((z) => z.width === 2).length);
+    wide.forEach((n, i) => i !== 10 && expect(n, `nivel ${i + 1}`).toBeLessThan(wide[10]!));
+  });
+
+  it('en penumbra, con antorchas y pinturas, el 1, el 6 y el 9; la pintora solo está en el 1', () => {
+    const dark = levels.map((l) => l.features?.find((f) => f.kind === 'penumbra')?.data as Penumbra | undefined);
+    expect(dark.flatMap((d, i) => (d ? [i + 1] : []))).toEqual([1, 6, 9]);
+    for (const d of dark) {
+      if (!d) continue;
+      expect(d.torches.length).toBeGreaterThan(2);
+      expect(d.paintings.length).toBeGreaterThan(2);
+    }
+    expect(dark.flatMap((d, i) => (d?.painter ? [i + 1] : []))).toEqual([1]);
+    // Entrega la brasa antes de la primera antorcha y del primer reto.
+    expect(dark[0]!.painter!.x).toBeLessThan(Math.min(dark[0]!.torches[0]!.x, CHALLENGE_SHAPES.trunk.zone(first!.challenges[0]!.x).from));
+  });
+});
+
+describe('el tronco en el nivel', () => {
   it('el barranco no se salta, ni desde el suelo ni desde el último bloque', () => {
     expect(CHALLENGE_SHAPES.trunk.holds!(NORMAL_JUMP)).toBe(true);
   });
 
   it('un escalón dentro de su zona se avisa con el nivel y el reto', () => {
-    const { x } = level!.challenges[1]!;
-    const errors = validateLevel({ ...level!, steps: [{ x: x - 4, width: 2, height: 1 }] });
+    const { x } = first!.challenges[1]!;
+    const errors = validateLevel({ ...first!, steps: [{ x: x - 4, width: 2, height: 1 }] });
     expect(errors.some((e) => e.includes('nivel-1') && e.includes('challenges[1]'))).toBe(true);
   });
 
@@ -131,10 +186,6 @@ describe('el tronco en el nivel', () => {
 });
 
 describe('la puerta de las manos en el nivel', () => {
-  it('el nivel 2 lleva tres, y la primera la enseña Lalo', () => {
-    expect(doors!.challenges.map((c) => [c.kind, c.demo])).toEqual([['hand-door', true], ['hand-door', false], ['hand-door', false]]);
-  });
-
   it('la losa no se salta, tampoco desde un bloque', () => {
     expect(CHALLENGE_SHAPES['hand-door'].holds!(NORMAL_JUMP)).toBe(true);
   });
@@ -145,10 +196,6 @@ describe('la puerta de las manos en el nivel', () => {
 });
 
 describe('el mamut en el nivel', () => {
-  it('el nivel 3 lleva tres, y el primero lo enseña Lalo', () => {
-    expect(rides!.challenges.map((c) => [c.kind, c.demo])).toEqual([['mammoth', true], ['mammoth', false], ['mammoth', false]]);
-  });
-
   it('el río no se salta, ni desde el lomo ni desde el último bloque', () => {
     expect(CHALLENGE_SHAPES.mammoth.holds!(NORMAL_JUMP)).toBe(true);
   });
@@ -159,10 +206,6 @@ describe('el mamut en el nivel', () => {
 });
 
 describe('las placas de hielo en el nivel', () => {
-  it('el nivel 4 lleva tres, y las primeras las enseña Lalo', () => {
-    expect(lakes!.challenges.map((c) => [c.kind, c.demo])).toEqual([['ice-floes', true], ['ice-floes', false], ['ice-floes', false]]);
-  });
-
   it('el lago no se salta, y siempre hay un camino de placas buenas con saltos cómodos', () => {
     expect(CHALLENGE_SHAPES['ice-floes'].holds!(NORMAL_JUMP)).toBe(true);
     for (const band of ['small', 'medium', 'big'] as const) {
@@ -172,16 +215,5 @@ describe('las placas de hielo en el nivel', () => {
 
   it('el reno queda dentro de su zona', () => {
     expect((CHALLENGE_SHAPES['ice-floes'].zone(0).to - ICE_FLOES.lake) * TILE).toBeGreaterThanOrEqual(REINDEER_X + REINDEER_W / 2);
-  });
-});
-
-describe('las cuevas a oscuras en el nivel', () => {
-  it('el nivel 5 está en penumbra, con antorchas y pinturas, y los demás no', () => {
-    const [dark] = cave!.features!;
-    expect(dark!.kind).toBe('penumbra');
-    const { torches, paintings } = dark!.data as Penumbra;
-    expect(torches.length).toBeGreaterThan(2);
-    expect(paintings.length).toBeGreaterThan(2);
-    for (const l of [level, doors, rides, lakes]) expect(l!.features).toBeUndefined();
   });
 });

@@ -13,6 +13,10 @@ En un nivel en penumbra, el escenario SHALL verse en azul oscuro y un círculo d
 - **WHEN** Rufo pasa junto a una antorcha apagada y a una pintura de la pared
 - **THEN** la antorcha se enciende y su tramo queda iluminado al alejarse, y la pintura aparece con una nota
 
+#### Scenario: La pintora entrega la brasa
+- **WHEN** Rufo llega junto a la pintora al empezar el nivel 1
+- **THEN** el cuerno con la brasa pasa a su mano y la luz lo acompaña desde entonces
+
 #### Scenario: Sin saltarse un reto
 - **WHEN** el niño usa la novedad cerca de un reto sin resolver
 - **THEN** no puede pasar al otro lado hasta resolverlo

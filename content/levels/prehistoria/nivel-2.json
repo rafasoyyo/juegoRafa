@@ -1,31 +1,32 @@
 {
-  "ambient": "nieve",
-  "length": 161,
-  "steps": [],
+  "ambient": "tundra",
+  "length": 160.5,
+  "steps": [
+    { "x": 17.0, "width": 4, "height": 1 },
+    { "x": 59.7, "width": 5, "height": 1 },
+    { "x": 104.6, "width": 4, "height": 2 }
+  ],
   "platforms": [],
   "blocks": [
-    { "x": 12.5, "row": "low" },
-    { "x": 13.7, "row": "low" },
-    { "x": 22.7, "row": "high" },
-    { "x": 23.9, "row": "high" },
-    { "x": 56.5, "row": "low" },
-    { "x": 57.7, "row": "low" },
-    { "x": 58.9, "row": "low" },
-    { "x": 70.3, "row": "high" },
-    { "x": 71.5, "row": "high" },
-    { "x": 72.7, "row": "high" },
-    { "x": 103.5, "row": "low" },
-    { "x": 104.7, "row": "low" },
-    { "x": 115.9, "row": "high" },
-    { "x": 117.1, "row": "high" },
-    { "x": 148.1, "row": "low" },
-    { "x": 149.3, "row": "low" },
-    { "x": 150.5, "row": "low" }
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 19.0, "row": "high", "on": "step" },
+    { "x": 49.6, "row": "high" },
+    { "x": 50.8, "row": "high" },
+    { "x": 62.2, "row": "high", "on": "step" },
+    { "x": 76.2, "row": "low" },
+    { "x": 77.4, "row": "low" },
+    { "x": 78.6, "row": "low" },
+    { "x": 111.7, "row": "high" },
+    { "x": 112.9, "row": "high" },
+    { "x": 147.8, "row": "low" },
+    { "x": 149.0, "row": "low" },
+    { "x": 150.2, "row": "low" }
   ],
   "spikes": [],
   "challenges": [
-    { "kind": "hand-door", "x": 41, "demo": true },
-    { "kind": "hand-door", "x": 88 },
-    { "kind": "hand-door", "x": 133 }
+    { "kind": "trunk", "x": 39.5 },
+    { "kind": "trunk", "x": 89.2 },
+    { "kind": "trunk", "x": 131.9 }
   ]
 }

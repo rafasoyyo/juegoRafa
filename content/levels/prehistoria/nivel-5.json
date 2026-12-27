@@ -1,51 +1,38 @@
 {
-  "ambient": "cristales",
-  "length": 161,
-  "penumbra": {
-    "antorchas": [
-      { "x": 19 },
-      { "x": 48 },
-      { "x": 78 },
-      { "x": 107 },
-      { "x": 140 }
-    ],
-    "pinturas": [
-      { "x": 9 },
-      { "x": 51.5 },
-      { "x": 75 },
-      { "x": 110 },
-      { "x": 143 }
-    ]
-  },
+  "ambient": "pradera-mamuts",
+  "length": 161.2,
   "steps": [
-    { "x": 64, "width": 4, "height": 1 }
+    { "x": 79.8, "width": 4, "height": 1 }
   ],
   "platforms": [
-    { "x": 100, "width": 4, "height": 1.5 }
+    { "x": 32.8, "width": 4, "height": 1.5 },
+    { "x": 121.0, "width": 4, "height": 1 }
   ],
   "blocks": [
-    { "x": 12.5, "row": "low" },
-    { "x": 13.7, "row": "low" },
-    { "x": 22.7, "row": "high" },
-    { "x": 23.9, "row": "high" },
-    { "x": 55.5, "row": "low" },
-    { "x": 56.7, "row": "low" },
-    { "x": 65.4, "row": "low" },
-    { "x": 66.6, "row": "low" },
-    { "x": 71.5, "row": "high" },
-    { "x": 101.4, "row": "low" },
-    { "x": 102.6, "row": "low" },
-    { "x": 148.1, "row": "low" },
-    { "x": 149.3, "row": "low" },
-    { "x": 150.5, "row": "low" }
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 34.2, "row": "low", "on": "platform" },
+    { "x": 35.4, "row": "low", "on": "platform" },
+    { "x": 45.7, "row": "high" },
+    { "x": 46.9, "row": "high" },
+    { "x": 81.8, "row": "high", "on": "step" },
+    { "x": 86.9, "row": "low" },
+    { "x": 88.1, "row": "low" },
+    { "x": 122.4, "row": "low", "on": "platform" },
+    { "x": 123.6, "row": "low", "on": "platform" },
+    { "x": 148.5, "row": "high" },
+    { "x": 149.7, "row": "high" },
+    { "x": 150.9, "row": "high" }
   ],
   "spikes": [
-    { "x": 60, "width": 1 },
-    { "x": 114, "width": 1 }
+    { "x": 70.4, "width": 1 },
+    { "x": 111.6, "width": 1 }
   ],
   "challenges": [
-    { "kind": "trunk", "x": 36, "demo": true },
-    { "kind": "hand-door", "x": 91 },
-    { "kind": "mammoth", "x": 126 }
+    { "kind": "hand-door", "x": 25.7 },
+    { "kind": "hand-door", "x": 57.5 },
+    { "kind": "hand-door", "x": 98.7 },
+    { "kind": "hand-door", "x": 135.1 }
   ]
 }
