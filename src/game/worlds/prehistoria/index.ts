@@ -1,6 +1,6 @@
 /**
  * Mundo 4, «La hoguera del clan» (`docs/MUNDO-4.md`), en construcción: de momento, un nivel de prueba
- * por reto (el tronco, la puerta de las manos, el mamut y las placas de hielo) y otro a oscuras, sobre un paisaje que ya existía. TypeScript puro (sin Phaser).
+ * por reto (el tronco, la puerta de las manos, el mamut y las placas de hielo), otro a oscuras y dos para los enemigos, sobre un paisaje que ya existía. TypeScript puro (sin Phaser).
  */
 
 import type { EnemyRules } from '../../enemies/enemy-layout';
@@ -10,16 +10,19 @@ import type { CourseRules, WorldDef, WorldMap } from '../types';
 const LEVELS = levelsFrom('prehistoria', import.meta.glob('../../../../content/levels/prehistoria/nivel-*.json', { eager: true, import: 'default' }));
 
 const ENEMIES: EnemyRules = {
-  perLevel: [2, 2, 2, 2, 3],
+  perLevel: [2, 2, 3, 3, 4, 5, 6],
   kinds: [
     { kind: 'hedgehog', fromLevel: 1 },
     { kind: 'bee', fromLevel: 1 },
+    { kind: 'icicle', fromLevel: 3 },
+    { kind: 'cave-bat', fromLevel: 5 },
+    { kind: 'sabertooth', fromLevel: 7 },
   ],
 };
 
 const COURSE: CourseRules = {
   blockLimits: () => ({ min: 12, max: 25 }),
-  spikesPerLevel: [0, 0, 0, 0, 2],
+  spikesPerLevel: [0, 0, 0, 0, 2, 0, 0],
   narrowSpikesUntil: 6,
   durationLimits: () => ({ minFastS: 35, minCalmS: 90, maxCalmS: 150 }),
 };
@@ -37,6 +40,8 @@ const MAP: WorldMap = {
     [640, 510],
     [810, 570],
     [960, 500],
+    [1090, 560],
+    [1200, 480],
   ],
   decor: [
     { at: [620, 420], key: 'decor-peak', size: 260 },
