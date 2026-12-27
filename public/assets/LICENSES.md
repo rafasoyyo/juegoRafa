@@ -136,6 +136,7 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 | `svg/prehistoria-carambano.svg`, `svg/prehistoria-murcielago.svg`, `svg/prehistoria-murcielago-ala.svg`, `svg/prehistoria-smilodon.svg`, `svg/prehistoria-smilodon-cabeza.svg` | propios: los enemigos del boceto del mundo 4, con las alas y la cabeza aparte para moverlas |
 | `svg/prehistoria-persona.svg`, `svg/prehistoria-liebre.svg`, `svg/prehistoria-hacha.svg` | propios: gente del clan, liebre y hacha de sílex del boceto de las pruebas del mundo 4 |
 | `svg/prehistoria-cueva.svg`, `svg/prehistoria-abedul.svg`, `svg/prehistoria-choza.svg`, `svg/prehistoria-glaciar.svg`, `svg/prehistoria-pico.svg` | propios: los adornos del mapa del boceto del mundo 4 |
+| `svg/prehistoria-gruta.svg`, `svg/prehistoria-gruta-hielo.svg`, `svg/prehistoria-roca.svg`, `svg/prehistoria-mata.svg`, `svg/prehistoria-placas.svg`, `svg/prehistoria-manada.svg`, `svg/prehistoria-abrigo.svg`, `svg/prehistoria-silex.svg`, `svg/prehistoria-aurora.svg`, `svg/prehistoria-pared.svg`, `svg/prehistoria-clan.svg` | propios: los adornos de los 12 paisajes del mundo 4; el mamut lejano y el clan salen de los dibujos de arriba |
 | `svg/prehistoria-gran-hogar.svg`, `svg/prehistoria-medalla.svg` | propios: el castillo del mundo 4 (la cabaña de pieles y huesos junto a la hoguera) y su medalla de la mano, del boceto |
 
 ### Mundo 5: Egipto

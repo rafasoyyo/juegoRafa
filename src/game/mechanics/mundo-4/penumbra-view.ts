@@ -9,9 +9,11 @@ import Phaser from 'phaser';
 import { audio } from '../../audio/audio-engine';
 import { GAME_H, MAX_W } from '../../config';
 import { featureView, type FeatureHost } from '../../features/feature-view';
+import { AMBIENTS } from '../../levels/ambients';
 import { GROUND_TOP, TILE } from '../../levels/types';
 import { bakeShape, bakeShared } from '../../ui/bake';
 import { OCHRE, paintHand } from './art';
+import { hangFromRoof } from './enemies-view';
 import { LIGHT_RADIUS, NEAR, type Penumbra } from './penumbra';
 
 /** Todo entre el paisaje (0) y lo que nunca se oscurece (de 2 en adelante). */
@@ -46,6 +48,10 @@ const PAINT_MS = 700;
 
 /** Mano y codo de Rufo: dónde lleva el cuerno, desde sus pies y mirando a la derecha. */
 const HORN = { x: 44, y: 40, w: 44, h: 38 };
+
+/** La pintora: su alto, la mano con la que ofrece el cuerno y lo que tarda en dárselo a Rufo. */
+const PAINTER = { h: 206, handX: -66, handY: 118 };
+const GIVE_MS = 650;
 
 /** Círculo en degradado, en una textura que se suelta con la escena. `stops`: sitio (de 0 a 1), color y opacidad. */
 function radial(scene: Phaser.Scene, key: string, w: number, h: number, r: number, stops: readonly (readonly [number, string, number])[]): string {
@@ -104,6 +110,8 @@ export const penumbraView = featureView<Penumbra>((host, data) => {
   const { scene, fox } = host;
   const shade = drawShade(scene);
   drawEdges(host);
+  // Sin nubes en el paisaje, es una cueva: los carámbanos cuelgan del techo.
+  if (AMBIENTS[host.world.ambient].cloud.alpha === 0) hangFromRoof(scene);
   for (const o of scene.children.list) if (o instanceof Phaser.GameObjects.Sprite && o.texture.key === 'block') o.setDepth(EDGE_DEPTH);
 
   const glow = radial(scene, 'prehistoria-resplandor', 128, 128, 64, [
@@ -141,6 +149,16 @@ export const penumbraView = featureView<Penumbra>((host, data) => {
 
   const horn = scene.add.image(0, 0, 'prehistoria-cuerno').setDisplaySize(HORN.w, HORN.h).setDepth(HORN_DEPTH);
   const flicker = scene.add.image(0, 0, glow).setBlendMode(Phaser.BlendModes.ADD).setDepth(HORN_DEPTH);
+  // Hasta que Rufo llega, la brasa la tiene la pintora; `given` va de 0 (en su mano) a 1 (en la de Rufo).
+  const painter = data.painter && scene.add.image(data.painter.x * TILE, GROUND_TOP + 4, 'prehistoria-persona').setOrigin(0.5, 1).setFlipX(true).setDepth(TORCH_DEPTH);
+  painter?.setScale(PAINTER.h / painter.height);
+  const from = painter && { x: painter.x + PAINTER.handX, y: GROUND_TOP - PAINTER.handY };
+  const gift = { given: painter ? 0 : 1, asked: !painter };
+  const give = (): void => {
+    gift.asked = true;
+    audio.sfx('prehistoria-llama');
+    scene.tweens.add({ targets: gift, given: 1, duration: GIVE_MS, ease: 'Sine.easeInOut' });
+  };
   // La física mueve a Rufo después de `update`: la luz y el cuerno lo siguen entonces, como lo que lleva puesto.
   const follow = (time: number): void => {
     // Rufo está dibujado mirando a la izquierda.
@@ -149,9 +167,16 @@ export const penumbraView = featureView<Penumbra>((host, data) => {
     const sin = Math.sin(fox.rotation);
     const x = HORN.x * dir;
     horn.setPosition(fox.x + x * cos + HORN.y * sin, fox.y + x * sin - HORN.y * cos).setRotation(fox.rotation).setFlipX(dir < 0).setAlpha(fox.alpha);
+    let lightX = fox.x;
+    if (from && gift.given < 1) {
+      const u = gift.given;
+      // De una mano a otra, con un pequeño arco.
+      horn.setPosition(from.x + (horn.x - from.x) * u, from.y + (horn.y - from.y) * u - Math.sin(Math.PI * u) * 46).setAlpha(1);
+      lightX = from.x + (fox.x - from.x) * u;
+    }
     const pulse = Math.sin(time / 210) * 0.5 + Math.sin(time / 130) * 0.5;
-    flicker.setPosition(horn.x + 9 * dir, horn.y - 11).setDisplaySize(78 + pulse * 6, 78 + pulse * 6).setAlpha(fox.alpha);
-    shade.setPosition(fox.x, fox.y - 60).setScale((1 + pulse * 0.008) / SHADE_SCALE);
+    flicker.setPosition(horn.x + 9 * dir, horn.y - 11).setDisplaySize(78 + pulse * 6, 78 + pulse * 6).setAlpha(horn.alpha);
+    shade.setPosition(lightX, fox.y - 60).setScale((1 + pulse * 0.008) / SHADE_SCALE);
   };
   scene.events.on(Phaser.Scenes.Events.POST_UPDATE, follow);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.POST_UPDATE, follow));
@@ -174,6 +199,7 @@ export const penumbraView = featureView<Penumbra>((host, data) => {
 
   return {
     update() {
+      if (painter && !gift.asked && fox.x > painter.x - NEAR.painter * TILE) give();
       for (const t of torches) if (!t.lit && Math.abs(fox.x - t.x) < NEAR.torch * TILE) ignite(t);
       for (const p of paintings) {
         if (p.seen || Math.abs(fox.x - p.x) >= NEAR.painting * TILE) continue;

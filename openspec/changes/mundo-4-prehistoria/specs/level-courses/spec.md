@@ -13,6 +13,10 @@ El mundo 4 SHALL tener 12 niveles con los retos A `trunk`, B `hand-door`, C `mam
 - **WHEN** se recorren los niveles en orden
 - **THEN** los escalones aparecen en el 2, los fosos en el 4 y las plataformas en el 5
 
+#### Scenario: Primer tronco, muy distinto
+- **WHEN** un niño de 5 a 6 años juega el nivel que presenta el tronco
+- **THEN** cada tronco que no encaja mide al menos dos manos más o menos que el barranco
+
 ### Requirement: Paisajes de la prehistoria
 Cada nivel del mundo 4 SHALL tener su propio paisaje, en este orden: cueva de las pinturas, tundra al amanecer, bosque de abedules nevado, río helado, pradera de los mamuts, abrigo de roca, ventisca suave, glaciar, cueva de hielo, cantera de sílex, desfiladero con aurora, campamento del clan. Cada uno SHALL cumplir el contraste de los demás mundos.
 

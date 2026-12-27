@@ -37,10 +37,19 @@ export const FEATURES: FeatureShapes<(typeof FEATURE_KINDS)[number]> = {
 };
 
 /**
- * Paisaje nevado de este mundo: azules de hielo y pizarra con el sol bajo. De momento solo su paleta, que
- * es la que pinta el mapa; los adornos de cada uno llegan con los niveles.
+ * Paisaje nevado de este mundo: azules de hielo y pizarra con el sol bajo. `look` lleva lo propio de cada uno:
+ * sus dibujos entre las colinas (`plants`, sin el prefijo del mundo) y lo que cambie de lo común.
  */
-const snowy = <K extends (typeof AMBIENT_IDS)[number]>(id: K, sky: readonly [string, string, string], hillLight: number, hill: number, grass: number, grassDark: number, earth: number): Ambient & { id: K } => ({
+const snowy = <K extends (typeof AMBIENT_IDS)[number]>(
+  id: K,
+  sky: readonly [string, string, string],
+  hillLight: number,
+  hill: number,
+  grass: number,
+  grassDark: number,
+  earth: number,
+  { plants, ...look }: { plants: readonly (readonly [name: string, every: number, scale: number])[] } & Partial<Pick<Ambient, 'cloud' | 'decor'>>,
+): Ambient & { id: K } => ({
   id,
   sky: [[0, sky[0]], [0.7, sky[1]], [1, sky[2]]],
   hillLight,
@@ -54,39 +63,40 @@ const snowy = <K extends (typeof AMBIENT_IDS)[number]>(id: K, sky: readonly [str
   ground: 'snow',
   // Suelo muy claro: la pared del foso lleva más tinta para que el acero destaque.
   pitMix: 0.52,
+  plants: plants.map(([name, every, scale]) => ({ key: `prehistoria-${name}`, every, scale })),
+  ...look,
 });
+
+/** Bajo techo no hay nubes. */
+const INDOORS: Pick<Ambient, 'cloud'> = { cloud: { tint: 0xffffff, alpha: 0 } };
 
 export const AMBIENTS: AmbientDefs<(typeof AMBIENT_IDS)[number]> = {
   // La cueva de las pinturas, con la luz de la entrada.
-  'cueva-pinturas': snowy('cueva-pinturas', ['#3B3340', '#7A5F5C', '#B98B72'], 0x8a6f63, 0x6e574f, 0xe9e4e6, 0xbdb4bd, 0x5b4f52),
+  'cueva-pinturas': snowy('cueva-pinturas', ['#3B3340', '#7A5F5C', '#B98B72'], 0x8a6f63, 0x6e574f, 0xe9e4e6, 0xbdb4bd, 0x5b4f52, { ...INDOORS, plants: [['gruta', 330, 1]] }),
   // La tundra, con el sol bajo.
-  'tundra': snowy('tundra', ['#7FA3C4', '#D9D3D6', '#FBD9BF'], 0xd3dbe6, 0xb4c1d2, 0xf4f8fc, 0xcbd9e8, 0x7b8799),
+  'tundra': snowy('tundra', ['#7FA3C4', '#D9D3D6', '#FBD9BF'], 0xd3dbe6, 0xb4c1d2, 0xf4f8fc, 0xcbd9e8, 0x7b8799, { decor: 'sunset', plants: [['roca', 620, 0.7], ['mata', 260, 0.7]] }),
   // El bosque de abedules.
-  'abedules': snowy('abedules', ['#8FB0CC', '#DCE3EA', '#F6E3D2'], 0xc6d3df, 0xa5b7c9, 0xf1f6fb, 0xc5d5e4, 0x74808f),
+  'abedules': snowy('abedules', ['#8FB0CC', '#DCE3EA', '#F6E3D2'], 0xc6d3df, 0xa5b7c9, 0xf1f6fb, 0xc5d5e4, 0x74808f, { plants: [['abedul', 190, 0.9], ['roca', 900, 0.5]] }),
   // El río helado.
-  'rio-helado': snowy('rio-helado', ['#6E9DC0', '#BFDCEB', '#EAF3F6'], 0xbcdbe8, 0x97c0d4, 0xeef8fc, 0xb9d8e6, 0x5f7f98),
+  'rio-helado': snowy('rio-helado', ['#6E9DC0', '#BFDCEB', '#EAF3F6'], 0xbcdbe8, 0x97c0d4, 0xeef8fc, 0xb9d8e6, 0x5f7f98, { plants: [['placas', 380, 0.7], ['glaciar', 700, 0.8]] }),
   // La pradera de los mamuts, al sol de la tarde.
-  'pradera-mamuts': snowy('pradera-mamuts', ['#7C93B8', '#E6C3B2', '#FFD9B0'], 0xd9c9c4, 0xb7a8ac, 0xfaf5f1, 0xdccdcb, 0x7d7580),
+  'pradera-mamuts': snowy('pradera-mamuts', ['#7C93B8', '#E6C3B2', '#FFD9B0'], 0xd9c9c4, 0xb7a8ac, 0xfaf5f1, 0xdccdcb, 0x7d7580, { decor: 'sunset', plants: [['manada', 760, 0.5], ['mata', 300, 0.7]] }),
   // El abrigo de roca, de noche.
-  'abrigo-roca': snowy('abrigo-roca', ['#33436A', '#62739B', '#9AA5C4'], 0x7d8db0, 0x627296, 0xc9d6e8, 0x97a9c4, 0x3c465c),
+  'abrigo-roca': snowy('abrigo-roca', ['#33436A', '#62739B', '#9AA5C4'], 0x7d8db0, 0x627296, 0xc9d6e8, 0x97a9c4, 0x3c465c, { decor: 'night', plants: [['abrigo', 640, 0.8], ['roca', 700, 0.6]] }),
   // La ventisca.
-  'ventisca': snowy('ventisca', ['#A9B6C4', '#D3DBE3', '#ECEFF2'], 0xd8dfe6, 0xc0cad5, 0xf9fbfd, 0xd2dbe5, 0x8793a1),
+  'ventisca': snowy('ventisca', ['#A9B6C4', '#D3DBE3', '#ECEFF2'], 0xd8dfe6, 0xc0cad5, 0xf9fbfd, 0xd2dbe5, 0x8793a1, { decor: 'snow', plants: [['roca', 560, 0.7]] }),
   // El glaciar.
-  'glaciar': snowy('glaciar', ['#5C8FB8', '#A8D2E4', '#DDF0F6'], 0xa9d3e2, 0x7fb4cb, 0xe8f5fa, 0xa8cfe0, 0x4f7896),
+  'glaciar': snowy('glaciar', ['#5C8FB8', '#A8D2E4', '#DDF0F6'], 0xa9d3e2, 0x7fb4cb, 0xe8f5fa, 0xa8cfe0, 0x4f7896, { decor: 'mountains', plants: [['glaciar', 330, 1.1]] }),
   // La cueva de hielo.
-  'cueva-hielo': snowy('cueva-hielo', ['#3A6A8E', '#6CA0BE', '#A6D0E0'], 0x82b4cb, 0x639ab6, 0xd4ebf4, 0x93c0d5, 0x35607e),
+  'cueva-hielo': snowy('cueva-hielo', ['#3A6A8E', '#6CA0BE', '#A6D0E0'], 0x82b4cb, 0x639ab6, 0xd4ebf4, 0x93c0d5, 0x35607e, { ...INDOORS, plants: [['gruta-hielo', 330, 1]] }),
   // La cantera de sílex.
-  'cantera-silex': snowy('cantera-silex', ['#6F86A4', '#C3C4CC', '#EFCFB8'], 0xa7a9b4, 0x858896, 0xeceff3, 0xb9bfca, 0x565a68),
+  'cantera-silex': snowy('cantera-silex', ['#6F86A4', '#C3C4CC', '#EFCFB8'], 0xa7a9b4, 0x858896, 0xeceff3, 0xb9bfca, 0x565a68, { plants: [['silex', 400, 0.8], ['roca', 720, 0.6]] }),
   // El desfiladero, al ponerse el sol.
-  'desfiladero': snowy('desfiladero', ['#4B5478', '#B48791', '#F5B48E'], 0x8f7f8e, 0x6f6476, 0xe6e6ee, 0xb3b1c4, 0x4e4a5e),
+  'desfiladero': snowy('desfiladero', ['#4B5478', '#B48791', '#F5B48E'], 0x8f7f8e, 0x6f6476, 0xe6e6ee, 0xb3b1c4, 0x4e4a5e, { plants: [['aurora', 620, 0.9], ['pared', 430, 0.7]] }),
   // El campamento del clan, al anochecer.
-  'campamento-clan': {
-    ...snowy('campamento-clan', ['#26324F', '#6B5D7C', '#E39A76'], 0x6d6681, 0x544f6b, 0xdde4f0, 0xa6b2cb, 0x443f57),
-    plants: [
-      { key: 'prehistoria-choza', every: 760, scale: 0.7 },
-      { key: 'prehistoria-abedul', every: 430, scale: 0.9 },
-    ],
-  },
+  'campamento-clan': snowy('campamento-clan', ['#26324F', '#6B5D7C', '#E39A76'], 0x6d6681, 0x544f6b, 0xdde4f0, 0xa6b2cb, 0x443f57, {
+    plants: [['choza', 760, 0.7], ['abedul', 430, 0.9], ['clan', 3000, 0.8]],
+  }),
 };
 
 export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
@@ -186,6 +196,17 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'prehistoria-choza', width: 288, height: 190 },
   { file: 'prehistoria-glaciar', width: 248, height: 148 },
   { file: 'prehistoria-pico', width: 420, height: 280 },
+  { file: 'prehistoria-gruta', width: 340, height: 620 },
+  { file: 'prehistoria-gruta-hielo', width: 340, height: 620 },
+  { file: 'prehistoria-roca', width: 220, height: 130 },
+  { file: 'prehistoria-mata', width: 150, height: 92 },
+  { file: 'prehistoria-placas', width: 260, height: 120 },
+  { file: 'prehistoria-manada', width: 334, height: 256 },
+  { file: 'prehistoria-abrigo', width: 420, height: 330 },
+  { file: 'prehistoria-silex', width: 300, height: 190 },
+  { file: 'prehistoria-aurora', width: 900, height: 620 },
+  { file: 'prehistoria-pared', width: 360, height: 460 },
+  { file: 'prehistoria-clan', width: 430, height: 300 },
   { file: 'prehistoria-gran-hogar', width: 420, height: 246 },
   // La medalla del castillo, pequeña y grande, se ve también en el selector desde otros mundos.
   { file: 'prehistoria-medalla', width: 48, common: true },

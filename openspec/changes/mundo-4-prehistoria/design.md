@@ -48,7 +48,7 @@ La sombra va justo encima del paisaje, del suelo, de los escalones y de las plat
 - `cave-bat`: movimiento «fila en ondas». Vuelan en fila de dos o tres; se pasa por debajo cuando suben.
 - `sabertooth`: movimiento «patrulla con parada». Camina y cada pocos pasos se para a olfatear: entonces se salta.
 
-El carámbano trae su propio abedul, con la rama de la que cuelga, para no depender del paisaje. La punta queda a 320 px, por encima del salto de Rufo, así que solo pincha al caer. Si un nivel es una cueva, al hacer su paisaje habrá que decidir si cuelga del techo.
+El carámbano trae su propio abedul, con la rama de la que cuelga, para no depender del paisaje. La punta queda a 320 px, por encima del salto de Rufo, así que solo pincha al caer. Dentro de una cueva (un paisaje sin nubes) no hay abedul: `penumbra` lo cambia por una roca que baja del techo, en el mismo sitio.
 
 ### Cuentas y lectura solo donde miden o comparan
 
@@ -60,13 +60,21 @@ Los animales, la entrada de la cueva, los bastones, las hachas y las personas ll
 
 En las de cantidad (niveles 7 a 11) se compara igual, y lo que se ve es verdad: los cestos de los mayores traen debajo los cuencos que llenan, la balsa baja según el peso de la carga, no según su tamaño, y los caminos van por una cuadrícula para que todos los pasos midan lo mismo. En las de ordenar, la fila de arriba enseña el orden con la balsa cada vez más hundida o la barra de tiempo cada vez más larga. «Lo que dura más» solo compara cosas de duración muy distinta: la galleta y el salto nunca salen juntos, ni la hoguera y la noche.
 
+### Los 12 niveles
+
+Los paisajes usan las capas que ya había (sol, luna, copos, picos) más dibujos propios plantados entre las colinas (`plants`), sin tocar el motor. La aurora del desfiladero es uno de ellos. La pintora del nivel 1 es un dato de `penumbra` (`"pintora": 9.8`): tiene la brasa, y la luz, hasta que Rufo llega; entonces el cuerno vuela a su mano.
+
+En el nivel que presenta el tronco (el que lleva la demostración), los largos de 5 a 6 años se separan al menos dos manos del justo; en los demás se parecen más. Las dos cuevas y el abrigo son los niveles en penumbra: 1, 6 y 9.
+
+De momento, las grietas se dibujan como los fosos de pinchos y las plataformas como troncos nevados. La grieta de hielo, la laja de piedra y una música propia de cada mundo son opciones que el motor no tiene, y van en un cambio común aparte.
+
 ### Nombres reservados
 
 Ambientes: `cueva-pinturas`, `tundra`, `abedules`, `rio-helado`, `pradera-mamuts`, `abrigo-roca`, `ventisca`, `glaciar`, `cueva-hielo`, `cantera-silex`, `desfiladero`, `campamento-clan`. Pruebas: `cave-fit`, `longest-stick`, `whose-print`, `hand-spans`, `tool-row`, `who-is-taller`, `holds-more`, `sinking-raft`, `rolled-rope`, `lasts-longer`, `shortest-path` y `clan-review`. Meta: `prehistoria-hearth-stones`. Final: `prehistoria-hearth`. Texturas, SVG y efectos llevan el prefijo `prehistoria-`. Nadie más usa estos nombres.
 
 ### El mapa se pinta con la paleta de los paisajes
 
-El cielo del mapa mezcla los colores de los 12 paisajes, así que se dan de alta ya con su paleta y sin adornos; los niveles provisionales siguen usando los que había hasta que tengan los suyos. El hogar son 12 piedras en un círculo visto desde arriba, y su leña arde en el mapa solo con las 12 encendidas. En los dos finales, lo que presenta el mundo siguiente son pasos `next`, que se saltan solos si ese mundo no se puede abrir.
+El cielo del mapa mezcla los colores de los 12 paisajes, que son los mismos que llevan los niveles y en el mismo orden (lo comprueba una prueba). El hogar son 12 piedras en un círculo visto desde arriba, y su leña arde en el mapa solo con las 12 encendidas. En los dos finales, lo que presenta el mundo siguiente son pasos `next`, que se saltan solos si ese mundo no se puede abrir.
 
 ### El mundo anterior no hace falta para programar
 

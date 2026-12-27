@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../quiz/rng';
-import { EASY_RATIO, GAP_HANDS, gapWidths, MAX_HANDS, trunkChallenge } from './trunk';
+import { CLEAR_HANDS, EASY_RATIO, GAP_HANDS, gapWidths, MAX_HANDS, trunkChallenge } from './trunk';
 
 const SEEDS = Array.from({ length: 300 }, (_, i) => i + 1);
 
@@ -34,6 +34,16 @@ describe('el tronco del barranco', () => {
       }
     }
     expect([...seen].sort()).toEqual(['corto', 'largo']);
+  });
+
+  it('de 5 a 6 años, el nivel que lo presenta lleva tres largos muy distintos', () => {
+    for (const seed of SEEDS) {
+      for (const width of GAP_HANDS) {
+        const { lengths, correct } = trunkChallenge('medium', createRng(seed), width, true);
+        expect(new Set(lengths).size).toBe(3);
+        lengths.forEach((n, i) => i !== correct && expect(Math.abs(n - width)).toBeGreaterThanOrEqual(CLEAR_HANDS));
+      }
+    }
   });
 
   it('alineados hasta los 6 años; los mayores, sin alinear y con marcas', () => {

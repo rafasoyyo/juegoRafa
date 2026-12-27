@@ -1,31 +1,43 @@
 {
-  "ambient": "nieve",
-  "length": 161,
+  "ambient": "cueva-pinturas",
+  "length": 160.7,
+  "penumbra": {
+    "pintora": 9.8,
+    "antorchas": [
+      { "x": 21.5 },
+      { "x": 76.2 },
+      { "x": 116.9 },
+      { "x": 150.2 }
+    ],
+    "pinturas": [
+      { "x": 14.9 },
+      { "x": 59.6 },
+      { "x": 95.9 },
+      { "x": 146.8 }
+    ]
+  },
   "steps": [],
   "platforms": [],
   "blocks": [
-    { "x": 12.5, "row": "low" },
-    { "x": 13.7, "row": "low" },
-    { "x": 22.7, "row": "high" },
-    { "x": 23.9, "row": "high" },
-    { "x": 56.5, "row": "low" },
-    { "x": 57.7, "row": "low" },
-    { "x": 58.9, "row": "low" },
-    { "x": 70.3, "row": "high" },
-    { "x": 71.5, "row": "high" },
-    { "x": 72.7, "row": "high" },
-    { "x": 103.5, "row": "low" },
-    { "x": 104.7, "row": "low" },
-    { "x": 115.9, "row": "high" },
-    { "x": 117.1, "row": "high" },
-    { "x": 148.1, "row": "low" },
-    { "x": 149.3, "row": "low" },
-    { "x": 150.5, "row": "low" }
+    { "x": 18.1, "row": "low" },
+    { "x": 19.3, "row": "low" },
+    { "x": 54.0, "row": "low" },
+    { "x": 55.2, "row": "low" },
+    { "x": 56.4, "row": "low" },
+    { "x": 62.8, "row": "high" },
+    { "x": 64.0, "row": "high" },
+    { "x": 99.1, "row": "low" },
+    { "x": 100.3, "row": "low" },
+    { "x": 101.5, "row": "low" },
+    { "x": 113.5, "row": "high" },
+    { "x": 114.7, "row": "high" },
+    { "x": 142.4, "row": "low" },
+    { "x": 143.6, "row": "low" }
   ],
   "spikes": [],
   "challenges": [
-    { "kind": "trunk", "x": 41, "demo": true },
-    { "kind": "trunk", "x": 88 },
-    { "kind": "trunk", "x": 133 }
+    { "kind": "trunk", "x": 38.1, "demo": true },
+    { "kind": "trunk", "x": 85.8 },
+    { "kind": "trunk", "x": 126.5 }
   ]
 }

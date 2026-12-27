@@ -31,8 +31,13 @@ function easyOthers(width: GapHands): number[] {
   return [1, 2, 3, 4, 5].filter((n) => Math.max(n, width) / Math.min(n, width) >= EASY_RATIO);
 }
 
-export function trunkChallenge(band: AgeBand, rng: Rng, width: GapHands): TrunkChallenge {
-  const others = band === 'small' ? [rng.pick(easyOthers(width))] : rng.shuffle([2, 3, 4, 5].filter((n) => n !== width)).slice(0, 2);
+/** De 5 a 6 años, en el nivel que presenta el reto: a dos manos o más del justo, para que salte a la vista. */
+export const CLEAR_HANDS = 2;
+
+/** `clear`: el nivel que presenta el reto, con los largos muy distintos hasta los 6 años. */
+export function trunkChallenge(band: AgeBand, rng: Rng, width: GapHands, clear = false): TrunkChallenge {
+  const pool = clear && band === 'medium' ? [1, 2, 3, 4, 5].filter((n) => Math.abs(n - width) >= CLEAR_HANDS) : [2, 3, 4, 5].filter((n) => n !== width);
+  const others = band === 'small' ? [rng.pick(easyOthers(width))] : rng.shuffle(pool).slice(0, 2);
   const lengths = rng.shuffle([width, ...others]);
   const big = band === 'big';
   return { width, lengths, correct: lengths.indexOf(width), offsets: big ? offsets(lengths, rng) : lengths.map(() => 0), marks: big };

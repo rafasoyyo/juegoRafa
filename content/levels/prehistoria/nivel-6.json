@@ -1,31 +1,52 @@
 {
-  "ambient": "nieve",
-  "length": 161,
-  "steps": [],
-  "platforms": [],
-  "blocks": [
-    { "x": 13.5, "row": "low" },
-    { "x": 14.7, "row": "low" },
-    { "x": 24.0, "row": "high" },
-    { "x": 25.2, "row": "high" },
-    { "x": 57.0, "row": "low" },
-    { "x": 58.2, "row": "low" },
-    { "x": 68.0, "row": "high" },
-    { "x": 69.2, "row": "high" },
-    { "x": 79.0, "row": "low" },
-    { "x": 80.2, "row": "low" },
-    { "x": 90.0, "row": "high" },
-    { "x": 91.2, "row": "high" },
-    { "x": 127.0, "row": "low" },
-    { "x": 128.2, "row": "low" },
-    { "x": 138.0, "row": "high" },
-    { "x": 139.2, "row": "high" },
-    { "x": 149.0, "row": "low" },
-    { "x": 150.2, "row": "low" }
+  "ambient": "abrigo-roca",
+  "length": 197.2,
+  "penumbra": {
+    "antorchas": [
+      { "x": 20.5 },
+      { "x": 51.2 },
+      { "x": 72.0 },
+      { "x": 103.2 },
+      { "x": 143.1 },
+      { "x": 165.5 }
+    ],
+    "pinturas": [
+      { "x": 17.1 },
+      { "x": 65.4 },
+      { "x": 122.9 }
+    ]
+  },
+  "steps": [
+    { "x": 94.5, "width": 3, "height": 1 },
+    { "x": 97.5, "width": 4, "height": 2 }
   ],
-  "spikes": [],
+  "platforms": [
+    { "x": 45.5, "width": 4, "height": 1.5 },
+    { "x": 144.8, "width": 4, "height": 1 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 46.9, "row": "low", "on": "platform" },
+    { "x": 48.1, "row": "low", "on": "platform" },
+    { "x": 68.6, "row": "high" },
+    { "x": 69.8, "row": "high" },
+    { "x": 99.5, "row": "high", "on": "step" },
+    { "x": 146.2, "row": "low", "on": "platform" },
+    { "x": 147.4, "row": "low", "on": "platform" },
+    { "x": 184.5, "row": "low" },
+    { "x": 185.7, "row": "low" },
+    { "x": 186.9, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 60.3, "width": 1 },
+    { "x": 133.0, "width": 1 },
+    { "x": 174.6, "width": 1 }
+  ],
   "challenges": [
-    { "kind": "hand-door", "x": 41 },
-    { "kind": "trunk", "x": 107 }
+    { "kind": "trunk", "x": 30.1 },
+    { "kind": "hand-door", "x": 81.6 },
+    { "kind": "trunk", "x": 112.8 },
+    { "kind": "hand-door", "x": 158.9 }
   ]
 }

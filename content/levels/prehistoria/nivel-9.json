@@ -1,31 +1,51 @@
 {
-  "ambient": "nieve",
-  "length": 161,
-  "steps": [],
-  "platforms": [],
-  "blocks": [
-    { "x": 13.5, "row": "low" },
-    { "x": 14.7, "row": "low" },
-    { "x": 24.0, "row": "high" },
-    { "x": 25.2, "row": "high" },
-    { "x": 57.0, "row": "low" },
-    { "x": 58.2, "row": "low" },
-    { "x": 68.0, "row": "high" },
-    { "x": 69.2, "row": "high" },
-    { "x": 79.0, "row": "low" },
-    { "x": 80.2, "row": "low" },
-    { "x": 90.0, "row": "high" },
-    { "x": 91.2, "row": "high" },
-    { "x": 127.0, "row": "low" },
-    { "x": 128.2, "row": "low" },
-    { "x": 138.0, "row": "high" },
-    { "x": 139.2, "row": "high" },
-    { "x": 149.0, "row": "low" },
-    { "x": 150.2, "row": "low" }
+  "ambient": "cueva-hielo",
+  "length": 226.1,
+  "penumbra": {
+    "antorchas": [
+      { "x": 20.5 },
+      { "x": 49.6 },
+      { "x": 91.4 },
+      { "x": 125.1 },
+      { "x": 151.0 }
+    ],
+    "pinturas": [
+      { "x": 17.1 },
+      { "x": 84.8 },
+      { "x": 192.4 }
+    ]
+  },
+  "steps": [
+    { "x": 66.3, "width": 4, "height": 1 }
   ],
-  "spikes": [],
+  "platforms": [
+    { "x": 163.5, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 68.3, "row": "high", "on": "step" },
+    { "x": 88.0, "row": "high" },
+    { "x": 89.2, "row": "high" },
+    { "x": 121.7, "row": "high" },
+    { "x": 122.9, "row": "high" },
+    { "x": 164.9, "row": "low", "on": "platform" },
+    { "x": 166.1, "row": "low", "on": "platform" },
+    { "x": 213.4, "row": "low" },
+    { "x": 214.6, "row": "low" },
+    { "x": 215.8, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 45.5, "width": 1 },
+    { "x": 78.7, "width": 2 },
+    { "x": 154.1, "width": 1 },
+    { "x": 202.5, "width": 2 }
+  ],
   "challenges": [
-    { "kind": "hand-door", "x": 41 },
-    { "kind": "ice-floes", "x": 107 }
+    { "kind": "trunk", "x": 30.1 },
+    { "kind": "hand-door", "x": 59.2 },
+    { "kind": "mammoth", "x": 101.0 },
+    { "kind": "ice-floes", "x": 131.7, "demo": true },
+    { "kind": "mammoth", "x": 177.6 }
   ]
 }

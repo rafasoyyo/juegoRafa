@@ -42,6 +42,13 @@ describe('cuevas a oscuras', () => {
     expect(errors({ antorchas: [{ x: 99 }] })).toContain('penumbra.antorchas[0] está fuera del recorrido');
   });
 
+  it('la pintora es un sitio del recorrido, sin nada encima', () => {
+    expect((level({ pintora: 12 }).features![0]!.data as Penumbra).painter).toEqual({ x: 12 });
+    expect(() => level({ pintora: true })).toThrow('nivel-1: penumbra.pintora no es un número');
+    expect(validateLevel(level({ pintora: 12 }))).toEqual([]);
+    expect(validateLevel(level({ pintora: 25 }))).toEqual(['nivel-1: penumbra.pintora[0] se cruza con blocks[0]']);
+  });
+
   it('no cambia el salto, la duración ni las estrellas: ningún reto se salta por ella', () => {
     const dark = level({ antorchas: [{ x: 30 }] });
     for (let x = 0; x < 100; x++) expect(jumpAt(dark.features, x)).toBe(NORMAL_JUMP);

@@ -55,13 +55,13 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 ## 10. Contenido (rama `mundo4-niveles`, al final)
 
-- [ ] 10.1 Los adornos de los 12 paisajes (su paleta ya está: es la que pinta el mapa). Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
-- [ ] 10.2 12 recorridos en `content/levels/prehistoria/` según la tabla de `docs/MUNDO-4.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/prehistoria`.
-- [ ] 10.3 Música y efectos. Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
+- [x] 10.1 Los adornos de los 12 paisajes (su paleta ya está: es la que pinta el mapa). Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
+- [x] 10.2 12 recorridos en `content/levels/prehistoria/` según la tabla de `docs/MUNDO-4.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/prehistoria`.
+- [ ] 10.3 Música propia, grieta de hielo y laja de piedra, con un cambio común contra `dev` (los efectos del mundo ya están). Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
 
 ## 11. Comprobación final
 
-- [ ] 11.1 Presupuesto de `performance` en el nivel más largo y en uno con la novedad, con la CPU frenada ×4. Verificar anotando media y percentil 95 en la PR.
+- [x] 11.1 Presupuesto de `performance` en el nivel más largo y en uno con la novedad, con la CPU frenada ×4. Verificar anotando media y percentil 95 en la PR.
 - [ ] 11.2 Recorrido completo del mundo y del castillo a 844×390 y a 1024×768 en las tres franjas de edad. Verificar con capturas.
 - [ ] 11.3 `npm test` y `npm run build` pasan.
 
