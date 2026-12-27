@@ -3,6 +3,7 @@
  * por reto (el tronco, la puerta de las manos, el mamut y las placas de hielo), otro a oscuras y dos para los enemigos, sobre un paisaje que ya existía. TypeScript puro (sin Phaser).
  */
 
+import type { QuizKind } from '../../../learning/quiz';
 import type { EnemyRules } from '../../enemies/enemy-layout';
 import { levelsFrom } from '../load-levels';
 import type { CourseRules, WorldDef, WorldMap } from '../types';
@@ -26,6 +27,9 @@ const COURSE: CourseRules = {
   narrowSpikesUntil: 6,
   durationLimits: () => ({ minFastS: 35, minCalmS: 90, maxCalmS: 150 }),
 };
+
+/** Prueba de la bandera de cada nivel. */
+const QUIZZES: readonly QuizKind[] = ['cave-fit', 'longest-stick', 'whose-print', 'hand-spans', 'tool-row', 'who-is-taller'];
 
 const MAP: WorldMap = {
   sky: 'sky-map',
@@ -55,7 +59,8 @@ export const PREHISTORIA: WorldDef = {
   id: 'prehistoria',
   levels: LEVELS,
   levelCount: LEVELS.length,
-  quizFor: () => 'order',
+  quizFor: (level) => QUIZZES[level - 1] ?? 'order',
+  quizSkills: { sums: 'add', reading: 'words', max: { medium: 5, big: 10 } },
   enemies: ENEMIES,
   course: COURSE,
   horizonRainbow: false,

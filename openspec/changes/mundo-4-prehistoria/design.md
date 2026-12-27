@@ -54,6 +54,10 @@ El carámbano trae su propio abedul, con la rama de la que cuelga, para no depen
 
 La prehistoria admite `quizSkills: { sums: 'add', reading: 'words', max: { medium: 5, big: 10 } }`. Se suma y se resta lo que ya se mide (manos, tramos y pasos) y se leen las palabras que ya se comparan (largo, corto, los animales y lo que dura). Es la tercera pregunta de seis pruebas. *Alternativa descartada:* pruebas nuevas de cuentas, que quitarían niveles a comparar y medir.
 
+### Las pruebas comparan a la misma escala
+
+Los animales, la entrada de la cueva, los bastones, las hachas y las personas llevan su medida en píxeles en la propia pregunta, y se dibujan igual de grandes arriba y en las respuestas. Así lo que se ve es lo que se compara, y las pruebas de Vitest comprueban que solo una respuesta vale. Donde la pregunta no se ve en el dibujo (el más largo, el más grande, el más alto, el que está fuera de sitio) hay una consigna dibujada, y la de «el más largo» es también el dibujo de la palabra LARGO. No llevan vista propia: usan las piezas de `QuizScene`, con la pista de apagar una respuesta, y `reveal` en las de cuentas y lectura.
+
 ### Nombres reservados
 
 Ambientes: `cueva-pinturas`, `tundra`, `abedules`, `rio-helado`, `pradera-mamuts`, `abrigo-roca`, `ventisca`, `glaciar`, `cueva-hielo`, `cantera-silex`, `desfiladero`, `campamento-clan`. Pruebas: `cave-fit`, `longest-stick`, `whose-print`, `hand-spans`, `tool-row`, `who-is-taller`, `holds-more`, `sinking-raft`, `rolled-rope`, `lasts-longer`, `shortest-path` y `clan-review`. Meta: `hearth-stones`. Texturas, SVG y efectos llevan el prefijo `prehistoria-`. Nadie más usa estos nombres.
