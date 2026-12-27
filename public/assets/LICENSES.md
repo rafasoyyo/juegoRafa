@@ -133,6 +133,7 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 | `svg/prehistoria-mamut.svg`, `svg/prehistoria-trompa.svg` | propios: el mamut del boceto del mundo 4, con la trompa aparte para moverla |
 | `svg/prehistoria-reno.svg` | propio: el reno del boceto del mundo 4 |
 | `svg/prehistoria-bisonte.svg`, `svg/prehistoria-cuerno.svg` | propios: la pintura de la pared y el cuerno con la brasa del boceto del mundo 4 |
+| `svg/prehistoria-carambano.svg`, `svg/prehistoria-murcielago.svg`, `svg/prehistoria-murcielago-ala.svg`, `svg/prehistoria-smilodon.svg`, `svg/prehistoria-smilodon-cabeza.svg` | propios: los enemigos del boceto del mundo 4, con las alas y la cabeza aparte para moverlas |
 
 ### Mundo 5: Egipto
 

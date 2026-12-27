@@ -1,9 +1,11 @@
 /** Altas del mundo 4: los datos de sus mecánicas. TypeScript puro (sin Phaser). */
 
 import { hz, tone } from '../../audio/layers';
+import { motionEnemy } from '../../enemies/motions/motions';
 import { huecoShape, paredShape, piedrasShape, transporteShape } from '../../challenges/pieces/geometry';
 import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset } from '../entry';
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES } from './kinds';
+import { CAVE_BAT, ICICLE, SABERTOOTH } from './enemies';
 import { HAND_DOOR } from './hand-door';
 import { ICE_FLOES } from './ice-floes';
 import { MAMMOTH } from './mammoth';
@@ -22,7 +24,11 @@ export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
 };
 
 /** Colocación y alcance de cada enemigo. */
-export const ENEMIES: EnemyLayouts<(typeof ENEMY_KINDS)[number], EnemySpawn> = {};
+export const ENEMIES: EnemyLayouts<(typeof ENEMY_KINDS)[number], EnemySpawn> = {
+  icicle: motionEnemy('icicle', ICICLE),
+  'cave-bat': motionEnemy('cave-bat', CAVE_BAT),
+  sabertooth: motionEnemy('sabertooth', SABERTOOTH),
+};
 
 /** Lectura, reglas y salto de cada novedad de nivel. */
 export const FEATURES: FeatureShapes<(typeof FEATURE_KINDS)[number]> = {
@@ -86,6 +92,22 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
       { kind: 'noise', start: 0.33, dur: 0.04, attack: 0.006, gain: 0.16, filterHz: 2400, q: 1.2 },
     ],
   }),
+  // El hielo cruje antes de caer: chasquidos secos cada vez más juntos.
+  'prehistoria-crujido': () => ({
+    layers: [0, 0.2, 0.34, 0.44].map((start, i) => ({ kind: 'noise' as const, start, dur: 0.05, attack: 0.005, gain: 0.16 + i * 0.03, filterHz: 2600 + i * 300, q: 2 })),
+  }),
+  // Carámbano que se rompe en el suelo: golpe corto y cristales.
+  'prehistoria-rotura': () => ({
+    layers: [
+      { kind: 'noise', start: 0, dur: 0.12, attack: 0.005, gain: 0.28, filterHz: 1800, q: 0.8 },
+      tone(0.03, 0.18, 'sine', hz('E6'), 0.14, 0.006),
+      tone(0.09, 0.2, 'sine', hz('B5'), 0.12, 0.006),
+    ],
+  }),
+  // El dientes de sable olfatea: tres inspiraciones cortas.
+  'prehistoria-olfateo': () => ({
+    layers: [0, 0.2, 0.4].map((start) => ({ kind: 'noise' as const, start, dur: 0.13, attack: 0.05, gain: 0.2, filterHz: 1100, q: 1 })),
+  }),
   // El reno se sacude la nieve: roces blandos y seguidos.
   'prehistoria-nieve': () => ({
     layers: [0, 0.14, 0.28, 0.42].map((start) => ({ kind: 'noise' as const, start, dur: 0.12, attack: 0.03, gain: 0.18, filterHz: 1700, q: 0.6 })),
@@ -99,4 +121,9 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'prehistoria-reno', width: 348, height: 404 },
   { file: 'prehistoria-bisonte', width: 460, height: 300 },
   { file: 'prehistoria-cuerno', width: 132, height: 114 },
+  { file: 'prehistoria-carambano', width: 100, height: 216 },
+  { file: 'prehistoria-murcielago', width: 54, height: 108 },
+  { file: 'prehistoria-murcielago-ala', width: 144, height: 108 },
+  { file: 'prehistoria-smilodon', width: 413, height: 238 },
+  { file: 'prehistoria-smilodon-cabeza', width: 130, height: 113 },
 ];

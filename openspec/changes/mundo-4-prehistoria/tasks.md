@@ -33,7 +33,8 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 ## 6. Enemigos (rama `mundo4-enemigos`, en paralelo)
 
-- [ ] 6.1 `icicle`, `cave-bat`, `sabertooth`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
+- [x] 6.1 `icicle`, `cave-bat`, `sabertooth`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
+- [x] 6.2 Niveles 6 y 7 provisionales del borrador, para que salgan los tres. Los sustituye 10.2. Verificar con `npx vitest run src/game/worlds`.
 
 ## 7. Pruebas de la bandera (ramas `mundo4-pruebas-1` y `mundo4-pruebas-2`, en paralelo)
 

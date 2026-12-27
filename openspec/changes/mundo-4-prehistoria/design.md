@@ -48,6 +48,8 @@ La sombra va justo encima del paisaje, del suelo, de los escalones y de las plat
 - `cave-bat`: movimiento «fila en ondas». Vuelan en fila de dos o tres; se pasa por debajo cuando suben.
 - `sabertooth`: movimiento «patrulla con parada». Camina y cada pocos pasos se para a olfatear: entonces se salta.
 
+El carámbano trae su propio abedul, con la rama de la que cuelga, para no depender del paisaje. La punta queda a 320 px, por encima del salto de Rufo, así que solo pincha al caer. Si un nivel es una cueva, al hacer su paisaje habrá que decidir si cuelga del techo.
+
 ### Cuentas y lectura solo donde miden o comparan
 
 La prehistoria admite `quizSkills: { sums: 'add', reading: 'words', max: { medium: 5, big: 10 } }`. Se suma y se resta lo que ya se mide (manos, tramos y pasos) y se leen las palabras que ya se comparan (largo, corto, los animales y lo que dura). Es la tercera pregunta de seis pruebas. *Alternativa descartada:* pruebas nuevas de cuentas, que quitarían niveles a comparar y medir.
