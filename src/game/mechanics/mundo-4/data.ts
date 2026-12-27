@@ -126,4 +126,7 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'prehistoria-murcielago-ala', width: 144, height: 108 },
   { file: 'prehistoria-smilodon', width: 413, height: 238 },
   { file: 'prehistoria-smilodon-cabeza', width: 130, height: 113 },
+  { file: 'prehistoria-persona', width: 198, height: 430 },
+  { file: 'prehistoria-liebre', width: 138, height: 108 },
+  { file: 'prehistoria-hacha', width: 146, height: 274 },
 ];

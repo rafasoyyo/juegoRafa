@@ -17,8 +17,8 @@ export const ICE = 0xe3f1fa;
 export const ICE_SHADE = 0xa9cbe0;
 
 /** Mano en ocre de `s` px de alto, centrada en (s / 2, s / 2). */
-export function paintHand(g: Phaser.GameObjects.Graphics, s: number): void {
-  g.fillStyle(OCHRE_LIGHT).fillRoundedRect(s * 0.27, s * 0.44, s * 0.48, s * 0.48, s * 0.16);
+export function paintHand(g: Phaser.GameObjects.Graphics, s: number, color = OCHRE_LIGHT): void {
+  g.fillStyle(color).fillRoundedRect(s * 0.27, s * 0.44, s * 0.48, s * 0.48, s * 0.16);
   for (const [x, top] of [
     [0.27, 0.16],
     [0.395, 0.07],
