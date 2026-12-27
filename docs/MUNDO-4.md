@@ -216,7 +216,7 @@ Se ve una vez por perfil, al volver al mapa después de terminar el nivel 12 por
 2. Ella deja la brasa entre la leña, prende la hoguera y el clan se acerca a calentarse, con el mamut al fondo.
 3. La luz llega a la pared de roca y descubre un dibujo que nadie había visto: un sol y tres triángulos. Los triángulos brillan y se vuelven pirámides. Así se abre el mundo 5, Egipto.
 
-Como los otros, es una animación de `src/game/story/`: se añade un tipo nuevo (`hearth`) a `WorldDef.finale`. Mientras el mundo 5 no exista, el final se queda en el paso 2.
+Como los otros, es una animación de `src/game/story/`: se añade un tipo nuevo (`prehistoria-hearth`) a `WorldDef.finale`. Mientras el mundo 5 no exista, el final se queda en el paso 2.
 
 ### El castillo: el gran hogar
 
@@ -262,7 +262,7 @@ Ciclo de cada cambio: `openspec-explore` (si hay dudas) → `openspec-propose` �
 | 5 | `cuevas-a-oscuras` (en paralelo con 1 a 4) | La penumbra como dato del recorrido, el círculo de luz de la brasa y las antorchas. | `platformer-level`, `level-courses`, `performance` | Nivel en penumbra dentro del presupuesto con la CPU frenada ×4. Captura a 844×390: todo reto, foso y enemigo se distingue fuera del círculo. | Programado, con un nivel 5 provisional para probarlo |
 | 6 | `enemigos-del-hielo` (en paralelo con 1 a 4) | Carámbano, murciélagos y dientes de sable, con su arte. | `level-enemies`; arte anotado en `LICENSES.md` | Pruebas de movimiento y de colocación. El carámbano nunca sale de su columna y su aviso se ve venir en el móvil. | Programado, con los niveles 6 y 7 provisionales para probarlos |
 | 7 | `pruebas-bandera-prehistoria` (en paralelo con 1 a 4) | Once tipos de prueba nuevos, el repaso y su catálogo. TypeScript puro. | `flag-quiz` | Pruebas deterministas con semilla para cada prueba y franja. Cada prueba revisada en la pantalla de la bandera a 844×390. | Programadas las doce; falta probarlas con niños |
-| 8 | `hogar-del-mapa` | Las 12 piedras, la animación de la piedra nueva y el final `hearth`. | `world-map`, `mascot-guide`, `child-profile` | Función pura de piedras encendidas según el progreso (0, una pendiente, 12). El final se ve una vez y se salta tocando. | |
+| 8 | `hogar-del-mapa` | Las 12 piedras, la animación de la piedra nueva y el final `hearth`. | `world-map`, `mascot-guide`, `child-profile` | Función pura de piedras encendidas según el progreso (0, una pendiente, 12). El final se ve una vez y se salta tocando. | Programado, con el mapa del valle y la cueva del final de la isla |
 | 9 | `castillo-del-clan` | El gran hogar con la pieza `world-castle` y la medalla de la mano. | `world-castle`, `world-map` | Siempre da medalla y se ve en el selector. | |
 | 10 | `mundo-4-prehistoria` | El contenido: 12 ambientes, 12 recorridos en JSON, el mapa del valle, la escena de la cueva en el final de la isla, el desbloqueo y la apertura del mundo (se quita `devOnly`). | `level-courses`, `world-map`, `visual-style` | `validate.ts` y `duration.ts` pasan con los 12 niveles. La hoguera tiembla con candado hasta acabar la isla, también con 8 años. Presupuesto de `performance` medido en el nivel más largo y en uno en penumbra. Recorrido completo en el móvil. | |
 | 11 | Prueba final con niños y ajustes | Diferencias de tamaño por edad, ritmo de los carámbanos y si la penumbra o el dientes de sable dan miedo a los de 3 y 4 años. Después, actualizar el estado en README y AGENTS.md y desplegar cuando se decida. | — | Notas de la prueba. | |

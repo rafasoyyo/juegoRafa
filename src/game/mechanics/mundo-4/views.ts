@@ -5,6 +5,8 @@ import type { ChallengeMechanics, EnemyViews, FeatureViews, FinaleDefs, GoalDraw
 import type { CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, FINALE_KINDS, GOAL_KINDS } from './kinds';
 import { caveBat, icicle, sabertooth } from './enemies-view';
 import { handDoor } from './hand-door-view';
+import { hearthStones } from './hearth-view';
+import { hearthFinale } from './hearth-finale';
 import { iceFloesMechanic } from './ice-floes-view';
 import { mammoth } from './mammoth-view';
 import { penumbraView } from './penumbra-view';
@@ -27,7 +29,7 @@ export const QUIZZES: QuizLooks<(typeof QUIZ_KINDS)[number]> = { ...SIZE_LOOKS, 
 export const VISUALS: VisualDrawers<Visual> = { ...SIZE_VISUALS, ...AMOUNT_VISUALS };
 
 /** Meta de 12 piezas del mapa. */
-export const GOALS: GoalDrawers<(typeof GOAL_KINDS)[number]> = {};
+export const GOALS: GoalDrawers<(typeof GOAL_KINDS)[number]> = { 'prehistoria-hearth-stones': hearthStones };
 
 /** Final del mundo, por pasos. */
-export const FINALES: FinaleDefs<(typeof FINALE_KINDS)[number]> = {};
+export const FINALES: FinaleDefs<(typeof FINALE_KINDS)[number]> = { 'prehistoria-hearth': hearthFinale };

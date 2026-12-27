@@ -45,9 +45,9 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 ## 8. Mapa, meta y final (rama `mundo4-mapa`, en paralelo)
 
-- [ ] 8.1 Meta `hearth-stones` y mapa de dos pantallas. Verificar con pruebas de 0, 1 y 12 piezas, y que el selector no tapa nada a 844×390.
-- [ ] 8.2 Final del mundo. Verificar que se ve una vez, se salta tocando y se queda en el paso 2 si falta el mundo 5.
-- [ ] 8.3 Escena de la cueva al final de la isla. Verificar que el final de la isla sigue igual si la prehistoria no está abierta.
+- [x] 8.1 Meta `prehistoria-hearth-stones` y mapa de dos pantallas. Verificar con pruebas de 0, 1 y 12 piezas, y que el selector no tapa nada a 844×390.
+- [x] 8.2 Final del mundo. Verificar que se ve una vez, se salta tocando y se queda en el paso 2 si falta el mundo 5.
+- [x] 8.3 Escena de la cueva al final de la isla. Verificar que el final de la isla sigue igual si la prehistoria no está abierta.
 
 ## 9. Castillo (rama `mundo4-castillo`, después de los retos)
 
@@ -55,7 +55,7 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 ## 10. Contenido (rama `mundo4-niveles`, al final)
 
-- [ ] 10.1 12 paisajes y la paleta. Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
+- [ ] 10.1 Los adornos de los 12 paisajes (su paleta ya está: es la que pinta el mapa). Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
 - [ ] 10.2 12 recorridos en `content/levels/prehistoria/` según la tabla de `docs/MUNDO-4.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/prehistoria`.
 - [ ] 10.3 Música y efectos. Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
 

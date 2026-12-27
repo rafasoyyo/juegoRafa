@@ -41,7 +41,7 @@ Ninguna.
 
 **Propio del mundo** (nadie más lo toca): `src/game/worlds/prehistoria/`, `content/levels/prehistoria/`, y los archivos nuevos con su prefijo en `src/learning/`, `src/game/challenges/`, `src/game/enemies/` y `public/assets/svg/`.
 
-**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-4/` y `src/learning/quiz/worlds/mundo-4/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
+**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-4/` y `src/learning/quiz/worlds/mundo-4/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia. El final de la isla (`src/game/story/hatch-finale.ts`) gana el paso de la cueva, que solo se ve cuando este mundo se puede abrir.
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con cuevas a oscuras.
 

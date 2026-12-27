@@ -1,7 +1,8 @@
 /**
  * Final de la isla (`docs/MUNDO-3.md`, «El huevo y el final»): el huevo con sus 12 manchas está en el nido
  * del cráter; la mamá dinosaurio se asoma, el huevo se mueve, se abre y sale un bebé que da un saltito.
- * Mientras no exista el mundo 4, se queda ahí (sin la cueva de las pinturas de la prehistoria).
+ * Si el mundo siguiente se puede abrir, después el bebé lleva a Rufo a una cueva con pinturas y una hoguera
+ * apagada; si no, se queda ahí.
  */
 
 import Phaser from 'phaser';
@@ -9,6 +10,9 @@ import { audio } from '../audio/audio-engine';
 import { COLORS } from '../config';
 import { DINO_COLORS } from '../ui/quiz/island-art';
 import { drawIslandEgg, drawSpot, eggPoints, SHELL, SHELL_DARK } from '../ui/island-egg';
+import { bakePiece } from '../ui/bake';
+import { drawFox } from '../ui/characters';
+import { session } from '../state';
 import type { FinaleDef } from './finale';
 
 const SKY = 0x5a5f7d;
@@ -21,6 +25,13 @@ const GLOW = 0xff9b4a;
 const EYE = 0xf3b23a;
 const INK = 0x2b2233;
 const EGG = 150;
+const CAVE = 0x3b3034;
+const CAVE_WALL = 0x8a6f5f;
+const CAVE_LIGHT = 0xa88a74;
+const OCHRE = 0x9c3f26;
+const CHARCOAL = 0x40302e;
+/** Alto del suelo de la cueva. */
+const CAVE_FLOOR = 84;
 
 export const hatchFinale: FinaleDef = ({ scene, card, w, h, at, tween }) => {
   // Tarjeta: cielo de atardecer volcánico, resplandor del cráter y su borde de basalto.
@@ -128,6 +139,31 @@ export const hatchFinale: FinaleDef = ({ scene, card, w, h, at, tween }) => {
         tween({ targets: mother, x: w * 0.24, angle: -10, duration: 700, ease: 'Sine.easeInOut' });
       },
     },
+    // 6: la cueva: el bebé entra tirando de Rufo y las pinturas aparecen una a una.
+    {
+      ms: 4200,
+      next: true,
+      run: () => {
+        const { root, paintings } = drawCave(scene, w, h);
+        card.add(root);
+        const floor = h / 2 - CAVE_FLOOR;
+        const guide = scene.add.container(w * 0.4, floor - 50, [drawBaby(scene)]).setAlpha(0);
+        const fox = drawFox(scene, w * 0.4 + 90, floor + 8, 'idle', session.outfit, 104).setAlpha(0);
+        root.add([guide, fox]);
+        tween({ targets: root, alpha: 1, duration: 500 });
+        for (const [who, x] of [[guide, w * 0.12], [fox, w * 0.12 + 96]] as const) {
+          tween({ targets: who, alpha: 1, duration: 250, delay: 350 });
+          tween({ targets: who, x, duration: 1300, delay: 350, ease: 'Sine.easeInOut' });
+          tween({ targets: who, y: '-=12', duration: 163, delay: 350, yoyo: true, repeat: 3, ease: 'Sine.easeOut' });
+        }
+        paintings.forEach((p, i) =>
+          at(1500 + i * 380, () => {
+            audio.sfx('glyph', { index: i });
+            tween({ targets: p, alpha: 1, duration: 420 });
+          }),
+        );
+      },
+    },
   ];
 };
 
@@ -160,4 +196,63 @@ function drawBaby(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
   g.fillStyle(EYE).fillCircle(-26, -26, 6);
   g.fillStyle(INK).fillEllipse(-26, -26, 3, 9);
   return g;
+}
+
+/** Interior de la cueva, con sus pinturas (aún sin ver) y una hoguera apagada. Tapa toda la viñeta. */
+function drawCave(scene: Phaser.Scene, w: number, h: number): { root: Phaser.GameObjects.Container; paintings: Phaser.GameObjects.Image[] } {
+  const area = { x: -w / 2, y: -h / 2, width: w, height: h };
+  const root = scene.add.container(0, 0).setAlpha(0);
+  const layer = (draw: (g: Phaser.GameObjects.Graphics) => void): Phaser.GameObjects.Image => {
+    const g = scene.add.graphics();
+    draw(g);
+    const img = bakePiece(scene, g, area);
+    root.add(img);
+    return img;
+  };
+  const floor = h / 2 - CAVE_FLOOR;
+  layer((g) => {
+    g.fillStyle(CAVE).fillRoundedRect(-w / 2, -h / 2, w, h, 36);
+    g.fillStyle(CAVE_WALL).fillEllipse(0, floor - 90, w * 0.94, 330);
+    g.fillStyle(CAVE_LIGHT, 0.6).fillEllipse(w * 0.06, floor - 100, w * 0.7, 230);
+    g.fillStyle(CAVE).fillRoundedRect(-w / 2, floor, w, CAVE_FLOOR, { tl: 0, tr: 0, bl: 36, br: 36 });
+    for (const [x, len] of [[-0.36, 60], [-0.2, 38], [0.05, 46], [0.24, 34], [0.38, 64]] as const) g.fillTriangle(w * x - 24, -h / 2, w * x + 24, -h / 2, w * x, -h / 2 + 20 + len);
+    // La hoguera apagada: piedras grises y leña sin llama.
+    const fx = -w * 0.25;
+    g.lineStyle(13, NEST).lineBetween(fx - 36, floor - 16, fx + 34, floor + 6);
+    g.lineStyle(13, NEST_LIGHT).lineBetween(fx + 36, floor - 16, fx - 34, floor + 6);
+    g.fillStyle(0x857d86);
+    for (const [dx, dy] of [[-58, 4], [-32, 14], [0, 18], [32, 14], [58, 4]] as const) g.fillEllipse(fx + dx, floor + dy, 32, 20);
+  });
+  const hand = (g: Phaser.GameObjects.Graphics, x: number, y: number, s: number): void => {
+    g.fillEllipse(x, y, s * 0.52, s * 0.56);
+    g.lineStyle(s * 0.13, OCHRE);
+    for (const [dx, dy] of [[-0.44, -0.12], [-0.2, -0.62], [-0.03, -0.7], [0.14, -0.64], [0.3, -0.48]] as const) {
+      g.lineBetween(x + dx * s * 0.45, y - s * 0.05, x + dx * s, y + dy * s).fillCircle(x + dx * s, y + dy * s, s * 0.065);
+    }
+  };
+  const paintings = [
+    layer((g) => {
+      g.fillStyle(OCHRE);
+      hand(g, -w * 0.33, floor - 120, 50);
+      hand(g, -w * 0.24, floor - 160, 44);
+    }),
+    // Un bisonte de perfil: la joroba, la cabeza baja con el cuerno y las patas.
+    layer((g) => {
+      const [x, y] = [-w * 0.02, floor - 140];
+      g.fillStyle(OCHRE).fillEllipse(x + 26, y + 4, 104, 50).fillEllipse(x - 18, y - 8, 74, 68).fillEllipse(x - 58, y + 14, 44, 38);
+      g.lineStyle(8, OCHRE);
+      for (const dx of [-30, -14, 48, 64]) g.lineBetween(x + dx, y + 16, x + dx - 3, y + 54);
+      g.lineStyle(4, CHARCOAL).lineBetween(x + 76, y, x + 88, y + 24);
+      g.lineStyle(5, CHARCOAL).beginPath().arc(x - 72, y - 8, 12, 0.2, Math.PI * 0.95).strokePath();
+      g.fillStyle(CHARCOAL).fillCircle(x - 60, y + 10, 3);
+    }),
+    // Una hoguera pintada: lo que falta en esa cueva.
+    layer((g) => {
+      const [x, y] = [w * 0.26, floor - 130];
+      g.fillStyle(OCHRE).fillTriangle(x - 26, y + 14, x + 26, y + 14, x, y - 44).fillTriangle(x - 34, y + 14, x, y + 14, x - 22, y - 18).fillTriangle(x + 34, y + 14, x, y + 14, x + 22, y - 18);
+      g.lineStyle(6, CHARCOAL).lineBetween(x - 34, y + 30, x + 34, y + 18).lineBetween(x + 34, y + 30, x - 34, y + 18);
+    }),
+  ];
+  for (const p of paintings) p.setAlpha(0);
+  return { root, paintings };
 }
