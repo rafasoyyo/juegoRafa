@@ -21,3 +21,6 @@ export const FINALE_KINDS = [] as const;
 
 /** Efectos de sonido, con el prefijo del mundo. Cada uno necesita su receta en `data.ts`. */
 export const SFX_NAMES = [] as const;
+
+/** Melodías del nivel, con el prefijo del mundo. Cada una necesita su partitura en `data.ts`; la elige `music` en la definición del mundo. */
+export const TRACK_IDS = [] as const;

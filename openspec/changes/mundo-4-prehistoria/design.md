@@ -66,7 +66,7 @@ Los paisajes usan las capas que ya había (sol, luna, copos, picos) más dibujos
 
 En el nivel que presenta el tronco (el que lleva la demostración), los largos de 5 a 6 años se separan al menos dos manos del justo; en los demás se parecen más. Las dos cuevas y el abrigo son los niveles en penumbra: 1, 6 y 9.
 
-De momento, las grietas se dibujan como los fosos de pinchos y las plataformas como troncos nevados. La grieta de hielo, la laja de piedra y una música propia de cada mundo son opciones que el motor no tiene, y van en un cambio común aparte.
+Todos los paisajes llevan grietas de hielo (`pit: 'ice'`) y lajas de piedra (`platform: 'slab'`), y los niveles y el castillo, su melodía (`music`): una marcha de tambor más lenta que la común, que descansa en La en vez de en Do. Son opciones del cambio común `musica-y-suelo-por-mundo`. La placa que se hunde cruje a la vez que suena el aviso de fallo.
 
 ### Nombres reservados
 

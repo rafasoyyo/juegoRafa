@@ -67,7 +67,7 @@ import {
 } from '../ui/run-cycle';
 import { enter, goTo, onResize } from '../ui/transition';
 import { bakeGraphics } from '../ui/bake';
-import { addScenery, bump, cookieCounter, drawPlatform, drawStep, fixToCamera, type CookieCounter } from '../ui/widgets';
+import { addScenery, bump, cookieCounter, drawIceShards, drawPlatform, drawStep, fixToCamera, type CookieCounter } from '../ui/widgets';
 
 const VARIABLE_JUMP_MIN = 140 * SCALE;
 const BUFFER_MS = 120; // salto aunque se toque un poco antes de aterrizar
@@ -283,7 +283,7 @@ export class LevelScene extends Phaser.Scene {
 
   create(): void {
     enter(this);
-    audio.playMusic('level');
+    audio.playMusic(this.def.music ?? 'level');
     const worldW = this.world.width;
     this.physics.world.setBounds(0, 0, worldW, GAME_H);
     this.events.on(Phaser.Scenes.Events.UPDATE, this.stepPhysics, this);
@@ -704,6 +704,10 @@ export class LevelScene extends Phaser.Scene {
     for (const z of this.world.spikes) {
       if (this.ambient.pit === 'lava') {
         this.buildLavaPool(z);
+        continue;
+      }
+      if (this.ambient.pit === 'ice') {
+        for (const img of drawIceShards(this, z.x, z.width, GROUND_TOP)) img.setDepth(4);
         continue;
       }
       const g = this.add.graphics().setDepth(4);

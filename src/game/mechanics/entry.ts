@@ -1,6 +1,7 @@
 /** Forma de las altas de un mundo que no dependen de Phaser (`mundo-N/data.ts`). */
 
 import type { Recipe } from '../audio/layers';
+import type { TrackSource } from '../audio/score';
 import type { SfxOptions } from '../audio/sfx';
 import type { Reach, Spawner } from '../enemies/enemy-layout';
 import type { FeatureShape } from '../features/feature';
@@ -25,6 +26,8 @@ export type FeatureShapes<K extends string> = Readonly<Record<K, FeatureShape>>;
 export type AmbientDefs<K extends string> = Readonly<Record<K, Ambient>>;
 
 export type SfxRecipes<K extends string> = Readonly<Record<K, (opts: SfxOptions) => Recipe>>;
+
+export type TrackSources<K extends string> = Readonly<Record<K, TrackSource>>;
 
 /** Dibujo de `public/assets/svg/<file>.svg`; su textura se llama `key` (por defecto, como el archivo). */
 export interface SvgAsset {

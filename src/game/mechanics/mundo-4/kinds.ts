@@ -23,3 +23,6 @@ export const FINALE_KINDS = ['prehistoria-hearth'] as const;
 
 /** Efectos de sonido, con el prefijo del mundo. Cada uno necesita su receta en `data.ts`. */
 export const SFX_NAMES = ['prehistoria-madera', 'prehistoria-palmo', 'prehistoria-soplo', 'prehistoria-hierba', 'prehistoria-resoplido', 'prehistoria-mamut', 'prehistoria-hielo', 'prehistoria-nieve', 'prehistoria-llama', 'prehistoria-crujido', 'prehistoria-rotura', 'prehistoria-olfateo'] as const;
+
+/** Melodías del nivel, con el prefijo del mundo. Cada una necesita su partitura en `data.ts`; la elige `music` en la definición del mundo. */
+export const TRACK_IDS = ['prehistoria-nivel'] as const;

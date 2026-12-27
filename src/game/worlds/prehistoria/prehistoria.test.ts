@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ageBand, generateCastleQuiz } from '../../../learning/quiz';
 import { iceFloesChallenge } from '../../../learning/challenges/ice-floes';
 import { createRng } from '../../../learning/quiz/rng';
+import { TRACKS } from '../../audio/score';
 import { recipe } from '../../audio/sfx';
 import { AMBIENTS } from '../../levels/ambients';
 import { NORMAL_JUMP } from '../../levels/jump';
@@ -131,6 +132,15 @@ describe('los 12 tramos (docs/MUNDO-4.md)', () => {
     ]);
     const crossed = PREHISTORIA.map.skyline!.map((s) => s.ambient);
     expect(crossed.filter((a, i) => a !== crossed[i - 1])).toEqual(ambients);
+  });
+
+  it('sus fosos son grietas de hielo, sus plataformas lajas de piedra y suena su propia melodía', () => {
+    for (const id of [...levels.map((l) => l.ambient), CASTLE.ambient]) {
+      expect(AMBIENTS[id].pit, id).toBe('ice');
+      expect(AMBIENTS[id].platform, id).toBe('slab');
+    }
+    expect(PREHISTORIA.music).toBe('prehistoria-nivel');
+    expect(TRACKS['prehistoria-nivel'].bpm).toBeLessThan(TRACKS.level.bpm);
   });
 
   it('los adornos de los paisajes son dibujos de este mundo que se cargan', () => {

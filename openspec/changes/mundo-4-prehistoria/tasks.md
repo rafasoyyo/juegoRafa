@@ -23,7 +23,7 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 - [x] 4.1 `src/learning/challenges/ice-floes.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/ice-floes.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
 - [x] 4.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 - [x] 4.3 Nivel 4 provisional del borrador con tres lagos, el primero con demostración. Lo sustituye 10.2. Verificar con `npx vitest run src/game/worlds`.
-- [ ] 4.4 Crujido del hielo cuando se hunde una placa. Hoy suena el aviso de fallo común: la pieza `piedras` no avisa a la vista al pisar mal, y ese cambio va en `dev`. Verificar pisando una mala a 844×390.
+- [x] 4.4 Crujido del hielo cuando se hunde una placa, con `sinkSfx` de la pieza `piedras`. Verificar pisando una mala a 844×390.
 
 ## 5. Novedad: cuevas a oscuras (rama `mundo4-penumbra`, en paralelo)
 
@@ -57,7 +57,7 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 - [x] 10.1 Los adornos de los 12 paisajes (su paleta ya está: es la que pinta el mapa). Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
 - [x] 10.2 12 recorridos en `content/levels/prehistoria/` según la tabla de `docs/MUNDO-4.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/prehistoria`.
-- [ ] 10.3 Música propia, grieta de hielo y laja de piedra, con un cambio común contra `dev` (los efectos del mundo ya están). Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
+- [ ] 10.3 Música propia, grieta de hielo y laja de piedra, con las opciones de `musica-y-suelo-por-mundo`. Programado; falta que una persona escuche la melodía. Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
 
 ## 11. Comprobación final
 

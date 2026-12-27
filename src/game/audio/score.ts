@@ -4,9 +4,12 @@
  * Todo en Do mayor pentatónico (C D E G A): sin semitonos, suena amable con cualquier combinación.
  * Cada compás es de 4 pulsos.
  */
+import { WORLD_TRACKS } from '../mechanics/data';
+import type { WORLD_TRACK_IDS } from '../mechanics/kinds';
 import { parseVoice, voiceLength } from './notes';
 
-export type TrackId = 'map' | 'level' | 'victory';
+/** Las comunes y las melodías de nivel de los mundos 4 en adelante, que se dan de alta en su carpeta. */
+export type TrackId = 'map' | 'level' | 'victory' | (typeof WORLD_TRACK_IDS)[number];
 export type Voice = 'lead' | 'bass' | 'hat' | 'kick';
 
 export interface ScoreEvent {
@@ -99,6 +102,7 @@ export const TRACK_SOURCES: Readonly<Record<TrackId, TrackSource>> = {
     lead: 'C5/.5 E5/.5 G5/.5 A5/.5 G5/.5 C6/2',
     bass: 'C3/2.5 G2/.5 C3/1.5',
   },
+  ...WORLD_TRACKS,
 };
 
 function buildTrack(id: TrackId, src: TrackSource): Track {
@@ -115,11 +119,7 @@ function buildTrack(id: TrackId, src: TrackSource): Track {
   return { id, bpm: src.bpm, loop: src.loop, length, events };
 }
 
-export const TRACKS: Readonly<Record<TrackId, Track>> = {
-  map: buildTrack('map', TRACK_SOURCES.map),
-  level: buildTrack('level', TRACK_SOURCES.level),
-  victory: buildTrack('victory', TRACK_SOURCES.victory),
-};
+export const TRACKS = Object.fromEntries((Object.entries(TRACK_SOURCES) as [TrackId, TrackSource][]).map(([id, src]) => [id, buildTrack(id, src)])) as Readonly<Record<TrackId, Track>>;
 
 /** Segundos que dura un pulso. */
 export function secondsPerBeat(track: Track): number {
