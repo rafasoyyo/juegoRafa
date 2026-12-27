@@ -9,6 +9,10 @@ En un nivel en penumbra, el escenario SHALL verse en azul oscuro y un círculo d
 - **WHEN** el niño juega un nivel en penumbra a 844×390 y hay un foso fuera del círculo de luz
 - **THEN** el foso se distingue por su borde claro antes de llegar a él
 
+#### Scenario: Antorcha y pintura
+- **WHEN** Rufo pasa junto a una antorcha apagada y a una pintura de la pared
+- **THEN** la antorcha se enciende y su tramo queda iluminado al alejarse, y la pintura aparece con una nota
+
 #### Scenario: Sin saltarse un reto
 - **WHEN** el niño usa la novedad cerca de un reto sin resolver
 - **THEN** no puede pasar al otro lado hasta resolverlo

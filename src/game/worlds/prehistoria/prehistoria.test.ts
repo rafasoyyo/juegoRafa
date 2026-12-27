@@ -10,11 +10,12 @@ import { TILE } from '../../levels/types';
 import { FAR_BANK, MAMMOTH } from '../../mechanics/mundo-4/mammoth';
 import { ROCK_SIDE, SLAB_W } from '../../mechanics/mundo-4/hand-door';
 import { ICE_FLOES, REINDEER_W, REINDEER_X } from '../../mechanics/mundo-4/ice-floes';
+import type { Penumbra } from '../../mechanics/mundo-4/penumbra';
 import { completeLevel, createGameState } from '../../state';
 import { worldAccess } from '../access';
 import { PREHISTORIA } from '.';
 
-const [level, doors, rides, lakes] = PREHISTORIA.levels;
+const [level, doors, rides, lakes, cave] = PREHISTORIA.levels;
 
 describe('la prehistoria en construcción', () => {
   it('publicada, aún no existe para nadie, tampoco con 8 años y la isla hecha', () => {
@@ -102,5 +103,16 @@ describe('las placas de hielo en el nivel', () => {
 
   it('el reno queda dentro de su zona', () => {
     expect((CHALLENGE_SHAPES['ice-floes'].zone(0).to - ICE_FLOES.lake) * TILE).toBeGreaterThanOrEqual(REINDEER_X + REINDEER_W / 2);
+  });
+});
+
+describe('las cuevas a oscuras en el nivel', () => {
+  it('el nivel 5 está en penumbra, con antorchas y pinturas, y los demás no', () => {
+    const [dark] = cave!.features!;
+    expect(dark!.kind).toBe('penumbra');
+    const { torches, paintings } = dark!.data as Penumbra;
+    expect(torches.length).toBeGreaterThan(2);
+    expect(paintings.length).toBeGreaterThan(2);
+    for (const l of [level, doors, rides, lakes]) expect(l!.features).toBeUndefined();
   });
 });

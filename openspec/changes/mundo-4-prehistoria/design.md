@@ -40,6 +40,8 @@ La huella de la piedra mide lo mismo que la que sale sobre las placas en la segu
 
 `penumbra` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. La sombra es una sola imagen con el hueco de luz, dibujada una vez y movida con Rufo; se mide en el nivel en penumbra más cargado.
 
+La sombra va justo encima del paisaje, del suelo, de los escalones y de las plataformas, y por debajo de todo lo demás: retos, fosos, enemigos y galletas se ven siempre sin luz propia. Los bloques se suben por encima, y escalones, plataformas y fosos llevan un borde claro. Las antorchas suman luz sobre la sombra, así que los niveles en penumbra necesitan un paisaje oscuro: sobre uno claro, como `nieve`, el tramo se ve quemado. Las antorchas y las pinturas se colocan en el JSON y fallan la validación si se cruzan con un reto, un foso, un escalón, una plataforma o un bloque.
+
 ### Enemigos con movimientos del catálogo
 
 - `icicle`: movimiento «cae». Cuelga siempre en el mismo sitio; tiembla, cae en vertical, se rompe y vuelve a crecer.

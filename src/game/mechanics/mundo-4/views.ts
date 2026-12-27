@@ -6,6 +6,7 @@ import type { CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, FINALE_KI
 import { handDoor } from './hand-door-view';
 import { iceFloesMechanic } from './ice-floes-view';
 import { mammoth } from './mammoth-view';
+import { penumbraView } from './penumbra-view';
 import { trunk } from './trunk-view';
 
 /** Mecánica de cada reto: plan, huecos y vista. */
@@ -14,7 +15,7 @@ export const CHALLENGES: ChallengeMechanics<(typeof CHALLENGE_KINDS)[number]> = 
 export const ENEMIES: EnemyViews<(typeof ENEMY_KINDS)[number], EnemySpawn> = {};
 
 /** Comportamiento y dibujo de cada novedad de nivel. */
-export const FEATURES: FeatureViews<(typeof FEATURE_KINDS)[number]> = {};
+export const FEATURES: FeatureViews<(typeof FEATURE_KINDS)[number]> = { penumbra: penumbraView };
 
 /** Zonas de la pantalla, pictograma y, si la tiene, vista propia de cada prueba. */
 export const QUIZZES: QuizLooks<(typeof QUIZ_KINDS)[number]> = {};

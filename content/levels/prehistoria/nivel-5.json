@@ -1,0 +1,51 @@
+{
+  "ambient": "cristales",
+  "length": 161,
+  "penumbra": {
+    "antorchas": [
+      { "x": 19 },
+      { "x": 48 },
+      { "x": 78 },
+      { "x": 107 },
+      { "x": 140 }
+    ],
+    "pinturas": [
+      { "x": 9 },
+      { "x": 51.5 },
+      { "x": 75 },
+      { "x": 110 },
+      { "x": 143 }
+    ]
+  },
+  "steps": [
+    { "x": 64, "width": 4, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 100, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.5, "row": "low" },
+    { "x": 13.7, "row": "low" },
+    { "x": 22.7, "row": "high" },
+    { "x": 23.9, "row": "high" },
+    { "x": 55.5, "row": "low" },
+    { "x": 56.7, "row": "low" },
+    { "x": 65.4, "row": "low" },
+    { "x": 66.6, "row": "low" },
+    { "x": 71.5, "row": "high" },
+    { "x": 101.4, "row": "low" },
+    { "x": 102.6, "row": "low" },
+    { "x": 148.1, "row": "low" },
+    { "x": 149.3, "row": "low" },
+    { "x": 150.5, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 60, "width": 1 },
+    { "x": 114, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "trunk", "x": 36, "demo": true },
+    { "kind": "hand-door", "x": 91 },
+    { "kind": "mammoth", "x": 126 }
+  ]
+}
