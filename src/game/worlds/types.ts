@@ -5,6 +5,7 @@
  * TypeScript puro (sin Phaser).
  */
 
+import type { TrackId } from '../audio/score';
 import type { QuizKind, QuizSkills } from '../../learning/quiz';
 import type { CastleDef } from '../castle/castle';
 import type { EnemyRules } from '../enemies/enemy-layout';
@@ -95,6 +96,8 @@ export interface WorldDef extends WorldShape {
   /** Cuentas y lectura que admite la tercera pregunta de sus pruebas. Sin él, ninguna. */
   quizSkills?: QuizSkills;
   enemies: EnemyRules;
+  /** Melodía de sus niveles y de su castillo. Sin ella, la de siempre (`level`). */
+  music?: TrackId;
   course: CourseRules;
   /** Arcoíris del horizonte que crece de nivel en nivel (`horizon-rainbow.ts`). */
   horizonRainbow: boolean;
