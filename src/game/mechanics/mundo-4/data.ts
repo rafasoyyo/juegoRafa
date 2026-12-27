@@ -1,10 +1,11 @@
 /** Altas del mundo 4: los datos de sus mecánicas. TypeScript puro (sin Phaser). */
 
 import { hz, tone } from '../../audio/layers';
-import { huecoShape, paredShape } from '../../challenges/pieces/geometry';
+import { huecoShape, paredShape, transporteShape } from '../../challenges/pieces/geometry';
 import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset } from '../entry';
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES } from './kinds';
 import { HAND_DOOR } from './hand-door';
+import { MAMMOTH } from './mammoth';
 import { TRUNK } from './trunk';
 
 /** Un palmo de la mano de ocre: cada uno, una nota más arriba. */
@@ -14,6 +15,7 @@ const PALM_NOTES = ['G4', 'A4', 'C5', 'D5', 'E5'];
 export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
   trunk: huecoShape(TRUNK.size),
   'hand-door': paredShape(HAND_DOOR),
+  mammoth: transporteShape(MAMMOTH),
 };
 
 /** Colocación y alcance de cada enemigo. */
@@ -43,7 +45,31 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
       tone(0.02, 0.12, 'sine', [[0, 240], [0.1, 170]], 0.35, 0.005),
     ],
   }),
+  // Hierba que cae o que se mastica: dos roces secos.
+  'prehistoria-hierba': () => ({
+    layers: [
+      { kind: 'noise', start: 0, dur: 0.12, attack: 0.02, gain: 0.16, filterHz: 2600, q: 0.7 },
+      { kind: 'noise', start: 0.16, dur: 0.14, attack: 0.02, gain: 0.13, filterHz: 2000, q: 0.7 },
+    ],
+  }),
+  // El mamut devuelve la hierba: soplido corto, sin enfado.
+  'prehistoria-resoplido': () => ({
+    layers: [
+      { kind: 'noise', start: 0, dur: 0.3, attack: 0.04, gain: 0.26, filterHz: 700, q: 0.9 },
+      tone(0, 0.22, 'triangle', [[0, 130], [0.2, 95]], 0.25, 0.03),
+    ],
+  }),
+  // Llamada del mamut: trompeta grave y suave que sube y baja.
+  'prehistoria-mamut': () => ({
+    layers: [
+      tone(0, 0.6, 'triangle', [[0, 196], [0.2, 330], [0.55, 262]], 0.4, 0.05),
+      tone(0, 0.6, 'sine', [[0, 98], [0.2, 165], [0.55, 131]], 0.3, 0.05),
+    ],
+  }),
 };
 
 /** Dibujos de `public/assets/svg/` que solo usa este mundo, con el tamaño en que se cargan. */
-export const SVGS: readonly SvgAsset[] = [];
+export const SVGS: readonly SvgAsset[] = [
+  { file: 'prehistoria-mamut', width: 413, height: 313 },
+  { file: 'prehistoria-trompa', width: 131, height: 196 },
+];

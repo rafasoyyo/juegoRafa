@@ -28,6 +28,10 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 Los tamaños son niveles enteros. Los bloques equivocados se eligen con la misma regla con la que se mira la fila (entre la vecina menor y la mayor), así que nunca hay dos soluciones. Los dos huecos de los mayores nunca van seguidos: si lo fueran, valdrían dos manos en el primero.
 
+### El mamut levanta el cesto
+
+El mamut espera mirando a Rufo y sostiene su cesto con la trompa entre el último bloque y el agua, a la altura de los bloques: así la marca se compara en horizontal y se ve también en una tablet 4:3. Después de comer se da la vuelta y se agacha. Es el dibujo del boceto aprobado, en dos SVG (cuerpo y trompa) para que la trompa gire. Con los mayores, alargar la marca engañaría, porque los cestos no tienen la misma forma: la segunda pista cuenta los puñados.
+
 ### La novedad es un dato del nivel
 
 `penumbra` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. La sombra es una sola imagen con el hueco de luz, dibujada una vez y movida con Rufo; se mide en el nivel en penumbra más cargado.

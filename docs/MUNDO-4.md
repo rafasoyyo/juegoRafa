@@ -130,7 +130,7 @@ Un mamut espera junto a un río con placas de hielo para llevar a Rufo a la otra
 |---|---|
 | Acierta | El mamut enrolla la trompa en el cesto, come, dobla la pata y cruza el río. |
 | 1.er fallo | La hierba cae en el cesto del mamut y se queda por debajo o por encima de la marca; resopla y la devuelve. |
-| 2.º fallo | La marca de ocre se alarga hasta los tres bloques, para comparar a la misma altura. |
+| 2.º fallo | La marca de ocre se alarga hasta los tres bloques, para comparar a la misma altura. De 7 a 8 años, con cestos de distinta forma, se cuentan los puñados uno a uno. |
 | 3.er fallo | Lalo señala el bloque y el cesto se llena solo. |
 
 ### D. Las placas de hielo
@@ -256,8 +256,8 @@ Ciclo de cada cambio: `openspec-explore` (si hay dudas) → `openspec-propose` �
 | 0 | Documento de rumbo (no es un cambio de OpenSpec) | Este archivo y su boceto. | — | Revisión del texto. | Aprobado (PR #61) |
 | 1 | `reto-tronco` | El reto A: generador de largos con semilla y franja de edad, el cartel con el ancho, y el tronco que rueda y encaja sobre la pieza del hueco. Crea el borrador del mundo `prehistoria` con `devOnly`. | `course-challenges`, `level-courses` | Pruebas del generador: siempre un solo tronco justo y diferencias visibles en cada franja. El barranco no se puede saltar sin tronco. Nivel 1 en borrador a 844×390. | Programado (PR #62) |
 | ★ | Prueba con niños del reto A | ¿Un niño de 4 años entiende que el tronco del bloque es el que cae? ¿Compara con el cartel o prueba al azar? Lo que salga se ajusta antes de construir B, C y D. | — | Notas de la prueba. | Pendiente. Rafael pidió seguir con el reto B sin esperarla (27-12-2026) |
-| 2 | `reto-manos` | El reto B: generador de filas por tamaño con uno o dos huecos, la mano que se estampa y la losa. | `course-challenges`, `level-courses` | Pruebas del generador por franja. La losa no se puede saltar. Revisión a 844×390. | Programado, con un nivel 2 provisional para probarlo |
-| 3 | `reto-mamut` | El reto C: generador de cestos y el mamut como plataforma que se mueve, reutilizando el braquiosaurio. | `course-challenges`, `platformer-level`, `game-audio` | Pruebas de los cestos: uno solo llega a la marca. Rufo no puede caerse del lomo en marcha. | |
+| 2 | `reto-manos` | El reto B: generador de filas por tamaño con uno o dos huecos, la mano que se estampa y la losa. | `course-challenges`, `level-courses` | Pruebas del generador por franja. La losa no se puede saltar. Revisión a 844×390. | Programado (PR #82), con un nivel 2 provisional para probarlo |
+| 3 | `reto-mamut` | El reto C: generador de cestos y el mamut como plataforma que se mueve, reutilizando el braquiosaurio. | `course-challenges`, `platformer-level`, `game-audio` | Pruebas de los cestos: uno solo llega a la marca. Rufo no puede caerse del lomo en marcha. | Programado, con un nivel 3 provisional para probarlo |
 | 4 | `reto-placas-de-hielo` | El reto D sobre la pieza del géiser, con la regla de tamaño en lugar de la forma. | `course-challenges`, `platformer-level` | Pruebas del generador por franja. Siempre hay un camino de placas buenas que se puede saltar. | |
 | 5 | `cuevas-a-oscuras` (en paralelo con 1 a 4) | La penumbra como dato del recorrido, el círculo de luz de la brasa y las antorchas. | `platformer-level`, `level-courses`, `performance` | Nivel en penumbra dentro del presupuesto con la CPU frenada ×4. Captura a 844×390: todo reto, foso y enemigo se distingue fuera del círculo. | |
 | 6 | `enemigos-del-hielo` (en paralelo con 1 a 4) | Carámbano, murciélagos y dientes de sable, con su arte. | `level-enemies`; arte anotado en `LICENSES.md` | Pruebas de movimiento y de colocación. El carámbano nunca sale de su columna y su aviso se ve venir en el móvil. | |

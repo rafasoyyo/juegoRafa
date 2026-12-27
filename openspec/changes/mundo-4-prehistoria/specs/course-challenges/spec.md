@@ -76,15 +76,30 @@ El reto «El mamut» SHALL pedir, de 3 a 4 años: el cesto lleno, entre uno llen
 - **THEN** el reto pide el cesto que lleva los puñados de la marca, entre tres de forma distinta
 
 ### Requirement: El mamut: acierto y fallos
-Al acertar SHALL verse cómo el mamut come, dobla la pata para que Rufo suba y cruza despacio. Al primer fallo, cómo la hierba queda por debajo o por encima de la marca y el mamut la devuelve; al segundo, cómo la marca de ocre se alarga hasta los bloques, para comparar a la misma altura. Al tercero, Lalo SHALL señalar la respuesta y SHALL verse cómo el cesto correcto se llena solo. Fallar SHALL NOT quitar galletas.
+Al acertar SHALL verse cómo el mamut come, dobla la pata para que Rufo suba y cruza despacio. Al primer fallo, cómo la hierba queda por debajo o por encima de la marca y el mamut la devuelve; al segundo, de 3 a 6 años, cómo la marca de ocre se alarga hasta los bloques y, de 7 a 8, cómo se cuentan los puñados uno a uno. Al tercero, Lalo SHALL señalar la respuesta y SHALL verse cómo el cesto correcto se llena solo. Fallar SHALL NOT quitar galletas.
 
 #### Scenario: Segundo fallo
-- **WHEN** el niño falla por segunda vez en «El mamut»
+- **WHEN** un niño de 5 años falla por segunda vez en «El mamut»
 - **THEN** la marca de ocre se alarga hasta los bloques, para comparar a la misma altura
+
+#### Scenario: Segundo fallo con cestos de distinta forma
+- **WHEN** un niño de 7 años falla por segunda vez en «El mamut»
+- **THEN** se encienden uno a uno los puñados de la marca y después los de cada bloque
 
 #### Scenario: Tercer fallo
 - **WHEN** el niño falla por tercera vez en «El mamut»
 - **THEN** el cesto correcto se llena solo, el paso queda libre y el contador de galletas no baja
+
+### Requirement: El mamut: cestos que se comparan
+El cesto del mamut SHALL colgar de su trompa con el pie a la misma altura que los de los bloques. De 3 a 6 años todos los cestos SHALL medir lo mismo. De 7 a 8, cada bloque SHALL llevar un cesto de distinta forma, la hierba SHALL subir más cuanto más estrecho es, junto a cada cesto y a la marca SHALL verse un punto por puñado, y la respuesta SHALL NOT ser el cesto que tiene la forma del del mamut. Dos marcas seguidas SHALL ser distintas de 5 a 8 años.
+
+#### Scenario: En una tablet 4:3
+- **WHEN** el niño está bajo el primer bloque en una pantalla de 1024×768
+- **THEN** ve los tres cestos de los bloques y el del mamut con su marca
+
+#### Scenario: Alto no es más
+- **WHEN** un niño de 8 años echa los 3 puñados de un cesto alto y estrecho en el del mamut, que pide 3
+- **THEN** la hierba, que en el bloque quedaba más alta que la marca, llega justo a ella
 
 ### Requirement: Las placas de hielo
 El reto D de la prehistoria (`ice-floes`) SHALL mostrar un lago helado roto en placas de distinto tamaño, de una baldosa y media como mínimo, y una piedra pintada con una huella. Cruzar pisando solo lo que pide la muestra SHALL resolverlo. Nada SHALL exigir leer.

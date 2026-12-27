@@ -4,12 +4,13 @@ import { NORMAL_JUMP } from '../../levels/jump';
 import { CHALLENGE_SHAPES } from '../../levels/challenge-shapes';
 import { validateLevel } from '../../levels/validate';
 import { TILE } from '../../levels/types';
+import { FAR_BANK, MAMMOTH } from '../../mechanics/mundo-4/mammoth';
 import { ROCK_SIDE, SLAB_W } from '../../mechanics/mundo-4/hand-door';
 import { completeLevel, createGameState } from '../../state';
 import { worldAccess } from '../access';
 import { PREHISTORIA } from '.';
 
-const [level, doors] = PREHISTORIA.levels;
+const [level, doors, rides] = PREHISTORIA.levels;
 
 describe('la prehistoria en construcción', () => {
   it('publicada, aún no existe para nadie, tampoco con 8 años y la isla hecha', () => {
@@ -66,5 +67,19 @@ describe('la puerta de las manos en el nivel', () => {
 
   it('todo el dibujo de la losa queda dentro de su zona', () => {
     expect(CHALLENGE_SHAPES['hand-door'].zone(0).to * TILE).toBeGreaterThanOrEqual(SLAB_W + ROCK_SIDE);
+  });
+});
+
+describe('el mamut en el nivel', () => {
+  it('el nivel 3 lleva tres, y el primero lo enseña Lalo', () => {
+    expect(rides!.challenges.map((c) => [c.kind, c.demo])).toEqual([['mammoth', true], ['mammoth', false], ['mammoth', false]]);
+  });
+
+  it('el río no se salta, ni desde el lomo ni desde el último bloque', () => {
+    expect(CHALLENGE_SHAPES.mammoth.holds!(NORMAL_JUMP)).toBe(true);
+  });
+
+  it('la otra orilla que se dibuja queda dentro de su zona', () => {
+    expect((CHALLENGE_SHAPES.mammoth.zone(0).to - MAMMOTH.lake!) * TILE).toBeGreaterThanOrEqual(FAR_BANK);
   });
 });

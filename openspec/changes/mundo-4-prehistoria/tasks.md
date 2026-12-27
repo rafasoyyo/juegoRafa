@@ -14,8 +14,9 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 ## 3. Reto C: el mamut (rama `mundo4-reto-mammoth`, en paralelo)
 
-- [ ] 3.1 `src/learning/challenges/mammoth.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/mammoth.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 3.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 3.1 `src/learning/challenges/mammoth.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/mammoth.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [x] 3.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 3.3 Nivel 3 provisional del borrador con tres mamuts, el primero con demostración. Lo sustituye 10.2. Verificar con `npx vitest run src/game/worlds`.
 
 ## 4. Reto D: las placas de hielo (rama `mundo4-reto-ice-floes`, en paralelo)
 

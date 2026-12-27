@@ -128,7 +128,9 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 
 ### Mundo 4: la prehistoria
 
-Todavía no hay ninguno.
+| Archivo | Origen |
+|---|---|
+| `svg/prehistoria-mamut.svg`, `svg/prehistoria-trompa.svg` | propios: el mamut del boceto del mundo 4, con la trompa aparte para moverla |
 
 ### Mundo 5: Egipto
 
