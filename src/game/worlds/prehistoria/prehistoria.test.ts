@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { ageBand, generateCastleQuiz } from '../../../learning/quiz';
 import { iceFloesChallenge } from '../../../learning/challenges/ice-floes';
 import { createRng } from '../../../learning/quiz/rng';
 import { recipe } from '../../audio/sfx';
 import { NORMAL_JUMP } from '../../levels/jump';
+import { castleChallenges, castleQuizPools, medalTexture } from '../../castle/castle';
 import { CHALLENGE_SHAPES } from '../../levels/challenge-shapes';
 import { validateLevel } from '../../levels/validate';
 import { stoneErrors } from '../../challenges/pieces/stones';
@@ -11,9 +13,10 @@ import { FAR_BANK, MAMMOTH } from '../../mechanics/mundo-4/mammoth';
 import { ROCK_SIDE, SLAB_W } from '../../mechanics/mundo-4/hand-door';
 import { ICE_FLOES, REINDEER_W, REINDEER_X } from '../../mechanics/mundo-4/ice-floes';
 import type { Penumbra } from '../../mechanics/mundo-4/penumbra';
-import { completeLevel, createGameState } from '../../state';
+import { castleStatus, completeLevel, createGameState, winMedal, worldProgress } from '../../state';
 import { hasNextWorld, opensAfter, worldAccess } from '../access';
-import { PREHISTORIA } from '.';
+import { WORLD_SVGS } from '../../mechanics/data';
+import { CASTLE, PREHISTORIA } from '.';
 
 const [level, doors, rides, lakes, cave] = PREHISTORIA.levels;
 
@@ -61,6 +64,45 @@ describe('el mapa y los finales', () => {
     const finished = { ...PREHISTORIA, gate: { ...PREHISTORIA.gate, devOnly: false } };
     expect(hasNextWorld('isla', false, [finished])).toBe(true);
     expect(opensAfter(finished, 'isla', 8, false)).toBe(true);
+  });
+});
+
+describe('el gran hogar', () => {
+  it('uno de cada reto A, B y C, y dos preguntas del mundo sin el repaso', () => {
+    expect(castleChallenges(CASTLE)).toEqual(['trunk', 'hand-door', 'mammoth']);
+    expect(castleQuizPools(CASTLE)).toHaveLength(2);
+    for (const pool of castleQuizPools(CASTLE)) {
+      expect(pool).toHaveLength(11);
+      expect(pool).not.toContain('clan-review');
+    }
+  });
+
+  it('las dos preguntas son de pruebas distintas y solo la última puede ser de cuentas o de lectura', () => {
+    const ctx = { alias: 'ANA', recap: { level: 12, ambient: 'nieve' as const, hedgehogs: 0, bees: 0, cookies: 0, blocksHit: 0, blocksTotal: 0 }, ambients: ['nieve'] };
+    for (const age of [4, 6, 8]) {
+      let skills = 0;
+      for (let seed = 1; seed <= 60; seed++) {
+        const [first, last] = generateCastleQuiz(castleQuizPools(CASTLE), ageBand(age), createRng(seed), ctx);
+        expect(first!.kind).not.toBe(last!.kind);
+        expect(first!.hint).not.toBe('reveal');
+        if (last!.hint === 'reveal') skills++;
+      }
+      expect(skills > 0).toBe(age > 4);
+    }
+  });
+
+  it('se abre tras el nivel 12 y da siempre la medalla de la mano, que también se ve fuera del mundo', () => {
+    const state = createGameState();
+    expect(castleStatus(state, PREHISTORIA)).toBe('locked');
+    completeLevel(state, 'prehistoria', 12, 1, 0);
+    expect(castleStatus(state, PREHISTORIA)).toBe('open');
+    winMedal(state, 'prehistoria', 0);
+    expect(castleStatus(state, PREHISTORIA)).toBe('done');
+    expect(worldProgress(state, 'prehistoria').stars.size).toBe(1);
+    for (const large of [false, true]) {
+      const key = medalTexture(CASTLE, large);
+      expect(WORLD_SVGS.find((a) => (a.key ?? a.file) === key)?.common, key).toBe(true);
+    }
   });
 });
 

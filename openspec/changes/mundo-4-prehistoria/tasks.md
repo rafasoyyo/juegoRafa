@@ -51,7 +51,7 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 ## 9. Castillo (rama `mundo4-castillo`, después de los retos)
 
-- [ ] 9.1 «El gran hogar» con la medalla de la mano. Verificar que siempre da la medalla y que se ve en el selector.
+- [x] 9.1 «El gran hogar» con la medalla de la mano. Verificar que siempre da la medalla y que se ve en el selector.
 
 ## 10. Contenido (rama `mundo4-niveles`, al final)
 
