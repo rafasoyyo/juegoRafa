@@ -4,12 +4,13 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 
 ## 1. Preparación (después de `reto-tronco`)
 
-- [ ] 1.1 Traer `dev` a `mundo4` con los cambios comunes ya fusionados y pasar `trunk` a la pieza `hueco`. Verificar que sus pruebas siguen en verde y que el nivel 1 se juega igual a 844×390.
+- [x] 1.1 Traer `dev` a `mundo4` con los cambios comunes ya fusionados y pasar `trunk` a la pieza `hueco`. Verificar que sus pruebas siguen en verde y que el nivel 1 se juega igual a 844×390.
 
 ## 2. Reto B: la puerta de las manos (rama `mundo4-reto-hand-door`, en paralelo)
 
-- [ ] 2.1 `src/learning/challenges/hand-door.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/hand-door.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 2.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 2.1 `src/learning/challenges/hand-door.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/hand-door.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [x] 2.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-4/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 2.3 Nivel 2 provisional del borrador con tres puertas, la primera con demostración, para probarlo en la preview. Lo sustituye 10.2. Verificar con `npx vitest run src/game/worlds`.
 
 ## 3. Reto C: el mamut (rama `mundo4-reto-mammoth`, en paralelo)
 

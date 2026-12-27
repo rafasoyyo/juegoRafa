@@ -35,6 +35,24 @@ Al acertar SHALL verse cómo la mano se estampa con un soplo de ocre y la losa s
 - **WHEN** el niño falla por tercera vez en «La puerta de las manos»
 - **THEN** la mano correcta se coloca sola, el paso queda libre y el contador de galletas no baja
 
+### Requirement: La puerta de las manos: dos huecos
+Con dos huecos, SHALL verse cuál toca llenar, cada golpe SHALL responder en el momento y cada hueco SHALL contar sus fallos por separado. Una mano ya colocada SHALL quedarse en la losa aunque se falle el hueco siguiente, y su bloque SHALL dejar de responder. La losa SHALL apartarse solo con los dos huecos llenos.
+
+#### Scenario: Fallar el segundo hueco
+- **WHEN** un niño de 7 años llena el primer hueco tras un fallo y se equivoca en el segundo
+- **THEN** ve la pista del primer fallo, la primera mano sigue en la losa y la losa no se aparta
+
+#### Scenario: Tres fallos en el primer hueco
+- **WHEN** un niño de 7 años falla tres veces en el primer hueco
+- **THEN** Lalo señala el bloque, esa mano se coloca sola y el niño sigue con el segundo hueco, sin fallos
+
+### Requirement: La puerta de las manos: manos que se comparan
+Una mano SHALL medir lo mismo en su bloque que en la losa, y las de los bloques y las de la fila SHALL apoyarse a la misma altura. Una mano equivocada SHALL verse claramente fuera de sitio: más grande que la vecina mayor del hueco o más pequeña que la menor, y nunca igual que una de ellas. En una demostración, Lalo SHALL volar a la fila, dibujar la escalera y señalar el bloque.
+
+#### Scenario: Comparar a ojo
+- **WHEN** un niño de 5 años mira una fila a la que le falta la segunda mano
+- **THEN** solo una de las tres manos de los bloques es más grande que la primera y más pequeña que la tercera
+
 ### Requirement: El mamut
 El reto C de la prehistoria (`mammoth`) SHALL mostrar un mamut junto a un río con placas de hielo y un cesto con una marca de ocre; los bloques llevan cestos con más o menos hierba. Golpear el bloque correcto SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
 
