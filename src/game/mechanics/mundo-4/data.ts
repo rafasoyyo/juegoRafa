@@ -80,7 +80,13 @@ export const AMBIENTS: AmbientDefs<(typeof AMBIENT_IDS)[number]> = {
   // El desfiladero, al ponerse el sol.
   'desfiladero': snowy('desfiladero', ['#4B5478', '#B48791', '#F5B48E'], 0x8f7f8e, 0x6f6476, 0xe6e6ee, 0xb3b1c4, 0x4e4a5e),
   // El campamento del clan, al anochecer.
-  'campamento-clan': snowy('campamento-clan', ['#26324F', '#6B5D7C', '#E39A76'], 0x6d6681, 0x544f6b, 0xdde4f0, 0xa6b2cb, 0x443f57),
+  'campamento-clan': {
+    ...snowy('campamento-clan', ['#26324F', '#6B5D7C', '#E39A76'], 0x6d6681, 0x544f6b, 0xdde4f0, 0xa6b2cb, 0x443f57),
+    plants: [
+      { key: 'prehistoria-choza', every: 760, scale: 0.7 },
+      { key: 'prehistoria-abedul', every: 430, scale: 0.9 },
+    ],
+  },
 };
 
 export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
@@ -180,4 +186,8 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'prehistoria-choza', width: 288, height: 190 },
   { file: 'prehistoria-glaciar', width: 248, height: 148 },
   { file: 'prehistoria-pico', width: 420, height: 280 },
+  { file: 'prehistoria-gran-hogar', width: 420, height: 246 },
+  // La medalla del castillo, pequeña y grande, se ve también en el selector desde otros mundos.
+  { file: 'prehistoria-medalla', width: 48, common: true },
+  { key: 'prehistoria-medalla-l', file: 'prehistoria-medalla', width: 200, common: true },
 ];

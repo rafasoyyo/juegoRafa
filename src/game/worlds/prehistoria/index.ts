@@ -1,9 +1,10 @@
 /**
  * Mundo 4, «La hoguera del clan» (`docs/MUNDO-4.md`), en construcción: de momento, un nivel de prueba
- * por reto (el tronco, la puerta de las manos, el mamut y las placas de hielo), otro a oscuras, dos para los enemigos y cinco para llegar a todas las pruebas de la bandera, sobre un paisaje que ya existía. El mapa, el hogar y el final son los definitivos. TypeScript puro (sin Phaser).
+ * por reto (el tronco, la puerta de las manos, el mamut y las placas de hielo), otro a oscuras, dos para los enemigos y cinco para llegar a todas las pruebas de la bandera, sobre un paisaje que ya existía. El mapa, el hogar, el final y el castillo son los definitivos. TypeScript puro (sin Phaser).
  */
 
 import type { QuizKind } from '../../../learning/quiz';
+import type { CastleDef } from '../../castle/castle';
 import type { EnemyRules } from '../../enemies/enemy-layout';
 import { levelsFrom } from '../load-levels';
 import type { CourseRules, WorldDef, WorldMap } from '../types';
@@ -30,6 +31,19 @@ const COURSE: CourseRules = {
 
 /** Prueba de la bandera de cada nivel, siempre la misma. */
 const QUIZZES: readonly QuizKind[] = ['cave-fit', 'longest-stick', 'whose-print', 'hand-spans', 'tool-row', 'who-is-taller', 'holds-more', 'sinking-raft', 'rolled-rope', 'lasts-longer', 'shortest-path', 'clan-review'];
+
+/**
+ * Castillo: el gran hogar, una cabaña de pieles y huesos junto a la hoguera del clan. Uno de cada reto A, B y C y
+ * dos preguntas de las pruebas de la bandera de este mundo (sin el repaso), distintas entre sí. Da la medalla de la mano.
+ */
+const CASTLE_QUIZZES = QUIZZES.filter((kind) => kind !== 'clan-review');
+
+export const CASTLE: CastleDef = {
+  ambient: 'campamento-clan',
+  steps: [{ challenge: 'trunk' }, { challenge: 'hand-door' }, { challenge: 'mammoth' }, { quiz: CASTLE_QUIZZES }, { quiz: CASTLE_QUIZZES }],
+  medal: 'prehistoria-medalla',
+  icon: 'prehistoria-gran-hogar',
+};
 
 /**
  * Mapa del valle helado (`docs/MUNDO-4.md`, «El mapa»): dos pantallas en las que el camino sale de la cueva de
@@ -108,6 +122,7 @@ export const PREHISTORIA: WorldDef = {
   finale: 'prehistoria-hearth',
   map: MAP,
   selector: { color: 0xf1ecfb, shadow: 0xd9cfe0, icon: 'icon-campfire', iconSize: 72 },
+  castle: CASTLE,
   // En construcción: sin candado en desarrollo y en las previews. Al quitar `devOnly` se abrirá al llegar al
   // nivel 12 de la isla, sin atajo por edad.
   gate: { devOnly: true, after: { world: 'isla', level: 12 } },
