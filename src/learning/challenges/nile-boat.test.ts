@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../quiz/rng';
 import type { AgeBand } from '../quiz/types';
-import { COUNTS, nileBoatChallenge, nileBoats, type Grade } from './nile-boat';
+import type { Grade } from './grade';
+import { COUNTS, nileBoatChallenge, nileBoats } from './nile-boat';
 
 const SEEDS = Array.from({ length: 300 }, (_, i) => i + 1);
 const BANDS: readonly AgeBand[] = ['small', 'medium', 'big'];

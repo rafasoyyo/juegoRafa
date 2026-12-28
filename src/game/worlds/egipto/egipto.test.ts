@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { SIGNS } from '../../../learning/challenges/egypt-signs';
+import type { Grade } from '../../../learning/challenges/grade';
+import { SLABS_LAKE, templeSlabsChallenge } from '../../../learning/challenges/temple-slabs';
+import { createRng } from '../../../learning/quiz/rng';
 import { recipe } from '../../audio/sfx';
+import { stoneErrors } from '../../challenges/pieces/stones';
 import { CHALLENGE_SHAPES } from '../../levels/challenge-shapes';
 import { NORMAL_JUMP } from '../../levels/jump';
+import { maxGapJump } from '../../levels/spikes';
+import { TILE } from '../../levels/types';
 import { validateLevel } from '../../levels/validate';
 import { completeLevel, createGameState } from '../../state';
 import { worldAccess } from '../access';
 import type { WorldDef } from '../types';
 import { EGIPTO } from '.';
 
-const [level, second, third] = EGIPTO.levels;
+const [level, second, third, fourth] = EGIPTO.levels;
 
 describe('Egipto en construcción', () => {
   it('publicado, aún no existe para nadie, tampoco con 8 años y la prehistoria hecha', () => {
@@ -79,4 +85,29 @@ describe('la barca del Nilo en el nivel', () => {
   it('el río no se salta, ni desde la barca ni desde el último bloque', () => {
     expect(CHALLENGE_SHAPES['nile-boat'].holds!(NORMAL_JUMP)).toBe(true);
   });
+});
+
+describe('las losas del templo en el nivel', () => {
+  it('el nivel 4 lleva tres, y la primera la enseña Lalo', () => {
+    expect(fourth!.challenges.map((c) => [c.kind, c.demo])).toEqual([['temple-slabs', true], ['temple-slabs', false], ['temple-slabs', false]]);
+  });
+
+  for (const band of ['small', 'medium', 'big'] as const) {
+    it(`${band}: siempre hay camino, y ninguna losa que se hunda lleva el signo que toca y está al alcance`, () => {
+      for (const grade of [1, 2, 3] as Grade[]) {
+        for (let seed = 1; seed <= 200; seed++) {
+          const { message, slabs } = templeSlabsChallenge(band, createRng(seed), grade);
+          expect(stoneErrors(slabs, SLABS_LAKE)).toEqual([]);
+          if (band === 'small') continue;
+          const reach = maxGapJump() / TILE;
+          const good = slabs.filter((s) => s.good);
+          [undefined, ...good].forEach((from, step) => {
+            const edge = from ? from.x + from.width / 2 : 0;
+            const wrong = slabs.filter((s) => s.x > edge && s.sign === message[step % message.length] && s.order !== step);
+            for (const s of wrong) expect(s.x - s.width / 2 - edge).toBeGreaterThan(reach);
+          });
+        }
+      }
+    });
+  }
 });

@@ -310,10 +310,10 @@ class NileBoatLook implements RideLook {
 export const nileBoat: ChallengeMechanic = transporte<NileBoatChallenge>({
   size: NILE_BOAT,
   speed: 180,
-  planner: (band, rng) => {
+  planner: (band, rng, grade) => {
     const next = nileBoats(band, rng);
-    // El que enseña Lalo, más fácil. Los demás grados llegan con `escalera-de-dificultad`.
-    return ({ demo }) => next(demo ? 1 : 2);
+    // Sin `risingDifficulty`, el que enseña Lalo es el más fácil.
+    return ({ demo }) => next(grade ?? (demo ? 1 : 2));
   },
   options: (plan) => plan.options.length,
   look: (stage, plan) => new NileBoatLook(stage, plan),

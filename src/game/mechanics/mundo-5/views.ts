@@ -6,9 +6,10 @@ import type { CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, FINALE_KI
 import { nileBoat } from './nile-boat-view';
 import { scribeBridge } from './scribe-bridge-view';
 import { signDoor } from './sign-door-view';
+import { templeSlabsMechanic } from './temple-slabs-view';
 
 /** Mecánica de cada reto: plan, huecos y vista. */
-export const CHALLENGES: ChallengeMechanics<(typeof CHALLENGE_KINDS)[number]> = { 'sign-door': signDoor, 'scribe-bridge': scribeBridge, 'nile-boat': nileBoat };
+export const CHALLENGES: ChallengeMechanics<(typeof CHALLENGE_KINDS)[number]> = { 'sign-door': signDoor, 'scribe-bridge': scribeBridge, 'nile-boat': nileBoat, 'temple-slabs': templeSlabsMechanic };
 
 export const ENEMIES: EnemyViews<(typeof ENEMY_KINDS)[number], EnemySpawn> = {};
 

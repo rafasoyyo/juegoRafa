@@ -28,8 +28,8 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 5. Reto D: las losas del templo (rama `mundo5-reto-temple-slabs`, en paralelo)
 
-- [ ] 5.1 `src/learning/challenges/temple-slabs.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/temple-slabs.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 5.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-5/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 5.1 `src/learning/challenges/temple-slabs.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/temple-slabs.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [x] 5.2 Vista sobre la pieza `piedras` y alta en `src/game/mechanics/mundo-5/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 6. Novedad: bloques que se empujan (rama `mundo5-empujables`, en paralelo)
 
