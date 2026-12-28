@@ -96,6 +96,11 @@ export interface WorldDef extends WorldShape {
   /** Cuentas y lectura que admite la tercera pregunta de sus pruebas. Sin él, ninguna. */
   quizSkills?: QuizSkills;
   enemies: EnemyRules;
+  /**
+   * Dificultad que sube (`difficulty.ts`), obligatoria desde el mundo 4 al publicarlo: sus retos reciben un grado
+   * según el nivel, con 3-4 años hay un tope de enemigos y las pruebas vigilan que nada baje.
+   */
+  risingDifficulty?: true;
   /** Melodía de sus niveles y de su castillo. Sin ella, la de siempre (`level`). */
   music?: TrackId;
   course: CourseRules;
