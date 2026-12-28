@@ -4,6 +4,7 @@
  */
 
 import type { QuizKind } from './types';
+import { worldQuizzes } from './worlds/quizzes';
 
 export interface GuideText {
   /** Nombre de la prueba. */
@@ -198,6 +199,7 @@ export const GUIDE_TEXT: Record<QuizKind, GuideText> = {
     goal: 'Repasar tres pruebas de la isla.',
     how: 'Cada pregunta es de una prueba distinta: recordad cómo se hacía.',
   },
+  ...worldQuizzes((e) => e.guide),
 };
 
 export function guideWordCount(t: GuideText): number {
