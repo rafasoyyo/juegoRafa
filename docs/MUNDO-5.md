@@ -70,7 +70,7 @@ Cómo se aplica aquí, aprobado ese mismo día: la cría de cocodrilo y el mart�
 - Rufo empuja un bloque de piedra al andar contra él y se sube encima para llegar más alto.
 - Cada bloque corre por un carril marcado en el suelo y se para en un tope. No se puede pasar de largo, caer a un foso ni dejar a Rufo encerrado.
 - Solo hace falta empujar hacia la derecha, en el sentido de la marcha. Si el niño se lo salta, el camino de abajo también llega a la bandera.
-- Es un dato del recorrido: una lista `empujables` con el inicio, el tope y el alto de cada bloque.
+- Es un dato del recorrido: una lista `empujables` con el inicio (`x`), el tope (`tope`) y el alto (`alto`) de cada bloque, en baldosas. Junto al tope hace falta una plataforma a la que no se llegue desde el suelo.
 - **Riesgo**: el bloque se mueve con la física del zorro: se prueba que no lo aplasta contra una pared ni lo empuja a través de ella.
 
 ## Los retos del recorrido

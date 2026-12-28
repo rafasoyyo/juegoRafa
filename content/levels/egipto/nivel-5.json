@@ -2,15 +2,16 @@
   "ambient": "delta-nilo",
   "length": 161,
   "steps": [],
-  "platforms": [],
+  "platforms": [
+    { "x": 61.2, "width": 5, "height": 2.5 }
+  ],
   "blocks": [
     { "x": 12.5, "row": "low" },
     { "x": 13.7, "row": "low" },
     { "x": 22.7, "row": "high" },
     { "x": 23.9, "row": "high" },
-    { "x": 56.5, "row": "low" },
-    { "x": 57.7, "row": "low" },
-    { "x": 58.9, "row": "low" },
+    { "x": 62.5, "row": "low", "on": "platform" },
+    { "x": 63.7, "row": "low", "on": "platform" },
     { "x": 70.3, "row": "high" },
     { "x": 71.5, "row": "high" },
     { "x": 72.7, "row": "high" },
@@ -23,6 +24,9 @@
     { "x": 150.5, "row": "low" }
   ],
   "spikes": [],
+  "empujables": [
+    { "x": 57, "tope": 60, "alto": 1 }
+  ],
   "challenges": [
     { "kind": "sign-door", "x": 41 },
     { "kind": "sign-door", "x": 88 },
