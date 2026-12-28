@@ -19,5 +19,5 @@ export const ICICLE = cae({ box: { w: 36, h: 92 }, half: 60, height: ICICLE_UP, 
 /** Murciélagos: fila de dos o tres en ondas; se pasa por debajo cuando suben. */
 export const CAVE_BAT = filaEnOndas({ box: { w: 56, h: 30 }, half: 60, low: 32, high: 168, periodMs: 3600, spacing: 125, drift: 40 });
 
-/** Dientes de sable: camina y cada poco se para a olfatear; entonces se salta. */
-export const SABERTOOTH = patrullaConParada({ box: { w: 116, h: 78 }, half: 105, speed: 55, travel: 170, walkMs: 2600, stopMs: 1900 });
+/** Dientes de sable: camina y cada poco se para a olfatear. Se salta en cualquier momento (`jump-margin.ts`). */
+export const SABERTOOTH = patrullaConParada({ box: { w: 72, h: 48 }, half: 78, speed: 40, travel: 170, walkMs: 2600, stopMs: 1900 });

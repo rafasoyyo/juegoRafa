@@ -36,6 +36,7 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 - [x] 6.1 `icicle`, `cave-bat`, `sabertooth`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
 - [x] 6.2 Niveles 6 y 7 provisionales del borrador, para que salgan los tres. Los sustituye 10.2. Verificar con `npx vitest run src/game/worlds`.
 - [x] 6.3 Cría de rinoceronte lanudo y cuervo en lugar del erizo y la abeja, que no son de esta época ni de la nieve. Verificar con `npx vitest run src/game/mechanics` y viéndolos a 844×390.
+- [x] 6.4 Dientes de sable más pequeño y más lento, para que un niño lo salte. Verificar con `npx vitest run src/game/mechanics/mundo-4` y saltándolo a 844×390.
 
 ## 7. Pruebas de la bandera (ramas `mundo4-pruebas-1` y `mundo4-pruebas-2`, en paralelo)
 

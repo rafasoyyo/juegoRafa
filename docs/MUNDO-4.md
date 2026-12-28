@@ -262,7 +262,7 @@ Siguen las reglas de los demás enemigos: tocarlos es un pinchazo que resta una 
 - **Cuervo** (desde el nivel 2): vuela solo, sube y baja, y se pasa por debajo cuando sube. Hace el papel de la abeja, que aquí tampoco sale.
 - **Carámbano** (desde el nivel 3): cuelga de una rama o del techo, siempre en el mismo sitio. Tiembla y suelta polvo de nieve, cae en vertical, se rompe en el suelo y vuelve a crecer. Se pasa mientras crece. Es el único movimiento nuevo, y sirve después para los meteoritos del mundo 11.
 - **Murciélagos** (desde el nivel 5): vuelan en fila de dos o tres, en ondas regulares. Se pasa por debajo cuando suben. Es el movimiento de los pterosaurios.
-- **Dientes de sable** (desde el nivel 7): camina por un tramo y cada pocos pasos se para a olfatear, con la boca cerrada. Mientras olfatea está quieto y se le salta por encima. Es el ritmo del tiranosaurio, sin rugido.
+- **Dientes de sable** (desde el nivel 7): camina por un tramo y cada pocos pasos se para a olfatear, con la boca cerrada. Mientras olfatea está quieto. Se le salta por encima parado, de frente o cuando se aleja: su dibujo es más bajo que Rufo para que se vea que se puede. Es el ritmo del tiranosaurio, sin rugido.
 
 El mamut, el reno y el rinoceronte lanudo son amigos o pasean por el fondo.
 
