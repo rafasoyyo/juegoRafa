@@ -52,6 +52,8 @@ Aprobadas con el boceto:
 - **Engranajes a los 7-8 años**: una sola fila y dos flechas.
 - **El jefe de estación** sale en el reto del tren, con uniforme y bandera.
 
+De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
+
 ## Dirección de arte
 
 - **Paleta y luz**: cobre, ladrillo, verde de hierro y vapor blanco, con luces cálidas al caer la tarde.
@@ -138,8 +140,8 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
-| 1 | Molino de agua | `molino-agua` | A ×3 | ¿Qué se mueve? | Reto A con demostración |
-| 2 | Mina con faroles | `mina` | A ×3 | La rueda que falta | Primeros escalones |
+| 1 | Molino de agua | `molino-agua` | A ×3 | ¿Qué se mueve? | Reto A con demostración; aparece: ratón de cuerda |
+| 2 | Mina con faroles | `mina` | A ×3 | La rueda que falta | Primeros escalones; aparece: polilla de farol |
 | 3 | Vía del tren entre campos | `via-tren` | A ×3 | De día y de noche | Aparece: carretilla de vapor |
 | 4 | Estación | `estacion` | A ×2, B ×2 | ¿Qué hora es? | Reto B con demostración; primeros fosos |
 | 5 | Fábrica de telas | `fabrica-telas` | B ×4 | Antes y después | Primeras cintas; aparece: válvula |
@@ -147,10 +149,31 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 | 7 | Canal con esclusas | `esclusas` | A ×2, C ×2 | ¿Hacia dónde gira? | Reto C con demostración; aparece: martillo |
 | 8 | Puente de hierro | `puente-hierro` | B ×2, C ×2 | El juguete a medias | Primera rueda con plataformas |
 | 9 | Invernadero de cristal | `invernadero-cristal` | A, B, C ×2, D | ¿Por qué ha pasado? | Reto D con demostración |
-| 10 | Central eléctrica | `central-electrica` | B ×2, C ×2, D | El tren que sale antes | — |
+| 10 | Central eléctrica | `central-electrica` | B ×2, C ×2, D | El tren que sale antes | Aparece: toro de vapor |
 | 11 | Ciudad iluminada | `ciudad-iluminada` | A, B, C, D ×2 | La palanca | Los fosos más largos |
 | 12 | Taller del cohete | `taller-cohete` | A, B, C ×2, D | Repaso del reloj | Termina en la bandera, como todos |
 | Castillo | La torre del reloj: la maquinaria del gran reloj por dentro | el del nivel 12 | A, B y C, y dos preguntas | — | Da la medalla del engranaje |
+
+## Cómo sube la dificultad
+
+Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. La forma del nivel es la misma para todas las edades; cambian los retos y el tope de rivales.
+
+| Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Retos | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 |
+| Rivales | 3 | 4 | 4 | 5 | 5 | 6 | 7 | 7 | 7 | 8 | 8 | 8 |
+| Fosos | 0 | 0 | 0 | 2 | 3 | 3 | 4 | 4 | 5 | 5 | 6 | 6 |
+
+- **Fosos** de una baldosa hasta el nivel 4 y anchos desde el 5.
+- **Con 3-4 años**: cuatro rivales como mucho, y no sale el toro de vapor.
+- **Cada reto sube de grado** sin salirse de los límites de la edad. Grado 1 en el nivel que lo presenta, grado 3 en los niveles 10 a 12 (en el D, 11 y 12) y grado 2 en los demás:
+
+| Reto | Grado 1, al presentarlo | Grado 3, al final |
+|---|---|---|
+| A | Ruedas de tamaños muy distintos; con 7-8 años, fila de 2 | Ruedas de tamaños vecinos; con 7-8 años, fila de 4 |
+| B | Los trozos malos se ven rotos o muy cortos | Los trozos malos solo fallan en un extremo |
+| C | Relojes con horas muy separadas | Relojes con horas seguidas |
+| D | Las piezas malas son de otro juguete | Las piezas malas son del mismo juguete, pero de otro paso |
 
 ## Las pruebas de la bandera
 
@@ -197,13 +220,16 @@ Regla de Rafael (24 de diciembre de 2026): a partir del mundo 4, las pruebas de 
 
 ## Enemigos
 
-Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. En los niveles 1 y 2 salen el erizo y la abeja.
+Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. Todos son de este mundo: no salen el erizo, la abeja ni los de otros mundos.
 
 | Enemigo | Tipo | Desde el nivel | Movimiento común | Qué hace |
 |---|---|---|---|---|
+| Ratón de cuerda | `windup-mouse` | 1 | patrulla | Un juguete de hojalata que va de lado a lado con la llave girando; se salta. |
+| Polilla de farol | `lamp-moth` | 2 | fila en ondas | Vuela sola, sube y baja alrededor de la luz; se pasa por debajo cuando sube. |
 | Carretilla de vapor | `steam-cart` | 3 | patrulla | Va de un lado a otro con un silbido al girar. |
 | Válvula | `valve` | 5 | asoma | Suelta un chorro de vapor hacia arriba siempre en el mismo sitio; antes tiembla y silba. |
 | Martillo | `drop-hammer` | 7 | cae | Baja en su columna después de que su sombra crezca, y sube despacio: entonces se pasa. |
+| Toro de vapor | `iron-bull` | 10 | rueda | Una máquina de hierro. Suelta vapor por el morro para avisar y corre hasta el otro extremo: entonces se salta. |
 
 ## Selector y desbloqueo
 

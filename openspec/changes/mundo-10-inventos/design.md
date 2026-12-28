@@ -35,9 +35,18 @@ La regla común de «entenderse sin leer» (`flag-quiz`, `AGENTS.md` y `openspec
 
 ### Enemigos con movimientos del catálogo
 
+- `windup-mouse`: movimiento «patrulla». Un juguete de hojalata que va de lado a lado con la llave girando; se salta.
+- `lamp-moth`: movimiento «fila en ondas». Vuela sola, sube y baja alrededor de la luz; se pasa por debajo cuando sube.
 - `steam-cart`: movimiento «patrulla». Va de un lado a otro con un silbido al girar.
 - `valve`: movimiento «asoma». Suelta un chorro de vapor hacia arriba siempre en el mismo sitio; antes tiembla y silba.
 - `drop-hammer`: movimiento «cae». Baja en su columna después de que su sombra crezca, y sube despacio: entonces se pasa.
+- `iron-bull`: movimiento «rueda». Una máquina de hierro. Suelta vapor por el morro para avisar y corre hasta el otro extremo: entonces se salta.
+
+El primero y el segundo ocupan el lugar del erizo y la abeja, que no son de esta época: Rafael pidió el 28 de diciembre de 2026 rivales acordes a cada mundo. El último llega en el nivel 10, cuando ya no se presenta ningún reto. *Alternativa descartada:* más rivales de los que ya había, que suben la cantidad pero no enseñan nada nuevo que esquivar.
+
+### La dificultad es un dato del mundo
+
+`perLevel` es [3, 4, 4, 5, 5, 6, 7, 7, 7, 8, 8, 8], `spikesPerLevel` es [0, 0, 0, 2, 3, 3, 4, 4, 5, 5, 6, 6] y `narrowSpikesUntil`, 4. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-10.md`.
 
 ### Nombres reservados
 
