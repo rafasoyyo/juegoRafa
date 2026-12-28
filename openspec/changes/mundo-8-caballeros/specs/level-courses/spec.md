@@ -21,11 +21,11 @@ Cada nivel del mundo 8 SHALL tener su propio paisaje, en este orden: aldea de ca
 - **THEN** el 1 muestra aldea de casas de madera y el 12, patio de armas, con cielos y suelos distintos
 
 ### Requirement: Escalera de dificultad de los caballeros
-Del nivel 1 al 12, el mundo 8 SHALL tener 3, 3, 4, 4, 5, 6, 6, 6, 7, 7, 7 y 8 rivales, y 0, 0, 0, 2, 3, 3, 3, 4, 4, 5, 5 y 6 fosos, estrechos hasta el nivel 5. Con 3-4 años SHALL haber como mucho cuatro rivales. Cada reto SHALL seguir los grados de `docs/MUNDO-8.md` sin pasar los límites de la edad.
+Del nivel 1 al 12, el mundo 8 SHALL tener 3, 4, 5, 5, 6, 7, 8, 9, 10, 10, 11 y 12 rivales, y 0, 0, 0, 2, 3, 3, 4, 4, 4, 5, 5 y 6 fosos, estrechos hasta el nivel 5. Con 3-4 años SHALL haber como mucho cuatro rivales. Cada reto SHALL seguir los grados de `docs/MUNDO-8.md` sin pasar los límites de la edad.
 
 #### Scenario: Del primero al último
 - **WHEN** se comparan el nivel 1 y el 12 con un perfil de 7 años
-- **THEN** el 1 tiene 3 rivales y ningún foso, y el 12, 8 rivales y 6 fosos
+- **THEN** el 1 tiene 3 rivales y ningún foso, y el 12, 12 rivales y 6 fosos
 
 #### Scenario: El reto A, más difícil al final
 - **WHEN** se juega el reto A en el nivel 1 y en el 12

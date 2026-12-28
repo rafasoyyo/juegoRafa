@@ -40,7 +40,7 @@ El primero y el segundo ocupan el lugar del erizo y la abeja, que no son de esta
 
 ### La dificultad es un dato del mundo
 
-`perLevel` es [3, 3, 4, 4, 5, 6, 6, 6, 7, 7, 7, 8], `spikesPerLevel` es [0, 0, 0, 2, 3, 3, 3, 4, 4, 5, 5, 6] y `narrowSpikesUntil`, 5. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-8.md`.
+`perLevel` es [3, 4, 5, 5, 6, 7, 8, 9, 10, 10, 11, 12], `spikesPerLevel` es [0, 0, 0, 2, 3, 3, 4, 4, 4, 5, 5, 6] y `narrowSpikesUntil`, 5. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-8.md`.
 
 ### Nombres reservados
 
