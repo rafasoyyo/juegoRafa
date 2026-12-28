@@ -5,7 +5,7 @@
 
 import type { Rng } from '../quiz/rng';
 import type { AgeBand } from '../quiz/types';
-import { SIGNS, type Sign } from './egypt-signs';
+import { alike, SIGNS, type Sign } from './egypt-signs';
 
 export interface SignDoorChallenge {
   /** Signos grabados en la puerta, de izquierda a derecha. */
@@ -19,14 +19,6 @@ export interface SignDoorChallenge {
   /** La puerta enseña también el dibujo: a los pequeños se les pide encontrar uno igual. */
   shown: boolean;
 }
-
-/** Signos de siluetas parecidas: a los pequeños no les salen juntos. */
-const ALIKE: readonly (readonly [Sign, Sign])[] = [
-  ['junco', 'flor'],
-  ['sol', 'estrella'],
-];
-
-const alike = (a: Sign, b: Sign): boolean => ALIKE.some((pair) => pair.includes(a) && pair.includes(b));
 
 /** `avoid`: los signos de la puerta anterior, que no se repiten. */
 export function signDoorChallenge(band: AgeBand, rng: Rng, avoid: readonly Sign[] = []): SignDoorChallenge {

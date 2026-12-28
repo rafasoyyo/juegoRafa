@@ -1,12 +1,13 @@
 /** Altas del mundo 5: los datos de sus mecánicas. TypeScript puro (sin Phaser). */
 
 import { hz, tone } from '../../audio/layers';
-import { huecoShape, paredShape, transporteShape } from '../../challenges/pieces/geometry';
+import { huecoShape, paredShape, piedrasShape, transporteShape } from '../../challenges/pieces/geometry';
 import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset, TrackSources } from '../entry';
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES, TRACK_IDS } from './kinds';
 import { NILE_BOAT } from './nile-boat';
 import { SCRIBE_BRIDGE } from './scribe-bridge';
 import { SIGN_DOOR } from './sign-door';
+import { TEMPLE_SLABS } from './temple-slabs';
 
 /** Cuerdas del arpa: cada signo que se enciende, una más aguda. */
 const HARP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5'];
@@ -16,6 +17,7 @@ export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
   'sign-door': paredShape(SIGN_DOOR),
   'scribe-bridge': huecoShape(SCRIBE_BRIDGE),
   'nile-boat': transporteShape(NILE_BOAT),
+  'temple-slabs': piedrasShape(TEMPLE_SLABS),
 };
 
 /** Colocación y alcance de cada enemigo. */
@@ -52,6 +54,14 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
     layers: [
       { kind: 'noise', start: 0, dur: 0.75, gain: 0.2, attack: 0.2, filterHz: 900, q: 0.8 },
       { kind: 'noise', start: 0.6, dur: 0.4, gain: 0.26, attack: 0.03, filterHz: 420, q: 0.7 },
+    ],
+  }),
+  // Una losa que se hunde: el golpe en el agua y dos burbujas.
+  'egipto-chapuzon': () => ({
+    layers: [
+      { kind: 'noise', start: 0, dur: 0.35, gain: 0.26, attack: 0.012, filterHz: 700, q: 0.7 },
+      tone(0.2, 0.12, 'sine', [[0, 260], [0.1, 420]], 0.14, 0.01),
+      tone(0.34, 0.12, 'sine', [[0, 320], [0.1, 520]], 0.1, 0.01),
     ],
   }),
 };

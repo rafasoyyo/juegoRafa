@@ -5,13 +5,11 @@
 import type { Rng } from '../quiz/rng';
 import type { AgeBand } from '../quiz/types';
 import type { Sign } from './egypt-signs';
+import type { Grade } from './grade';
 
 /** Lo que cabe en una barca. */
 export const CARGO = ['pan', 'pez', 'flor', 'junco', 'ave'] as const satisfies readonly Sign[];
 export type Cargo = (typeof CARGO)[number];
-
-/** Lo difícil que es dentro de su edad: en 1 las cargas malas se distinguen a simple vista y en 3 se parecen. */
-export type Grade = 1 | 2 | 3;
 
 export interface NileBoatChallenge {
   /** Lo que piden los signos del mensaje, de izquierda a derecha. */

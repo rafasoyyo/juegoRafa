@@ -6,14 +6,12 @@
 
 import Phaser from 'phaser';
 import { failRun, passRun } from '../../../learning/challenges/ladder';
-import type { Rng } from '../../../learning/quiz/rng';
-import type { AgeBand } from '../../../learning/quiz/types';
 import { audio } from '../../audio/audio-engine';
 import type { SfxName } from '../../audio/sfx';
 import { GROUND_TOP } from '../../level-course';
 import { TILE, type WorldSpike } from '../../levels/types';
 import { ChallengeView, CHALLENGE_DEPTH, type ChallengeHooks } from '../challenge-view';
-import { mechanic, type ChallengeMechanic, type WorldChallenge } from '../mechanic';
+import { mechanic, type ChallengeMechanic, type Planner, type WorldChallenge } from '../mechanic';
 import { STONES_SAMPLE_X, type StonesSize } from './geometry';
 import type { Fox } from './piece-view';
 import { standsOn, STONE_LEVEL, waterBetween, type Stone } from './stones';
@@ -56,7 +54,7 @@ export interface StonesLook {
 
 export interface Piedras<P> {
   size: StonesSize;
-  planner(band: AgeBand, rng: Rng): (data: WorldChallenge) => P;
+  planner: Planner<P>;
   /** Las piedras de esta partida. `stoneErrors` comprueba en las pruebas del reto que siempre hay camino. */
   stones(plan: P): readonly Stone[];
   /** Dibuja la muestra y el fondo, y devuelve lo demás. */
@@ -266,7 +264,7 @@ class PiedrasView<P> extends ChallengeView {
 
 export function piedras<P>(def: Piedras<P>): ChallengeMechanic {
   return mechanic<P>({
-    planner: (band, rng) => def.planner(band, rng),
+    planner: def.planner,
     holes: (x) => [{ index: -1, x, width: def.size.lake * TILE }],
     view: (scene, fox, data, plan, hooks) => new PiedrasView(scene, fox, data, plan, hooks, def),
   });

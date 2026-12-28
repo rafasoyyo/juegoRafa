@@ -4,12 +4,10 @@
  */
 
 import type Phaser from 'phaser';
-import type { Rng } from '../../../learning/quiz/rng';
-import type { AgeBand } from '../../../learning/quiz/types';
 import { GROUND_TOP } from '../../level-course';
 import { TILE, type WorldSpike } from '../../levels/types';
 import { CHALLENGE_DEPTH, type ChallengeHooks } from '../challenge-view';
-import { mechanic, type ChallengeMechanic, type WorldChallenge } from '../mechanic';
+import { mechanic, type ChallengeMechanic, type Planner, type WorldChallenge } from '../mechanic';
 import { rideDeck, rideLake, type RideSize } from './geometry';
 import { PieceView, type Fox, type PieceLook, type PieceStage } from './piece-view';
 
@@ -35,7 +33,7 @@ export interface Transporte<P> {
   size: RideSize;
   /** Velocidad del viaje (px/s). */
   speed?: number;
-  planner(band: AgeBand, rng: Rng): (data: WorldChallenge) => P;
+  planner: Planner<P>;
   options(plan: P): number;
   /** Dibuja la muestra, lo que se cruza y el transporte, y devuelve lo demás. */
   look(stage: RideStage, plan: P): RideLook;
@@ -117,7 +115,7 @@ class TransporteView<P> extends PieceView {
 
 export function transporte<P>(def: Transporte<P>): ChallengeMechanic {
   return mechanic<P>({
-    planner: (band, rng) => def.planner(band, rng),
+    planner: def.planner,
     holes: (x) => [{ index: -1, x, width: rideLake(def.size) * TILE }],
     view: (scene, fox, data, plan, hooks) => new TransporteView(scene, fox, data, plan, hooks, def),
   });
