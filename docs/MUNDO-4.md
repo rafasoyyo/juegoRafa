@@ -222,10 +222,12 @@ Como los otros, es una animación de `src/game/story/`: se añade un tipo nuevo 
 
 Una cabaña grande de pieles y huesos junto a la hoguera, con la pieza `world-castle`: 5 retos seguidos, uno de cada reto A, B y C y dos preguntas de las pruebas de la bandera de este mundo. Siempre da la **medalla de la mano**, que aparece en el botón de la hoguera del selector. Se abre al terminar el nivel 12, se puede volver a jugar y no da estrellas.
 
-### Carámbanos, murciélagos y dientes de sable
+### Rinoceronte lanudo, cuervo, carámbanos, murciélagos y dientes de sable
 
 Siguen las reglas de los demás enemigos: tocarlos es un pinchazo que resta una galleta del nivel y nunca baja de 0. Todos avisan antes y nunca se colocan junto a un reto.
 
+- **Cría de rinoceronte lanudo** (desde el nivel 1): pasea de un lado a otro y se salta. Hace el papel del erizo, que aquí no sale.
+- **Cuervo** (desde el nivel 2): vuela solo, sube y baja, y se pasa por debajo cuando sube. Hace el papel de la abeja, que aquí tampoco sale.
 - **Carámbano** (desde el nivel 3): cuelga de una rama o del techo, siempre en el mismo sitio. Tiembla y suelta polvo de nieve, cae en vertical, se rompe en el suelo y vuelve a crecer. Se pasa mientras crece. Es el único movimiento nuevo, y sirve después para los meteoritos del mundo 11.
 - **Murciélagos** (desde el nivel 5): vuelan en fila de dos o tres, en ondas regulares. Se pasa por debajo cuando suben. Es el movimiento de los pterosaurios.
 - **Dientes de sable** (desde el nivel 7): camina por un tramo y cada pocos pasos se para a olfatear, con la boca cerrada. Mientras olfatea está quieto y se le salta por encima. Es el ritmo del tiranosaurio, sin rugido.

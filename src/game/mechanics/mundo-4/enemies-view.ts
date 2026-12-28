@@ -8,7 +8,7 @@ import { motionView, type MotionLook } from '../../enemies/motions/motion-view';
 import { warn } from '../../enemies/warn';
 import { bakeShape, bakeShared } from '../../ui/bake';
 import { SNOW, SNOW_SHADE } from './art';
-import { CAVE_BAT, ICICLE, ICICLE_UP, SABERTOOTH } from './enemies';
+import { CAVE_BAT, ICICLE, ICICLE_UP, RAVEN, SABERTOOTH, WOOLLY_RHINO } from './enemies';
 
 const ICE = 0x9fd0e0;
 const ICE_LIGHT = 0xd8eff5;
@@ -26,6 +26,55 @@ const pop = (scene: Phaser.Scene, targets: Phaser.GameObjects.Container[]): void
   scene.tweens.killTweensOf(targets);
   for (const t of targets) t.setScale(1);
   scene.tweens.add({ targets, scaleY: 1.1, duration: 100, yoyo: true });
+};
+
+// --- Rinoceronte lanudo ------------------------------------------------------------------------
+
+const RHINO = { w: 118, h: 82 };
+const TROT_HZ = 2.4;
+
+const rhinoLook: MotionLook = {
+  art(scene, _spawn, _groundY, depth) {
+    const body = scene.add.image(0, 0, 'prehistoria-rinoceronte').setOrigin(0.5, 1).setDisplaySize(RHINO.w, RHINO.h);
+    const rhino = scene.add.container(0, 0, [body]).setDepth(depth);
+    return {
+      draw(s, _part, baseY, timeMs) {
+        const step = Math.sin((timeMs / 1000) * TROT_HZ * 2 * Math.PI);
+        rhino.setPosition(s.x, baseY + 3 - Math.abs(step) * 3).setAngle(step * 2);
+        body.setFlipX(s.facing < 0);
+      },
+      gesture: () => pop(scene, [rhino]),
+    };
+  },
+};
+
+// --- Cuervo ------------------------------------------------------------------------------------
+
+const CROW = { w: 92, h: 52 };
+const CROW_FLAP_HZ = 2.2;
+
+const ravenLook: MotionLook = {
+  shadow: true,
+  art(scene, _spawn, _groundY, depth) {
+    // El ala gira en el hombro: una por delante y otra, más oscura, por detrás.
+    const wing = (x: number): Phaser.GameObjects.Image => scene.add.image(x, -6, 'prehistoria-cuervo-ala').setOrigin(0.9, 0.9).setDisplaySize(46, 52);
+    const far = wing(12).setTint(0x9aa3bd);
+    const body = scene.add.image(0, 0, 'prehistoria-cuervo').setDisplaySize(CROW.w, CROW.h);
+    const near = wing(2);
+    const { scaleY } = near;
+    const flock = scene.add.container(0, 0, [far, body, near]);
+    const bird = scene.add.container(0, 0, [flock]).setDepth(depth);
+    return {
+      draw(s, _part, baseY, timeMs) {
+        const flap = Math.sin((timeMs / 1000) * CROW_FLAP_HZ * 2 * Math.PI);
+        near.scaleY = scaleY * (0.35 + 0.65 * flap);
+        far.scaleY = scaleY * (0.35 + 0.6 * flap);
+        bird.setPosition(s.x, baseY - RAVEN.box.h / 2 - flap * 3);
+        flock.scaleX = s.facing;
+      },
+      gesture: () => pop(scene, [bird]),
+    };
+  },
 };
 
 // --- Carámbano ---------------------------------------------------------------------------------
@@ -216,6 +265,8 @@ const catLook: MotionLook = {
   },
 };
 
+export const woollyRhino = motionView(WOOLLY_RHINO, rhinoLook);
+export const raven = motionView(RAVEN, ravenLook);
 export const icicle = motionView(ICICLE, icicleLook);
 export const caveBat = motionView(CAVE_BAT, batLook);
 export const sabertooth = motionView(SABERTOOTH, catLook);

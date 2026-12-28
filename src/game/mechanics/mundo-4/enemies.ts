@@ -1,6 +1,14 @@
 /** Enemigos de la prehistoria (`docs/MUNDO-4.md`) sobre el catálogo de movimientos: sus valores. TypeScript puro. */
 
-import { cae, filaEnOndas, patrullaConParada } from '../../enemies/motions/motions';
+import { cae, filaEnOndas, patrulla, patrullaConParada, type Motion } from '../../enemies/motions/motions';
+
+/** Cría de rinoceronte lanudo: pasea de un lado a otro, al paso del erizo de los otros mundos; se salta. */
+export const WOOLLY_RHINO = patrulla({ box: { w: 58, h: 38 }, half: 66, speed: 60, travel: 160 });
+
+const FLOCK = filaEnOndas({ box: { w: 50, h: 40 }, half: 60, low: 11, high: 166, periodMs: 3200, spacing: 0, drift: 30 });
+
+/** Cuervo: vuela solo y sube y baja, como la abeja de los otros mundos; se pasa por debajo cuando sube. */
+export const RAVEN: Motion = { ...FLOCK, place: (stretch, rng) => ({ ...FLOCK.place(stretch, rng), of: 1 }) };
 
 /** Altura (px) a la que cuelga la punta del carámbano: por encima del salto de Rufo. */
 export const ICICLE_UP = 320;

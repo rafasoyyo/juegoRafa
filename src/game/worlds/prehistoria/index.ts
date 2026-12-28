@@ -16,8 +16,9 @@ const LEVELS = levelsFrom('prehistoria', import.meta.glob('../../../../content/l
 const ENEMIES: EnemyRules = {
   perLevel: [2, 2, 3, 3, 4, 5, 6, 6, 6, 6, 6, 6],
   kinds: [
-    { kind: 'hedgehog', fromLevel: 1 },
-    { kind: 'bee', fromLevel: 1 },
+    { kind: 'woolly-rhino', fromLevel: 1 },
+    // El nivel 1 es una cueva: el cuervo espera al aire libre.
+    { kind: 'raven', fromLevel: 2 },
     { kind: 'icicle', fromLevel: 3 },
     { kind: 'cave-bat', fromLevel: 5 },
     { kind: 'sabertooth', fromLevel: 7 },

@@ -44,6 +44,8 @@ La sombra va justo encima del paisaje, del suelo, de los escalones y de las plat
 
 ### Enemigos con movimientos del catálogo
 
+- `woolly-rhino`: movimiento «patrulla». Cría de rinoceronte lanudo que pasea; se salta. Va al paso del erizo y ocupa su lugar.
+- `raven`: movimiento «fila en ondas», con uno solo. Sube y baja como la abeja y ocupa su lugar desde el nivel 2, porque el 1 es una cueva.
 - `icicle`: movimiento «cae». Cuelga siempre en el mismo sitio; tiembla, cae en vertical, se rompe y vuelve a crecer.
 - `cave-bat`: movimiento «fila en ondas». Vuelan en fila de dos o tres; se pasa por debajo cuando suben.
 - `sabertooth`: movimiento «patrulla con parada». Camina y cada pocos pasos se para a olfatear: entonces se salta.

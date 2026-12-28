@@ -6,7 +6,7 @@ import { motionEnemy } from '../../enemies/motions/motions';
 import { huecoShape, paredShape, piedrasShape, transporteShape } from '../../challenges/pieces/geometry';
 import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset, TrackSources } from '../entry';
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES, TRACK_IDS } from './kinds';
-import { CAVE_BAT, ICICLE, SABERTOOTH } from './enemies';
+import { CAVE_BAT, ICICLE, RAVEN, SABERTOOTH, WOOLLY_RHINO } from './enemies';
 import { HAND_DOOR } from './hand-door';
 import { ICE_FLOES } from './ice-floes';
 import { MAMMOTH } from './mammoth';
@@ -26,6 +26,8 @@ export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
 
 /** Colocación y alcance de cada enemigo. */
 export const ENEMIES: EnemyLayouts<(typeof ENEMY_KINDS)[number], EnemySpawn> = {
+  'woolly-rhino': motionEnemy('woolly-rhino', WOOLLY_RHINO),
+  raven: motionEnemy('raven', RAVEN),
   icicle: motionEnemy('icicle', ICICLE),
   'cave-bat': motionEnemy('cave-bat', CAVE_BAT),
   sabertooth: motionEnemy('sabertooth', SABERTOOTH),
@@ -217,6 +219,9 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'prehistoria-carambano', width: 100, height: 216 },
   { file: 'prehistoria-murcielago', width: 54, height: 108 },
   { file: 'prehistoria-murcielago-ala', width: 144, height: 108 },
+  { file: 'prehistoria-rinoceronte', width: 195, height: 135 },
+  { file: 'prehistoria-cuervo', width: 146, height: 83 },
+  { file: 'prehistoria-cuervo-ala', width: 73, height: 83 },
   { file: 'prehistoria-smilodon', width: 413, height: 238 },
   { file: 'prehistoria-smilodon-cabeza', width: 130, height: 113 },
   { file: 'prehistoria-persona', width: 198, height: 430 },
