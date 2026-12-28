@@ -11,6 +11,9 @@ export const BLOCK_SIZE = 84;
 /** Física del zorro (px/s y px/s²): gravedad del mundo, impulso del salto y velocidad máxima. */
 export const GRAVITY = 900 * SCALE;
 export const JUMP_SPEED = 330 * SCALE;
+/** Salto variable: al soltar el botón, mientras sube a más de esta velocidad (px/s), se frena por este factor en cada fotograma. */
+export const VARIABLE_JUMP_MIN = 140 * SCALE;
+export const VARIABLE_JUMP_CUT = 0.6;
 export const MAX_VELOCITY = { x: 300 * SCALE, y: 600 * SCALE } as const;
 /** Margen para saltar aunque Rufo ya haya dejado el borde, en ms. */
 export const COYOTE_MS = 100;
