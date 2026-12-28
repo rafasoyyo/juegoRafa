@@ -1,9 +1,10 @@
 /** Altas del mundo 5: los datos de sus mecánicas. TypeScript puro (sin Phaser). */
 
 import { hz, tone } from '../../audio/layers';
-import { paredShape } from '../../challenges/pieces/geometry';
+import { huecoShape, paredShape } from '../../challenges/pieces/geometry';
 import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset, TrackSources } from '../entry';
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES, TRACK_IDS } from './kinds';
+import { SCRIBE_BRIDGE } from './scribe-bridge';
 import { SIGN_DOOR } from './sign-door';
 
 /** Cuerdas del arpa: cada signo que se enciende, una más aguda. */
@@ -12,6 +13,7 @@ const HARP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5'];
 /** Zona y tiempo de calma de cada reto. */
 export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
   'sign-door': paredShape(SIGN_DOOR),
+  'scribe-bridge': huecoShape(SCRIBE_BRIDGE),
 };
 
 /** Colocación y alcance de cada enemigo. */

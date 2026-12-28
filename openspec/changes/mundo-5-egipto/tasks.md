@@ -14,8 +14,8 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 3. Reto B: el puente de los escribas (rama `mundo5-reto-scribe-bridge`, en paralelo)
 
-- [ ] 3.1 `src/learning/challenges/scribe-bridge.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/scribe-bridge.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 3.2 Vista sobre la pieza `hueco` y alta en `src/game/mechanics/mundo-5/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 3.1 `src/learning/challenges/scribe-bridge.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/scribe-bridge.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [x] 3.2 Vista sobre la pieza `hueco` y alta en `src/game/mechanics/mundo-5/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 4. Reto C: la barca del Nilo (rama `mundo5-reto-nile-boat`, en paralelo)
 

@@ -1,7 +1,7 @@
 /** Altas del mundo 5: los nombres de sus mecánicas. Sin importar valores: los tipos comunes lo cargan. */
 
 /** Retos del recorrido. Cada uno necesita su entrada en `data.ts` y en `views.ts`. */
-export const CHALLENGE_KINDS = ['sign-door'] as const;
+export const CHALLENGE_KINDS = ['sign-door', 'scribe-bridge'] as const;
 
 /** Enemigos. Cada uno necesita su entrada en `data.ts` y en `views.ts`. */
 export const ENEMY_KINDS = [] as const;

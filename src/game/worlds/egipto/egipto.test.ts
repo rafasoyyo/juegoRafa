@@ -9,7 +9,7 @@ import { worldAccess } from '../access';
 import type { WorldDef } from '../types';
 import { EGIPTO } from '.';
 
-const [level] = EGIPTO.levels;
+const [level, second] = EGIPTO.levels;
 
 describe('Egipto en construcción', () => {
   it('publicado, aún no existe para nadie, tampoco con 8 años y la prehistoria hecha', () => {
@@ -58,5 +58,15 @@ describe('la puerta de los signos en el nivel', () => {
 
   it('hay 12 signos distintos', () => {
     expect(new Set(SIGNS).size).toBe(12);
+  });
+});
+
+describe('el puente de los escribas en el nivel', () => {
+  it('el nivel 2 lleva tres, y el primero lo enseña Lalo', () => {
+    expect(second!.challenges.map((c) => [c.kind, c.demo])).toEqual([['scribe-bridge', true], ['scribe-bridge', false], ['scribe-bridge', false]]);
+  });
+
+  it('el hueco no se salta, ni desde el suelo ni desde el último bloque', () => {
+    expect(CHALLENGE_SHAPES['scribe-bridge'].holds!(NORMAL_JUMP)).toBe(true);
   });
 });
