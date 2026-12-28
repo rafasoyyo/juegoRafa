@@ -26,7 +26,7 @@ Los límites de números, el número de opciones y las pistas de cada franja no 
 
 ### La subida se comprueba con los datos de cada mundo
 
-`worlds.test.ts` compara `perLevel` y `spikesPerLevel` de cada mundo desde el 4, nivel a nivel, y con el mundo registrado anterior. Los mundos 1 a 3 quedan fuera: tienen más rivales, pero más sencillos.
+`worlds.test.ts` compara `perLevel` y `spikesPerLevel` de cada mundo desde el 4, nivel a nivel, con el mundo registrado anterior y con los mundos 1 a 3. Así un niño que pasa de la isla a la prehistoria no encuentra menos.
 
 ## Risks / Trade-offs
 

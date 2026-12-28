@@ -57,7 +57,7 @@ Rafael pidió las dos cosas el 28 de diciembre de 2026. El reparto y los número
 
 - **Ninguno es prestado**: desde el mundo 4 no salen el erizo, la abeja ni otros de los mundos 1 a 3. Cada mundo tiene los suyos y no se repiten entre mundos.
 - **Uno de suelo y otro de aire para empezar**: el primero sale desde el nivel 1 y el segundo, desde el 2.
-- **Llegan de uno en uno**: en los mundos 6 a 12, en los niveles 1, 2, 3, 5, 7 y 10. El último es el más grande o el más rápido.
+- **Llegan de uno en uno**: en los mundos 5 a 12, en los niveles 1, 2, 3, 5, 7 y 10. El último es el más grande o el más rápido.
 - **Son animales, máquinas o cosas, nunca personas**: las personas de cada época ayudan a Rufo.
 - **Siguen las reglas de siempre**: avisan antes, nunca están junto a un reto, no se les derrota y tocarlos resta una galleta, sin bajar de 0.
 
@@ -72,20 +72,20 @@ Rafael pidió las dos cosas el 28 de diciembre de 2026. El reparto y los número
 
 **Cada reto tiene tres grados dentro de cada edad**: el 1 en el nivel que lo presenta, con respuestas muy distintas; el 3 en los niveles 10 a 12, con respuestas parecidas; el 2, en los demás. El reto D, que llega en el 9, tiene el grado 3 en el 11 y el 12. Ningún grado sale de los límites de su edad.
 
-**De un mundo al siguiente**, el mismo nivel nunca tiene menos rivales ni menos fosos:
+**De un mundo al siguiente**, el mismo nivel nunca tiene menos rivales ni menos fosos, tampoco al pasar de la isla a la prehistoria:
 
 | Mundo | Rivales, del nivel 1 al 12 | Fosos, del nivel 1 al 12 | Fosos anchos desde |
 | --- | --- | --- | --- |
-| 6 | 2 · 2 · 3 · 4 · 4 · 5 · 6 · 6 · 6 · 7 · 7 · 7 | 0 · 0 · 0 · 2 · 2 · 3 · 3 · 3 · 4 · 4 · 5 · 5 | 7 |
-| 7 | 2 · 3 · 3 · 4 · 5 · 5 · 6 · 6 · 7 · 7 · 7 · 7 | 0 · 0 · 0 · 2 · 2 · 3 · 3 · 3 · 4 · 4 · 5 · 5 | 7 |
-| 8 | 3 · 3 · 4 · 4 · 5 · 6 · 6 · 6 · 7 · 7 · 7 · 8 | 0 · 0 · 0 · 2 · 3 · 3 · 3 · 4 · 4 · 5 · 5 · 6 | 6 |
-| 9 | 3 · 3 · 4 · 5 · 5 · 6 · 6 · 7 · 7 · 7 · 8 · 8 | 0 · 0 · 0 · 2 · 3 · 3 · 3 · 4 · 4 · 5 · 5 · 6 | 6 |
-| 10 | 3 · 4 · 4 · 5 · 5 · 6 · 7 · 7 · 7 · 8 · 8 · 8 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 6 · 6 | 5 |
-| 11 | 3 · 4 · 4 · 5 · 6 · 6 · 7 · 7 · 8 · 8 · 8 · 8 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 6 · 6 | 5 |
-| 12 | 4 · 4 · 5 · 5 · 6 · 7 · 7 · 8 · 8 · 8 · 9 · 9 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 6 · 6 | 5 |
+| 6 | 3 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 9 · 10 · 11 · 11 | 0 · 0 · 0 · 2 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 6 | 7 |
+| 7 | 3 · 4 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 10 · 11 · 11 | 0 · 0 · 0 · 2 · 3 · 3 · 3 · 4 · 4 · 5 · 5 · 6 | 7 |
+| 8 | 3 · 4 · 5 · 5 · 6 · 7 · 8 · 9 · 10 · 10 · 11 · 12 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 4 · 5 · 5 · 6 | 6 |
+| 9 | 3 · 4 · 5 · 6 · 6 · 7 · 8 · 9 · 10 · 11 · 11 · 12 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 5 · 6 | 6 |
+| 10 | 3 · 4 · 5 · 6 · 7 · 8 · 8 · 9 · 10 · 11 · 11 · 12 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 6 · 6 | 5 |
+| 11 | 3 · 4 · 5 · 6 · 7 · 8 · 9 · 9 · 10 · 11 · 12 · 12 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 6 · 6 | 5 |
+| 12 | 4 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 11 · 11 · 12 · 13 | 0 · 0 · 0 · 3 · 3 · 3 · 4 · 4 · 5 · 5 · 6 · 6 | 5 |
 
-- Los mundos 4 y 5 ya se están programando y fijan sus números en su propio documento, con la misma regla.
-- Los mundos 1 a 3 llegan a 10 rivales, pero más sencillos y casi siempre iguales. Desde el 4 cuentan también que son más variados y que hay más retos.
+- Los mundos 4 y 5 ya se están programando y fijan sus números en su propio documento. El 4 empieza en 2 rivales y acaba en 11, para no tener menos que los mundos 1 a 3, que acaban en 10; del 5 en adelante se parte de ahí.
+- Todos los rivales caben en tramos llanos, lejos de los retos: un nivel largo tiene sitio para unos 15.
 
 **Las tres edades se respetan**: con 3-4 años hay como mucho cuatro rivales por nivel y no sale el sexto. La forma del nivel es la misma para todos, los avisos nunca duran menos de 0,6 segundos y al tercer fallo Lalo resuelve el reto.
 
@@ -127,7 +127,7 @@ A la gran pirámide le falta su punta dorada. Rufo la lleva Nilo arriba, y los e
 | D. Las losas del templo | Pisa las losas en el orden del mensaje | un signo que se repite | dos signos | tres signos |
 
 - **Novedad**: bloques de piedra que se empujan para subir más alto.
-- **Rivales**: escarabajo con su bola, cobra que asoma y remolino de arena, más dos propios de Egipto en lugar del erizo y la abeja, que se eligen en su documento.
+- **Rivales**: escarabajo con su bola, cobra que asoma, remolino de arena, cría de cocodrilo, martín pescador y milano.
 - **Mapa**: el Nilo, del delta a la pirámide.
 
 ## Mundo 6. Romanos: agrupar y contar por grupos

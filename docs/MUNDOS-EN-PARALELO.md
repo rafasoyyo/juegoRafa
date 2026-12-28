@@ -38,7 +38,7 @@ En la oleada 1, `mapa-de-doce-mundos` y `carga-por-mundo` tocan los dos el regis
 | Mundo | Carpeta | Retos A, B, C y D | Novedad (dato) | Enemigos |
 |---|---|---|---|---|
 | 4. Prehistoria | `prehistoria` | `trunk`, `hand-door`, `mammoth`, `ice-floes` | Cuevas a oscuras (`penumbra`) | `woolly-rhino`, `raven`, `icicle`, `cave-bat`, `sabertooth` |
-| 5. Egipcios | `egipto` | `sign-door`, `scribe-bridge`, `nile-boat`, `temple-slabs` | Bloques que se empujan (`empujables`) | `scarab`, `cobra`, `dust-devil` y dos por elegir |
+| 5. Egipcios | `egipto` | `sign-door`, `scribe-bridge`, `nile-boat`, `temple-slabs` | Bloques que se empujan (`empujables`) | `scarab`, `cobra`, `dust-devil`, `nile-croc`, `pied-kingfisher`, `nile-kite` |
 | 6. Romanos | `roma` | `legion-rows`, `arch-stones`, `market-cart`, `road-slabs` | Dos caminos a la vez (`caminos`) | `harbor-rat`, `magpie`, `goose`, `amphora`, `boar`, `guard-dog` |
 | 7. Árabes | `arabes` | `souk-scale`, `coin-gate`, `caravan`, `fountain-tiles` | Surtidores que elevan (`surtidores`) | `jerboa`, `locust`, `scorpion`, `brazier`, `falcon`, `water-peacock` |
 | 8. Caballeros | `caballeros` | `split-shield`, `drawbridge`, `feast-cake`, `giant-board` | Tramos a caballo (`caballo`) | `ram`, `dragonfly`, `dummy`, `hay-bale`, `dragon-kite`, `walking-armor` |
