@@ -8,6 +8,7 @@
  * y nunca hay uno bajo un bloque, sobre un escalón o bajo una plataforma: todos van por el suelo llano.
  */
 
+import type { AgeBand } from '../../learning/quiz/types';
 import { BLOCK_SIZE } from '../level-course';
 import { challengeZone } from '../levels/challenge-shapes';
 import { TILE, type WorldLevel } from '../levels/types';
@@ -155,6 +156,16 @@ export function kindsAt(rules: EnemyRules, level: number): EnemyKind[] {
   return rules.kinds.filter((k) => level >= k.fromLevel).map((k) => k.kind);
 }
 
+/** Con 3-4 años, en los mundos con `risingDifficulty`: como mucho estos enemigos y ninguno que llegue desde ese nivel. */
+export const SMALL_MAX = 4;
+const SMALL_BEFORE_LEVEL = 10;
+
+/** Las mismas reglas con el tope de la franja `band`. */
+function rulesFor(rules: EnemyRules, band: AgeBand | undefined): EnemyRules {
+  if (band !== 'small') return rules;
+  return { perLevel: rules.perLevel.map((n) => Math.min(n, SMALL_MAX)), kinds: rules.kinds.filter((k) => k.fromLevel < SMALL_BEFORE_LEVEL) };
+}
+
 /** Recorrido máximo de la patrulla del erizo. */
 export const PATROL_MAX = 320;
 /** El tiranosaurio es más largo: medio cuerpo (con la cabeza y la cola) por lado. */
@@ -216,9 +227,10 @@ export function freeStretches(course: Course): Stretch[] {
 /**
  * Elige al azar los enemigos del nivel según las reglas del mundo: tramos sin repetir, tipo (entre los
  * que ya han llegado en ese nivel), posición y punto de partida. Si hay menos tramos que enemigos,
- * devuelve los que caben.
+ * devuelve los que caben. Con `band`, aplica el tope de 3-4 años; sin ella, el reparto es igual a cualquier edad.
  */
-export function layoutEnemies(rules: EnemyRules, level: number, course: Course, rng: Rng = Math.random): EnemySpawn[] {
+export function layoutEnemies(worldRules: EnemyRules, level: number, course: Course, rng: Rng = Math.random, band?: AgeBand): EnemySpawn[] {
+  const rules = rulesFor(worldRules, band);
   const stretches = freeStretches(course);
   // Fisher-Yates parcial: los primeros `count` tramos quedan elegidos al azar.
   const count = Math.min(enemyCount(rules, level), stretches.length);
