@@ -55,7 +55,7 @@ De Rafael (28 de diciembre de 2026):
 - **Rivales propios**: desde el mundo 4, cada mundo tiene personajes rivales nuevos acordes a su tema, en el plan y en el boceto.
 - **La dificultad de las fases va aumentando.**
 
-Cómo se aplica aquí, pendiente de que Rafael lo vea en el boceto: la cría de cocodrilo y el martín pescador sustituyen al erizo y a la abeja, el milano entra en el nivel 10, y la subida es la de «Cómo sube la dificultad».
+Cómo se aplica aquí, aprobado ese mismo día: la cría de cocodrilo y el martín pescador sustituyen al erizo y a la abeja, el milano entra en el nivel 10, y la subida es la de «Cómo sube la dificultad».
 
 ## Dirección de arte
 

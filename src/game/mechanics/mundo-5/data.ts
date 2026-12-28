@@ -1,9 +1,10 @@
 /** Altas del mundo 5: los datos de sus mecánicas. TypeScript puro (sin Phaser). */
 
 import { hz, tone } from '../../audio/layers';
-import { huecoShape, paredShape } from '../../challenges/pieces/geometry';
+import { huecoShape, paredShape, transporteShape } from '../../challenges/pieces/geometry';
 import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset, TrackSources } from '../entry';
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES, TRACK_IDS } from './kinds';
+import { NILE_BOAT } from './nile-boat';
 import { SCRIBE_BRIDGE } from './scribe-bridge';
 import { SIGN_DOOR } from './sign-door';
 
@@ -14,6 +15,7 @@ const HARP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5'];
 export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
   'sign-door': paredShape(SIGN_DOOR),
   'scribe-bridge': huecoShape(SCRIBE_BRIDGE),
+  'nile-boat': transporteShape(NILE_BOAT),
 };
 
 /** Colocación y alcance de cada enemigo. */
@@ -45,6 +47,13 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
     const f = hz(HARP_NOTES[Math.max(0, Math.min(HARP_NOTES.length - 1, Math.round(index)))]!);
     return { layers: [tone(0, 0.5, 'triangle', f, 0.32, 0.006), tone(0, 0.22, 'sine', f * 2, 0.14, 0.006)] };
   },
+  // La vela sube y se hincha: roce de lona y un soplo de viento.
+  'egipto-vela': () => ({
+    layers: [
+      { kind: 'noise', start: 0, dur: 0.75, gain: 0.2, attack: 0.2, filterHz: 900, q: 0.8 },
+      { kind: 'noise', start: 0.6, dur: 0.4, gain: 0.26, attack: 0.03, filterHz: 420, q: 0.7 },
+    ],
+  }),
 };
 
 /** Partitura de cada melodía: bucle de compases de 4 pulsos en Do mayor pentatónico (`audio/score.ts`). */
@@ -53,6 +62,10 @@ export const TRACKS: TrackSources<(typeof TRACK_IDS)[number]> = {};
 /** Dibujos de `public/assets/svg/` que solo usa este mundo, con el tamaño en que se cargan. */
 export const SVGS: readonly SvgAsset[] = [
   { file: 'egipto-signos', width: 768, height: 512 },
+  { file: 'egipto-barca', width: 504, height: 189 },
+  { file: 'egipto-vela', width: 225, height: 141 },
+  { file: 'egipto-barquero', width: 154, height: 330 },
+  { file: 'egipto-barquero-cabeza', width: 75, height: 95 },
   // El icono del selector se ve desde otros mundos.
   { file: 'egipto-piramide', width: 192, common: true },
 ];

@@ -23,8 +23,8 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 4. Reto C: la barca del Nilo (rama `mundo5-reto-nile-boat`, en paralelo)
 
-- [ ] 4.1 `src/learning/challenges/nile-boat.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/nile-boat.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 4.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-5/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 4.1 `src/learning/challenges/nile-boat.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/nile-boat.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [x] 4.2 Vista sobre la pieza `transporte` y alta en `src/game/mechanics/mundo-5/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 5. Reto D: las losas del templo (rama `mundo5-reto-temple-slabs`, en paralelo)
 
