@@ -27,6 +27,7 @@ Sin las oleadas 0 y 1, los nueve mundos tocarían las mismas líneas de los mism
 | `movimientos-de-enemigo` | Ocho movimientos con aviso | Todos |
 | `carga-por-mundo` | El juego no tarda más en arrancar por tener 12 mundos | Todos |
 | `cuentas-y-lectura-en-la-bandera` | Operaciones y palabras en la prueba de la bandera, con las mismas reglas, dibujo y pista en todos | Todos, antes de su grupo de pruebas |
+| `escalera-de-dificultad` | Grado de cada reto, tope de rivales con 3-4 años y pruebas que vigilan que la dificultad suba | Todos, antes de sus niveles definitivos |
 | `musica-y-suelo-por-mundo` | Melodía de nivel propia (`music`), grietas de hielo (`pit: 'ice'`), lajas de piedra (`platform: 'slab'`) y efecto de la piedra que se hunde (`sinkSfx`) | El que lo quiera; el 4 lo usa todo |
 | `previews-de-los-doce-mundos` | Probar cada mundo en la tablet desde su enlace | Todos |
 
@@ -36,17 +37,25 @@ En la oleada 1, `mapa-de-doce-mundos` y `carga-por-mundo` tocan los dos el regis
 
 | Mundo | Carpeta | Retos A, B, C y D | Novedad (dato) | Enemigos |
 |---|---|---|---|---|
-| 4. Prehistoria | `prehistoria` | `trunk`, `hand-door`, `mammoth`, `ice-floes` | Cuevas a oscuras (`penumbra`) | `icicle`, `cave-bat`, `sabertooth` |
-| 5. Egipcios | `egipto` | `sign-door`, `scribe-bridge`, `nile-boat`, `temple-slabs` | Bloques que se empujan (`empujables`) | `scarab`, `cobra`, `dust-devil` |
-| 6. Romanos | `roma` | `legion-rows`, `arch-stones`, `market-cart`, `road-slabs` | Dos caminos a la vez (`caminos`) | `goose`, `amphora`, `boar` |
-| 7. Árabes | `arabes` | `souk-scale`, `coin-gate`, `caravan`, `fountain-tiles` | Surtidores que elevan (`surtidores`) | `scorpion`, `brazier`, `falcon` |
-| 8. Caballeros | `caballeros` | `split-shield`, `drawbridge`, `feast-cake`, `giant-board` | Tramos a caballo (`caballo`) | `dummy`, `hay-bale`, `crow` |
-| 9. Renacimiento | `renacimiento` | `paint-studio`, `mirror-bridge`, `flying-machine`, `canvases` | Planear con alas de tela (`alas`) | `pigeon`, `paint-pot`, `clock-lion` |
-| 10. Inventos y revolución industrial | `inventos` | `gears`, `light-bridge`, `steam-train`, `factory-belt` | Cintas y ruedas en marcha (`cintas`) | `steam-cart`, `valve`, `drop-hammer` |
-| 11. Universo | `universo` | `arrow-robot`, `ship-lights`, `shuttle`, `asteroids` | Gravedad baja (`gravedad`) | `satellite`, `meteor`, `patrol-bot` |
-| 12. Inteligencia artificial | `ia` | `teach-robot`, `fix-robot`, `predict-robot`, `secret-rule` | El robot que imita (`companero`) | `spark`, `lost-drone`, `vacuum-bot` |
+| 4. Prehistoria | `prehistoria` | `trunk`, `hand-door`, `mammoth`, `ice-floes` | Cuevas a oscuras (`penumbra`) | `woolly-rhino`, `raven`, `icicle`, `cave-bat`, `sabertooth` |
+| 5. Egipcios | `egipto` | `sign-door`, `scribe-bridge`, `nile-boat`, `temple-slabs` | Bloques que se empujan (`empujables`) | `scarab`, `cobra`, `dust-devil`, `nile-croc`, `pied-kingfisher`, `nile-kite` |
+| 6. Romanos | `roma` | `legion-rows`, `arch-stones`, `market-cart`, `road-slabs` | Dos caminos a la vez (`caminos`) | `harbor-rat`, `magpie`, `goose`, `amphora`, `boar`, `guard-dog` |
+| 7. Árabes | `arabes` | `souk-scale`, `coin-gate`, `caravan`, `fountain-tiles` | Surtidores que elevan (`surtidores`) | `jerboa`, `locust`, `scorpion`, `brazier`, `falcon`, `water-peacock` |
+| 8. Caballeros | `caballeros` | `split-shield`, `drawbridge`, `feast-cake`, `giant-board` | Tramos a caballo (`caballo`) | `ram`, `dragonfly`, `dummy`, `hay-bale`, `dragon-kite`, `walking-armor` |
+| 9. Renacimiento | `renacimiento` | `paint-studio`, `mirror-bridge`, `flying-machine`, `canvases` | Planear con alas de tela (`alas`) | `lizard`, `air-screw`, `pigeon`, `paint-pot`, `clock-lion`, `roof-cat` |
+| 10. Inventos y revolución industrial | `inventos` | `gears`, `light-bridge`, `steam-train`, `factory-belt` | Cintas y ruedas en marcha (`cintas`) | `windup-mouse`, `lamp-moth`, `steam-cart`, `valve`, `drop-hammer`, `iron-bull` |
+| 11. Universo | `universo` | `arrow-robot`, `ship-lights`, `shuttle`, `asteroids` | Gravedad baja (`gravedad`) | `cargo-rover`, `eye-probe`, `satellite`, `meteor`, `patrol-bot`, `little-comet` |
+| 12. Inteligencia artificial | `ia` | `teach-robot`, `fix-robot`, `predict-robot`, `secret-rule` | El robot que imita (`companero`) | `glitch-bug`, `winged-mail`, `spark`, `lost-drone`, `vacuum-bot`, `claw-arm` |
 
 Los nombres de esta tabla, y los de ambientes y pruebas del `design.md` de cada mundo, están reservados. Se ha comprobado que ninguno se repite entre mundos ni con los del juego actual. Un nombre nuevo lleva delante el de su mundo.
+
+## Rivales y dificultad
+
+La regla está en «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. Al programar un mundo:
+
+- En `enemies.kinds` de su definición, solo rivales suyos. Ni `hedgehog` ni `bee`.
+- `perLevel`, `spikesPerLevel` y `narrowSpikesUntil`, con los números de «Cómo sube la dificultad» de su `docs/MUNDO-N.md`.
+- Cada reto recibe su grado (1, 2 o 3) y lo aplica dentro de los límites de la edad. Es la pieza común `escalera-de-dificultad`; mientras no esté, el grado 1 se deduce de la demostración, como en el tronco del mundo 4.
 
 ## Cuentas y lectura en una prueba
 

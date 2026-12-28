@@ -31,6 +31,8 @@ El final del mundo 3 está pensado para llevar a Rufo a una cueva con pinturas. 
 
 **3. Cuentas y lectura en las pruebas de la bandera**: a partir del mundo 4 pueden incluir sumas, restas y pruebas para niños que empiezan a leer; a partir del 8, multiplicaciones, divisiones y pruebas para niños que saben leer. Los detalles están en el apartado siguiente.
 
+**4. Rivales propios y dificultad que sube** (28 de diciembre de 2026): cada mundo a partir del 4 tiene rivales nuevos acordes a su tema, y sus fases son cada vez más difíciles. Los detalles están en «Rivales y dificultad».
+
 ## Cuentas y lectura en la bandera
 
 Rafael decidió que las pruebas puedan incluirlas; y aprobó este reparto el 24 de diciembre de 2026.
@@ -46,6 +48,46 @@ Rafael decidió que las pruebas puedan incluirlas; y aprobó este reparto el 24 
 - **Se lee la pregunta, nunca la consigna**: qué hay que hacer se entiende por el dibujo y por Lalo.
 - **Nadie se atasca por no leer**: la pista enseña el dibujo de la palabra o las cosas que se cuentan. Con las otras dos preguntas ya se gana la estrella de la prueba.
 - **Solo en la bandera** y en las preguntas del castillo, que salen de ella. Los retos del recorrido no cambian.
+
+## Rivales y dificultad
+
+Rafael pidió las dos cosas el 28 de diciembre de 2026. El reparto y los números son la propuesta de este plan y se ajustan al probar con niños.
+
+**Rivales**
+
+- **Ninguno es prestado**: desde el mundo 4 no salen el erizo, la abeja ni otros de los mundos 1 a 3. Cada mundo tiene los suyos y no se repiten entre mundos.
+- **Uno de suelo y otro de aire para empezar**: el primero sale desde el nivel 1 y el segundo, desde el 2.
+- **Llegan de uno en uno**: en los mundos 5 a 12, en los niveles 1, 2, 3, 5, 7 y 10. El último es el más grande o el más rápido.
+- **Son animales, máquinas o cosas, nunca personas**: las personas de cada época ayudan a Rufo.
+- **Siguen las reglas de siempre**: avisan antes, nunca están junto a un reto, no se les derrota y tocarlos resta una galleta, sin bajar de 0.
+
+**Dificultad, del nivel 1 al 12**
+
+| Niveles | Retos | Rivales | Suelo |
+| --- | --- | --- | --- |
+| 1 a 3 | tres, de una sola clase | los dos primeros y, en el 3, el tercero | llano y con escalones |
+| 4 a 6 | cuatro, de dos clases | llega el cuarto | primeros fosos, estrechos al empezar, y la novedad del mundo |
+| 7 a 9 | de cuatro a cinco, de tres o cuatro clases | llega el quinto | fosos anchos |
+| 10 a 12 | cinco, mezclados y en su grado más alto | llega el sexto, el más difícil | los tramos con más fosos |
+
+**Cada reto tiene tres grados dentro de cada edad**: el 1 en el nivel que lo presenta, con respuestas muy distintas; el 3 en los niveles 10 a 12, con respuestas parecidas; el 2, en los demás. El reto D, que llega en el 9, tiene el grado 3 en el 11 y el 12. Ningún grado sale de los límites de su edad.
+
+**De un mundo al siguiente**, el mismo nivel nunca tiene menos rivales ni menos fosos, tampoco al pasar de la isla a la prehistoria:
+
+| Mundo | Rivales, del nivel 1 al 12 | Fosos, del nivel 1 al 12 | Fosos anchos desde |
+| --- | --- | --- | --- |
+| 6 | 3 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 9 · 10 · 11 · 11 | 0 · 0 · 0 · 2 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 6 | 7 |
+| 7 | 3 · 4 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 10 · 11 · 11 | 0 · 0 · 0 · 2 · 3 · 3 · 3 · 4 · 4 · 5 · 5 · 6 | 7 |
+| 8 | 3 · 4 · 5 · 5 · 6 · 7 · 8 · 9 · 10 · 10 · 11 · 12 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 4 · 5 · 5 · 6 | 6 |
+| 9 | 3 · 4 · 5 · 6 · 6 · 7 · 8 · 9 · 10 · 11 · 11 · 12 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 5 · 6 | 6 |
+| 10 | 3 · 4 · 5 · 6 · 7 · 8 · 8 · 9 · 10 · 11 · 11 · 12 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 6 · 6 | 5 |
+| 11 | 3 · 4 · 5 · 6 · 7 · 8 · 9 · 9 · 10 · 11 · 12 · 12 | 0 · 0 · 0 · 2 · 3 · 3 · 4 · 4 · 5 · 5 · 6 · 6 | 5 |
+| 12 | 4 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 11 · 11 · 12 · 13 | 0 · 0 · 0 · 3 · 3 · 3 · 4 · 4 · 5 · 5 · 6 · 6 | 5 |
+
+- Los mundos 4 y 5 ya se están programando y fijan sus números en su propio documento. El 4 empieza en 2 rivales y acaba en 11, para no tener menos que los mundos 1 a 3, que acaban en 10; del 5 en adelante se parte de ahí.
+- Todos los rivales caben en tramos llanos, lejos de los retos: un nivel largo tiene sitio para unos 15.
+
+**Las tres edades se respetan**: con 3-4 años hay como mucho cuatro rivales por nivel y no sale el sexto. La forma del nivel es la misma para todos, los avisos nunca duran menos de 0,6 segundos y al tercer fallo Lalo resuelve el reto.
 
 ## Lo que comparten todos
 
@@ -70,7 +112,7 @@ La hoguera del clan se ha apagado en plena edad de hielo. Rufo lleva una brasa, 
 | D. Las placas de hielo | Pisa solo las placas más grandes que la huella del tótem | mucho más grandes | algo más grandes | más grandes que una y más pequeñas que otra |
 
 - **Novedad**: cuevas a oscuras que se iluminan alrededor de la brasa.
-- **Enemigos**: dientes de sable, murciélagos y carámbanos que avisan antes de caer.
+- **Rivales**: cría de rinoceronte lanudo, cuervo, carámbanos que avisan antes de caer, murciélagos y dientes de sable.
 - **Mapa**: de la cueva al campamento, por tundra, glaciar y bosque nevado.
 
 ## Mundo 5. Egipcios: símbolos y códigos
@@ -85,7 +127,7 @@ A la gran pirámide le falta su punta dorada. Rufo la lleva Nilo arriba, y los e
 | D. Las losas del templo | Pisa las losas en el orden del mensaje | un signo que se repite | dos signos | tres signos |
 
 - **Novedad**: bloques de piedra que se empujan para subir más alto.
-- **Enemigos**: escarabajo con su bola, cobra que asoma y remolino de arena.
+- **Rivales**: escarabajo con su bola, cobra que asoma, remolino de arena, cría de cocodrilo, martín pescador y milano.
 - **Mapa**: el Nilo, del delta a la pirámide.
 
 ## Mundo 6. Romanos: agrupar y contar por grupos
@@ -100,7 +142,7 @@ La fuente de la ciudad está seca. Rufo sigue la calzada hasta el manantial y ay
 | D. Las losas de la calzada | Pisa solo las losas con el grupo del cartel | grupos de 2 o 3 | misma cantidad, otra forma | I, V y X como grupos |
 
 - **Novedad**: dos caminos a la vez, arriba por el acueducto y abajo por la calzada.
-- **Enemigos**: ocas del Capitolio, jabalí y ánforas que ruedan.
+- **Rivales**: rata de puerto, urraca, ocas del Capitolio, ánforas que ruedan, jabalí y perro guardián.
 - **Mapa**: del puerto a la ciudad, con el acueducto creciendo arco a arco.
 
 ## Mundo 7. Árabes: sumar, restar y equilibrar
@@ -115,7 +157,7 @@ El agua de Roma lleva a Rufo a un jardín andalusí. A la cúpula de la casa de 
 | D. Los azulejos de la fuente | Pisa los azulejos que suman el número de la fuente | tantos puntos como la fuente | sumas hasta 5 | sumas hasta 10 |
 
 - **Novedad**: surtidores que elevan a Rufo.
-- **Enemigos**: escorpión, halcón que avisa con su sombra y brasero que suelta chispas.
+- **Rivales**: jerbo, langosta, escorpión, brasero que suelta chispas, halcón que avisa con su sombra y pavo real autómata.
 - **Mapa**: desierto, oasis, zoco, patios y casa de los sabios.
 - **Cuidado**: sin genios ni alfombras voladoras. Se cuenta lo que esta cultura aportó: jardines, estrellas, números y ajedrez.
 
@@ -131,7 +173,7 @@ Va a haber un gran torneo, pero los invitados no han llegado. Rufo recorre el re
 | D. El tablero gigante | Pisa solo las casillas partidas en partes iguales | enteras o partidas | en dos mitades | en mitades, tercios o cuartos |
 
 - **Novedad**: Rufo monta a caballo en algunos tramos, con saltos más largos.
-- **Enemigos**: muñeco giratorio de entrenar, cuervo y bala de paja que rueda.
+- **Rivales**: carnero, libélula, muñeco giratorio de entrenar, bala de paja que rueda, cometa dragón y armadura andante.
 - **Mapa**: aldea, bosque, río y castillo en lo alto.
 
 ## Mundo 9. Renacimiento: mirar y representar
@@ -146,7 +188,7 @@ El viento se ha llevado las 12 páginas del cuaderno del inventor. Rufo las busc
 | D. Los lienzos | Pisa los cuadros que enseñan el modelo desde otro lado | el mismo objeto | más cerca o más lejos | por delante, detrás y de lado |
 
 - **Novedad**: planear con unas alas de tela, manteniendo pulsado el salto.
-- **Enemigos**: león mecánico, palomas y bote de pintura que salpica.
+- **Rivales**: lagartija, tornillo volador, palomas, bote de pintura que salpica, león mecánico y gato de los tejados.
 - **Mapa**: colinas, ciudad, talleres y cúpula.
 - **Accesibilidad**: cada color lleva también su propia trama, para no depender solo del color.
 
@@ -162,12 +204,14 @@ El gran reloj de la ciudad se ha parado y, con él, los trenes y las fábricas. 
 | D. La cinta de la fábrica | Pisa las piezas en el orden de montaje | qué va primero | tres pasos | cuatro pasos |
 
 - **Novedad**: cintas transportadoras y ruedas que giran.
-- **Enemigos**: carretilla de vapor, válvula que suelta vapor y martillo que baja y sube.
+- **Rivales**: ratón de cuerda, polilla de farol, carretilla de vapor, válvula que suelta vapor, martillo que baja y sube y toro de vapor.
 - **Mapa**: molino, mina, estación, fábrica, ciudad iluminada y taller.
 
 ## Mundo 11. Universo: orientarse y pensar por pasos
 
-Ya tiene un [borrador completo](https://claude.ai/artifact/JHjimaQVpKcGDsMCLuQxvy), que encaja con este plan: empieza en el taller del cohete y acaba con el robot del observatorio. Sus retos son el robot de las flechas, las luces de la nave, la lanzadera de los alienígenas y los saltos entre asteroides. Se abre al terminar el mundo 10, sin atajo por edad. Al aprobarlo solo queda revisar qué enemigos reutilizan piezas de los mundos anteriores.
+Ya tiene un [borrador completo](https://claude.ai/artifact/JHjimaQVpKcGDsMCLuQxvy), que encaja con este plan: empieza en el taller del cohete y acaba con el robot del observatorio. Sus retos son el robot de las flechas, las luces de la nave, la lanzadera de los alienígenas y los saltos entre asteroides. Se abre al terminar el mundo 10, sin atajo por edad.
+
+- **Rivales**: carrito de carga, sonda curiosa, satélites, meteoritos, robot patrulla y cometa pequeño. Los alienígenas son amigos.
 
 ## Mundo 12. Inteligencia artificial: enseñar con ejemplos
 
@@ -181,7 +225,7 @@ El robot está despierto, pero no recuerda nada. Rufo le enseña lo aprendido en
 | D. La regla secreta | Descubre la regla y pisa solo lo que la cumple | un rasgo | un rasgo que cambia | dos rasgos |
 
 - **Novedad**: el robot acompaña a Rufo y repite sus saltos para pulsar botones.
-- **Enemigos**: chispas, dron despistado y robot aspirador.
+- **Rivales**: bicho de píxeles, correo volador, chispas, dron despistado, robot aspirador y brazo de garra.
 - **Mapa**: los 12 recuerdos, de la colina del arcoíris al observatorio.
 - **Sin IA de verdad**: el robot es un personaje con respuestas preparadas. El juego no se conecta a ningún servicio ni recoge datos del niño.
 
