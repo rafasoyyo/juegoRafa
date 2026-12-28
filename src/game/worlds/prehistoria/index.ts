@@ -14,7 +14,7 @@ import type { CourseRules, WorldDef, WorldMap } from '../types';
 const LEVELS = levelsFrom('prehistoria', import.meta.glob('../../../../content/levels/prehistoria/nivel-*.json', { eager: true, import: 'default' }));
 
 const ENEMIES: EnemyRules = {
-  perLevel: [2, 2, 3, 3, 4, 5, 6, 6, 6, 6, 6, 6],
+  perLevel: [2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 10, 11],
   kinds: [
     { kind: 'woolly-rhino', fromLevel: 1 },
     // El nivel 1 es una cueva: el cuervo espera al aire libre.
@@ -28,7 +28,7 @@ const ENEMIES: EnemyRules = {
 const COURSE: CourseRules = {
   blockLimits: () => ({ min: 12, max: 25 }),
   // Grietas desde el nivel 4; anchas, desde el 7.
-  spikesPerLevel: [0, 0, 0, 2, 2, 3, 3, 3, 4, 4, 5, 5],
+  spikesPerLevel: [0, 0, 0, 2, 2, 3, 3, 4, 4, 4, 5, 6],
   narrowSpikesUntil: 6,
   durationLimits: () => ({ minFastS: 35, minCalmS: 90, maxCalmS: 150 }),
 };

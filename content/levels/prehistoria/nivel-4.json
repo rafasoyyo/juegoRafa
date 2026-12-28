@@ -1,33 +1,33 @@
 {
   "ambient": "rio-helado",
-  "length": 157.8,
+  "length": 159.2,
   "steps": [
-    { "x": 69.9, "width": 4, "height": 1 }
+    { "x": 75.5, "width": 4, "height": 1 }
   ],
   "platforms": [],
   "blocks": [
     { "x": 12.7, "row": "low" },
     { "x": 13.9, "row": "low" },
     { "x": 15.1, "row": "low" },
-    { "x": 51.0, "row": "high" },
     { "x": 52.2, "row": "high" },
-    { "x": 71.9, "row": "high", "on": "step" },
-    { "x": 99.9, "row": "low" },
-    { "x": 101.1, "row": "low" },
-    { "x": 102.3, "row": "low" },
-    { "x": 121.1, "row": "low" },
-    { "x": 122.3, "row": "low" },
+    { "x": 53.4, "row": "high" },
+    { "x": 77.5, "row": "high", "on": "step" },
+    { "x": 104.1, "row": "low" },
+    { "x": 105.3, "row": "low" },
+    { "x": 106.5, "row": "low" },
+    { "x": 122.5, "row": "low" },
+    { "x": 123.7, "row": "low" },
     { "x": 146.3, "row": "high" },
     { "x": 147.5, "row": "high" }
   ],
   "spikes": [
-    { "x": 41.1, "width": 1 },
-    { "x": 111.2, "width": 1 }
+    { "x": 43.7, "width": 1 },
+    { "x": 114.0, "width": 1 }
   ],
   "challenges": [
     { "kind": "trunk", "x": 25.7 },
-    { "kind": "hand-door", "x": 62.8, "demo": true },
-    { "kind": "trunk", "x": 89.8 },
-    { "kind": "hand-door", "x": 132.9 }
+    { "kind": "hand-door", "x": 68.4, "demo": true },
+    { "kind": "trunk", "x": 94.0 },
+    { "kind": "hand-door", "x": 134.3 }
   ]
 }
