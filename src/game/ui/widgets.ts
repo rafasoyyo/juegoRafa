@@ -3,7 +3,7 @@ import { COLORS, GAME_H, MAX_W } from '../config';
 import { INK, mixColor, pitWall, skyKey, type Ambient, type GroundStyle } from '../levels/ambients';
 import { horizonRainbow } from '../levels/horizon-rainbow';
 import { bakeGraphics, bakeShape } from './bake';
-import { PIT_DEPTH, PIT_LIP_RADIUS, type Span } from '../levels/spikes';
+import { PIT_DEPTH, PIT_LIP_RADIUS, PIT_TIP, type Span } from '../levels/spikes';
 import { digits, fitImage } from './round-button';
 
 /** Fondo de cielo en degradado, fijo a la cámara y del ancho máximo (no hay que recolocarlo). */
@@ -113,6 +113,31 @@ export function drawPit(scene: Phaser.Scene, x: number, width: number, top: numb
   g.fillStyle(ambient.earth).fillRect(left, floor, w, GAME_H - floor + 40);
   g.fillStyle(mixColor(wall, INK, 0.35)).fillRect(left, floor, w, 4);
   return bakeGraphics(scene, g, { x: left, y: top, width: w, height: GAME_H - top });
+}
+
+/** Picos de una grieta de hielo: ancho, y color de cada cara. */
+const SHARD_W = 24;
+const ICE = { light: 0xf2fbff, mid: 0xbfe0ee, dark: 0x86b9d2 } as const;
+
+/**
+ * Fondo de una grieta de hielo de `x` a `x + width`, bajo el suelo en `top`: picos de hielo desiguales, con la
+ * punta más alta donde la tienen los pinchos (`PIT_TIP`), y vetas claras en la pared. Se juega igual que ellos.
+ */
+export function drawIceShards(scene: Phaser.Scene, x: number, width: number, top: number): Phaser.GameObjects.Image[] {
+  const g = scene.add.graphics();
+  const floor = top + PIT_DEPTH;
+  const n = Math.round(width / SHARD_W);
+  const w = width / n;
+  for (const [side, dir] of [[x, 1], [x + width, -1]] as const) g.fillStyle(ICE.dark, 0.7).fillTriangle(side, top + 8, side + dir * 13, top + 24, side, top + 46);
+  for (let i = 0; i < n; i++) {
+    const left = x + i * w;
+    const tip = left + w * (0.35 + 0.3 * jitter(i, 21));
+    const y = top + PIT_TIP + (i % 3 === 1 ? 0 : 5 + jitter(i, 22) * 9);
+    g.fillStyle(ICE.mid).fillTriangle(left - 2, floor, tip, y, left + w + 2, floor);
+    g.fillStyle(ICE.light).fillTriangle(left - 2, floor, tip, y, left + w * 0.45, floor);
+  }
+  g.fillStyle(ICE.dark).fillRect(x, floor - 5, width, 5);
+  return bakeGraphics(scene, g, { x, y: top, width, height: PIT_DEPTH });
 }
 
 /**
@@ -230,8 +255,8 @@ export function addScenery(
     crystals: { key: 'decor-crystal', every: 300, scale: 0.6 },
     embers: { key: 'decor-basalt', every: 620, scale: 0.55 },
   };
-  const planted = groundDecor[ambient.decor];
-  if (planted) {
+  const common = groundDecor[ambient.decor];
+  for (const planted of [...(common ? [common] : []), ...(ambient.plants ?? [])]) {
     for (let i = 0, x = 60; x < decorTo; i++, x += planted.every + jitter(i) * planted.every) {
       scene.add
         .image(x, groundTop - 10 + jitter(i, 1) * 30, planted.key)
@@ -437,6 +462,8 @@ export function bump(scene: Phaser.Scene, target: Phaser.GameObjects.Components.
 
 /** Grosor dibujado de una plataforma (su cuerpo físico es algo más grueso, ver `LevelScene`). */
 export const PLATFORM_THICKNESS = 36;
+/** Piedra de las lajas. */
+const SLAB = { mid: 0x9aa3b2, dark: 0x6b7588 } as const;
 
 /** Escalón: tierra con hierba encima, esquinas de arriba redondeadas; llega hasta dentro del suelo. */
 export function drawStep(scene: Phaser.Scene, x: number, width: number, top: number, groundTop: number, colors: GroundColors): Phaser.GameObjects.Image[] {
@@ -452,7 +479,7 @@ export function drawStep(scene: Phaser.Scene, x: number, width: number, top: num
   return bakeGraphics(scene, g, { x, y: top, width, height: h });
 }
 
-/** Plataforma de un solo sentido: un tronco con musgo encima o una nube mullida, según el ambiente. */
+/** Plataforma de un solo sentido: un tronco con musgo encima, una nube mullida o una laja de piedra, según el ambiente. */
 export function drawPlatform(scene: Phaser.Scene, x: number, width: number, top: number, ambient: Ambient): Phaser.GameObjects.Image[] {
   const g = scene.add.graphics();
   const h = PLATFORM_THICKNESS;
@@ -463,6 +490,16 @@ export function drawPlatform(scene: Phaser.Scene, x: number, width: number, top:
     for (let px = x + 26; px < x + width - 10; px += 40) g.fillCircle(px, top + h - 2, 16);
     g.fillStyle(COLORS.white).fillRoundedRect(x, top, width, h - 4, (h - 4) / 2);
     for (let px = x + 26; px < x + width - 10; px += 40) g.fillCircle(px, top + h - 10, 14);
+    return bake();
+  }
+  if (ambient.platform === 'slab') {
+    // Piedra partida: cantos en ángulo, la cara de abajo en sombra y dos grietas.
+    const points = (list: readonly (readonly [number, number])[]): Phaser.Math.Vector2[] => list.map(([px, py]) => ({ x: px, y: py })) as Phaser.Math.Vector2[];
+    const r = x + width;
+    g.fillStyle(SLAB.dark).fillPoints(points([[x, top + 2], [r, top + 2], [r - 8, top + 22], [r - 34, top + h], [x + width * 0.55, top + h - 5], [x + 30, top + h + 3], [x + 6, top + 20]]), true);
+    g.fillStyle(SLAB.mid).fillPoints(points([[x, top + 2], [r, top + 2], [r - 10, top + 19], [x + 8, top + 19]]), true);
+    g.lineStyle(3, SLAB.dark).lineBetween(x + width * 0.3, top + 8, x + width * 0.36, top + 20).lineBetween(x + width * 0.72, top + 8, x + width * 0.68, top + 20);
+    g.fillStyle(ambient.grass).fillRoundedRect(x, top - 4, width, 12, 6);
     return bake();
   }
   g.fillStyle(0x7d5432).fillRoundedRect(x, top + 4, width, h, h / 2);

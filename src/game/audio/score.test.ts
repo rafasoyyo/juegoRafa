@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { noteToMidi, voiceLength } from './notes';
+import { WORLD_TRACK_IDS } from '../mechanics/kinds';
 import { eventsBetween, TRACK_SOURCES, TRACKS, type TrackId } from './score';
 
 const PENTATONIC = new Set([0, 2, 4, 7, 9]); // C D E G A
@@ -13,7 +14,16 @@ describe('partituras', () => {
     expect(TRACKS[id].length).toBe(32);
   });
 
-  it.each(['map', 'level', 'victory'] as TrackId[])('«%s» solo usa Do mayor pentatónico y sin agudos extremos', (id) => {
+  it('las melodías de los mundos se repiten por compases enteros, con sus voces igual de largas', () => {
+    for (const id of WORLD_TRACK_IDS as readonly TrackId[]) {
+      const src = TRACK_SOURCES[id];
+      expect(src.loop, id).toBe(true);
+      expect(voiceLength(src.lead) % 4, id).toBe(0);
+      expect(voiceLength(src.bass), id).toBe(voiceLength(src.lead));
+    }
+  });
+
+  it.each(Object.keys(TRACKS) as TrackId[])('«%s» solo usa Do mayor pentatónico y sin agudos extremos', (id) => {
     for (const e of TRACKS[id].events) {
       if (e.midi === undefined) continue;
       expect(PENTATONIC.has(e.midi % 12)).toBe(true);

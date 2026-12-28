@@ -121,6 +121,50 @@ Licencia: la del repositorio.
 | Escalones (hierba sobre tierra) | `src/game/ui/widgets.ts` (`drawStep`) | propio: escalones de los niveles |
 | Colinas, suelo (hierba, arena, nieve y nube) y piernas del zorro | `src/game/ui/widgets.ts`, `src/game/scenes/LevelScene.ts` | propio |
 
+## Recursos de los mundos 4 en adelante
+
+Cada mundo anota lo suyo en su apartado, con el prefijo de su mundo en el nombre. Todo es propio del
+proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
+
+### Mundo 4: la prehistoria
+
+Todavía no hay ninguno.
+
+### Mundo 5: Egipto
+
+| Archivo | Origen |
+|---|---|
+| `svg/egipto-signos.svg` | propio: los 12 signos inventados para el juego (no son jeroglíficos reales) y el dibujo de lo que significa cada uno, del boceto del mundo 5 |
+| `svg/egipto-piramide.svg` | propio: la pirámide con su punta dorada del boceto del mundo 5 |
+
+### Mundo 6: Roma
+
+Todavía no hay ninguno.
+
+### Mundo 7: los árabes
+
+Todavía no hay ninguno.
+
+### Mundo 8: los caballeros
+
+Todavía no hay ninguno.
+
+### Mundo 9: el Renacimiento
+
+Todavía no hay ninguno.
+
+### Mundo 10: los inventos
+
+Todavía no hay ninguno.
+
+### Mundo 11: el universo
+
+Todavía no hay ninguno.
+
+### Mundo 12: la inteligencia artificial
+
+Todavía no hay ninguno.
+
 ## Sonido
 
 No hay archivos de audio. La música (melodías del mapa y del nivel y jingle de victoria) y los efectos
