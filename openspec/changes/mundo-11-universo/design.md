@@ -29,9 +29,18 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 ### Enemigos con movimientos del catálogo
 
+- `cargo-rover`: movimiento «patrulla». Lleva cajas de un lado a otro con una luz ámbar; se salta.
+- `eye-probe`: movimiento «fila en ondas». Una cámara redonda que flota, sube y baja; se pasa por debajo cuando sube.
 - `satellite`: movimiento «gira». Gira en círculo alrededor de un punto fijo; se pasa cuando está arriba.
 - `meteor`: movimiento «cae». Cae siempre en la misma columna después de que su sombra crezca.
 - `patrol-bot`: movimiento «patrulla con parada». Va de un lado a otro y cada pocos pasos se para a girar la antena: entonces se salta.
+- `little-comet`: movimiento «picado». Una bola de hielo con cola. Su sombra crece en el suelo, baja, pasa rozando y vuelve a subir.
+
+El primero y el segundo ocupan el lugar del erizo y la abeja, que no son de esta época: Rafael pidió el 28 de diciembre de 2026 rivales acordes a cada mundo. El último llega en el nivel 10, cuando ya no se presenta ningún reto. *Alternativa descartada:* más rivales de los que ya había, que suben la cantidad pero no enseñan nada nuevo que esquivar.
+
+### La dificultad es un dato del mundo
+
+`perLevel` es [3, 4, 5, 6, 7, 8, 9, 9, 10, 11, 12, 12], `spikesPerLevel` es [0, 0, 0, 2, 3, 3, 4, 4, 5, 5, 6, 6] y `narrowSpikesUntil`, 4. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-11.md`.
 
 ### Calcular y leer, como variantes de la misma prueba
 

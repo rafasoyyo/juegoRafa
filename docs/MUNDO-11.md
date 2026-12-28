@@ -64,6 +64,8 @@ Propuestas aprobadas con el documento (se ajustan si la prueba con niños dice o
 - **Aventura sin sustos**: el espacio no es oscuro del todo, siempre se ve un planeta o la Tierra al fondo, y nada se cae «al vacío». Los de 3 y 4 años nunca quedan flotando sin control.
 - **Dibujos propios**, planos y sin contornos negros como el resto del juego, sin parecerse a los de ninguna película, serie o agencia espacial real (sin logotipos ni banderas), anotados en `public/assets/LICENSES.md`.
 
+De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
+
 ## Dirección de arte
 
 El mundo 11 sigue el registro de la isla, pensado para que un niño de 7 u 8 años no lo vea de pequeños: es una **misión de exploración**, no un dibujo de cuento. Rufo lleva un casco de burbuja y Lalo unas gafas de piloto; ninguno de los dos cambia de forma.
@@ -162,8 +164,8 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Ambiente | Gravedad | Retos del recorrido | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
-| 1 | Base de lanzamiento del taller | Normal | A ×3 (1 flecha) | ¿Hacia dónde va el cohete? | El cohete despega; reto A con demostración |
-| 2 | Pasillos de la estación espacial | Normal | A ×3 (2 flechas) | Las luces de la nave: recordar la secuencia | Primeros escalones de panel |
+| 1 | Base de lanzamiento del taller | Normal | A ×3 (1 flecha) | ¿Hacia dónde va el cohete? | El cohete despega; reto A con demostración; aparece: carrito de carga |
+| 2 | Pasillos de la estación espacial | Normal | A ×3 (2 flechas) | Las luces de la nave: recordar la secuencia | Primeros escalones de panel; aparece: sonda curiosa |
 | 3 | Invernadero de la estación | Normal | A ×3 (3 flechas, falta una) | El camino del robot: el programa en la cuadrícula | Aparecen los satélites |
 | 4 | Cráteres de la luna | Baja | A ×2, B ×2 | Izquierda y derecha del astronauta | Gravedad baja con demostración; reto B con demostración; primeros cráteres con cristales |
 | 5 | Cara oculta de la luna, con la Tierra al fondo | Baja | B ×4 (3 luces) | Los planetas en fila: ordenar por tamaño | Aparecen los meteoritos |
@@ -171,12 +173,33 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 | 7 | Planeta rojo: dunas y cañones | Normal | C ×2, A ×2 | La constelación: copiar las estrellas en la cuadrícula | Reto C con demostración; aparece el robot patrulla |
 | 8 | Luna de hielo | Normal | B ×2, C ×2 | Las viñetas del despegue: ¿qué pasa antes? | — |
 | 9 | Planeta de anillos | Baja | A, B, C ×2, D | Cada cosa en su caja: clasificar con una regla | Reto D con demostración |
-| 10 | Nebulosa de colores | Baja | B ×2, C ×2, D (mayores: luces al revés) | La nave vista desde arriba | — |
+| 10 | Nebulosa de colores | Baja | B ×2, C ×2, D (mayores: luces al revés) | La nave vista desde arriba | Aparece: cometa pequeño |
 | 11 | Cola del cometa | Baja | A, B, C, D ×2 | El laberinto del cometa | Los cráteres con cristales más largos |
 | 12 | Puerta de las constelaciones | Baja | A, B, C ×2, D | Repaso del espacio: una pregunta de tres pruebas anteriores | La estrellita brilla cada vez más; termina en la bandera, como todos |
 | Castillo | El observatorio de las estrellas | Baja | — | Parada propia tras el nivel 12: 5 retos y medalla | Final del mundo |
 
 El hielo del nivel 8 es solo dibujo: el suelo no resbala. La novedad de juego de este mundo es la gravedad baja.
+
+## Cómo sube la dificultad
+
+Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. La forma del nivel es la misma para todas las edades; cambian los retos y el tope de rivales.
+
+| Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Retos | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 |
+| Rivales | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 9 | 10 | 11 | 12 | 12 |
+| Fosos | 0 | 0 | 0 | 2 | 3 | 3 | 4 | 4 | 5 | 5 | 6 | 6 |
+
+- **Fosos** de una baldosa hasta el nivel 4 y anchos desde el 5.
+- **Con 3-4 años**: cuatro rivales como mucho, y no sale el cometa pequeño.
+- **Cada reto sube de grado** sin salirse de los límites de la edad. Grado 1 en el nivel que lo presenta, grado 3 en los niveles 10 a 12 (en el D, 11 y 12) y grado 2 en los demás:
+
+| Reto | Grado 1, al presentarlo | Grado 3, al final |
+|---|---|---|
+| A | Las flechas malas apuntan al lado contrario | Las flechas malas solo fallan en un paso |
+| B | Las luces se repiten despacio y son muy distintas | La secuencia es la más larga de su edad |
+| C | Los otros alienígenas no se parecen al de la pista | Los otros comparten todos los rasgos menos uno |
+| D | Los asteroides malos se ven muy distintos | Los asteroides malos solo cambian en un rasgo |
 
 ## Las pruebas de la bandera
 
@@ -236,13 +259,16 @@ Como el del arcoíris y el del huevo, el final es una animación propia: el tipo
 
 La pieza `world-castle` del río y de la isla, con 5 retos seguidos: uno de cada reto A, B y C y dos preguntas de las pruebas de la bandera del espacio. Siempre da la **medalla del cohete**, que aparece en el botón del universo del selector. Se abre al terminar el nivel 12, se puede volver a jugar y no da estrellas.
 
-### Satélites, meteoritos y robot patrulla
+### Rivales: seis máquinas y rocas
 
-Se suman al erizo, la abeja, la rana, el cangrejo, el tiranosaurio, los pterosaurios y el volcancito, y siguen sus reglas: tocarlos es un pinchazo que resta una galleta del nivel y nunca baja de 0. Los tres se mueven con un ritmo que se ve venir y avisan antes.
+Son todos de este mundo: aquí no salen el erizo, la abeja ni los de otros mundos. Siguen las reglas de siempre: tocarlos es un pinchazo que resta una galleta del nivel y nunca baja de 0. Todos se mueven con un ritmo que se ve venir; los que caen o bajan avisan antes.
 
+- **Carrito de carga** (`cargo-rover`, desde el nivel 1, movimiento «patrulla»): lleva cajas de un lado a otro con una luz ámbar; se salta.
+- **Sonda curiosa** (`eye-probe`, desde el nivel 2, movimiento «fila en ondas»): una cámara redonda que flota, sube y baja; se pasa por debajo cuando sube.
 - **Satélites** (desde el nivel 3): giran en un círculo alrededor de un punto fijo, a velocidad constante, con una luz que parpadea. Se pasa cuando están en la parte de arriba del círculo. Es un movimiento nuevo (`level-enemies`).
 - **Meteoritos** (desde el nivel 5): caen en vertical en un sitio fijo, siempre el mismo, cada pocos segundos. Antes de caer, su sombra crece en el suelo. Al tocar el suelo se deshacen en polvo y vuelven a empezar arriba, fuera de la pantalla.
 - **Robot patrulla** (desde el nivel 7): un robot de limpieza que va de un lado a otro de un tramo y cada pocos pasos se para a girar la antena con un pitido. Mientras gira está quieto y se le salta por encima. Es el ritmo del tiranosaurio con otro dibujo.
+- **Cometa pequeño** (`little-comet`, desde el nivel 10, movimiento «picado»): una bola de hielo con cola. Su sombra crece en el suelo, baja, pasa rozando y vuelve a subir.
 - Nunca se colocan junto a un reto, para que el niño piense con calma. En los niveles de gravedad baja se dejan más separados, porque el salto dura más.
 
 ### Selector y desbloqueo
