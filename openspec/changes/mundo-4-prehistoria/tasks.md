@@ -59,6 +59,7 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 - [x] 10.1 Los adornos de los 12 paisajes (su paleta ya está: es la que pinta el mapa). Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
 - [x] 10.2 12 recorridos en `content/levels/prehistoria/` según la tabla de `docs/MUNDO-4.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/prehistoria`.
 - [ ] 10.3 Música propia, grieta de hielo y laja de piedra, con las opciones de `musica-y-suelo-por-mundo`. Programado; falta que una persona escuche la melodía. Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
+- [x] 10.4 Dificultad creciente: rivales de 2 a 11 y grietas de 0 a 6, con los recorridos 4 a 12 ajustados para que quepan. Verificar con `npx vitest run src/game/worlds` y recorriéndolos en el navegador.
 
 ## 11. Comprobación final
 

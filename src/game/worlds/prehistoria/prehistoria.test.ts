@@ -5,7 +5,9 @@ import { createRng } from '../../../learning/quiz/rng';
 import { TRACKS } from '../../audio/score';
 import { recipe } from '../../audio/sfx';
 import { AMBIENTS } from '../../levels/ambients';
+import { courseFor, enemyCount, freeStretches } from '../../enemies/enemy-layout';
 import { NORMAL_JUMP } from '../../levels/jump';
+import { toWorld } from '../../levels/parse';
 import { castleChallenges, castleQuizPools, medalTexture } from '../../castle/castle';
 import { CHALLENGE_SHAPES } from '../../levels/challenge-shapes';
 import { validateLevel } from '../../levels/validate';
@@ -159,6 +161,16 @@ describe('los 12 tramos (docs/MUNDO-4.md)', () => {
     expect(from((l) => l.spikes.some((z) => z.width === 2))).toBe(7);
     const wide = levels.map((l) => l.spikes.filter((z) => z.width === 2).length);
     wide.forEach((n, i) => i !== 10 && expect(n, `nivel ${i + 1}`).toBeLessThan(wide[10]!));
+  });
+
+  it('los peligros suben de un nivel al siguiente, y siempre sobran tramos para repartir los rivales', () => {
+    const { enemies } = PREHISTORIA;
+    const dangers = levels.map((l, i) => enemyCount(enemies, i + 1) + l.spikes.length);
+    dangers.slice(1).forEach((n, i) => expect(n, `nivel ${i + 2}`).toBeGreaterThan(dangers[i]!));
+    levels.forEach((l, i) => {
+      if (i) expect(enemyCount(enemies, i + 1), `nivel ${i + 1}`).toBeGreaterThanOrEqual(enemyCount(enemies, i));
+      expect(freeStretches(courseFor(toWorld(l))).length, `nivel ${i + 1}`).toBeGreaterThan(enemyCount(enemies, i + 1));
+    });
   });
 
   it('en penumbra, con antorchas y pinturas, el 1, el 6 y el 9; la pintora solo está en el 1', () => {

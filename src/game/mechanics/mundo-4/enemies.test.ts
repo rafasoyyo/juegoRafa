@@ -13,6 +13,8 @@ import { CAVE_BAT, ICICLE, RAVEN, SABERTOOTH, WOOLLY_RHINO } from './enemies';
 
 const GROUND = 618;
 const WIDE = { from: 1000, to: 1700 };
+/** El tramo libre más corto que dejan los recorridos: poco más de 3 baldosas. */
+const SHORT = { from: 1000, to: 1000 + 3.2 * TILE };
 const rngOf = (seed: number): (() => number) => {
   const r = createRng(seed);
   return () => r.int(0, 9999) / 10000;
@@ -64,6 +66,13 @@ describe('enemigos de la prehistoria', () => {
       expect(passable(ICICLE, ICICLE.place(WIDE, rngOf(seed)), false)).toBeGreaterThan(1000);
       expect(passable(CAVE_BAT, CAVE_BAT.place(WIDE, rngOf(seed)), false)).toBeGreaterThan(400);
       expect(passable(SABERTOOTH, SABERTOOTH.place(WIDE, rngOf(seed)), true)).toBeGreaterThan(1000);
+    }
+  });
+
+  it('también en un tramo corto se pasan todos', () => {
+    for (let seed = 1; seed <= 12; seed++) {
+      for (const m of [RAVEN, ICICLE, CAVE_BAT]) expect(passable(m, m.place(SHORT, rngOf(seed)), false)).toBeGreaterThan(400);
+      for (const m of [WOOLLY_RHINO, SABERTOOTH]) expect(passable(m, m.place(SHORT, rngOf(seed)), true)).toBeGreaterThan(1000);
     }
   });
 

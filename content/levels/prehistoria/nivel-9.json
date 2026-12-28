@@ -1,51 +1,51 @@
 {
   "ambient": "cueva-hielo",
-  "length": 226.1,
+  "length": 235.9,
   "penumbra": {
     "antorchas": [
       { "x": 20.5 },
-      { "x": 49.6 },
-      { "x": 91.4 },
-      { "x": 125.1 },
-      { "x": 151.0 }
+      { "x": 52.8 },
+      { "x": 99.2 },
+      { "x": 137.1 },
+      { "x": 163.0 }
     ],
     "pinturas": [
       { "x": 17.1 },
-      { "x": 84.8 },
-      { "x": 192.4 }
+      { "x": 86.6 },
+      { "x": 209.6 }
     ]
   },
   "steps": [
-    { "x": 66.3, "width": 4, "height": 1 }
+    { "x": 69.5, "width": 4, "height": 1 }
   ],
   "platforms": [
-    { "x": 163.5, "width": 4, "height": 1.5 }
+    { "x": 175.1, "width": 4, "height": 1.5 }
   ],
   "blocks": [
     { "x": 12.7, "row": "low" },
     { "x": 13.9, "row": "low" },
-    { "x": 68.3, "row": "high", "on": "step" },
-    { "x": 88.0, "row": "high" },
-    { "x": 89.2, "row": "high" },
-    { "x": 121.7, "row": "high" },
-    { "x": 122.9, "row": "high" },
-    { "x": 164.9, "row": "low", "on": "platform" },
-    { "x": 166.1, "row": "low", "on": "platform" },
-    { "x": 213.4, "row": "low" },
-    { "x": 214.6, "row": "low" },
-    { "x": 215.8, "row": "low" }
+    { "x": 71.5, "row": "high", "on": "step" },
+    { "x": 95.8, "row": "high" },
+    { "x": 97.0, "row": "high" },
+    { "x": 133.7, "row": "high" },
+    { "x": 134.9, "row": "high" },
+    { "x": 176.5, "row": "low", "on": "platform" },
+    { "x": 177.7, "row": "low", "on": "platform" },
+    { "x": 223.2, "row": "low" },
+    { "x": 224.4, "row": "low" },
+    { "x": 225.6, "row": "low" }
   ],
   "spikes": [
-    { "x": 45.5, "width": 1 },
-    { "x": 78.7, "width": 2 },
-    { "x": 154.1, "width": 1 },
-    { "x": 202.5, "width": 2 }
+    { "x": 44.1, "width": 1 },
+    { "x": 80.5, "width": 2 },
+    { "x": 166.1, "width": 2 },
+    { "x": 213.7, "width": 2 }
   ],
   "challenges": [
     { "kind": "trunk", "x": 30.1 },
-    { "kind": "hand-door", "x": 59.2 },
-    { "kind": "mammoth", "x": 101.0 },
-    { "kind": "ice-floes", "x": 131.7, "demo": true },
-    { "kind": "mammoth", "x": 177.6 }
+    { "kind": "hand-door", "x": 62.4 },
+    { "kind": "mammoth", "x": 114.4 },
+    { "kind": "ice-floes", "x": 143.7, "demo": true },
+    { "kind": "mammoth", "x": 189.2 }
   ]
 }

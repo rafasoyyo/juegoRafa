@@ -1,38 +1,38 @@
 {
   "ambient": "cantera-silex",
-  "length": 214.0,
+  "length": 221.6,
   "steps": [
-    { "x": 115.0, "width": 4, "height": 1 }
+    { "x": 119.4, "width": 4, "height": 1 }
   ],
   "platforms": [
-    { "x": 152.4, "width": 4, "height": 1.5 }
+    { "x": 158.4, "width": 4, "height": 1.5 }
   ],
   "blocks": [
     { "x": 12.7, "row": "low" },
     { "x": 13.9, "row": "low" },
     { "x": 15.1, "row": "low" },
-    { "x": 71.2, "row": "high" },
-    { "x": 72.4, "row": "high" },
-    { "x": 117.0, "row": "high", "on": "step" },
-    { "x": 153.8, "row": "low", "on": "platform" },
-    { "x": 155.0, "row": "low", "on": "platform" },
-    { "x": 196.5, "row": "high" },
-    { "x": 197.7, "row": "high" },
-    { "x": 198.9, "row": "high" },
-    { "x": 202.5, "row": "low" },
-    { "x": 203.7, "row": "low" }
+    { "x": 73.0, "row": "high" },
+    { "x": 74.2, "row": "high" },
+    { "x": 121.4, "row": "high", "on": "step" },
+    { "x": 159.8, "row": "low", "on": "platform" },
+    { "x": 161.0, "row": "low", "on": "platform" },
+    { "x": 204.2, "row": "high" },
+    { "x": 205.3, "row": "high" },
+    { "x": 206.6, "row": "high" },
+    { "x": 210.2, "row": "low" },
+    { "x": 211.3, "row": "low" }
   ],
   "spikes": [
-    { "x": 32.6, "width": 2 },
-    { "x": 105.6, "width": 1 },
-    { "x": 142.0, "width": 2 },
-    { "x": 186.6, "width": 1 }
+    { "x": 37.2, "width": 2 },
+    { "x": 110.4, "width": 2 },
+    { "x": 149.4, "width": 2 },
+    { "x": 195.7, "width": 1 }
   ],
   "challenges": [
     { "kind": "hand-door", "x": 25.7 },
-    { "kind": "mammoth", "x": 50.5 },
-    { "kind": "ice-floes", "x": 80.0 },
-    { "kind": "hand-door", "x": 129.1 },
-    { "kind": "mammoth", "x": 166.5 }
+    { "kind": "mammoth", "x": 53.7 },
+    { "kind": "ice-floes", "x": 86.2 },
+    { "kind": "hand-door", "x": 137.9 },
+    { "kind": "mammoth", "x": 176.9 }
   ]
 }

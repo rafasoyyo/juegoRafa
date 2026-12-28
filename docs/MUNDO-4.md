@@ -154,8 +154,8 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Ambiente | Retos del recorrido | Prueba de la bandera | Novedad |
 |---|---|---|---|---|
-| 1 | Cueva de las pinturas, en penumbra | A ×3 (largos muy distintos) | ¿Quién cabe en la cueva? | La pintora entrega la brasa; penumbra y reto A con demostración |
-| 2 | Tundra al amanecer | A ×3 | El bastón más largo | Primeros escalones de roca |
+| 1 | Cueva de las pinturas, en penumbra | A ×3 (largos muy distintos) | ¿Quién cabe en la cueva? | La pintora entrega la brasa; penumbra y reto A con demostración; aparece el rinoceronte lanudo |
+| 2 | Tundra al amanecer | A ×3 | El bastón más largo | Primeros escalones de roca; aparece el cuervo |
 | 3 | Bosque de abedules nevado | A ×3 (largos parecidos) | ¿De quién es la huella? | Aparecen los carámbanos |
 | 4 | Río helado | A ×2, B ×2 | ¿Cuántas manos mide? | Reto B con demostración; primeras grietas de hielo |
 | 5 | Pradera de los mamuts | B ×4 | La fila de las herramientas | Plataformas flotantes (lajas de piedra); aparecen los murciélagos al borde de una cueva |
@@ -205,6 +205,27 @@ Al fallar, la pista enseña el dibujo de la palabra, o las manos, los tramos y l
 ## Estrellas
 
 Como en todos los mundos (`estrellas-por-objetivos`, detalle en `docs/PROPUESTA.md`): 1 estrella por llegar a la bandera con al menos el 50 % de las galletas de la fase, otra por acertar al menos 1 de las 3 preguntas de la prueba, y las 3 con el 80 % de las galletas y las 3 preguntas. Con 0 se repite la fase. Acertar los retos a la primera no da estrellas.
+
+## La dificultad sube de nivel en nivel
+
+Cada nivel tiene más peligros que el anterior, y al menos tantos rivales como el mismo nivel de la isla. Además, los rivales más difíciles de esquivar llegan más tarde: primero los que solo pasean o vuelan, después los que caen, los que van en fila y los que cambian de ritmo.
+
+| Nivel | Rivales | Grietas | De ellas, anchas | Rival nuevo |
+|---|---|---|---|---|
+| 1 | 2 | 0 | 0 | Rinoceronte lanudo |
+| 2 | 3 | 0 | 0 | Cuervo |
+| 3 | 4 | 0 | 0 | Carámbano |
+| 4 | 5 | 2 | 0 | — |
+| 5 | 6 | 2 | 0 | Murciélagos |
+| 6 | 7 | 3 | 0 | — |
+| 7 | 8 | 3 | 1 | Dientes de sable |
+| 8 | 8 | 4 | 3 | — |
+| 9 | 9 | 4 | 3 | — |
+| 10 | 10 | 4 | 3 | — |
+| 11 | 10 | 5 | 5 | — |
+| 12 | 11 | 6 | 4 | — |
+
+Los retos no se endurecen con el nivel, sino con la edad. Cada uno se presenta solo y después se mezcla con los anteriores. Siempre sobran tramos libres para repartir los rivales, y nunca hay uno junto a un reto.
 
 ## Final, castillo, enemigos y desbloqueo
 
