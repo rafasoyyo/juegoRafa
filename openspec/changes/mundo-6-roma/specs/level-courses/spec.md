@@ -19,3 +19,14 @@ Cada nivel del mundo 6 SHALL tener su propio paisaje, en este orden: puerto al a
 #### Scenario: Del primero al último
 - **WHEN** se abren el nivel 1 y el 12 del mundo 6
 - **THEN** el 1 muestra puerto al amanecer y el 12, plaza de la fuente, con cielos y suelos distintos
+
+### Requirement: Escalera de dificultad de Roma
+Del nivel 1 al 12, el mundo 6 SHALL tener 3, 3, 4, 5, 6, 7, 8, 9, 9, 10, 11 y 11 rivales, y 0, 0, 0, 2, 2, 3, 3, 4, 4, 5, 5 y 6 fosos, estrechos hasta el nivel 6. Con 3-4 años SHALL haber como mucho cuatro rivales. Cada reto SHALL seguir los grados de `docs/MUNDO-6.md` sin pasar los límites de la edad.
+
+#### Scenario: Del primero al último
+- **WHEN** se comparan el nivel 1 y el 12 con un perfil de 7 años
+- **THEN** el 1 tiene 3 rivales y ningún foso, y el 12, 11 rivales y 6 fosos
+
+#### Scenario: El reto A, más difícil al final
+- **WHEN** se juega el reto A en el nivel 1 y en el 12
+- **THEN** en el 1: falta un soldado o sobran varios: se ve de lejos; y en el 12: las opciones se llevan uno y las filas son las más largas de su edad
