@@ -13,6 +13,7 @@ import {
   pteroBox,
   pteroPosition,
   rockBox,
+  TREX_ART,
   trexBox,
   trexState,
   VOLCANO_H,
@@ -139,7 +140,8 @@ function volcanoView(scene: Phaser.Scene, spawn: VolcanoSpawn, groundY: number):
  * andar. Al pararse levanta la cabeza y ruge: suena un rugido grave que crece y el suelo tiembla un poco.
  */
 function trexView(scene: Phaser.Scene, spawn: TrexSpawn, groundY: number): EnemyView {
-  const img = scene.add.image(spawn.minX, groundY + 4, 'trex').setOrigin(0.5, 1).setDepth(ENEMY_DEPTH);
+  const img = scene.add.image(spawn.minX, groundY + 4, 'trex').setOrigin(0.5, 1).setDisplaySize(TREX_ART.w, TREX_ART.h).setDepth(ENEMY_DEPTH);
+  const scaleY = img.scaleY;
   const boxes: Rect[] = [trexBox(spawn.minX, groundY)];
   let last = '';
   return {
@@ -159,8 +161,8 @@ function trexView(scene: Phaser.Scene, spawn: TrexSpawn, groundY: number): Enemy
     boxes: () => boxes,
     gesture() {
       scene.tweens.killTweensOf(img);
-      img.setScale(1);
-      scene.tweens.add({ targets: img, scaleY: 1.06, duration: 100, yoyo: true });
+      img.scaleY = scaleY;
+      scene.tweens.add({ targets: img, scaleY: scaleY * 1.06, duration: 100, yoyo: true });
     },
   };
 }

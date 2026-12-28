@@ -13,7 +13,7 @@ import { createEnemyView, type EnemyView } from '../enemies/enemy-views';
 import type { FeatureHost, FeatureView } from '../features/feature-view';
 import { jumpAt } from '../features/registry';
 import { FEATURE_VIEWS } from '../features/views';
-import { BLOCK_SIZE, COYOTE_MS, GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE } from '../level-course';
+import { BLOCK_SIZE, COYOTE_MS, GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE, VARIABLE_JUMP_CUT, VARIABLE_JUMP_MIN } from '../level-course';
 import { AMBIENTS, type Ambient } from '../levels/ambients';
 import { NORMAL_JUMP, type JumpProfile } from '../levels/jump';
 import { toWorld } from '../levels/parse';
@@ -71,7 +71,6 @@ import { enter, goTo, onResize } from '../ui/transition';
 import { bakeGraphics } from '../ui/bake';
 import { addScenery, bump, cookieCounter, drawIceShards, drawPlatform, drawStep, fixToCamera, type CookieCounter } from '../ui/widgets';
 
-const VARIABLE_JUMP_MIN = 140 * SCALE;
 const BUFFER_MS = 120; // salto aunque se toque un poco antes de aterrizar
 
 const FOX_SIZE = 120;
@@ -418,7 +417,7 @@ export class LevelScene extends Phaser.Scene {
       this.lastGrounded = -Infinity;
     }
     // Salto variable: soltar pronto = salto más corto (no recorta el saltito del rebote).
-    if (!knocked && !input.jump && body.velocity.y < -VARIABLE_JUMP_MIN) this.fox.setVelocityY(body.velocity.y * 0.6);
+    if (!knocked && !input.jump && body.velocity.y < -VARIABLE_JUMP_MIN) this.fox.setVelocityY(body.velocity.y * VARIABLE_JUMP_CUT);
 
     const free = !knocked && !this.held;
     this.updateFeatures(time, delta, free && input.left, free && input.right, free && input.jump);
