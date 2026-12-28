@@ -150,6 +150,14 @@ export function reboundVelocity(zone: WorldSpike, side: -1 | 1, foxX: number, gr
 }
 
 /**
+ * ¿Se ignoran las flechas y el salto? Tras un choque, hasta `knockUntil`; si es el rebote de un foso
+ * (`rebounding`), además hasta que Rufo aterrice, para que no pueda volver a caer dentro a medio vuelo.
+ */
+export function reboundLocked(time: number, knockUntil: number, rebounding: boolean, grounded: boolean): boolean {
+  return time < knockUntil || (rebounding && !grounded);
+}
+
+/**
  * Si algo centrado en `x` y de medio ancho `half` (la fresa) está sobre una zona, lo lleva fuera por el
  * borde más cercano; si no, devuelve `x` igual.
  */
