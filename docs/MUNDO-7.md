@@ -48,6 +48,8 @@ Aprobadas con el boceto:
 - **La caravana del castillo es de madera, con ruedas**, porque en una biblioteca no caben camellos. El reto es el mismo.
 - **Monedas inventadas** de 1, 2 y 5, con tantos puntos como valen.
 
+De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
+
 ## Dirección de arte
 
 - **Paleta y luz**: azul cobalto, verde, blanco y barro cocido, con sombras de celosía.
@@ -134,8 +136,8 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
-| 1 | Dunas al amanecer | `dunas` | A ×3 | Uno más | Reto A con demostración |
-| 2 | Oasis | `oasis` | A ×3 | Pesa lo mismo | Primeros escalones |
+| 1 | Dunas al amanecer | `dunas` | A ×3 | Uno más | Reto A con demostración; aparece: jerbo |
+| 2 | Oasis | `oasis` | A ×3 | Pesa lo mismo | Primeros escalones; aparece: langosta |
 | 3 | Camino de caravanas | `camino-caravanas` | A ×3 | Paga justo | Aparece: escorpión |
 | 4 | Murallas rojas | `murallas-rojas` | A ×2, B ×2 | Los que se van | Reto B con demostración; primeros fosos |
 | 5 | Zoco de telas | `zoco` | B ×4 | Se juntan las cestas | Primeros surtidores; aparece: brasero |
@@ -143,10 +145,31 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 | 7 | Huerta con norias | `huerta-norias` | A ×2, C ×2 | La estrella que falta | Reto C con demostración; aparece: halcón |
 | 8 | Patio de los naranjos | `patio-naranjos` | B ×2, C ×2 | El tablero | — |
 | 9 | Taller de azulejos | `taller-azulejos` | A, B, C ×2, D | Faroles dobles | Reto D con demostración |
-| 10 | Jardín de los surtidores | `jardin-surtidores` | B ×2, C ×2, D | El cuento del zoco | — |
+| 10 | Jardín de los surtidores | `jardin-surtidores` | B ×2, C ×2, D | El cuento del zoco | Aparece: pavo real autómata |
 | 11 | Observatorio, con las primeras estrellas | `observatorio-estrellas` | A, B, C, D ×2 | Haz el número | Los fosos más largos |
 | 12 | Patio de la cúpula | `patio-cupula` | A, B, C ×2, D | Repaso del jardín | Termina en la bandera, como todos |
 | Castillo | La casa de los sabios: la biblioteca bajo la cúpula de la estrella | el del nivel 12 | A, B y C, y dos preguntas | — | Da la medalla de la estrella de azulejos |
+
+## Cómo sube la dificultad
+
+Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. La forma del nivel es la misma para todas las edades; cambian los retos y el tope de rivales.
+
+| Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Retos | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 |
+| Rivales | 2 | 3 | 3 | 4 | 5 | 5 | 6 | 6 | 7 | 7 | 7 | 7 |
+| Fosos | 0 | 0 | 0 | 2 | 2 | 3 | 3 | 3 | 4 | 4 | 5 | 5 |
+
+- **Fosos** de una baldosa hasta el nivel 6 y anchos desde el 7.
+- **Con 3-4 años**: cuatro rivales como mucho, y no sale el pavo real autómata.
+- **Cada reto sube de grado** sin salirse de los límites de la edad. Grado 1 en el nivel que lo presenta, grado 3 en los niveles 10 a 12 (en el D, 11 y 12) y grado 2 en los demás:
+
+| Reto | Grado 1, al presentarlo | Grado 3, al final |
+|---|---|---|
+| A | Pesas de tamaños muy distintos | Pesas que se llevan uno |
+| B | Precios que se pagan con una o dos monedas | Precios altos, que piden combinar tres monedas o más; con 3-4 años, siempre con monedas de 1 |
+| C | Sube o baja un solo camello | Suben o bajan los más que admite su edad, y las opciones se llevan uno |
+| D | Los azulejos malos tienen muchos más puntos o muchos menos | Los azulejos malos se llevan uno con la fuente |
 
 ## Las pruebas de la bandera
 
@@ -180,13 +203,16 @@ Las palabras van en mayúsculas, de dos sílabas con 5-6 años y de hasta tres c
 
 ## Enemigos
 
-Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. En los niveles 1 y 2 salen el erizo y la abeja.
+Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. Todos son de este mundo: no salen el erizo, la abeja ni los de otros mundos.
 
 | Enemigo | Tipo | Desde el nivel | Movimiento común | Qué hace |
 |---|---|---|---|---|
+| Jerbo | `jerboa` | 1 | patrulla con parada | Va a saltitos y cada poco se para a mirar alrededor: entonces se salta. |
+| Langosta | `locust` | 2 | fila en ondas | Vuela sola, sube y baja; se pasa por debajo cuando sube. |
 | Escorpión | `scorpion` | 3 | patrulla | Camina un tramo corto con la cola en alto. |
 | Brasero | `brazier` | 5 | asoma | Suelta chispas hacia arriba siempre en el mismo sitio; antes se pone más rojo. |
 | Halcón | `falcon` | 7 | picado | Su sombra crece en el suelo, baja, pasa rozando y vuelve a subir. |
+| Pavo real autómata | `water-peacock` | 10 | rueda | Es una máquina de latón. Abre la cola en abanico para avisar y corre hasta el otro extremo: entonces se salta. |
 
 ## Selector y desbloqueo
 

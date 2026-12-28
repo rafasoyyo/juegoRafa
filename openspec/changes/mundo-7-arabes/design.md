@@ -29,9 +29,18 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 ### Enemigos con movimientos del catálogo
 
+- `jerboa`: movimiento «patrulla con parada». Va a saltitos y cada poco se para a mirar alrededor: entonces se salta.
+- `locust`: movimiento «fila en ondas». Vuela sola, sube y baja; se pasa por debajo cuando sube.
 - `scorpion`: movimiento «patrulla». Camina un tramo corto con la cola en alto.
 - `brazier`: movimiento «asoma». Suelta chispas hacia arriba siempre en el mismo sitio; antes se pone más rojo.
 - `falcon`: movimiento «picado». Su sombra crece en el suelo, baja, pasa rozando y vuelve a subir.
+- `water-peacock`: movimiento «rueda». Es una máquina de latón. Abre la cola en abanico para avisar y corre hasta el otro extremo: entonces se salta.
+
+El primero y el segundo ocupan el lugar del erizo y la abeja, que no son de esta época: Rafael pidió el 28 de diciembre de 2026 rivales acordes a cada mundo. El último llega en el nivel 10, cuando ya no se presenta ningún reto. *Alternativa descartada:* más rivales de los que ya había, que suben la cantidad pero no enseñan nada nuevo que esquivar.
+
+### La dificultad es un dato del mundo
+
+`perLevel` es [2, 3, 3, 4, 5, 5, 6, 6, 7, 7, 7, 7], `spikesPerLevel` es [0, 0, 0, 2, 2, 3, 3, 3, 4, 4, 5, 5] y `narrowSpikesUntil`, 6. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-7.md`.
 
 ### Cuentas y lectura, solo en la tercera pregunta
 

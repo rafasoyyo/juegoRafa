@@ -19,3 +19,14 @@ Cada nivel del mundo 7 SHALL tener su propio paisaje, en este orden: dunas al am
 #### Scenario: Del primero al último
 - **WHEN** se abren el nivel 1 y el 12 del mundo 7
 - **THEN** el 1 muestra dunas al amanecer y el 12, patio de la cúpula, con cielos y suelos distintos
+
+### Requirement: Escalera de dificultad de los árabes
+Del nivel 1 al 12, el mundo 7 SHALL tener 2, 3, 3, 4, 5, 5, 6, 6, 7, 7, 7 y 7 rivales, y 0, 0, 0, 2, 2, 3, 3, 3, 4, 4, 5 y 5 fosos, estrechos hasta el nivel 6. Con 3-4 años SHALL haber como mucho cuatro rivales. Cada reto SHALL seguir los grados de `docs/MUNDO-7.md` sin pasar los límites de la edad.
+
+#### Scenario: Del primero al último
+- **WHEN** se comparan el nivel 1 y el 12 con un perfil de 7 años
+- **THEN** el 1 tiene 2 rivales y ningún foso, y el 12, 7 rivales y 5 fosos
+
+#### Scenario: El reto A, más difícil al final
+- **WHEN** se juega el reto A en el nivel 1 y en el 12
+- **THEN** en el 1: pesas de tamaños muy distintos; y en el 12: pesas que se llevan uno
