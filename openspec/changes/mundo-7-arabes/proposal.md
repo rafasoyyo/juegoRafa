@@ -8,7 +8,8 @@ El agua de Roma lleva a Rufo a un jardín andalusí. A la cúpula de la casa de 
 
 - **Retos**: A, «La balanza del zoco», B, «La puerta de las monedas», C, «La caravana», D, «Los azulejos de la fuente», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: surtidores que elevan.
-- **Enemigos**: escorpión, brasero, halcón, sobre movimientos comunes.
+- **Rivales propios**: jerbo, langosta, escorpión, brasero, halcón, pavo real autómata, sobre movimientos comunes. No salen el erizo ni la abeja.
+- **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso, con cuentas escritas en dos niveles y primeras lecturas en otros dos, desde los 5 años.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (estrella de azulejos de 12 puntas), el final y el castillo «La casa de los sabios».
 - **Apertura** al acabar el nivel 12 de Roma, sin atajo por edad.
@@ -26,9 +27,9 @@ Ninguna.
 ### Modified Capabilities
 
 - `course-challenges`: los retos del mundo, por edad y con sus pistas.
-- `level-courses`: los 12 tramos y sus paisajes.
+- `level-courses`: la escalera de dificultad, los 12 tramos y sus paisajes.
 - `platformer-level`: surtidores que elevan.
-- `level-enemies`: tres enemigos nuevos.
+- `level-enemies`: seis enemigos propios y ninguno de otro mundo.
 - `flag-quiz`: once pruebas y el repaso.
 - `world-map`: mapa, meta, final y apertura.
 - `world-castle`: el castillo y su medalla.
@@ -44,3 +45,5 @@ Ninguna.
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con surtidores que elevan.
 
 **Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
+
+El grado de los retos y el tope de rivales con 3-4 años dependen de `escalera-de-dificultad`, que tiene que estar en `dev` antes de cerrar los niveles.
