@@ -4,11 +4,9 @@
  */
 
 import type Phaser from 'phaser';
-import type { Rng } from '../../../learning/quiz/rng';
-import type { AgeBand } from '../../../learning/quiz/types';
 import { TILE, type WorldSpike } from '../../levels/types';
 import type { ChallengeHooks } from '../challenge-view';
-import { mechanic, type ChallengeMechanic, type WorldChallenge } from '../mechanic';
+import { mechanic, type ChallengeMechanic, type Planner, type WorldChallenge } from '../mechanic';
 import { gapWidth, type GapSize } from './geometry';
 import { PieceView, type Fox, type PieceLook, type PieceStage } from './piece-view';
 
@@ -19,7 +17,7 @@ export interface GapStage extends PieceStage {
 
 export interface Hueco<P> {
   size: GapSize;
-  planner(band: AgeBand, rng: Rng): (data: WorldChallenge) => P;
+  planner: Planner<P>;
   options(plan: P): number;
   /** Ancho del hueco en baldosas, dentro de lo que declara `size`. Por defecto, 4,5. */
   width?(plan: P): number;
@@ -55,7 +53,7 @@ function holesOf<P>(def: Hueco<P>, x: number, plan: P): WorldSpike[] {
 
 export function hueco<P>(def: Hueco<P>): ChallengeMechanic {
   return mechanic<P>({
-    planner: (band, rng) => def.planner(band, rng),
+    planner: def.planner,
     holes: (x, plan) => holesOf(def, x, plan),
     view: (scene, fox, data, plan, hooks) => new HuecoView(scene, fox, data, plan, hooks, def),
   });
