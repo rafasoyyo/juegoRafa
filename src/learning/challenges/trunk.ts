@@ -5,6 +5,7 @@
 
 import type { Rng } from '../quiz/rng';
 import type { AgeBand } from '../quiz/types';
+import type { Grade } from './grade';
 
 /** Lo que puede medir el barranco, en manos. */
 export const GAP_HANDS = [3, 4] as const;
@@ -26,19 +27,26 @@ export interface TrunkChallenge {
   marks: boolean;
 }
 
-/** El otro tronco de los pequeños: con el de 3 manos, corto o largo; con el de 4 solo cabe corto. */
-function easyOthers(width: GapHands): number[] {
-  return [1, 2, 3, 4, 5].filter((n) => Math.max(n, width) / Math.min(n, width) >= EASY_RATIO);
-}
+/** El otro tronco de los pequeños, según el grado: siempre a `EASY_RATIO` del justo o más. */
+const SMALL_OTHERS: Record<Grade, Record<GapHands, readonly number[]>> = {
+  1: { 3: [1, 5], 4: [1] },
+  2: { 3: [1, 5], 4: [1, 2] },
+  3: { 3: [5], 4: [2] },
+};
 
-/** De 5 a 6 años, en el nivel que presenta el reto: a dos manos o más del justo, para que salte a la vista. */
+/** En el grado 1, los otros troncos están a estas manos o más del justo, para que salte a la vista. */
 export const CLEAR_HANDS = 2;
 
-/** `clear`: el nivel que presenta el reto, con los largos muy distintos hasta los 6 años. */
-export function trunkChallenge(band: AgeBand, rng: Rng, width: GapHands, clear = false): TrunkChallenge {
-  const pool = clear && band === 'medium' ? [1, 2, 3, 4, 5].filter((n) => Math.abs(n - width) >= CLEAR_HANDS) : [2, 3, 4, 5].filter((n) => n !== width);
-  const others = band === 'small' ? [rng.pick(easyOthers(width))] : rng.shuffle(pool).slice(0, 2);
-  const lengths = rng.shuffle([width, ...others]);
+/** Largos que pueden llevar los otros troncos desde los 5 años. En el grado 3, a una mano del justo. */
+function others(width: GapHands, grade: Grade): number[] {
+  const off = (n: number): number => Math.abs(n - width);
+  if (grade === 1) return [1, 2, 3, 4, 5].filter((n) => off(n) >= CLEAR_HANDS);
+  return [2, 3, 4, 5].filter((n) => (grade === 3 ? off(n) === 1 : off(n) > 0));
+}
+
+export function trunkChallenge(band: AgeBand, rng: Rng, width: GapHands, grade: Grade = 2): TrunkChallenge {
+  const wrong = band === 'small' ? [rng.pick(SMALL_OTHERS[grade][width])] : rng.shuffle(others(width, grade)).slice(0, 2);
+  const lengths = rng.shuffle([width, ...wrong]);
   const big = band === 'big';
   return { width, lengths, correct: lengths.indexOf(width), offsets: big ? offsets(lengths, rng) : lengths.map(() => 0), marks: big };
 }

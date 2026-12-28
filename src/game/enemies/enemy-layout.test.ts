@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { AgeBand } from '../../learning/quiz/types';
 import { toWorld } from '../levels/parse';
 import { challengeZone } from '../levels/challenge-shapes';
 import { TILE } from '../levels/types';
@@ -11,8 +12,10 @@ import {
   freeStretches,
   layoutEnemies,
   spawnReach,
+  SMALL_MAX,
   START_CLEAR,
   type Course,
+  type EnemyRules,
   type EnemySpawn,
 } from './enemy-layout';
 import { BEE_DRIFT, CRAB_PATROL_MAX } from './enemy-motion';
@@ -43,6 +46,31 @@ const HALF_BODY = 50;
 function reach(e: EnemySpawn): { from: number; to: number } {
   return spawnReach(e);
 }
+
+describe('layoutEnemies con la franja de edad', () => {
+  const RULES: EnemyRules = { perLevel: ENEMIES_PER_LEVEL, kinds: [{ kind: 'hedgehog', fromLevel: 1 }, { kind: 'bee', fromLevel: 7 }, { kind: 'trex', fromLevel: 10 }] };
+  const layout = (level: number, seed: number, band?: AgeBand): EnemySpawn[] => layoutEnemies(RULES, level, course(level), seeded(seed), band);
+
+  it('con 3-4 años: cuatro como mucho y sin el que llega en el 10', () => {
+    for (const level of LEVEL_NUMBERS) {
+      for (const seed of SEEDS) {
+        const enemies = layout(level, seed, 'small');
+        expect(enemies).toHaveLength(Math.min(SMALL_MAX, ENEMIES_PER_LEVEL[level - 1]!));
+        expect(enemies.some((e) => e.kind === 'trex')).toBe(false);
+      }
+    }
+  });
+
+  it('con 5 años o más, y sin franja, salen todos y con la misma semilla el mismo reparto', () => {
+    for (const seed of SEEDS) {
+      const all = layout(12, seed);
+      expect(all).toHaveLength(ENEMIES_PER_LEVEL[11]!);
+      expect(layout(12, seed, 'medium')).toEqual(all);
+      expect(layout(12, seed, 'big')).toEqual(all);
+    }
+    expect(SEEDS.some((seed) => layout(12, seed).some((e) => e.kind === 'trex'))).toBe(true);
+  });
+});
 
 describe('layoutEnemies', () => {
   it('nivel 1: exactamente dos enemigos y son erizos', () => {

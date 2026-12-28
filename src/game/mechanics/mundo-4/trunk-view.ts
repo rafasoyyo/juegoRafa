@@ -239,11 +239,9 @@ function look(stage: GapStage, plan: TrunkChallenge): PieceLook {
 
 export const trunk: ChallengeMechanic = hueco<TrunkChallenge>({
   size: TRUNK.size,
-  planner: (band, rng) => {
+  planner: (band, rng, grade) => {
     const next = gapWidths(rng);
-    // Lalo lo enseña en el primero del nivel que lo presenta: los de ese nivel tienen largos muy distintos.
-    let clear = false;
-    return (data) => trunkChallenge(band, rng, next(), (clear ||= data.demo));
+    return () => trunkChallenge(band, rng, next(), grade);
   },
   options: (plan) => plan.lengths.length,
   width: (plan) => plan.width * HAND_TILES,

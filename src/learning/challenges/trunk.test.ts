@@ -36,10 +36,28 @@ describe('el tronco del barranco', () => {
     expect([...seen].sort()).toEqual(['corto', 'largo']);
   });
 
+  it('con más grado, los otros troncos se acercan al justo', () => {
+    for (const seed of SEEDS) {
+      for (const width of GAP_HANDS) {
+        for (const band of ['small', 'medium', 'big'] as const) {
+          const off = ([1, 2, 3] as const).map((grade) => {
+            const { lengths, correct } = trunkChallenge(band, createRng(seed), width, grade);
+            expect(lengths).toHaveLength(band === 'small' ? 2 : 3);
+            expect(new Set(lengths).size).toBe(lengths.length);
+            if (band === 'small') expect(Math.max(...lengths) / Math.min(...lengths)).toBeGreaterThanOrEqual(EASY_RATIO);
+            return lengths.filter((_, i) => i !== correct).map((n) => Math.abs(n - width));
+          });
+          expect(Math.min(...off[0]!)).toBeGreaterThanOrEqual(CLEAR_HANDS);
+          expect(Math.max(...off[2]!)).toBe(band === 'small' ? 2 : 1);
+        }
+      }
+    }
+  });
+
   it('de 5 a 6 años, el nivel que lo presenta lleva tres largos muy distintos', () => {
     for (const seed of SEEDS) {
       for (const width of GAP_HANDS) {
-        const { lengths, correct } = trunkChallenge('medium', createRng(seed), width, true);
+        const { lengths, correct } = trunkChallenge('medium', createRng(seed), width, 1);
         expect(new Set(lengths).size).toBe(3);
         lengths.forEach((n, i) => i !== correct && expect(Math.abs(n - width)).toBeGreaterThanOrEqual(CLEAR_HANDS));
       }

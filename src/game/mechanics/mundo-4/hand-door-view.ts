@@ -385,7 +385,7 @@ class HandDoorView extends PieceView {
 }
 
 export const handDoor: ChallengeMechanic = mechanic<HandDoorChallenge>({
-  planner: (band, rng) => handDoors(band, rng),
+  planner: handDoors,
   holes: () => [],
   view: (scene, fox, data, plan, hooks) => new HandDoorView(scene, fox, data, plan, hooks),
 });
