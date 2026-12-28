@@ -8,7 +8,8 @@ Rufo devuelve al cielo una estrellita caída. Aquí el niño aprende a pensar po
 
 - **Retos**: A, «El robot de las flechas», B, «Las luces de la nave», C, «La lanzadera», D, «Saltos entre asteroides», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: gravedad baja.
-- **Enemigos**: satélite, meteorito, robot patrulla, sobre movimientos comunes.
+- **Rivales propios**: carrito de carga, sonda curiosa, satélite, meteorito, robot patrulla, cometa pequeño, sobre movimientos comunes. No salen el erizo ni la abeja.
+- **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso. En seis niveles, una de las tres preguntas puede ser de calcular (con multiplicaciones y divisiones) o de leer, según la edad.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (constelación de Rufo, de 12 estrellas), el final y el castillo «El observatorio de las estrellas».
 - **Apertura** al acabar el nivel 12 de los inventos, sin atajo por edad.
@@ -28,9 +29,9 @@ Ninguna.
 ### Modified Capabilities
 
 - `course-challenges`: los retos del mundo, por edad y con sus pistas.
-- `level-courses`: los 12 tramos y sus paisajes.
+- `level-courses`: la escalera de dificultad, los 12 tramos y sus paisajes.
 - `platformer-level`: gravedad baja.
-- `level-enemies`: tres enemigos nuevos.
+- `level-enemies`: seis enemigos propios y ninguno de otro mundo.
 - `flag-quiz`: once pruebas, el repaso y las preguntas de calcular y de leer.
 - `world-map`: mapa, meta, final y apertura.
 - `world-castle`: el castillo y su medalla.
@@ -46,3 +47,5 @@ Ninguna.
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con gravedad baja.
 
 **Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
+
+El grado de los retos y el tope de rivales con 3-4 años dependen de `escalera-de-dificultad`, que tiene que estar en `dev` antes de cerrar los niveles.
