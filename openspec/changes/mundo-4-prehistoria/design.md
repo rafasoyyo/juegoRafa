@@ -48,7 +48,7 @@ La sombra va justo encima del paisaje, del suelo, de los escalones y de las plat
 - `raven`: movimiento «fila en ondas», con uno solo. Sube y baja como la abeja y ocupa su lugar desde el nivel 2, porque el 1 es una cueva.
 - `icicle`: movimiento «cae». Cuelga siempre en el mismo sitio; tiembla, cae en vertical, se rompe y vuelve a crecer.
 - `cave-bat`: movimiento «fila en ondas». Vuelan en fila de dos o tres; se pasa por debajo cuando suben.
-- `sabertooth`: movimiento «patrulla con parada». Camina y cada pocos pasos se para a olfatear: entonces se salta.
+- `sabertooth`: movimiento «patrulla con parada». Camina y cada pocos pasos se para a olfatear. Caja de 72×48 px, dibujo de 149×86 px y 40 px/s, para que se salte con el margen común (`jump-margin.ts`) parado, de frente o alejándose.
 
 El carámbano trae su propio abedul, con la rama de la que cuelga, para no depender del paisaje. La punta queda a 320 px, por encima del salto de Rufo, así que solo pincha al caer. Dentro de una cueva (un paisaje sin nubes) no hay abedul: `penumbra` lo cambia por una roca que baja del techo, en el mismo sitio.
 

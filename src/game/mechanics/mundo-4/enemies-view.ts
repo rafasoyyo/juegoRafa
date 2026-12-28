@@ -223,13 +223,13 @@ const batLook: MotionLook = {
 
 // --- Dientes de sable --------------------------------------------------------------------------
 
-const CAT = { w: 330, h: 190, feet: 180, middle: 165, scale: 0.62 };
+const CAT = { w: 330, h: 190, feet: 180, middle: 165, scale: 0.45 };
 /** Cuello: la cabeza gira en él. */
 const NECK = { x: 238, y: 74 };
 const HEAD = { x: 214, y: 24, w: 104, h: 90 };
 /** Lo que baja la cabeza al olfatear, en grados, y su vaivén. */
 const SNIFF = 42;
-const SNIFF_DOWN = 13;
+const SNIFF_DOWN = 9;
 const STEP_HZ = 1.5;
 
 const catLook: MotionLook = {

@@ -181,7 +181,7 @@ Se suman al erizo, la abeja, la rana y el cangrejo y siguen sus reglas: tocarlos
 
 - **Pterosaurios** (desde el nivel 3): vuelan en fila de dos o tres, en ondas regulares, siempre igual de altas. Se pasa por debajo cuando suben.
 - **Volcancito** (desde el nivel 5): un volcán pequeño en el suelo que lanza una piedra grande hacia arriba; la piedra sube y vuelve a caer en el mismo volcán, siempre en vertical. Antes de lanzarla tiembla y echa humo. Se salta el volcancito mientras la piedra está arriba.
-- **Tiranosaurio** (desde el nivel 7): con proporciones reales, pero sin sangre ni gestos de ataque. Camina de un lado a otro de un tramo y cada pocos pasos se para a rugir (un rugido grave y corto que se oye venir, nunca de golpe). Mientras ruge está quieto y se le salta por encima.
+- **Tiranosaurio** (desde el nivel 7): con proporciones reales, pero sin sangre ni gestos de ataque. Camina de un lado a otro de un tramo y cada pocos pasos se para a rugir (un rugido grave y corto que se oye venir, nunca de golpe). Mientras ruge está quieto. Se le salta por encima parado, de frente o cuando se aleja: su dibujo es más bajo que Rufo para que se vea que se puede.
 - Nunca se colocan junto a un reto, para que el niño piense con calma.
 
 ### Selector y desbloqueo

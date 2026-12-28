@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../../../learning/quiz/rng';
 import { courseFor, enemyCount, layoutEnemies, spawnReach } from '../../enemies/enemy-layout';
 import { overlaps, type Rect } from '../../enemies/enemy-motion';
+import { JUMP_MARGIN_MS, jumpMarginMs, TAP_MARGIN_MS, TAP_MS } from '../../enemies/jump-margin';
 import { boxOf, emptyState, WARN_MIN_MS, type Motion, type Placement } from '../../enemies/motions/motions';
 import { FOX_BODY } from '../../fox-body';
 import { GRAVITY, JUMP_SPEED } from '../../level-course';
@@ -66,6 +67,13 @@ describe('enemigos de la prehistoria', () => {
       expect(passable(ICICLE, ICICLE.place(WIDE, rngOf(seed)), false)).toBeGreaterThan(1000);
       expect(passable(CAVE_BAT, CAVE_BAT.place(WIDE, rngOf(seed)), false)).toBeGreaterThan(400);
       expect(passable(SABERTOOTH, SABERTOOTH.place(WIDE, rngOf(seed)), true)).toBeGreaterThan(1000);
+    }
+  });
+
+  it('el rinoceronte y el dientes de sable se saltan con margen: parados, de frente, alejándose y con un toque corto', () => {
+    for (const [m, speed] of [[WOOLLY_RHINO, 60], [SABERTOOTH, 40]] as const) {
+      for (const away of [0, -speed, speed]) expect(jumpMarginMs(m.box, away)).toBeGreaterThanOrEqual(JUMP_MARGIN_MS);
+      expect(jumpMarginMs(m.box, 0, TAP_MS)).toBeGreaterThanOrEqual(TAP_MARGIN_MS);
     }
   });
 
