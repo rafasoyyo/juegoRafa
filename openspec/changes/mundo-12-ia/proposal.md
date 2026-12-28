@@ -8,7 +8,8 @@ El pequeño robot del observatorio está despierto, pero no recuerda nada. Rufo 
 
 - **Retos**: A, «Enséñale al robot», B, «¿Dónde se ha equivocado?», C, «¿Qué dirá el robot?», D, «La regla secreta», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: el robot que imita.
-- **Enemigos**: chispas, dron despistado, robot aspirador, sobre movimientos comunes.
+- **Rivales propios**: bicho de píxeles, correo volador, chispas, dron despistado, robot aspirador, brazo de garra, sobre movimientos comunes. No salen el erizo ni la abeja.
+- **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso. En siete, la tercera pregunta usa cálculo o lectura, desde los 5 años.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (12 recuerdos del robot), el final y el castillo «El observatorio».
 - **Apertura** al acabar el nivel 12 del universo, sin atajo por edad.
@@ -26,9 +27,9 @@ Ninguna.
 ### Modified Capabilities
 
 - `course-challenges`: los retos del mundo, por edad y con sus pistas.
-- `level-courses`: los 12 tramos y sus paisajes.
+- `level-courses`: la escalera de dificultad, los 12 tramos y sus paisajes.
 - `platformer-level`: el robot que imita.
-- `level-enemies`: tres enemigos nuevos.
+- `level-enemies`: seis enemigos propios y ninguno de otro mundo.
 - `flag-quiz`: once pruebas y el repaso.
 - `world-map`: mapa, meta, final y apertura.
 - `world-castle`: el castillo y su medalla.
@@ -44,3 +45,5 @@ Ninguna.
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con el robot que imita.
 
 **Depende de** `cuentas-y-lectura-en-la-bandera`, aún sin fusionar, y de estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
+
+El grado de los retos y el tope de rivales con 3-4 años dependen de `escalera-de-dificultad`, que tiene que estar en `dev` antes de cerrar los niveles.

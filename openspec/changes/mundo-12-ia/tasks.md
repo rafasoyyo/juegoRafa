@@ -35,6 +35,7 @@ Cada grupo es una rama y una PR contra `mundo12`. Los que dicen «en paralelo» 
 ## 7. Enemigos (rama `mundo12-enemigos`, en paralelo)
 
 - [ ] 7.1 `spark`, `lost-drone`, `vacuum-bot`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
+- [ ] 7.2 `glitch-bug`, `winged-mail`, `claw-arm`: igual que 7.1. Verificar además con una prueba que falla si en este mundo sale un enemigo que no sea suyo.
 
 ## 8. Pruebas de la bandera (ramas `mundo12-pruebas-1` y `mundo12-pruebas-2`, en paralelo)
 
@@ -57,6 +58,7 @@ Cada grupo es una rama y una PR contra `mundo12`. Los que dicen «en paralelo» 
 - [ ] 11.1 12 paisajes y la paleta. Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
 - [ ] 11.2 12 recorridos en `content/levels/ia/` según la tabla de `docs/MUNDO-12.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/ia`.
 - [ ] 11.3 Música y efectos. Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
+- [ ] 11.4 Escalera de dificultad: rivales y fosos por nivel de `docs/MUNDO-12.md`, y el grado de cada reto. Necesita `escalera-de-dificultad` en `dev`. Verificar con `npx vitest run src/game/worlds`, que comprueba que nada baja y que caben todos los rivales, y jugando los niveles 1, 6 y 12 con perfiles de 4 y de 7 años.
 
 ## 12. Comprobación final
 

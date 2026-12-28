@@ -29,9 +29,18 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 ### Enemigos con movimientos del catálogo
 
+- `glitch-bug`: movimiento «patrulla con parada». Un fallo del recuerdo, hecho de cuadritos. Corre y cada poco se queda congelado: entonces se salta.
+- `winged-mail`: movimiento «fila en ondas». Un sobre con alas y sin texto que sube y baja; se pasa por debajo cuando sube.
 - `spark`: movimiento «asoma». Saltan hacia arriba siempre en el mismo sitio; antes el cable parpadea.
 - `lost-drone`: movimiento «gira». Da vueltas en círculo alrededor de un punto fijo.
 - `vacuum-bot`: movimiento «patrulla». Va de un lado a otro, despacio, y se da la vuelta con un pitido.
+- `claw-arm`: movimiento «cae». Cuelga de su carril, enciende una luz y su sombra crece; baja en su columna y sube despacio: entonces se pasa.
+
+El primero y el segundo ocupan el lugar del erizo y la abeja, que no son de esta época: Rafael pidió el 28 de diciembre de 2026 rivales acordes a cada mundo. El último llega en el nivel 10, cuando ya no se presenta ningún reto. *Alternativa descartada:* más rivales de los que ya había, que suben la cantidad pero no enseñan nada nuevo que esquivar.
+
+### La dificultad es un dato del mundo
+
+`perLevel` es [4, 4, 5, 6, 7, 8, 9, 10, 11, 11, 12, 13], `spikesPerLevel` es [0, 0, 0, 3, 3, 3, 4, 4, 5, 5, 6, 6] y `narrowSpikesUntil`, 4. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-12.md`.
 
 ### Nombres reservados
 
