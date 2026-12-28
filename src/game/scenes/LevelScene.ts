@@ -41,6 +41,7 @@ import { activeAge, saveActive } from '../profile/active';
 import { session } from '../state';
 import { Prologue } from '../story/prologue';
 import { markSeen, shouldPlayPrologue } from '../story/story';
+import { challengeGrade } from '../worlds/difficulty';
 import { loadWorld } from '../worlds/load-world';
 import { clampLevel, levelData, showWorld, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
@@ -554,7 +555,8 @@ export class LevelScene extends Phaser.Scene {
 
   /** Enemigos al azar en zonas seguras (suelo llano); cambian cada vez que se entra en el nivel. */
   private buildEnemies(): void {
-    const spawns = this.castle ? [] : layoutEnemies(this.def.enemies, this.level, courseFor(this.world));
+    const band = this.def.risingDifficulty ? ageBand(activeAge()) : undefined;
+    const spawns = this.castle ? [] : layoutEnemies(this.def.enemies, this.level, courseFor(this.world), Math.random, band);
     this.enemyCounts = emptyEnemyCounts();
     for (const spawn of spawns) this.enemyCounts[spawn.kind] += 1;
     this.enemies = spawns.map((spawn) => createEnemyView(this, spawn, GROUND_TOP));
@@ -575,7 +577,7 @@ export class LevelScene extends Phaser.Scene {
     this.plannedChallenges = data.map((c) => {
       let plan = planners.get(c.kind);
       if (!plan) {
-        plan = CHALLENGE_MECHANICS[c.kind].planner(band, rng);
+        plan = CHALLENGE_MECHANICS[c.kind].planner(band, rng, challengeGrade(this.def, c.kind, this.castle ? 'castle' : this.level));
         planners.set(c.kind, plan);
       }
       return plan(c);

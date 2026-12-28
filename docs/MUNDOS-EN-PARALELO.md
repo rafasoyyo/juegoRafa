@@ -55,7 +55,10 @@ La regla está en «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. Al programa
 
 - En `enemies.kinds` de su definición, solo rivales suyos. Ni `hedgehog` ni `bee`.
 - `perLevel`, `spikesPerLevel` y `narrowSpikesUntil`, con los números de «Cómo sube la dificultad» de su `docs/MUNDO-N.md`.
-- Cada reto recibe su grado (1, 2 o 3) y lo aplica dentro de los límites de la edad. Es la pieza común `escalera-de-dificultad`; mientras no esté, el grado 1 se deduce de la demostración, como en el tronco del mundo 4.
+- `risingDifficulty: true` en su definición, cuando tenga ya sus números y sus rivales. Es obligatorio para quitar `gate.devOnly`. Activa tres cosas:
+  - Con 3-4 años salen como mucho cuatro rivales y ninguno que llegue en el nivel 10 o después. El mundo no hace nada.
+  - `worlds.test.ts` falla si los rivales, los fosos o los retos bajan de un nivel al siguiente, si los rivales o los fosos bajan respecto a un mundo anterior, o si un rival no es suyo.
+  - El `planner` de cada reto recibe su grado (1, 2 o 3) como tercer dato: `planner: each((band, rng, grade = 2) => …)`. Con más grado, las respuestas malas se parecen más a la buena. No cambia los límites de la edad, el número de opciones ni las pistas. Un reto que no lo use sigue igual.
 
 ## Cuentas y lectura en una prueba
 

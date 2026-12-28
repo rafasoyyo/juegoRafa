@@ -28,7 +28,7 @@ Ninguna.
 
 ## Impact
 
-**Compartido** (spec `world-isolation`): `src/game/enemies/enemy-layout.ts`, las cuatro piezas de `src/game/challenges/pieces/`, la llamada de `LevelScene` y `src/game/worlds/worlds.test.ts`.
+**Compartido** (spec `world-isolation`): `src/game/enemies/enemy-layout.ts`, las cuatro piezas de `src/game/challenges/pieces/`, la llamada de `LevelScene`, la opción `risingDifficulty` de `WorldDef`, `src/game/worlds/difficulty.ts` y `src/game/worlds/worlds.test.ts`.
 
 **Mundos en marcha**: los retos del 4 y del 5 que no usen el grado siguen igual.
 

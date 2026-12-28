@@ -14,7 +14,11 @@
 
 ### El grado sale del nivel y del reto
 
-Es 1 en el primer nivel del mundo que lleva ese reto y 3 desde el nivel 10. Un reto que llega en el 9 tiene el grado 3 desde el 11. El resto, y el castillo, llevan el 2. Se calcula en una función pura a partir de los recorridos del mundo y llega al `planner` como tercer dato opcional. *Alternativa descartada:* escribirlo a mano en cada JSON, que se olvida y no se puede comprobar.
+Es 1 en el primer nivel del mundo que lleva ese reto y 3 desde el nivel 10. Un reto que llega en el 9 tiene el grado 3 desde el 11 (siempre pasa un nivel, al menos, en el grado 2). El resto, y el castillo, llevan el 2. Se calcula en una función pura a partir de los recorridos del mundo y llega al `planner` como tercer dato opcional. *Alternativa descartada:* escribirlo a mano en cada JSON, que se olvida y no se puede comprobar.
+
+### Cada mundo lo activa con un dato
+
+`risingDifficulty: true` en su `WorldDef` activa el grado, el tope de 3-4 años y la prueba común. El motor no puede preguntar en qué mundo está (spec `world-isolation`), y un mundo en construcción aún no tiene sus números. La prueba lo exige a todo mundo desde el 4 que ya no lleve `devOnly`. Los mundos 1 a 3 no lo llevan. *Alternativa descartada:* activarlo por la posición en el registro, que haría fallar los borradores.
 
 ### El grado cambia lo parecidas que son las respuestas, no la edad
 
@@ -22,7 +26,7 @@ Los límites de números, el número de opciones y las pistas de cada franja no 
 
 ### El tope de 3-4 años va en el reparto de rivales
 
-`layoutEnemies` recibe la franja. En la de 3-4 años corta en cuatro y quita el rival que llega en el nivel 10 o después. Sin franja, o en los mundos 1 a 3, todo sale como hoy, también con la misma semilla.
+`layoutEnemies` recibe la franja. En la de 3-4 años corta en cuatro y quita el rival que llega en el nivel 10 o después. Sin franja, que es como lo llaman los mundos 1 a 3, todo sale como hoy, también con la misma semilla.
 
 ### La subida se comprueba con los datos de cada mundo
 

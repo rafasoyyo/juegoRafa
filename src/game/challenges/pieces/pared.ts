@@ -4,12 +4,10 @@
  */
 
 import type Phaser from 'phaser';
-import type { Rng } from '../../../learning/quiz/rng';
-import type { AgeBand } from '../../../learning/quiz/types';
 import { GROUND_TOP } from '../../level-course';
 import { TILE } from '../../levels/types';
 import type { ChallengeHooks } from '../challenge-view';
-import { mechanic, type ChallengeMechanic, type WorldChallenge } from '../mechanic';
+import { mechanic, type ChallengeMechanic, type Planner, type WorldChallenge } from '../mechanic';
 import { WALL_HEIGHT, WALL_WIDTH, type WallSize } from './geometry';
 import { PieceView, type Fox, type PieceLook, type PieceStage } from './piece-view';
 
@@ -21,7 +19,7 @@ export interface WallStage extends PieceStage {
 
 export interface Pared<P> {
   size: WallSize;
-  planner(band: AgeBand, rng: Rng): (data: WorldChallenge) => P;
+  planner: Planner<P>;
   options(plan: P): number;
   /** Dibuja la muestra y la puerta, y devuelve lo demás. */
   look(stage: WallStage, plan: P): PieceLook;
@@ -49,7 +47,7 @@ class ParedView<P> extends PieceView {
 
 export function pared<P>(def: Pared<P>): ChallengeMechanic {
   return mechanic<P>({
-    planner: (band, rng) => def.planner(band, rng),
+    planner: def.planner,
     holes: () => [],
     view: (scene, fox, data, plan, hooks) => new ParedView(scene, fox, data, plan, hooks, def),
   });

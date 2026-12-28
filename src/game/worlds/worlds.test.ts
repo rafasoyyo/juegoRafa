@@ -7,6 +7,7 @@ import { ARCOIRIS } from './arcoiris';
 import { estimateDuration } from '../levels/duration';
 import { toWorld } from '../levels/parse';
 import { validateLevel } from '../levels/validate';
+import { borrowedRivals, challengeGrade, difficultyErrors } from './difficulty';
 import { clampLevel, levelData, UPCOMING, WORLDS, worldDef } from './registry';
 
 /** Reglas que cumple el contenido de cualquier mundo registrado, con las tablas de su definición. */
@@ -43,6 +44,29 @@ describe.each(WORLDS.map((w) => [w.id, w] as const))('mundo %s', (_id, world) =>
     expect(AMBIENTS[level.ambient]).toBeDefined();
     expect(QUIZ_KINDS).toContain(world.quizFor(n));
     expect(freeStretches(courseFor(toWorld(level))).length).toBeGreaterThanOrEqual(enemyCount(world.enemies, n));
+  });
+});
+
+describe('dificultad que sube', () => {
+  /** Los tres primeros no llevan la opción, pero nadie puede tener menos que ellos. */
+  const FIRST = 3;
+
+  it('la llevan todos los mundos publicados desde el 4, y los tres primeros no', () => {
+    for (const w of WORLDS.slice(0, FIRST)) expect(w.risingDifficulty, w.id).toBeUndefined();
+    for (const w of WORLDS.slice(FIRST)) if (!w.gate?.devOnly) expect(w.risingDifficulty, w.id).toBe(true);
+  });
+
+  it('ni los rivales, ni los fosos ni los retos bajan, y los rivales son propios', () => {
+    WORLDS.forEach((w, i) => {
+      if (!w.risingDifficulty) return;
+      expect(difficultyErrors(w, WORLDS.slice(0, i).filter((e, j) => j < FIRST || e.risingDifficulty))).toEqual([]);
+      expect(borrowedRivals(w, WORLDS), w.id).toEqual([]);
+      expect(w.enemies.kinds.some((k) => k.fromLevel === 1), w.id).toBe(true);
+    });
+  });
+
+  it('los mundos 1 a 3 no dan grado a sus retos', () => {
+    for (const w of WORLDS.slice(0, FIRST)) for (const c of w.levels.flatMap((l) => l.challenges)) expect(challengeGrade(w, c.kind, 12)).toBeUndefined();
   });
 });
 
