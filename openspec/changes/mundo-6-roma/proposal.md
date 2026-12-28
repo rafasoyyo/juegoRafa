@@ -8,7 +8,8 @@ La fuente de la ciudad está seca. Rufo sigue la calzada hasta el manantial y ay
 
 - **Retos**: A, «La legión en filas», B, «Los arcos del acueducto», C, «El carro del mercado», D, «Las losas de la calzada», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: dos caminos a la vez.
-- **Enemigos**: oca, ánfora, jabalí, sobre movimientos comunes.
+- **Rivales propios**: rata de puerto, urraca, oca, ánfora, jabalí, perro guardián, sobre movimientos comunes. No salen el erizo ni la abeja.
+- **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso. En diez de ellos, la tercera pregunta es de sumar, restar o leer una palabra corta, según la edad.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (acueducto de 12 arcos), el final y el castillo «La casa del agua».
 - **Apertura** al acabar el nivel 12 de Egipto, sin atajo por edad.
@@ -26,9 +27,9 @@ Ninguna.
 ### Modified Capabilities
 
 - `course-challenges`: los retos del mundo, por edad y con sus pistas.
-- `level-courses`: los 12 tramos y sus paisajes.
+- `level-courses`: la escalera de dificultad, los 12 tramos y sus paisajes.
 - `platformer-level`: dos caminos a la vez.
-- `level-enemies`: tres enemigos nuevos.
+- `level-enemies`: seis enemigos propios y ninguno de otro mundo.
 - `flag-quiz`: once pruebas y el repaso.
 - `world-map`: mapa, meta, final y apertura.
 - `world-castle`: el castillo y su medalla.
@@ -44,3 +45,5 @@ Ninguna.
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con dos caminos a la vez.
 
 **Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
+
+El grado de los retos y el tope de rivales con 3-4 años dependen de `escalera-de-dificultad`, que tiene que estar en `dev` antes de cerrar los niveles.

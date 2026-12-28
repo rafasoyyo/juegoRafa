@@ -48,6 +48,8 @@ Aprobadas con el boceto el mismo día:
 - **Un color de marco por tamaño de grupo**: 2 verde, 3 ocre, 5 teja y 10 azul, siempre iguales en retos, pruebas y castillo.
 - **En el castillo, las cajas viajan en barca**: es el carro del mercado sobre el agua del depósito, con las mismas reglas.
 
+De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
+
 ## Dirección de arte
 
 - **Paleta y luz**: piedra clara, terracota, rojo de teja y verde olivo, con luz de tarde mediterránea.
@@ -134,8 +136,8 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
-| 1 | Puerto al amanecer | `puerto-romano` | A ×3 | Filas iguales | Reto A con demostración |
-| 2 | Calzada entre cipreses | `calzada` | A ×3 | De dos en dos | Primeros escalones |
+| 1 | Puerto al amanecer | `puerto-romano` | A ×3 | Filas iguales | Reto A con demostración; aparece: rata de puerto |
+| 2 | Calzada entre cipreses | `calzada` | A ×3 | De dos en dos | Primeros escalones; aparece: urraca |
 | 3 | Mercado | `mercado-romano` | A ×3 | Manos de cinco | Aparece: oca |
 | 4 | Campo de olivos | `olivares` | A ×2, B ×2 | Cajas con lo mismo | Reto B con demostración; primeros fosos |
 | 5 | Campamento de la legión | `campamento` | B ×4 | Decenas y sueltos | Primer tramo con dos caminos; aparece: ánfora |
@@ -143,10 +145,31 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 | 7 | Puente sobre el río | `puente-romano` | A ×2, C ×2 | Los arcos que siguen | Reto C con demostración; aparece: jabalí |
 | 8 | Acueducto en obras | `acueducto-obras` | B ×2, C ×2 | El mosaico | — |
 | 9 | Colina de los pinos | `colina-pinos` | A, B, C ×2, D | El que sobra | Reto D con demostración |
-| 10 | Termas con vapor | `termas` | B ×2, C ×2, D | I, V y X | — |
+| 10 | Termas con vapor | `termas` | B ×2, C ×2, D | I, V y X | Aparece: perro guardián |
 | 11 | Foro de columnas | `foro` | A, B, C, D ×2 | Las jarras del agua | Los fosos más largos |
 | 12 | Plaza de la fuente, al atardecer | `plaza-fuente` | A, B, C ×2, D | Repaso de Roma | Termina en la bandera, como todos |
 | Castillo | La casa del agua: el depósito donde el acueducto entra en la ciudad | el del nivel 12 | A, B y C, y dos preguntas | — | Da la medalla del arco |
+
+## Cómo sube la dificultad
+
+Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. La forma del nivel es la misma para todas las edades; cambian los retos y el tope de rivales.
+
+| Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Retos | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 |
+| Rivales | 2 | 2 | 3 | 4 | 4 | 5 | 6 | 6 | 6 | 7 | 7 | 7 |
+| Fosos | 0 | 0 | 0 | 2 | 2 | 3 | 3 | 3 | 4 | 4 | 5 | 5 |
+
+- **Fosos** de una baldosa hasta el nivel 6 y anchos desde el 7.
+- **Con 3-4 años**: cuatro rivales como mucho, y no sale el perro guardián.
+- **Cada reto sube de grado** sin salirse de los límites de la edad. Grado 1 en el nivel que lo presenta, grado 3 en los niveles 10 a 12 (en el D, 11 y 12) y grado 2 en los demás:
+
+| Reto | Grado 1, al presentarlo | Grado 3, al final |
+|---|---|---|
+| A | Falta un soldado o sobran varios: se ve de lejos | Las opciones se llevan uno y las filas son las más largas de su edad |
+| B | Montones de tamaños muy distintos | Montones que se llevan un solo grupo |
+| C | Falta una sola fruta o una sola caja | Faltan varias y las opciones se llevan una |
+| D | Los puntos van colocados como en el miliario | Los puntos van colocados de otra forma y las losas malas se llevan uno |
 
 ## Las pruebas de la bandera
 
@@ -194,13 +217,16 @@ Regla de Rafael (24 de diciembre de 2026): desde el mundo 4, las pruebas de la b
 
 ## Enemigos
 
-Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. En los niveles 1 y 2 salen el erizo y la abeja.
+Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. Todos son de este mundo: no salen el erizo, la abeja ni los de otros mundos.
 
 | Enemigo | Tipo | Desde el nivel | Movimiento común | Qué hace |
 |---|---|---|---|---|
+| Rata de puerto | `harbor-rat` | 1 | patrulla | Corretea de un lado a otro con el rabo en alto; es baja y se salta. |
+| Urraca | `magpie` | 2 | fila en ondas | Vuela sola, sube y baja; se pasa por debajo cuando sube. |
 | Oca | `goose` | 3 | patrulla | Pasea de lado a lado y grazna al darse la vuelta. |
 | Ánfora | `amphora` | 5 | rueda | Rueda por un tramo corto; antes se balancea. |
 | Jabalí | `boar` | 7 | patrulla con parada | Trota y cada poco se para a escarbar: entonces se salta. |
+| Perro guardián | `guard-dog` | 10 | rueda | Vigila sentado, se agacha y gruñe para avisar, y corre hasta el otro extremo: entonces se salta. |
 
 ## Selector y desbloqueo
 
