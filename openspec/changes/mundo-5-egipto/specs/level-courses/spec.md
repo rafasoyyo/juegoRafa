@@ -10,7 +10,7 @@ El mundo 5 SHALL tener 12 niveles con los retos A `sign-door`, B `scribe-bridge`
 - **THEN** Lalo hace la demostración en el primer A del nivel 1, el primer B del 4, el primer C del 7 y el D del 9, y en ninguno más
 
 ### Requirement: La dificultad sube en Egipto
-Del nivel 1 al 12, el número de enemigos SHALL ser 2, 2, 3, 3, 4, 5, 6, 6, 6, 6, 7 y 7, y el de fosos 0, 0, 0, 2, 2, 3, 3, 3, 4, 4, 5 y 5, estrechos hasta el nivel 6. Con 3-4 años SHALL haber como mucho cuatro enemigos. Cada reto SHALL usar el grado que le da la regla común (`escalera-de-dificultad`), con los valores de `docs/MUNDO-5.md`. El grado SHALL NOT sacar un reto de lo que pide su franja de edad ni cambiar su escalera de fallos.
+Del nivel 1 al 12, el número de enemigos SHALL ser 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11 y 11, y el de fosos 0, 0, 0, 2, 2, 3, 3, 4, 4, 4, 5 y 6, estrechos hasta el nivel 6. Con 3-4 años SHALL haber como mucho cuatro enemigos. Cada reto SHALL usar el grado que le da la regla común (`escalera-de-dificultad`), con los valores de `docs/MUNDO-5.md`. El grado SHALL NOT sacar un reto de lo que pide su franja de edad ni cambiar su escalera de fallos.
 
 #### Scenario: Dificultad creciente
 - **WHEN** se recorren los niveles en orden

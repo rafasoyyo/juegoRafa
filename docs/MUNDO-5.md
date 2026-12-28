@@ -164,17 +164,17 @@ Los mandos y las reglas no cambian: sube lo que hay en el camino y lo que piden 
 | Nivel | Rivales | Rival nuevo | Fosos | En el camino | Retos |
 |---|---|---|---|---|---|
 | 1 | 2 | cría de cocodrilo | 0 | Suelo llano | 3 |
-| 2 | 2 | martín pescador | 0 | Escalones | 3 |
-| 3 | 3 | escarabajo | 0 | Escalones | 3 |
-| 4 | 3 | — | 2 | Primeros fosos, estrechos | 4 |
-| 5 | 4 | cobra | 2 | Plataformas y un bloque que se empuja | 4 |
-| 6 | 5 | — | 3 | Fosos estrechos | 4 |
-| 7 | 6 | remolino de arena | 3 | Fosos anchos | 4 |
-| 8 | 6 | — | 3 | Dos bloques que se empujan | 4 |
-| 9 | 6 | — | 4 | Todo lo anterior | 5 |
-| 10 | 6 | milano | 4 | Todo lo anterior | 5 |
-| 11 | 7 | — | 5 | Los fosos más largos | 5 |
-| 12 | 7 | — | 5 | Todo junto, con los fosos más largos | 5 |
+| 2 | 3 | martín pescador | 0 | Escalones | 3 |
+| 3 | 4 | escarabajo | 0 | Escalones | 3 |
+| 4 | 5 | — | 2 | Primeros fosos, estrechos | 4 |
+| 5 | 6 | cobra | 2 | Plataformas y un bloque que se empuja | 4 |
+| 6 | 7 | — | 3 | Fosos estrechos | 4 |
+| 7 | 8 | remolino de arena | 3 | Fosos anchos | 4 |
+| 8 | 8 | — | 4 | Dos bloques que se empujan | 4 |
+| 9 | 9 | — | 4 | Todo lo anterior | 5 |
+| 10 | 10 | milano | 4 | Todo lo anterior | 5 |
+| 11 | 11 | — | 5 | Los fosos más largos | 5 |
+| 12 | 11 | — | 6 | Todo junto, con los fosos más largos | 5 |
 
 Con 3-4 años hay como mucho cuatro rivales por nivel y no sale el milano.
 
