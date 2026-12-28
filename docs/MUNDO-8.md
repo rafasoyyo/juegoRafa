@@ -51,6 +51,8 @@ Aprobadas con el documento y el boceto:
 - **Un estandarte por nivel**, con un dibujo de su paisaje.
 - **Vidriera en la prueba 3**, para que no repita el escudo del reto A.
 
+De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
+
 ## Dirección de arte
 
 - **Paleta y luz**: madera, piedra gris, verdes de bosque y telas de color vivo, con luz de mañana.
@@ -137,19 +139,40 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
-| 1 | Aldea de casas de madera | `aldea-medieval` | A ×3 | Entero o partido | Reto A con demostración |
-| 2 | Molino de viento | `molino-viento` | A ×3 | Partes iguales | Primeros escalones |
+| 1 | Aldea de casas de madera | `aldea-medieval` | A ×3 | Entero o partido | Reto A con demostración; aparece: carnero |
+| 2 | Molino de viento | `molino-viento` | A ×3 | Partes iguales | Primeros escalones; aparece: libélula |
 | 3 | Prado del torneo | `prado-torneo` | A ×3 | La mitad que falta | Aparece: muñeco giratorio |
 | 4 | Bosque de robles | `bosque-robles` | A ×2, B ×2 | La mitad del grupo | Reto B con demostración; primeros fosos |
 | 5 | Río con puente de piedra | `puente-piedra` | B ×4 | El estandarte igual | Primer tramo a caballo; aparece: bala de paja |
 | 6 | Posada, de noche | `posada-noche` | A ×2, B ×2 | El doble | — |
-| 7 | Viñedos en otoño | `vinedos` | A ×2, C ×2 | ¿Qué trozo es mayor? | Reto C con demostración; aparece: cuervo |
+| 7 | Viñedos en otoño | `vinedos` | A ×2, C ×2 | ¿Qué trozo es mayor? | Reto C con demostración; aparece: cometa dragón |
 | 8 | Ruinas con niebla clara | `ruinas-niebla` | B ×2, C ×2 | Los sitios de la mesa | — |
 | 9 | Taller de estandartes | `taller-estandartes` | A, B, C ×2, D | Dobla la tela | Reto D con demostración |
-| 10 | Cocinas del castillo | `cocinas` | B ×2, C ×2, D | Las anillas | — |
+| 10 | Cocinas del castillo | `cocinas` | B ×2, C ×2, D | Las anillas | Aparece: armadura andante |
 | 11 | Muralla con vistas al reino | `muralla` | A, B, C, D ×2 | Haz un entero | Los fosos más largos |
 | 12 | Patio de armas, al atardecer | `patio-armas` | A, B, C ×2, D | Repaso del torneo | Termina en la bandera, como todos |
 | Castillo | El castillo de la mesa redonda: la sala del banquete, en lo alto de la colina | el del nivel 12 | A, B y C, y dos preguntas | — | Da la medalla del escudo |
+
+## Cómo sube la dificultad
+
+Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. La forma del nivel es la misma para todas las edades; cambian los retos y el tope de rivales.
+
+| Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Retos | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 |
+| Rivales | 3 | 4 | 5 | 5 | 6 | 7 | 8 | 9 | 10 | 10 | 11 | 12 |
+| Fosos | 0 | 0 | 0 | 2 | 3 | 3 | 4 | 4 | 4 | 5 | 5 | 6 |
+
+- **Fosos** de una baldosa hasta el nivel 5 y anchos desde el 6.
+- **Con 3-4 años**: cuatro rivales como mucho, y no sale la armadura andante.
+- **Cada reto sube de grado** sin salirse de los límites de la edad. Grado 1 en el nivel que lo presenta, grado 3 en los niveles 10 a 12 (en el D, 11 y 12) y grado 2 en los demás:
+
+| Reto | Grado 1, al presentarlo | Grado 3, al final |
+|---|---|---|
+| A | El trozo que falta y los otros tienen tamaños muy distintos | Los trozos se parecen y el hueco está girado |
+| B | Cadenas de largos muy distintos | Cadenas que se llevan uno o dos eslabones |
+| C | Una tarta bien cortada y otras que se ven mal de lejos | Cortes casi iguales: hay que fijarse en el trozo pequeño |
+| D | Las casillas buenas se parten siempre igual | Las casillas buenas se parten de varias formas: en cruz, a lo largo o en diagonal |
 
 ## Las pruebas de la bandera
 
@@ -191,13 +214,16 @@ En seis pruebas, la tercera pregunta lleva una cuenta o algo que leer, nunca las
 
 ## Enemigos
 
-Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. En los niveles 1 y 2 salen el erizo y la abeja.
+Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. Todos son de este mundo: no salen el erizo, la abeja ni los de otros mundos.
 
 | Enemigo | Tipo | Desde el nivel | Movimiento común | Qué hace |
 |---|---|---|---|---|
+| Carnero | `ram` | 1 | patrulla | Pasea de lado a lado con la cabeza baja; se salta. |
+| Libélula | `dragonfly` | 2 | fila en ondas | Vuela sola, sube y baja; se pasa por debajo cuando sube. |
 | Muñeco giratorio | `dummy` | 3 | gira | Gira sobre su poste con un brazo a cada lado; se pasa cuando los brazos están arriba. |
 | Bala de paja | `hay-bale` | 5 | rueda | Rueda por un tramo corto; antes se balancea. |
-| Cuervo | `crow` | 7 | picado | Su sombra crece en el suelo, baja, pasa rozando y vuelve a subir. |
+| Cometa dragón | `dragon-kite` | 7 | picado | Una cometa de tela con forma de dragón. Su sombra crece en el suelo, baja, pasa rozando y vuelve a subir. |
+| Armadura andante | `walking-armor` | 10 | patrulla con parada | Una armadura vacía que camina con pasos de lata. Cada poco se le cae la visera y se para a subirla: entonces se salta. |
 
 ## Selector y desbloqueo
 
