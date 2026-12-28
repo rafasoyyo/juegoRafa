@@ -38,7 +38,7 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 7. Enemigos (rama `mundo5-enemigos`, en paralelo)
 
-- [ ] 7.1 `nile-croc`, `pied-kingfisher`, `scarab`, `cobra`, `dust-devil`, `nile-kite`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
+- [x] 7.1 `nile-croc`, `pied-kingfisher`, `scarab`, `cobra`, `dust-devil`, `nile-kite`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
 
 ## 8. Pruebas de la bandera (ramas `mundo5-pruebas-1` y `mundo5-pruebas-2`, en paralelo)
 
