@@ -3,10 +3,11 @@
 import type { QUIZ_KINDS, Visual } from '../../../learning/quiz/worlds/mundo-5/kinds';
 import type { ChallengeMechanics, EnemyViews, FeatureViews, FinaleDefs, GoalDrawers, QuizLooks, VisualDrawers } from '../view-entry';
 import type { CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, FINALE_KINDS, GOAL_KINDS } from './kinds';
+import { scribeBridge } from './scribe-bridge-view';
 import { signDoor } from './sign-door-view';
 
 /** Mecánica de cada reto: plan, huecos y vista. */
-export const CHALLENGES: ChallengeMechanics<(typeof CHALLENGE_KINDS)[number]> = { 'sign-door': signDoor };
+export const CHALLENGES: ChallengeMechanics<(typeof CHALLENGE_KINDS)[number]> = { 'sign-door': signDoor, 'scribe-bridge': scribeBridge };
 
 export const ENEMIES: EnemyViews<(typeof ENEMY_KINDS)[number], EnemySpawn> = {};
 

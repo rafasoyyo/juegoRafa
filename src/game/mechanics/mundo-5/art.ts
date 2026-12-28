@@ -20,6 +20,8 @@ export const TEAL = 0x1f8c92;
 export const TEAL_LIGHT = 0x54bdbb;
 export const TEAL_DARK = 0x0e4a50;
 export const OCHRE = 0xb23f26;
+/** Azul de los signos pintados. */
+export const INK_BLUE = 0x1d5c9e;
 export const GOLD = 0xf0be4a;
 export const LIGHT = 0xffd84a;
 

@@ -8,7 +8,8 @@ A la gran pirámide le falta su punta dorada. Rufo la lleva Nilo arriba, del del
 
 - **Retos**: A, «La puerta de los signos», B, «El puente de los escribas», C, «La barca del Nilo», D, «Las losas del templo», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: bloques que se empujan.
-- **Enemigos**: escarabajo, cobra, remolino de arena, sobre movimientos comunes.
+- **Enemigos**: seis propios de Egipto (cría de cocodrilo, martín pescador, escarabajo, cobra, remolino de arena y milano), sobre movimientos comunes. No salen el erizo ni la abeja.
+- **Dificultad creciente**: del nivel 1 al 12 suben los enemigos, los fosos y el grado de los retos.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso. En seis, la tercera pregunta es de cuentas o de lectura a partir de los 5-6 años.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (pirámide de 12 bloques), el final y el castillo «El taller de la escriba».
 - **Apertura** al acabar el nivel 12 de la prehistoria, sin atajo por edad.

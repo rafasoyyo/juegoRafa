@@ -1,6 +1,6 @@
 /**
- * Mundo 5, «La punta de la pirámide» (`docs/MUNDO-5.md`), en construcción: de momento, un nivel de prueba con
- * el reto de la puerta de los signos, y una prueba de la bandera prestada. TypeScript puro (sin Phaser).
+ * Mundo 5, «La punta de la pirámide» (`docs/MUNDO-5.md`), en construcción: de momento, dos niveles de
+ * prueba, uno por reto (la puerta de los signos y el puente de los escribas), y una prueba de la bandera prestada. TypeScript puro (sin Phaser).
  */
 
 import type { EnemyRules } from '../../enemies/enemy-layout';
@@ -11,13 +11,13 @@ const LEVELS = levelsFrom('egipto', import.meta.glob('../../../../content/levels
 
 /** Aún sin enemigos: los suyos llegan con su grupo de tareas. */
 const ENEMIES: EnemyRules = {
-  perLevel: [0],
+  perLevel: [0, 0],
   kinds: [],
 };
 
 const COURSE: CourseRules = {
   blockLimits: () => ({ min: 12, max: 25 }),
-  spikesPerLevel: [0],
+  spikesPerLevel: [0, 0],
   narrowSpikesUntil: 6,
   durationLimits: () => ({ minFastS: 35, minCalmS: 90, maxCalmS: 150 }),
 };
@@ -29,7 +29,7 @@ const MAP: WorldMap = {
     { x: 1180, ambient: 'delta-nilo' },
   ],
   screens: 1,
-  nodes: [[300, 500]],
+  nodes: [[300, 500], [560, 600]],
   decor: [
     { at: [760, 430], key: 'egipto-piramide', size: 300 },
     { at: [1010, 570], key: 'decor-palm', size: 150 },
