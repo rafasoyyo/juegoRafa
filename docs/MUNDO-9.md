@@ -50,6 +50,8 @@ Del documento y del boceto, aprobadas con ellos:
 - **Las cinco paradas del castillo**: reto A, pregunta, reto B, pregunta y reto C.
 - **Qué pruebas llevan cuentas o lectura**: la tabla de «Calcular y leer».
 
+De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
+
 ## Dirección de arte
 
 - **Paleta y luz**: ocres, terracota, verde salvia y azul de cielo italiano, con luz dorada.
@@ -136,8 +138,8 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
-| 1 | Colinas de cipreses | `colinas-cipreses` | A ×3 | Mezcla los colores | Reto A con demostración |
-| 2 | Camino entre campos | `camino-carros` | A ×3 | Claro y oscuro | Primeros escalones |
+| 1 | Colinas de cipreses | `colinas-cipreses` | A ×3 | Mezcla los colores | Reto A con demostración; aparece: lagartija |
+| 2 | Camino entre campos | `camino-carros` | A ×3 | Claro y oscuro | Primeros escalones; aparece: tornillo volador |
 | 3 | Puerta de la ciudad | `puerta-ciudad` | A ×3 | El reflejo | Aparece: palomas |
 | 4 | Mercado de colores y telas | `mercado-colores` | A ×2, B ×2 | Cerca y lejos | Reto B con demostración; primeros fosos |
 | 5 | Calle de los talleres | `talleres` | B ×4 | Desde la torre | Primer tramo con alas; aparece: bote de pintura |
@@ -145,10 +147,31 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 | 7 | Puente con casas, de noche | `puente-casas` | A ×2, C ×2 | El retrato | Reto C con demostración; aparece: león mecánico |
 | 8 | Jardín de setos | `jardin-setos` | B ×2, C ×2 | La trama | — |
 | 9 | Plaza de las estatuas | `plaza-estatuas` | A, B, C ×2, D | El plano | Reto D con demostración |
-| 10 | Tejados con palomares | `tejados` | B ×2, C ×2, D | ¿Quién lo ve así? | — |
+| 10 | Tejados con palomares | `tejados` | B ×2, C ×2, D | ¿Quién lo ve así? | Aparece: gato de los tejados |
 | 11 | Andamios de la cúpula | `andamios` | A, B, C, D ×2 | Encuentra el cambio | Los fosos más largos |
 | 12 | Cúpula al atardecer | `cupula` | A, B, C ×2, D | Repaso del taller | Termina en la bandera, como todos |
 | Castillo | El taller de la inventora: un taller bajo la cúpula, lleno de máquinas a medio hacer | el del nivel 12 | A, B y C, y dos preguntas | — | Da la medalla del ala |
+
+## Cómo sube la dificultad
+
+Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. La forma del nivel es la misma para todas las edades; cambian los retos y el tope de rivales.
+
+| Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Retos | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 |
+| Rivales | 3 | 3 | 4 | 5 | 5 | 6 | 6 | 7 | 7 | 7 | 8 | 8 |
+| Fosos | 0 | 0 | 0 | 2 | 3 | 3 | 3 | 4 | 4 | 5 | 5 | 6 |
+
+- **Fosos** de una baldosa hasta el nivel 5 y anchos desde el 6.
+- **Con 3-4 años**: cuatro rivales como mucho, y no sale el gato de los tejados.
+- **Cada reto sube de grado** sin salirse de los límites de la edad. Grado 1 en el nivel que lo presenta, grado 3 en los niveles 10 a 12 (en el D, 11 y 12) y grado 2 en los demás:
+
+| Reto | Grado 1, al presentarlo | Grado 3, al final |
+|---|---|---|
+| A | Botes de colores muy distintos | Botes de colores vecinos, como naranja y rojo |
+| B | Las mitades malas tienen otra forma | Las mitades malas solo cambian un detalle de sitio |
+| C | Máquinas de siluetas muy distintas | Máquinas que solo cambian en las alas o en la cola |
+| D | Los lienzos malos llevan objetos muy distintos | Los lienzos malos llevan objetos parecidos |
 
 ## Las pruebas de la bandera
 
@@ -196,13 +219,16 @@ En las pruebas y edades de la tabla, **la tercera pregunta** es de este tipo; la
 
 ## Enemigos
 
-Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. En los niveles 1 y 2 salen el erizo y la abeja.
+Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. Todos son de este mundo: no salen el erizo, la abeja ni los de otros mundos.
 
 | Enemigo | Tipo | Desde el nivel | Movimiento común | Qué hace |
 |---|---|---|---|---|
+| Lagartija | `lizard` | 1 | patrulla | Corre pegada al suelo de un lado a otro; se salta. |
+| Tornillo volador | `air-screw` | 2 | fila en ondas | Un juguete de tela y madera que sube y baja girando; se pasa por debajo cuando sube. |
 | Palomas | `pigeon` | 3 | fila en ondas | Vuelan en fila de dos o tres; se pasa por debajo cuando suben. |
 | Bote de pintura | `paint-pot` | 5 | asoma | Salpica hacia arriba siempre en el mismo sitio; antes burbujea. |
 | León mecánico | `clock-lion` | 7 | patrulla con parada | Camina con pasos de cuerda y cada poco se para a darse cuerda: entonces se salta. |
+| Gato de los tejados | `roof-cat` | 10 | rueda | Se agacha y mueve la cola para avisar, y corre hasta el otro extremo: entonces se salta. |
 
 ## Selector y desbloqueo
 

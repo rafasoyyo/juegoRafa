@@ -29,9 +29,18 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 ### Enemigos con movimientos del catálogo
 
+- `lizard`: movimiento «patrulla». Corre pegada al suelo de un lado a otro; se salta.
+- `air-screw`: movimiento «fila en ondas». Un juguete de tela y madera que sube y baja girando; se pasa por debajo cuando sube.
 - `pigeon`: movimiento «fila en ondas». Vuelan en fila de dos o tres; se pasa por debajo cuando suben.
 - `paint-pot`: movimiento «asoma». Salpica hacia arriba siempre en el mismo sitio; antes burbujea.
 - `clock-lion`: movimiento «patrulla con parada». Camina con pasos de cuerda y cada poco se para a darse cuerda: entonces se salta.
+- `roof-cat`: movimiento «rueda». Se agacha y mueve la cola para avisar, y corre hasta el otro extremo: entonces se salta.
+
+El primero y el segundo ocupan el lugar del erizo y la abeja, que no son de esta época: Rafael pidió el 28 de diciembre de 2026 rivales acordes a cada mundo. El último llega en el nivel 10, cuando ya no se presenta ningún reto. *Alternativa descartada:* más rivales de los que ya había, que suben la cantidad pero no enseñan nada nuevo que esquivar.
+
+### La dificultad es un dato del mundo
+
+`perLevel` es [3, 3, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8], `spikesPerLevel` es [0, 0, 0, 2, 3, 3, 3, 4, 4, 5, 5, 6] y `narrowSpikesUntil`, 5. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-9.md`.
 
 ### Cuentas y lectura, dentro de cada prueba
 
