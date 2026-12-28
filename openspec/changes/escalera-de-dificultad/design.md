@@ -1,0 +1,35 @@
+# Design
+
+## Context
+
+`layoutEnemies` elige rivales sin saber la edad. El `planner` de cada pieza de reto recibe la franja y el azar, no el nivel. El tronco del mundo 4 ya facilita el nivel que lo presenta y lo deduce de la demostración.
+
+## Goals / Non-Goals
+
+**Goals:** que subir la dificultad sea un dato, y que una prueba avise si baja.
+
+**Non-Goals:** cambiar los mundos 1 a 3 o adaptar la dificultad a cada niño.
+
+## Decisions
+
+### El grado sale del nivel y del reto
+
+Es 1 en el primer nivel del mundo que lleva ese reto y 3 desde el nivel 10. Un reto que llega en el 9 tiene el grado 3 desde el 11. El resto, y el castillo, llevan el 2. Se calcula en una función pura a partir de los recorridos del mundo y llega al `planner` como tercer dato opcional. *Alternativa descartada:* escribirlo a mano en cada JSON, que se olvida y no se puede comprobar.
+
+### El grado cambia lo parecidas que son las respuestas, no la edad
+
+Los límites de números, el número de opciones y las pistas de cada franja no cambian. Así un niño de 4 años nunca recibe lo de 5.
+
+### El tope de 3-4 años va en el reparto de rivales
+
+`layoutEnemies` recibe la franja. En la de 3-4 años corta en cuatro y quita el rival que llega en el nivel 10 o después. Sin franja, o en los mundos 1 a 3, todo sale como hoy, también con la misma semilla.
+
+### La subida se comprueba con los datos de cada mundo
+
+`worlds.test.ts` compara `perLevel` y `spikesPerLevel` de cada mundo desde el 4, nivel a nivel, y con el mundo registrado anterior. Los mundos 1 a 3 quedan fuera: tienen más rivales, pero más sencillos.
+
+## Risks / Trade-offs
+
+- [Más rivales alargan el nivel] → La prueba de que todos caben ya existe, y la duración sigue entre 90 y 150 s.
+- [El grado 3 se hace difícil] → Las pistas y la ayuda de Lalo al tercer fallo no cambian; los valores se ajustan con niños.
+- [Dos mundos ya se están programando] → El grado es opcional en el `planner`: ningún reto hecho se rompe.
