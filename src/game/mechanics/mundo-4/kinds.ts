@@ -6,7 +6,7 @@ import type { MotionSpawn } from '../../enemies/motions/motions';
 export const CHALLENGE_KINDS = ['trunk', 'hand-door', 'mammoth', 'ice-floes'] as const;
 
 /** Enemigos. Cada uno necesita su entrada en `data.ts` y en `views.ts`. */
-export const ENEMY_KINDS = ['icicle', 'cave-bat', 'sabertooth'] as const;
+export const ENEMY_KINDS = ['woolly-rhino', 'raven', 'icicle', 'cave-bat', 'sabertooth'] as const;
 
 /** Enemigo colocado en el nivel: una unión de `MotionSpawn<'…'>` (`enemies/motions/motions.ts`), uno por enemigo. */
 export type EnemySpawn = { [K in (typeof ENEMY_KINDS)[number]]: MotionSpawn<K> }[(typeof ENEMY_KINDS)[number]];

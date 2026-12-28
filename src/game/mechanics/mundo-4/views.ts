@@ -3,7 +3,7 @@
 import type { QUIZ_KINDS, Visual } from '../../../learning/quiz/worlds/mundo-4/kinds';
 import type { ChallengeMechanics, EnemyViews, FeatureViews, FinaleDefs, GoalDrawers, QuizLooks, VisualDrawers } from '../view-entry';
 import type { CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, FINALE_KINDS, GOAL_KINDS } from './kinds';
-import { caveBat, icicle, sabertooth } from './enemies-view';
+import { caveBat, icicle, raven, sabertooth, woollyRhino } from './enemies-view';
 import { handDoor } from './hand-door-view';
 import { hearthStones } from './hearth-view';
 import { hearthFinale } from './hearth-finale';
@@ -17,7 +17,7 @@ import { trunk } from './trunk-view';
 /** Mecánica de cada reto: plan, huecos y vista. */
 export const CHALLENGES: ChallengeMechanics<(typeof CHALLENGE_KINDS)[number]> = { trunk, 'hand-door': handDoor, mammoth, 'ice-floes': iceFloesMechanic };
 
-export const ENEMIES: EnemyViews<(typeof ENEMY_KINDS)[number], EnemySpawn> = { icicle, 'cave-bat': caveBat, sabertooth };
+export const ENEMIES: EnemyViews<(typeof ENEMY_KINDS)[number], EnemySpawn> = { 'woolly-rhino': woollyRhino, raven, icicle, 'cave-bat': caveBat, sabertooth };
 
 /** Comportamiento y dibujo de cada novedad de nivel. */
 export const FEATURES: FeatureViews<(typeof FEATURE_KINDS)[number]> = { penumbra: penumbraView };

@@ -2,6 +2,33 @@
 
 ## ADDED Requirements
 
+### Requirement: Cría de rinoceronte lanudo de la prehistoria
+Desde el nivel 1 del mundo 4 SHALL poder aparecer este enemigo (`woolly-rhino`), con el movimiento común «patrulla»: pasea de un lado a otro sin parar; se salta. Tocarlo SHALL ser un pinchazo y SHALL NOT colocarse junto a un reto.
+
+#### Scenario: Se salta
+- **WHEN** Rufo llega corriendo a la cría y salta a tiempo
+- **THEN** pasa por encima sin pincharse
+
+
+### Requirement: Cuervo de la prehistoria
+Desde el nivel 2 del mundo 4 SHALL poder aparecer este enemigo (`raven`), con el movimiento común «fila en ondas»: vuela solo, sube y baja, y se pasa por debajo cuando sube; su sombra en el suelo crece al bajar. Tocarlo SHALL ser un pinchazo y SHALL NOT colocarse junto a un reto.
+
+#### Scenario: Se pasa por debajo
+- **WHEN** el cuervo está en lo alto y Rufo corre sin saltar
+- **THEN** pasa por debajo sin pincharse
+
+#### Scenario: Antes de su nivel
+- **WHEN** se juega el nivel 1 del mundo 4, que es una cueva
+- **THEN** este enemigo no aparece
+
+
+### Requirement: Solo animales de la prehistoria
+En el mundo 4 SHALL NOT aparecer erizos ni abejas: todos sus enemigos SHALL ser propios de este mundo.
+
+#### Scenario: Cualquier nivel
+- **WHEN** se juega cualquier nivel del mundo 4
+- **THEN** no sale ningún erizo ni ninguna abeja
+
 ### Requirement: Carámbano de la prehistoria
 Desde el nivel 3 del mundo 4 SHALL poder aparecer este enemigo (`icicle`), con el movimiento común «cae»: cuelga siempre en el mismo sitio; tiembla, cae en vertical, se rompe y vuelve a crecer. SHALL avisar antes de ser peligroso, tocarlo SHALL ser un pinchazo y SHALL NOT colocarse junto a un reto.
 

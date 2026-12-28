@@ -9,7 +9,7 @@ import { challengeZone } from '../../levels/challenge-shapes';
 import { toWorld } from '../../levels/parse';
 import { RUN_SPEED, TILE } from '../../levels/types';
 import { PREHISTORIA } from '../../worlds/prehistoria';
-import { CAVE_BAT, ICICLE, SABERTOOTH } from './enemies';
+import { CAVE_BAT, ICICLE, RAVEN, SABERTOOTH, WOOLLY_RHINO } from './enemies';
 
 const GROUND = 618;
 const WIDE = { from: 1000, to: 1700 };
@@ -49,6 +49,16 @@ function passable(m: Motion, p: Placement, jumping: boolean): number {
 }
 
 describe('enemigos de la prehistoria', () => {
+  it('el rinoceronte lanudo se salta y el cuervo, que va solo, se pasa andando por debajo', () => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const p = RAVEN.place(WIDE, rngOf(seed));
+      expect(p.of).toBe(1);
+      expect(passable(RAVEN, p, false)).toBeGreaterThan(400);
+      const rhino = WOOLLY_RHINO.place(WIDE, rngOf(seed));
+      expect(passable(WOOLLY_RHINO, rhino, true)).toBeGreaterThan(WOOLLY_RHINO.periodMs(rhino) / 2);
+    }
+  });
+
   it('el carámbano y los murciélagos se pasan andando en más de un segundo de cada ciclo; el dientes de sable, saltando', () => {
     for (let seed = 1; seed <= 12; seed++) {
       expect(passable(ICICLE, ICICLE.place(WIDE, rngOf(seed)), false)).toBeGreaterThan(1000);
@@ -71,7 +81,7 @@ describe('enemigos de la prehistoria', () => {
   });
 
   it('cada uno sale desde su nivel, y nunca en la zona de un reto', () => {
-    const from = { icicle: 3, 'cave-bat': 5, sabertooth: 7 } as const;
+    const from = { 'woolly-rhino': 1, raven: 2, icicle: 3, 'cave-bat': 5, sabertooth: 7 } as const;
     const seen = new Set<string>();
     PREHISTORIA.levels.forEach((level, i) => {
       const course = courseFor(toWorld(level));
@@ -81,7 +91,9 @@ describe('enemigos de la prehistoria', () => {
         expect(enemies).toHaveLength(enemyCount(PREHISTORIA.enemies, i + 1));
         for (const e of enemies) {
           seen.add(e.kind);
-          if (e.kind in from) expect(i + 1).toBeGreaterThanOrEqual(from[e.kind as keyof typeof from]);
+          // Solo animales de este mundo: ni erizos ni abejas.
+          expect(from).toHaveProperty(e.kind);
+          expect(i + 1).toBeGreaterThanOrEqual(from[e.kind as keyof typeof from]);
           const r = spawnReach(e);
           for (const z of zones) expect(r.to + r.half <= z.from * TILE || r.from - r.half >= z.to * TILE).toBe(true);
         }
