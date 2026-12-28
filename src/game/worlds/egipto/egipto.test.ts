@@ -9,7 +9,7 @@ import { worldAccess } from '../access';
 import type { WorldDef } from '../types';
 import { EGIPTO } from '.';
 
-const [level, second] = EGIPTO.levels;
+const [level, second, third] = EGIPTO.levels;
 
 describe('Egipto en construcción', () => {
   it('publicado, aún no existe para nadie, tampoco con 8 años y la prehistoria hecha', () => {
@@ -68,5 +68,15 @@ describe('el puente de los escribas en el nivel', () => {
 
   it('el hueco no se salta, ni desde el suelo ni desde el último bloque', () => {
     expect(CHALLENGE_SHAPES['scribe-bridge'].holds!(NORMAL_JUMP)).toBe(true);
+  });
+});
+
+describe('la barca del Nilo en el nivel', () => {
+  it('el nivel 3 lleva tres, y la primera la enseña Lalo', () => {
+    expect(third!.challenges.map((c) => [c.kind, c.demo])).toEqual([['nile-boat', true], ['nile-boat', false], ['nile-boat', false]]);
+  });
+
+  it('el río no se salta, ni desde la barca ni desde el último bloque', () => {
+    expect(CHALLENGE_SHAPES['nile-boat'].holds!(NORMAL_JUMP)).toBe(true);
   });
 });
