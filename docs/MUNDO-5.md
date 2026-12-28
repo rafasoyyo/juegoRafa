@@ -50,6 +50,13 @@ Propuestas aprobadas ese mismo día con el boceto:
 - **Parejas que forman otra cosa**: casa y agua hacen barca; sol y junco hacen flor.
 - **Regla de la pirámide**: en «La pirámide de bloques», a los 7-8 años, dos signos iguales suben igual y dos distintos suben como estrella.
 
+De Rafael (28 de diciembre de 2026):
+
+- **Rivales propios**: desde el mundo 4, cada mundo tiene personajes rivales nuevos acordes a su tema, en el plan y en el boceto.
+- **La dificultad de las fases va aumentando.**
+
+Cómo se aplica aquí, pendiente de que Rafael lo vea en el boceto: la cría de cocodrilo y el martín pescador sustituyen al erizo y a la abeja, el milano entra en el nivel 10, y la subida es la de «Cómo sube la dificultad».
+
 ## Dirección de arte
 
 - **Paleta y luz**: caliza dorada, turquesa del Nilo y verde de papiro, con un sol alto que da sombras cortas.
@@ -136,8 +143,8 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
-| 1 | Delta al amanecer | `delta-nilo` | A ×3 | El mismo signo | Reto A con demostración |
-| 2 | Orilla de papiros | `papiros` | A ×3 | ¿Qué significa? | Primeros escalones |
+| 1 | Delta al amanecer | `delta-nilo` | A ×3 | El mismo signo | Reto A con demostración; aparece: cría de cocodrilo |
+| 2 | Orilla de papiros | `papiros` | A ×3 | ¿Qué significa? | Primeros escalones; aparece: martín pescador |
 | 3 | Aldea de adobe | `aldea-adobe` | A ×3 | El número de los palitos | Aparece: escarabajo |
 | 4 | Palmeral | `palmeral` | A ×2, B ×2 | El mensaje en orden | Reto B con demostración; primeros fosos |
 | 5 | Cantera de caliza | `cantera-caliza` | B ×4 | El signo borrado | Primeros bloques que se empujan; aparece: cobra |
@@ -145,10 +152,48 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 | 7 | Desierto rojo | `desierto-rojo` | A ×2, C ×2 | Dos signos, una cosa | Reto C con demostración; aparece: remolino de arena |
 | 8 | Templo de columnas | `templo-columnas` | B ×2, C ×2 | Busca en el muro | — |
 | 9 | Jardín del templo, con estanque | `jardin-templo` | A, B, C ×2, D | Escribe el mensaje | Reto D con demostración |
-| 10 | Taller de papiro | `taller-escriba` | B ×2, C ×2, D | El código secreto | — |
+| 10 | Taller de papiro | `taller-escriba` | B ×2, C ×2, D | El código secreto | Aparece: milano |
 | 11 | Rampa de la obra | `rampa-obra` | A, B, C, D ×2 | La pirámide de bloques | Los fosos más largos |
 | 12 | Pie de la gran pirámide, al atardecer | `pie-piramide` | A, B, C ×2, D | Repaso de Egipto | Termina en la bandera, como todos |
 | Castillo | El taller de la escriba: una sala de columnas pintadas junto a la pirámide | el del nivel 12 | A, B y C, y dos preguntas | — | Da la medalla del ojo |
+
+## Cómo sube la dificultad
+
+Los mandos y las reglas no cambian: sube lo que hay en el camino y lo que piden los retos. Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`: ningún nivel tiene menos rivales ni menos fosos que el anterior, ni que el mismo nivel de la prehistoria.
+
+| Nivel | Rivales | Rival nuevo | Fosos | En el camino | Retos |
+|---|---|---|---|---|---|
+| 1 | 2 | cría de cocodrilo | 0 | Suelo llano | 3 |
+| 2 | 2 | martín pescador | 0 | Escalones | 3 |
+| 3 | 3 | escarabajo | 0 | Escalones | 3 |
+| 4 | 3 | — | 2 | Primeros fosos, estrechos | 4 |
+| 5 | 4 | cobra | 2 | Plataformas y un bloque que se empuja | 4 |
+| 6 | 5 | — | 3 | Fosos estrechos | 4 |
+| 7 | 6 | remolino de arena | 3 | Fosos anchos | 4 |
+| 8 | 6 | — | 3 | Dos bloques que se empujan | 4 |
+| 9 | 6 | — | 4 | Todo lo anterior | 5 |
+| 10 | 6 | milano | 4 | Todo lo anterior | 5 |
+| 11 | 7 | — | 5 | Los fosos más largos | 5 |
+| 12 | 7 | — | 5 | Todo junto, con los fosos más largos | 5 |
+
+Con 3-4 años hay como mucho cuatro rivales por nivel y no sale el milano.
+
+Cada reto tiene tres **grados** dentro de su edad: el 1 en el nivel que lo presenta, el 3 desde el nivel 10 (el D, desde el 11) y el 2 en los demás. Los valores se cierran al programar cada uno:
+
+| Reto | Edad | Grado 1 | Grado 2 | Grado 3 |
+|---|---|---|---|---|
+| A | 3-4 años | dos dibujos muy distintos | dos dibujos cualesquiera | dos dibujos parecidos |
+| A | 5-6 años | leyenda de signos muy distintos | leyenda de signos cualesquiera | leyenda de signos parecidos |
+| A | 7-8 años | mensaje de 2 signos | mensaje de 3 signos | 3 signos, y una tira con los mismos en otro orden |
+| B | 3-4 años | de 1 a 3 palitos | de 1 a 5 | de 1 a 5, y el otro grupo se lleva uno |
+| B | 5-6 años | de 10 a 12 | de 10 a 15 | de 10 a 15, y los otros grupos se llevan uno |
+| B | 7-8 años | hasta 20 | hasta 35 | hasta 50, con asas y palitos cambiados (24 y 42) |
+| C | 3-4 años | dos cargas muy distintas | dos cargas cualesquiera | dos cargas parecidas |
+| C | 5-6 años | las otras cargas no comparten nada | una comparte una de las dos cosas | las dos comparten una de las dos cosas |
+| C | 7-8 años | hasta 3 cosas | hasta 5 | hasta 9, y las otras cantidades se llevan una |
+| D | todas | las losas malas, muy distintas | las losas malas, cualesquiera | las losas malas, parecidas |
+
+Las pruebas de la bandera ya cambian de tipo en cada nivel. Las pistas y la ayuda de Lalo al tercer fallo son las mismas en los tres grados: el niño nunca se queda atascado.
 
 ## Las pruebas de la bandera
 
@@ -189,13 +234,16 @@ En seis niveles, la tercera pregunta es de cuentas o de lectura, nunca de las do
 
 ## Enemigos
 
-Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. En los niveles 1 y 2 salen el erizo y la abeja.
+Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. Todos son de Egipto: el erizo y la abeja de los primeros mundos no salen.
 
 | Enemigo | Tipo | Desde el nivel | Movimiento común | Qué hace |
 |---|---|---|---|---|
+| Cría de cocodrilo | `nile-croc` | 1 | patrulla | Pasea despacio pegada al suelo, de un lado a otro; se salta. |
+| Martín pescador | `pied-kingfisher` | 2 | fila en ondas, de uno | Vuela solo, sube y baja; se pasa por debajo cuando sube. |
 | Escarabajo | `scarab` | 3 | patrulla | Empuja su bola de un lado a otro, despacio, y se da la vuelta al llegar al final. |
 | Cobra | `cobra` | 5 | asoma | Sale de un cesto siempre en el mismo sitio; antes, el cesto tiembla. |
 | Remolino de arena | `dust-devil` | 7 | patrulla con parada | Avanza girando y cada poco se para y se encoge: entonces se salta. |
+| Milano | `nile-kite` | 10 | picado | Espera en lo alto; su sombra crece en el suelo, baja, pasa rozando y vuelve a subir. Se pasa mientras espera. |
 
 ## Selector y desbloqueo
 

@@ -29,9 +29,16 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 ### Enemigos con movimientos del catálogo
 
+- `nile-croc`: movimiento «patrulla». Pasea despacio pegada al suelo; se salta.
+- `pied-kingfisher`: movimiento «fila en ondas», de uno solo. Sube y baja; se pasa por debajo cuando sube.
 - `scarab`: movimiento «patrulla». Empuja su bola de un lado a otro, despacio, y se da la vuelta al llegar al final.
 - `cobra`: movimiento «asoma». Sale de un cesto siempre en el mismo sitio; antes, el cesto tiembla.
 - `dust-devil`: movimiento «patrulla con parada». Avanza girando y cada poco se para y se encoge: entonces se salta.
+- `nile-kite`: movimiento «picado». Espera en lo alto, su sombra crece, baja rozando el suelo y sube; se pasa mientras espera.
+
+### El grado de los retos llega de la pieza común
+
+El cambio común `escalera-de-dificultad` da a cada reto su grado (1, 2 o 3). Aquí solo se decide qué cambia en cada grado, dentro de los límites de la edad. Mientras la pieza no esté en `dev`, el grado 1 se deduce de la demostración y los demás son 2.
 
 ### Las cuentas y la lectura van dentro de las pruebas
 

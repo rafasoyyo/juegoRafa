@@ -17,6 +17,10 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 - [x] 3.1 `src/learning/challenges/scribe-bridge.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/scribe-bridge.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
 - [x] 3.2 Vista sobre la pieza `hueco` y alta en `src/game/mechanics/mundo-5/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
+## 3 bis. Grado de los retos
+
+- [ ] 3.3 Con `escalera-de-dificultad` ya en `dev`: grados 1, 2 y 3 en `sign-door` y `scribe-bridge`; los retos C y D nacen ya con ellos. Verificar con Vitest y muchas semillas que cada grado respeta los valores de `docs/MUNDO-5.md`.
+
 ## 4. Reto C: la barca del Nilo (rama `mundo5-reto-nile-boat`, en paralelo)
 
 - [ ] 4.1 `src/learning/challenges/nile-boat.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/nile-boat.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
@@ -34,7 +38,7 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 7. Enemigos (rama `mundo5-enemigos`, en paralelo)
 
-- [ ] 7.1 `scarab`, `cobra`, `dust-devil`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
+- [ ] 7.1 `nile-croc`, `pied-kingfisher`, `scarab`, `cobra`, `dust-devil`, `nile-kite`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
 
 ## 8. Pruebas de la bandera (ramas `mundo5-pruebas-1` y `mundo5-pruebas-2`, en paralelo)
 

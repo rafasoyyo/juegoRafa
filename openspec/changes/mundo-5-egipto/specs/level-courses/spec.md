@@ -9,9 +9,16 @@ El mundo 5 SHALL tener 12 niveles con los retos A `sign-door`, B `scribe-bridge`
 - **WHEN** se recorren los niveles en orden
 - **THEN** Lalo hace la demostración en el primer A del nivel 1, el primer B del 4, el primer C del 7 y el D del 9, y en ninguno más
 
+### Requirement: La dificultad sube en Egipto
+Del nivel 1 al 12, el número de enemigos SHALL ser 2, 2, 3, 3, 4, 5, 6, 6, 6, 6, 7 y 7, y el de fosos 0, 0, 0, 2, 2, 3, 3, 3, 4, 4, 5 y 5, estrechos hasta el nivel 6. Con 3-4 años SHALL haber como mucho cuatro enemigos. Cada reto SHALL usar el grado que le da la regla común (`escalera-de-dificultad`), con los valores de `docs/MUNDO-5.md`. El grado SHALL NOT sacar un reto de lo que pide su franja de edad ni cambiar su escalera de fallos.
+
 #### Scenario: Dificultad creciente
 - **WHEN** se recorren los niveles en orden
-- **THEN** los escalones aparecen en el 2, los fosos en el 4 y las plataformas en el 5
+- **THEN** los escalones aparecen en el 2, los fosos en el 4 y las plataformas en el 5, y ningún nivel tiene menos enemigos ni menos fosos que el anterior
+
+#### Scenario: El mismo reto, más tarde
+- **WHEN** un niño de 7 años juega el puente de los escribas en el nivel 4 y después en el 12
+- **THEN** en el 4 el número no pasa de 20 y en el 12 puede llegar a 50
 
 ### Requirement: Paisajes de Egipto
 Cada nivel del mundo 5 SHALL tener su propio paisaje, en este orden: delta al amanecer, orilla de papiros, aldea de adobe, palmeral, cantera de caliza, embarcadero, desierto rojo, templo de columnas, jardín del templo, taller de papiro, rampa de la obra, pie de la gran pirámide. Cada uno SHALL cumplir el contraste de los demás mundos.
