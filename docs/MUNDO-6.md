@@ -157,8 +157,8 @@ Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. La forma del nivel es l
 | Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Retos | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 |
-| Rivales | 2 | 2 | 3 | 4 | 4 | 5 | 6 | 6 | 6 | 7 | 7 | 7 |
-| Fosos | 0 | 0 | 0 | 2 | 2 | 3 | 3 | 3 | 4 | 4 | 5 | 5 |
+| Rivales | 3 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 9 | 10 | 11 | 11 |
+| Fosos | 0 | 0 | 0 | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 5 | 6 |
 
 - **Fosos** de una baldosa hasta el nivel 6 y anchos desde el 7.
 - **Con 3-4 años**: cuatro rivales como mucho, y no sale el perro guardián.
