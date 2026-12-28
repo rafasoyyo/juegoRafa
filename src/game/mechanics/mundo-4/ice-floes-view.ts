@@ -157,6 +157,7 @@ function look(stage: StonesStage, plan: IceFloesChallenge): StonesLook {
       for (const k of [i - 1, i, i + 1]) show(k, HINT_STAY_MS);
     },
     // Al pisar no se chiva de las vecinas: solo se ve que en esta sí cabe.
+    sinkSfx: 'prehistoria-crujido',
     onStep(i) {
       hide(i - 1);
       hide(i + 1);

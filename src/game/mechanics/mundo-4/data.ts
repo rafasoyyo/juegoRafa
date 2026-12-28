@@ -4,8 +4,8 @@ import type { Ambient } from '../../levels/ambients';
 import { hz, tone } from '../../audio/layers';
 import { motionEnemy } from '../../enemies/motions/motions';
 import { huecoShape, paredShape, piedrasShape, transporteShape } from '../../challenges/pieces/geometry';
-import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset } from '../entry';
-import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES } from './kinds';
+import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset, TrackSources } from '../entry';
+import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES, TRACK_IDS } from './kinds';
 import { CAVE_BAT, ICICLE, SABERTOOTH } from './enemies';
 import { HAND_DOOR } from './hand-door';
 import { ICE_FLOES } from './ice-floes';
@@ -59,10 +59,11 @@ const snowy = <K extends (typeof AMBIENT_IDS)[number]>(
   earth,
   cloud: { tint: 0xf4f8ff, alpha: 0.85 },
   decor: 'plain',
-  platform: 'log',
+  platform: 'slab',
   ground: 'snow',
   // Suelo muy claro: la pared del foso lleva más tinta para que el acero destaque.
   pitMix: 0.52,
+  pit: 'ice',
   plants: plants.map(([name, every, scale]) => ({ key: `prehistoria-${name}`, every, scale })),
   ...look,
 });
@@ -174,6 +175,36 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
   'prehistoria-nieve': () => ({
     layers: [0, 0.14, 0.28, 0.42].map((start) => ({ kind: 'noise' as const, start, dur: 0.12, attack: 0.03, gain: 0.18, filterHz: 1700, q: 0.6 })),
   }),
+};
+
+/** Partitura de cada melodía: bucle de compases de 4 pulsos en Do mayor pentatónico (`audio/score.ts`). */
+export const TRACKS: TrackSources<(typeof TRACK_IDS)[number]> = {
+  // Marcha de tambor por la nieve: melodía grave que descansa en La, con dos golpes de bombo seguidos.
+  'prehistoria-nivel': {
+    bpm: 112,
+    loop: true,
+    lead: [
+      'A4/1 C5/.5 D5/.5 E5/2',
+      'D5/.5 C5/.5 A4/1 G4/1 A4/1',
+      'A4/1 C5/.5 D5/.5 E5/1 G5/1',
+      'E5/.5 D5/.5 C5/1 D5/2',
+      'G5/1 E5/.5 D5/.5 E5/2',
+      'D5/.5 E5/.5 D5/.5 C5/.5 A4/2',
+      'C5/1 D5/1 E5/.5 D5/.5 C5/1',
+      'G4/1 A4/.5 C5/.5 A4/1 -/1',
+    ].join(' '),
+    bass: [
+      'A2/1.5 A2/.5 E3/2',
+      'A2/1.5 A2/.5 G2/2',
+      'A2/1.5 A2/.5 E3/2',
+      'C3/1.5 C3/.5 G2/2',
+      'C3/1.5 C3/.5 G2/2',
+      'A2/1.5 A2/.5 E3/2',
+      'C3/1.5 C3/.5 G2/2',
+      'G2/1.5 G2/.5 A2/2',
+    ].join(' '),
+    drums: { kick: [0, 1.5, 2], hat: [1, 3] },
+  },
 };
 
 /** Dibujos de `public/assets/svg/` que solo usa este mundo, con el tamaño en que se cargan. */
