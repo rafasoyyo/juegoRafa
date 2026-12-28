@@ -26,6 +26,7 @@ import {
   PIT_DEPTH,
   PIT_TIP,
   pitUnder,
+  reboundLocked,
   reboundVelocity,
   SPIKE_CONE_H,
   SPIKE_PLATE_H,
@@ -172,8 +173,8 @@ export class LevelScene extends Phaser.Scene {
   /** Último punto de suelo fuera de los fosos que pisó Rufo: el rebote va hacia ese lado. */
   private lastSafeX: number | undefined;
   /**
-   * Rebote de los pinchos en el aire: sin tocar ningún control, Rufo sigue el arco hasta aterrizar
-   * fuera del foso aunque ya haya recuperado el control. Mientras sube, la pared del foso no le frena.
+   * Rebote de un foso en el aire: pulse lo que pulse el niño, Rufo sigue el arco hasta aterrizar
+   * fuera del foso. Mientras sube, la pared del foso no le frena.
    */
   private spikeRebound = false;
 
@@ -392,14 +393,13 @@ export class LevelScene extends Phaser.Scene {
     const hazards = water.length > 0 ? this.world.spikes.concat(water) : this.world.spikes;
 
     // Durante el rebote se ignoran las flechas y el salto: si no, volvería a chocar.
-    const knocked = time < this.knockUntil;
+    // En el de un foso, hasta aterrizar fuera.
+    const knocked = reboundLocked(time, this.knockUntil, this.spikeRebound, grounded);
     const dir = knocked || this.held ? 0 : (input.right ? 1 : 0) - (input.left ? 1 : 0);
-    if (this.spikeRebound && grounded && !knocked) this.spikeRebound = false;
-    // Tras el rebote de los pinchos, si el niño no toca nada, Rufo acaba el arco fuera de la zona.
-    const coasting = this.spikeRebound && dir === 0;
-    if (!knocked && !coasting) this.fox.setVelocityX(dir * this.jump.run);
+    if (!knocked) this.spikeRebound = false;
+    if (!knocked) this.fox.setVelocityX(dir * this.jump.run);
     // Parado en el borde de un foso casi sobre el hueco: se desliza hacia el suelo firme.
-    if (!knocked && !this.held && !this.spikeRebound && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2) {
+    if (!knocked && !this.held && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2) {
       const nudge = lipNudge(body.x, body.width, hazards);
       if (nudge !== 0) this.fox.setVelocityX(nudge * LIP_NUDGE_SPEED);
     }
