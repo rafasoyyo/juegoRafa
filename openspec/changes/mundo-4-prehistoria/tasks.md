@@ -62,8 +62,8 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 ## 11. Comprobación final
 
 - [x] 11.1 Presupuesto de `performance` en el nivel más largo y en uno con la novedad, con la CPU frenada ×4. Verificar anotando media y percentil 95 en la PR.
-- [ ] 11.2 Recorrido completo del mundo y del castillo a 844×390 y a 1024×768 en las tres franjas de edad. Verificar con capturas.
-- [ ] 11.3 `npm test` y `npm run build` pasan.
+- [x] 11.2 Recorrido completo del mundo y del castillo a 844×390 y a 1024×768 en las tres franjas de edad. Verificar con capturas.
+- [x] 11.3 `npm test` y `npm run build` pasan.
 
 ## Workflow follow-up
 
