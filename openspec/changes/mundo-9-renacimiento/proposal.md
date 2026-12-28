@@ -8,7 +8,8 @@ El viento se ha llevado las 12 páginas del cuaderno del inventor. Rufo las busc
 
 - **Retos**: A, «El taller de pintura», B, «El puente del espejo», C, «La máquina voladora», D, «Los lienzos», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: planear con alas de tela.
-- **Enemigos**: palomas, bote de pintura, león mecánico, sobre movimientos comunes.
+- **Rivales propios**: lagartija, tornillo volador, palomas, bote de pintura, león mecánico, gato de los tejados, sobre movimientos comunes. No salen el erizo ni la abeja.
+- **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso. En nueve, la tercera pregunta es de cuentas o de lectura, según la edad.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (cuaderno de 12 dibujos), el final y el castillo «El taller de la inventora».
 - **Apertura** al acabar el nivel 12 de los caballeros, sin atajo por edad.
@@ -26,9 +27,9 @@ Ninguna.
 ### Modified Capabilities
 
 - `course-challenges`: los retos del mundo, por edad y con sus pistas.
-- `level-courses`: los 12 tramos y sus paisajes.
+- `level-courses`: la escalera de dificultad, los 12 tramos y sus paisajes.
 - `platformer-level`: planear con alas de tela.
-- `level-enemies`: tres enemigos nuevos.
+- `level-enemies`: seis enemigos propios y ninguno de otro mundo.
 - `flag-quiz`: once pruebas y el repaso.
 - `world-map`: mapa, meta, final y apertura.
 - `world-castle`: el castillo y su medalla.
@@ -44,3 +45,5 @@ Ninguna.
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con planear con alas de tela.
 
 **Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
+
+El grado de los retos y el tope de rivales con 3-4 años dependen de `escalera-de-dificultad`, que tiene que estar en `dev` antes de cerrar los niveles.
