@@ -29,9 +29,18 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 ### Enemigos con movimientos del catálogo
 
+- `ram`: movimiento «patrulla». Pasea de lado a lado con la cabeza baja; se salta.
+- `dragonfly`: movimiento «fila en ondas». Vuela sola, sube y baja; se pasa por debajo cuando sube.
 - `dummy`: movimiento «gira». Gira sobre su poste con un brazo a cada lado; se pasa cuando los brazos están arriba.
 - `hay-bale`: movimiento «rueda». Rueda por un tramo corto; antes se balancea.
-- `crow`: movimiento «picado». Su sombra crece en el suelo, baja, pasa rozando y vuelve a subir.
+- `dragon-kite`: movimiento «picado». Una cometa de tela con forma de dragón. Su sombra crece en el suelo, baja, pasa rozando y vuelve a subir.
+- `walking-armor`: movimiento «patrulla con parada». Una armadura vacía que camina con pasos de lata. Cada poco se le cae la visera y se para a subirla: entonces se salta.
+
+El primero y el segundo ocupan el lugar del erizo y la abeja, que no son de esta época: Rafael pidió el 28 de diciembre de 2026 rivales acordes a cada mundo. El último llega en el nivel 10, cuando ya no se presenta ningún reto. *Alternativa descartada:* más rivales de los que ya había, que suben la cantidad pero no enseñan nada nuevo que esquivar.
+
+### La dificultad es un dato del mundo
+
+`perLevel` es [3, 3, 4, 4, 5, 6, 6, 6, 7, 7, 7, 8], `spikesPerLevel` es [0, 0, 0, 2, 3, 3, 3, 4, 4, 5, 5, 6] y `narrowSpikesUntil`, 5. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-8.md`.
 
 ### Nombres reservados
 

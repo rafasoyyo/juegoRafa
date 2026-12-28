@@ -8,7 +8,8 @@ Va a haber un gran torneo, pero los invitados no han llegado. Rufo recorre el re
 
 - **Retos**: A, «El escudo partido», B, «El puente levadizo», C, «La tarta del banquete», D, «El tablero gigante», cada uno con tres franjas de edad y su escalera de fallos.
 - **Novedad de juego**: tramos a caballo.
-- **Enemigos**: muñeco giratorio, bala de paja, cuervo, sobre movimientos comunes.
+- **Rivales propios**: carnero, libélula, muñeco giratorio, bala de paja, cometa dragón, armadura andante, sobre movimientos comunes. No salen el erizo ni la abeja.
+- **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso. En seis, la tercera pregunta lleva una cuenta o algo que leer a partir de 5 años.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (mesa redonda de 12 sitios), el final y el castillo «El castillo de la mesa redonda».
 - **Apertura** al acabar el nivel 12 de los árabes, sin atajo por edad.
@@ -26,9 +27,9 @@ Ninguna.
 ### Modified Capabilities
 
 - `course-challenges`: los retos del mundo, por edad y con sus pistas.
-- `level-courses`: los 12 tramos y sus paisajes.
+- `level-courses`: la escalera de dificultad, los 12 tramos y sus paisajes.
 - `platformer-level`: tramos a caballo.
-- `level-enemies`: tres enemigos nuevos.
+- `level-enemies`: seis enemigos propios y ninguno de otro mundo.
 - `flag-quiz`: once pruebas y el repaso.
 - `world-map`: mapa, meta, final y apertura.
 - `world-castle`: el castillo y su medalla.
@@ -46,3 +47,5 @@ Ninguna.
 **Espera** al cambio común que permite cuentas y lectura en la bandera, solo para esas terceras preguntas.
 
 **Depende de** estos cambios comunes, ya fusionados en `dev`: `altas-por-mundo`, `mapa-de-doce-mundos`, `novedades-de-nivel`, `piezas-de-reto`, `movimientos-de-enemigo` y `carga-por-mundo`. No depende del código de ningún otro mundo.
+
+El grado de los retos y el tope de rivales con 3-4 años dependen de `escalera-de-dificultad`, que tiene que estar en `dev` antes de cerrar los niveles.
