@@ -50,6 +50,8 @@ Aprobadas por Rafael con el boceto (24 de diciembre de 2026):
 - **Orden del castillo**: reto A, pregunta, reto B, pregunta y reto C.
 - **Las reglas son siempre visibles**: color, forma, tamaño, clase o cantidad. Nunca hay que adivinar algo que no se ve.
 
+De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
+
 ## Dirección de arte
 
 - **Paleta y luz**: cada recuerdo, en dos tonos suaves con un solo color vivo, como una foto que se va coloreando; el observatorio, en azul noche con luces cálidas.
@@ -137,8 +139,8 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
-| 1 | Recuerdo de la colina | `recuerdo-arcoiris` | A ×3 | ¿Con quién va? | Reto A con demostración |
-| 2 | Recuerdo del río | `recuerdo-rio` | A ×3 | El que no va | Primeros escalones |
+| 1 | Recuerdo de la colina | `recuerdo-arcoiris` | A ×3 | ¿Con quién va? | Reto A con demostración; aparece: bicho de píxeles |
+| 2 | Recuerdo del río | `recuerdo-rio` | A ×3 | El que no va | Primeros escalones; aparece: correo volador |
 | 3 | Recuerdo de la isla | `recuerdo-volcan` | A ×3 | La respuesta del robot | Aparece: chispas |
 | 4 | Recuerdo del valle nevado | `recuerdo-hoguera` | A ×2, B ×2 | Corrige la etiqueta | Reto B con demostración; primeros fosos |
 | 5 | Recuerdo del Nilo | `recuerdo-nilo` | B ×4 | ¿Cuál es la regla? | Primer tramo con el robot que imita; aparece: dron despistado |
@@ -146,10 +148,31 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 | 7 | Recuerdo del jardín | `recuerdo-azulejos` | A ×2, C ×2 | ¿Está seguro? | Reto C con demostración; aparece: robot aspirador |
 | 8 | Recuerdo del reino | `recuerdo-castillo` | B ×2, C ×2 | Los pasos del robot | — |
 | 9 | Recuerdo de los talleres | `recuerdo-talleres` | A, B, C ×2, D | Dos cajas | Reto D con demostración |
-| 10 | Recuerdo del reloj | `recuerdo-reloj` | B ×2, C ×2, D | De verdad o dibujado | — |
+| 10 | Recuerdo del reloj | `recuerdo-reloj` | B ×2, C ×2, D | De verdad o dibujado | Aparece: brazo de garra |
 | 11 | Recuerdo de las estrellas | `recuerdo-estrellas` | A, B, C, D ×2 | ¿Lo decide el robot? | Los fosos más largos |
 | 12 | Observatorio, de noche | `sala-observatorio` | A, B, C ×2, D | Repaso del viaje | Termina en la bandera, como todos |
 | Castillo | El observatorio: la sala del telescopio, con los doce recuerdos en las paredes | el del nivel 12 | A, B y C, y dos preguntas | — | Da la medalla del robot |
+
+## Cómo sube la dificultad
+
+Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. La forma del nivel es la misma para todas las edades; cambian los retos y el tope de rivales.
+
+| Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Retos | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 5 | 5 | 5 | 5 |
+| Rivales | 4 | 4 | 5 | 5 | 6 | 7 | 7 | 8 | 8 | 8 | 9 | 9 |
+| Fosos | 0 | 0 | 0 | 2 | 3 | 3 | 4 | 4 | 5 | 5 | 6 | 6 |
+
+- **Fosos** de una baldosa hasta el nivel 4 y anchos desde el 5.
+- **Con 3-4 años**: cuatro rivales como mucho, y no sale el brazo de garra.
+- **Cada reto sube de grado** sin salirse de los límites de la edad. Grado 1 en el nivel que lo presenta, grado 3 en los niveles 10 a 12 (en el D, 11 y 12) y grado 2 en los demás:
+
+| Reto | Grado 1, al presentarlo | Grado 3, al final |
+|---|---|---|
+| A | Las tarjetas malas no comparten nada con los ejemplos | Las tarjetas malas comparten un rasgo que no importa |
+| B | La tarjeta mal puesta es muy distinta | La tarjeta mal puesta solo falla en un rasgo |
+| C | El caso nuevo es igual que un ejemplo | El caso nuevo solo comparte con los ejemplos el rasgo que importa |
+| D | Las plataformas malas se ven muy distintas | Las plataformas malas comparten un rasgo que no importa |
 
 ## Las pruebas de la bandera
 
@@ -194,13 +217,16 @@ En siete pruebas, la tercera de las tres preguntas usa cuentas o palabras. Las o
 
 ## Enemigos
 
-Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. En los niveles 1 y 2 salen el erizo y la abeja.
+Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan antes y nunca están junto a un reto. El movimiento viene del catálogo común; aquí solo se ponen el dibujo y los valores. Todos son de este mundo: no salen el erizo, la abeja ni los de otros mundos.
 
 | Enemigo | Tipo | Desde el nivel | Movimiento común | Qué hace |
 |---|---|---|---|---|
+| Bicho de píxeles | `glitch-bug` | 1 | patrulla con parada | Un fallo del recuerdo, hecho de cuadritos. Corre y cada poco se queda congelado: entonces se salta. |
+| Correo volador | `winged-mail` | 2 | fila en ondas | Un sobre con alas y sin texto que sube y baja; se pasa por debajo cuando sube. |
 | Chispas | `spark` | 3 | asoma | Saltan hacia arriba siempre en el mismo sitio; antes el cable parpadea. |
 | Dron despistado | `lost-drone` | 5 | gira | Da vueltas en círculo alrededor de un punto fijo. |
 | Robot aspirador | `vacuum-bot` | 7 | patrulla | Va de un lado a otro, despacio, y se da la vuelta con un pitido. |
+| Brazo de garra | `claw-arm` | 10 | cae | Cuelga de su carril, enciende una luz y su sombra crece; baja en su columna y sube despacio: entonces se pasa. |
 
 ## Selector y desbloqueo
 
