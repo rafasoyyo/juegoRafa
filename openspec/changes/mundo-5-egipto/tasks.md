@@ -4,13 +4,13 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 1. Borrador del mundo (rama `mundo5-borrador`, primero)
 
-- [ ] 1.1 Traer `dev` a `mundo5` con los cambios comunes ya fusionados. Verificar con `npm test` y `npm run build`.
-- [ ] 1.2 `src/game/worlds/egipto/index.ts` con `devOnly`, su puerta sin `openAge`, un nivel de prueba y su alta en `registry.ts`. Verificar con `npx vitest run src/game/worlds` y abriendo el mundo con `npm run dev`.
+- [x] 1.1 Traer `dev` a `mundo5` con los cambios comunes ya fusionados. Verificar con `npm test` y `npm run build`.
+- [x] 1.2 `src/game/worlds/egipto/index.ts` con `devOnly`, su puerta sin `openAge`, un nivel de prueba y su alta en `registry.ts`. Verificar con `npx vitest run src/game/worlds` y abriendo el mundo con `npm run dev`.
 
 ## 2. Reto A: la puerta de los signos (rama `mundo5-reto-sign-door`, en paralelo)
 
-- [ ] 2.1 `src/learning/challenges/sign-door.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/sign-door.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
-- [ ] 2.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-5/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
+- [x] 2.1 `src/learning/challenges/sign-door.ts` con sus tres franjas. Verificar con `npx vitest run src/learning/challenges/sign-door.test.ts`: con muchas semillas, una sola solución y opciones distintas en cada franja.
+- [x] 2.2 Vista sobre la pieza `pared` y alta en `src/game/mechanics/mundo-5/`. Verificar con `npm run build` y, a 844×390, el acierto, los tres fallos y la demostración, y que no se pasa sin resolver.
 
 ## 3. Reto B: el puente de los escribas (rama `mundo5-reto-scribe-bridge`, en paralelo)
 

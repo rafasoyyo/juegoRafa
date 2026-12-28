@@ -132,7 +132,10 @@ Todavía no hay ninguno.
 
 ### Mundo 5: Egipto
 
-Todavía no hay ninguno.
+| Archivo | Origen |
+|---|---|
+| `svg/egipto-signos.svg` | propio: los 12 signos inventados para el juego (no son jeroglíficos reales) y el dibujo de lo que significa cada uno, del boceto del mundo 5 |
+| `svg/egipto-piramide.svg` | propio: la pirámide con su punta dorada del boceto del mundo 5 |
 
 ### Mundo 6: Roma
 
