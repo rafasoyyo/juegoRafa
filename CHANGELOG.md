@@ -6,6 +6,7 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 - Las versiones de prueba muestran su propio número en la pantalla de inicio, con la rama y un contador.
 - Rufo ya no se queda rebotando dentro de un foso si el niño no suelta la flecha: siempre acaba el rebote fuera.
+- El tiranosaurio es más pequeño y más lento: se salta parado, de frente y cuando se aleja, también con un toque corto si está parado.
 
 ## 1.0.0 (24 de diciembre de 2026)
 

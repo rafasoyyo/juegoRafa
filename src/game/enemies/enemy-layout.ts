@@ -169,7 +169,7 @@ function rulesFor(rules: EnemyRules, band: AgeBand | undefined): EnemyRules {
 /** Recorrido máximo de la patrulla del erizo. */
 export const PATROL_MAX = 320;
 /** El tiranosaurio es más largo: medio cuerpo (con la cabeza y la cola) por lado. */
-export const TREX_INSET = 140;
+export const TREX_INSET = 95;
 
 /**
  * Intervalo que puede ocupar el centro del enemigo (o de cualquiera de una fila de pterosaurios) en
