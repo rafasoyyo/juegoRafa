@@ -231,7 +231,9 @@ describe('las placas de hielo en el nivel', () => {
   it('el lago no se salta, y siempre hay un camino de placas buenas con saltos cómodos', () => {
     expect(CHALLENGE_SHAPES['ice-floes'].holds!(NORMAL_JUMP)).toBe(true);
     for (const band of ['small', 'medium', 'big'] as const) {
-      for (let seed = 1; seed <= 300; seed++) expect(stoneErrors(iceFloesChallenge(band, createRng(seed)).floes, ICE_FLOES.lake)).toEqual([]);
+      for (const grade of [1, 2, 3] as const) {
+        for (let seed = 1; seed <= 300; seed++) expect(stoneErrors(iceFloesChallenge(band, createRng(seed), grade).floes, ICE_FLOES.lake), `${band}, grado ${grade}`).toEqual([]);
+      }
     }
   });
 

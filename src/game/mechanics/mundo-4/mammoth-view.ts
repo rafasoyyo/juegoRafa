@@ -327,7 +327,7 @@ function look(stage: RideStage, plan: MammothChallenge): RideLook {
 export const mammoth: ChallengeMechanic = transporte<MammothChallenge>({
   size: MAMMOTH,
   speed: 170,
-  planner: (band, rng) => mammoths(band, rng),
+  planner: mammoths,
   options: (plan) => plan.baskets.length,
   look,
 });

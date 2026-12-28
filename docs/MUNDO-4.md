@@ -124,7 +124,7 @@ En la franja de 7-8 años, cada hueco cuenta sus fallos por separado.
 
 Un mamut espera junto a un río con placas de hielo para llevar a Rufo a la otra orilla. Tiene delante un cesto con una marca de ocre. Cada bloque lleva un cesto con más o menos hierba, y el niño golpea el que llega justo a la marca. El mamut come, dobla la pata para que Rufo suba y cruza despacio. Usa la plataforma que se mueve de la barca y del braquiosaurio.
 
-- 3-4 años: lleno o vacío. 5-6 años: tres cestos iguales con distinta cantidad. 7-8 años: cestos altos y estrechos o bajos y anchos; junto a cada uno se ve cuántos puñados lleva.
+- 3-4 años: uno lleno y otro vacío o, más adelante, hasta la mitad. 5-6 años: tres cestos iguales con distinta cantidad. 7-8 años: cestos altos y estrechos o bajos y anchos; junto a cada uno se ve cuántos puñados lleva.
 
 | Momento | Qué pasa |
 |---|---|
@@ -225,7 +225,18 @@ Cada nivel tiene más peligros que el anterior, y al menos tantos rivales como e
 | 11 | 10 | 5 | 5 | — |
 | 12 | 11 | 6 | 4 | — |
 
-Los retos no se endurecen con el nivel, sino con la edad. Cada uno se presenta solo y después se mezcla con los anteriores. Siempre sobran tramos libres para repartir los rivales, y nunca hay uno junto a un reto.
+Con 3-4 años salen como mucho cuatro rivales por nivel.
+
+Cada reto se presenta solo y después se mezcla con los anteriores. También sube de grado: el 1 en el nivel que lo presenta, el 3 en los niveles 10 a 12 (las placas, en el 11 y el 12) y el 2 en los demás y en el castillo. Con más grado, las respuestas malas se parecen más a la buena. El número de bloques, las pistas y los límites de cada edad no cambian.
+
+| Reto | Grado 1 | Grado 2 | Grado 3 |
+|---|---|---|---|
+| El tronco | Los otros, a dos manos o más del justo | Largos parecidos | A una mano del justo; con 3-4 años, a dos y siempre muy distintos |
+| La puerta de las manos | Las manos que sobran son muy grandes o muy pequeñas | Mezcladas | Solo dos tamaños más o menos que la que falta |
+| El mamut | Los otros cestos, a dos puñados o más de la marca; con 3-4 años, vacío | Cantidades mezcladas; con 3-4 años, un puñado | Los más cercanos a la marca; con 3-4 años, a la mitad |
+| Las placas de hielo | Mucha diferencia con la huella | Como en «Los retos del recorrido» | Menos diferencia, siempre visible |
+
+Siempre sobran tramos libres para repartir los rivales, y nunca hay uno junto a un reto.
 
 ## Final, castillo, enemigos y desbloqueo
 

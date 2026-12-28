@@ -65,11 +65,11 @@ El reto C de la prehistoria (`mammoth`) SHALL mostrar un mamut junto a un río c
 - **THEN** ve la muestra y todos los bloques sin que los tapen los controles
 
 ### Requirement: El mamut: según la edad
-El reto «El mamut» SHALL pedir, de 3 a 4 años: el cesto lleno, entre uno lleno y uno vacío; de 5 a 6: el cesto que llega a la marca, entre tres cestos iguales con distinta cantidad; de 7 a 8: el cesto que lleva los puñados de la marca, entre tres de forma distinta. Siempre SHALL haber una sola solución.
+El reto «El mamut» SHALL pedir, de 3 a 4 años: el cesto lleno, entre uno lleno y otro vacío o con la mitad de hierba como mucho; de 5 a 6: el cesto que llega a la marca, entre tres cestos iguales con distinta cantidad; de 7 a 8: el cesto que lleva los puñados de la marca, entre tres de forma distinta. Siempre SHALL haber una sola solución.
 
 #### Scenario: Perfil de 4 años
 - **WHEN** un perfil de 4 años llega a «El mamut»
-- **THEN** el reto pide el cesto lleno, entre uno lleno y uno vacío
+- **THEN** el reto pide el cesto lleno, entre uno lleno y otro vacío o con la mitad de hierba como mucho
 
 #### Scenario: Perfil de 8 años
 - **WHEN** un perfil de 8 años llega a «El mamut»
@@ -135,3 +135,14 @@ Al acertar SHALL verse cómo cada placa buena suena al pisarla. Al primer fallo,
 #### Scenario: Tercer fallo
 - **WHEN** el niño falla por tercera vez en «Las placas de hielo»
 - **THEN** las placas que no valen se hunden del todo y queda el camino bueno, el paso queda libre y el contador de galletas no baja
+
+### Requirement: Grado de los retos de la prehistoria
+Los cuatro retos SHALL usar el grado del nivel (`escalera-de-dificultad`). En el grado 1, los otros troncos SHALL estar a dos manos o más del justo, las manos que sobran SHALL ser las más distintas de la que falta y los otros cestos SHALL estar a dos puñados o más de la marca. En el grado 3 SHALL ser los más parecidos que admite la edad. Las placas SHALL diferenciarse menos de la huella con más grado, y siempre a simple vista. El número de opciones y las pistas SHALL NOT cambiar.
+
+#### Scenario: El tronco al principio y al final
+- **WHEN** un perfil de 6 años juega «El tronco del barranco» en el nivel 1 y en el 12
+- **THEN** en el 1 los otros troncos miden dos manos más o menos que el justo, y en el 12, una sola
+
+#### Scenario: Las placas con más grado
+- **WHEN** un perfil de cualquier edad llega a «Las placas de hielo» en el nivel 12
+- **THEN** siguen siendo tantas placas malas como en el 9 y hay un camino de placas buenas que se puede saltar

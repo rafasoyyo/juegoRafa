@@ -120,6 +120,7 @@ export const PREHISTORIA: WorldDef = {
   quizFor: (level) => QUIZZES[level - 1] ?? 'clan-review',
   quizSkills: { sums: 'add', reading: 'words', max: { medium: 5, big: 10 } },
   enemies: ENEMIES,
+  risingDifficulty: true,
   music: 'prehistoria-nivel',
   course: COURSE,
   horizonRainbow: false,

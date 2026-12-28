@@ -6,6 +6,7 @@
 import type { Rng } from '../quiz/rng';
 import type { AgeBand } from '../quiz/types';
 import { badPattern } from './geyser';
+import type { Grade } from './grade';
 
 export interface Floe {
   /** Centro. */
@@ -41,10 +42,26 @@ interface Sizes {
   bad: readonly number[];
 }
 
-const SIZES: Record<AgeBand, Sizes> = {
-  small: { print: 2.15, good: 2.8, bad: [MIN_FLOE, MIN_FLOE] },
-  medium: { print: 1.8, good: 2.15, bad: [MIN_FLOE, MIN_FLOE, MIN_FLOE] },
-  big: { print: 1.85, under: 2.7, good: 2.3, bad: [MIN_FLOE, 3.1] },
+/**
+ * Con más grado, menos diferencia entre la huella y las placas. El número de placas es el de la edad. Las
+ * placas llenan el lago lo justo para que siempre se salve una mala de un salto cómodo (lo miran las pruebas).
+ */
+const SIZES: Record<AgeBand, Record<Grade, Sizes>> = {
+  small: {
+    1: { print: 2.2, good: 2.9, bad: [MIN_FLOE, MIN_FLOE] },
+    2: { print: 2.15, good: 2.8, bad: [MIN_FLOE, MIN_FLOE] },
+    3: { print: 2.3, good: 2.82, bad: [1.6, 1.6] },
+  },
+  medium: {
+    1: { print: 1.85, good: 2.28, bad: [MIN_FLOE, MIN_FLOE, MIN_FLOE] },
+    2: { print: 1.8, good: 2.15, bad: [MIN_FLOE, MIN_FLOE, MIN_FLOE] },
+    3: { print: 1.8, good: 2.14, bad: [1.6, 1.6, 1.6] },
+  },
+  big: {
+    1: { print: 1.9, under: 2.8, good: 2.35, bad: [MIN_FLOE, 3.2] },
+    2: { print: 1.85, under: 2.7, good: 2.3, bad: [MIN_FLOE, 3.1] },
+    3: { print: 1.9, under: 2.7, good: 2.35, bad: [1.6, 3] },
+  },
 };
 
 /** ¿Pide la muestra una placa de este ancho? */
@@ -52,8 +69,8 @@ export function holds({ print, under }: Pick<IceFloesChallenge, 'print' | 'under
   return width > print && (under === undefined || width < under);
 }
 
-export function iceFloesChallenge(band: AgeBand, rng: Rng): IceFloesChallenge {
-  const { print, under, good, bad } = SIZES[band];
+export function iceFloesChallenge(band: AgeBand, rng: Rng, grade: Grade = 2): IceFloesChallenge {
+  const { print, under, good, bad } = SIZES[band][grade];
   const sinking = rng.shuffle(bad);
   const holding = rng.shuffle(VARIETY).map((v) => good + v);
   const widths = badPattern(bad.length + holding.length, bad.length, rng).map((isBad) => (isBad ? sinking : holding).pop()!);
@@ -69,12 +86,12 @@ export function iceFloesChallenge(band: AgeBand, rng: Rng): IceFloesChallenge {
 }
 
 /** Lagos de un nivel: dos seguidos nunca tienen las malas en los mismos sitios. */
-export function iceFloes(band: AgeBand, rng: Rng): () => IceFloesChallenge {
+export function iceFloes(band: AgeBand, rng: Rng, grade?: Grade): () => IceFloesChallenge {
   const path = (c: IceFloesChallenge): string => c.floes.map((f) => Number(f.good)).join('');
   let last = '';
   return () => {
-    let next = iceFloesChallenge(band, rng);
-    while (path(next) === last) next = iceFloesChallenge(band, rng);
+    let next = iceFloesChallenge(band, rng, grade);
+    while (path(next) === last) next = iceFloesChallenge(band, rng, grade);
     last = path(next);
     return next;
   };
