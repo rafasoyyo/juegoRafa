@@ -1,6 +1,7 @@
 /**
- * Mundo 5, «La punta de la pirámide» (`docs/MUNDO-5.md`), en construcción: de momento, cuatro niveles de
- * prueba, uno por reto (la puerta de los signos, el puente de los escribas, la barca del Nilo y las losas del templo), y una prueba de la bandera prestada. TypeScript puro (sin Phaser).
+ * Mundo 5, «La punta de la pirámide» (`docs/MUNDO-5.md`), en construcción: de momento, diez niveles de
+ * prueba y una prueba de la bandera prestada. Del 1 al 4, uno por reto; del 5 al 10 se repiten los recorridos
+ * de la puerta y del puente para ver los rivales en su nivel. TypeScript puro (sin Phaser).
  */
 
 import type { EnemyRules } from '../../enemies/enemy-layout';
@@ -9,15 +10,22 @@ import type { CourseRules, WorldDef, WorldMap } from '../types';
 
 const LEVELS = levelsFrom('egipto', import.meta.glob('../../../../content/levels/egipto/nivel-*.json', { eager: true, import: 'default' }));
 
-/** Aún sin enemigos: los suyos llegan con su grupo de tareas. */
+/** Cada rival, desde su nivel definitivo. Las cantidades son provisionales, como los recorridos. */
 const ENEMIES: EnemyRules = {
-  perLevel: [0, 0, 0, 0],
-  kinds: [],
+  perLevel: [2, 3, 4, 4, 6, 7, 8, 8, 9, 9],
+  kinds: [
+    { kind: 'nile-croc', fromLevel: 1 },
+    { kind: 'pied-kingfisher', fromLevel: 2 },
+    { kind: 'scarab', fromLevel: 3 },
+    { kind: 'cobra', fromLevel: 5 },
+    { kind: 'dust-devil', fromLevel: 7 },
+    { kind: 'nile-kite', fromLevel: 10 },
+  ],
 };
 
 const COURSE: CourseRules = {
   blockLimits: () => ({ min: 12, max: 25 }),
-  spikesPerLevel: [0, 0, 0, 0],
+  spikesPerLevel: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   narrowSpikesUntil: 6,
   durationLimits: () => ({ minFastS: 35, minCalmS: 90, maxCalmS: 150 }),
 };
@@ -26,13 +34,13 @@ const MAP: WorldMap = {
   sky: 'sky-map',
   skyline: [
     { x: 0, ambient: 'delta-nilo' },
-    { x: 1180, ambient: 'delta-nilo' },
+    { x: 2360, ambient: 'delta-nilo' },
   ],
-  screens: 1,
-  nodes: [[260, 500], [440, 600], [620, 520], [800, 610]],
+  screens: 2,
+  nodes: [[180, 540], [370, 460], [560, 530], [760, 440], [950, 520], [1150, 450], [1350, 530], [1540, 440], [1730, 530], [1910, 450]],
   decor: [
-    { at: [760, 430], key: 'egipto-piramide', size: 300 },
-    { at: [1010, 570], key: 'decor-palm', size: 150 },
+    { at: [2120, 470], key: 'egipto-piramide', size: 300 },
+    { at: [1260, 590], key: 'decor-palm', size: 150 },
   ],
   clouds: [{ x: 0.5, y: 130, scale: 1 }],
 };

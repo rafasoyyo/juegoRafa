@@ -1,9 +1,11 @@
 /** Altas del mundo 5: los datos de sus mecánicas. TypeScript puro (sin Phaser). */
 
 import { hz, tone } from '../../audio/layers';
+import { motionEnemy } from '../../enemies/motions/motions';
 import { huecoShape, paredShape, piedrasShape, transporteShape } from '../../challenges/pieces/geometry';
 import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxRecipes, SvgAsset, TrackSources } from '../entry';
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES, TRACK_IDS } from './kinds';
+import { COBRA, DUST_DEVIL, NILE_CROC, NILE_KITE, PIED_KINGFISHER, SCARAB } from './enemies';
 import { NILE_BOAT } from './nile-boat';
 import { SCRIBE_BRIDGE } from './scribe-bridge';
 import { SIGN_DOOR } from './sign-door';
@@ -21,7 +23,14 @@ export const CHALLENGES: ChallengeShapes<(typeof CHALLENGE_KINDS)[number]> = {
 };
 
 /** Colocación y alcance de cada enemigo. */
-export const ENEMIES: EnemyLayouts<(typeof ENEMY_KINDS)[number], EnemySpawn> = {};
+export const ENEMIES: EnemyLayouts<(typeof ENEMY_KINDS)[number], EnemySpawn> = {
+  'nile-croc': motionEnemy('nile-croc', NILE_CROC),
+  'pied-kingfisher': motionEnemy('pied-kingfisher', PIED_KINGFISHER),
+  scarab: motionEnemy('scarab', SCARAB),
+  cobra: motionEnemy('cobra', COBRA),
+  'dust-devil': motionEnemy('dust-devil', DUST_DEVIL),
+  'nile-kite': motionEnemy('nile-kite', NILE_KITE),
+};
 
 /** Lectura, reglas y salto de cada novedad de nivel. */
 export const FEATURES: FeatureShapes<(typeof FEATURE_KINDS)[number]> = {};
@@ -64,6 +73,14 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
       tone(0.34, 0.12, 'sine', [[0, 320], [0.1, 520]], 0.1, 0.01),
     ],
   }),
+  // El cesto tiembla: mimbre que cruje tres veces, cada vez más seguido.
+  'egipto-cesto': () => ({
+    layers: [0, 0.2, 0.36].map((start) => ({ kind: 'noise' as const, start, dur: 0.09, attack: 0.008, gain: 0.2, filterHz: 1700, q: 1.4 })),
+  }),
+  // El milano llama antes de bajar: silbido suave que cae.
+  'egipto-silbido': () => ({
+    layers: [tone(0, 0.42, 'sine', [[0, 1500], [0.12, 1750], [0.4, 1150]], 0.16, 0.03)],
+  }),
 };
 
 /** Partitura de cada melodía: bucle de compases de 4 pulsos en Do mayor pentatónico (`audio/score.ts`). */
@@ -76,6 +93,19 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'egipto-vela', width: 225, height: 141 },
   { file: 'egipto-barquero', width: 154, height: 330 },
   { file: 'egipto-barquero-cabeza', width: 75, height: 95 },
+  { file: 'egipto-cocodrilo', width: 280, height: 80 },
+  { file: 'egipto-martin', width: 184, height: 78 },
+  { file: 'egipto-martin-ala', width: 44, height: 90 },
+  { file: 'egipto-martin-ala-lejos', width: 78, height: 86 },
+  { file: 'egipto-escarabajo', width: 264, height: 116 },
+  { file: 'egipto-bola', width: 100, height: 100 },
+  { file: 'egipto-cesto', width: 144, height: 88 },
+  { file: 'egipto-cobra', width: 82, height: 154 },
+  { file: 'egipto-remolino', width: 144, height: 202 },
+  { file: 'egipto-remolino-rayas', width: 160, height: 202 },
+  { file: 'egipto-milano', width: 239, height: 81 },
+  { file: 'egipto-milano-ala', width: 70, height: 125 },
+  { file: 'egipto-milano-ala-lejos', width: 117, height: 122 },
   // El icono del selector se ve desde otros mundos.
   { file: 'egipto-piramide', width: 192, common: true },
 ];
