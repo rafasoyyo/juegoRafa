@@ -1,7 +1,7 @@
 /**
  * Mundo 5, «La punta de la pirámide» (`docs/MUNDO-5.md`), en construcción: de momento, diez niveles de
  * prueba y una prueba de la bandera prestada. Del 1 al 4, uno por reto; del 5 al 10 se repiten los recorridos
- * de la puerta y del puente para ver los rivales en su nivel. TypeScript puro (sin Phaser).
+ * de la puerta y del puente para ver los rivales en su nivel y, en el 5 y el 8, los bloques que se empujan. TypeScript puro (sin Phaser).
  */
 
 import type { EnemyRules } from '../../enemies/enemy-layout';
@@ -12,7 +12,7 @@ const LEVELS = levelsFrom('egipto', import.meta.glob('../../../../content/levels
 
 /** Cada rival, desde su nivel definitivo. Las cantidades son provisionales, como los recorridos. */
 const ENEMIES: EnemyRules = {
-  perLevel: [2, 3, 4, 4, 6, 7, 8, 8, 9, 9],
+  perLevel: [2, 3, 4, 4, 6, 7, 7, 7, 9, 9],
   kinds: [
     { kind: 'nile-croc', fromLevel: 1 },
     { kind: 'pied-kingfisher', fromLevel: 2 },

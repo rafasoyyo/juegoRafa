@@ -7,6 +7,7 @@ import type { AmbientDefs, ChallengeShapes, EnemyLayouts, FeatureShapes, SfxReci
 import type { AMBIENT_IDS, CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, SFX_NAMES, TRACK_IDS } from './kinds';
 import { COBRA, DUST_DEVIL, NILE_CROC, NILE_KITE, PIED_KINGFISHER, SCARAB } from './enemies';
 import { NILE_BOAT } from './nile-boat';
+import { pushables } from './pushables';
 import { SCRIBE_BRIDGE } from './scribe-bridge';
 import { SIGN_DOOR } from './sign-door';
 import { TEMPLE_SLABS } from './temple-slabs';
@@ -33,7 +34,7 @@ export const ENEMIES: EnemyLayouts<(typeof ENEMY_KINDS)[number], EnemySpawn> = {
 };
 
 /** Lectura, reglas y salto de cada novedad de nivel. */
-export const FEATURES: FeatureShapes<(typeof FEATURE_KINDS)[number]> = {};
+export const FEATURES: FeatureShapes<(typeof FEATURE_KINDS)[number]> = { empujables: pushables };
 
 export const AMBIENTS: AmbientDefs<(typeof AMBIENT_IDS)[number]> = {
   // El delta al amanecer: papiros verdes a lo lejos y caliza clara bajo los pies.
@@ -80,6 +81,17 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
   // El milano llama antes de bajar: silbido suave que cae.
   'egipto-silbido': () => ({
     layers: [tone(0, 0.42, 'sine', [[0, 1500], [0.12, 1750], [0.4, 1150]], 0.16, 0.03)],
+  }),
+  // Un trozo del roce del sillar por su carril: se repite mientras se empuja.
+  'egipto-arrastre': () => ({
+    layers: [{ kind: 'noise', start: 0, dur: 0.3, attack: 0.06, gain: 0.14, filterHz: 320, q: 0.9 }],
+  }),
+  // El sillar da en el tope: golpe grave y seco.
+  'egipto-tope': () => ({
+    layers: [
+      tone(0, 0.2, 'triangle', [[0, 170], [0.15, 95]], 0.5, 0.005),
+      { kind: 'noise', start: 0, dur: 0.08, attack: 0.005, gain: 0.22, filterHz: 700, q: 1 },
+    ],
   }),
 };
 

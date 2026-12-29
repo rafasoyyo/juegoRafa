@@ -5,6 +5,7 @@ import type { ChallengeMechanics, EnemyViews, FeatureViews, FinaleDefs, GoalDraw
 import type { CHALLENGE_KINDS, ENEMY_KINDS, EnemySpawn, FEATURE_KINDS, FINALE_KINDS, GOAL_KINDS } from './kinds';
 import { cobra, dustDevil, nileCroc, nileKite, piedKingfisher, scarab } from './enemies-view';
 import { nileBoat } from './nile-boat-view';
+import { pushablesView } from './pushables-view';
 import { scribeBridge } from './scribe-bridge-view';
 import { signDoor } from './sign-door-view';
 import { templeSlabsMechanic } from './temple-slabs-view';
@@ -22,7 +23,7 @@ export const ENEMIES: EnemyViews<(typeof ENEMY_KINDS)[number], EnemySpawn> = {
 };
 
 /** Comportamiento y dibujo de cada novedad de nivel. */
-export const FEATURES: FeatureViews<(typeof FEATURE_KINDS)[number]> = {};
+export const FEATURES: FeatureViews<(typeof FEATURE_KINDS)[number]> = { empujables: pushablesView };
 
 /** Zonas de la pantalla, pictograma y, si la tiene, vista propia de cada prueba. */
 export const QUIZZES: QuizLooks<(typeof QUIZ_KINDS)[number]> = {};
