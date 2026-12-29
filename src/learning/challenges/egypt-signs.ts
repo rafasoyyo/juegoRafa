@@ -14,3 +14,12 @@ const ALIKE: readonly (readonly [Sign, Sign])[] = [
 ];
 
 export const alike = (a: Sign, b: Sign): boolean => a !== b && ALIKE.some((pair) => pair.includes(a) && pair.includes(b));
+
+/** Color con el que se pinta cada signo: los del mismo color se confunden más. */
+const INKS: readonly (readonly Sign[])[] = [
+  ['sol', 'pan', 'estrella', 'casa'],
+  ['agua', 'ojo', 'junco', 'pez'],
+  ['ave', 'barca', 'mano', 'flor'],
+];
+
+export const sameInk = (a: Sign, b: Sign): boolean => INKS.some((ink) => ink.includes(a) && ink.includes(b));

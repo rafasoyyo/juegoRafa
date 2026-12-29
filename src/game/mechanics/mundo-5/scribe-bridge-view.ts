@@ -73,7 +73,7 @@ function basket(scene: Phaser.Scene): Phaser.GameObjects.GameObject[] {
 }
 
 /** Las piedras de un bloque: las decenas en cestas y el resto, sueltas en filas de tres. */
-function amount(scene: Phaser.Scene, n: number): Phaser.GameObjects.GameObject[] {
+export function amount(scene: Phaser.Scene, n: number): Phaser.GameObjects.GameObject[] {
   const baskets = Math.floor(n / TEN);
   const loose = n % TEN;
   const side = baskets ? 16 : 20;
