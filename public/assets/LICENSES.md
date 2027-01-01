@@ -149,6 +149,9 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 | `svg/egipto-barquero.svg`, `svg/egipto-barquero-cabeza.svg` | propio: el barquero del boceto del mundo 5, con la cabeza aparte para que diga que no |
 | `svg/egipto-cocodrilo.svg`, `svg/egipto-martin.svg`, `svg/egipto-martin-ala.svg`, `svg/egipto-martin-ala-lejos.svg`, `svg/egipto-escarabajo.svg`, `svg/egipto-bola.svg`, `svg/egipto-cesto.svg`, `svg/egipto-cobra.svg`, `svg/egipto-remolino.svg`, `svg/egipto-remolino-rayas.svg`, `svg/egipto-milano.svg`, `svg/egipto-milano-ala.svg`, `svg/egipto-milano-ala-lejos.svg` | propios: los seis rivales del boceto del mundo 5, con las piezas que se mueven aparte |
 | `svg/egipto-mono.svg`, `svg/egipto-manta.svg` | propios: el mono y la manta de las palabras de la prueba «¿Qué significa?» |
+| `svg/egipto-papiros.svg`, `svg/egipto-ibis.svg`, `svg/egipto-palmera.svg`, `svg/egipto-adobe.svg`, `svg/egipto-velero.svg`, `svg/egipto-cantera.svg`, `svg/egipto-sillares.svg`, `svg/egipto-penasco.svg`, `svg/egipto-templo.svg`, `svg/egipto-columna.svg`, `svg/egipto-estanque.svg`, `svg/egipto-papel.svg`, `svg/egipto-rollos.svg`, `svg/egipto-obra.svg`, `svg/egipto-gran-piramide.svg`, `svg/egipto-muelle.svg` | propios: los adornos de los 12 paisajes y del mapa del mundo 5 |
+| `svg/egipto-escriba.svg`, `svg/egipto-obrero.svg`, `svg/egipto-bolsa.svg`, `svg/egipto-punta.svg`, `svg/egipto-trigo.svg`, `svg/egipto-arcos.svg` | propios: la escriba, el obrero, la bolsa de lino, la punta dorada, el barco del trigo y la ciudad de arcos del boceto del mundo 5 |
+| `svg/egipto-taller.svg`, `svg/egipto-medalla.svg` | propios: el castillo del mundo 5 (el taller de la escriba junto a la pirámide) y su medalla del ojo |
 | `svg/egipto-piramide.svg` | propio: la pirámide con su punta dorada del boceto del mundo 5 |
 
 ### Mundo 6: Roma

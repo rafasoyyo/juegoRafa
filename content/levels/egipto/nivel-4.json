@@ -1,31 +1,33 @@
 {
-  "ambient": "delta-nilo",
-  "length": 161,
-  "steps": [],
+  "ambient": "palmeral",
+  "length": 159.1,
+  "steps": [
+    { "x": 73.5, "width": 3, "height": 1 }
+  ],
   "platforms": [],
   "blocks": [
-    { "x": 12.5, "row": "low" },
-    { "x": 13.7, "row": "low" },
-    { "x": 22.7, "row": "high" },
-    { "x": 23.9, "row": "high" },
-    { "x": 56.5, "row": "low" },
-    { "x": 57.7, "row": "low" },
-    { "x": 58.9, "row": "low" },
-    { "x": 70.3, "row": "high" },
-    { "x": 71.5, "row": "high" },
-    { "x": 72.7, "row": "high" },
-    { "x": 103.5, "row": "low" },
-    { "x": 104.7, "row": "low" },
-    { "x": 115.9, "row": "high" },
-    { "x": 117.1, "row": "high" },
-    { "x": 148.1, "row": "low" },
-    { "x": 149.3, "row": "low" },
-    { "x": 150.5, "row": "low" }
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 46.5, "row": "high" },
+    { "x": 47.7, "row": "high" },
+    { "x": 75, "row": "high", "on": "step" },
+    { "x": 100.2, "row": "low" },
+    { "x": 101.4, "row": "low" },
+    { "x": 115.6, "row": "high" },
+    { "x": 116.8, "row": "high" },
+    { "x": 143.1, "row": "low" },
+    { "x": 144.3, "row": "low" },
+    { "x": 145.5, "row": "low" }
   ],
-  "spikes": [],
+  "spikes": [
+    { "x": 38.9, "width": 1 },
+    { "x": 108, "width": 1 }
+  ],
   "challenges": [
-    { "kind": "temple-slabs", "x": 36, "demo": true },
-    { "kind": "temple-slabs", "x": 83 },
-    { "kind": "temple-slabs", "x": 126 }
+    { "kind": "sign-door", "x": 29.3 },
+    { "kind": "scribe-bridge", "x": 61.9, "demo": true },
+    { "kind": "sign-door", "x": 90.1 },
+    { "kind": "scribe-bridge", "x": 131 }
   ]
 }

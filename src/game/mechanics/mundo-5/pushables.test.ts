@@ -107,7 +107,7 @@ describe('bloques que se empujan: el movimiento', () => {
 });
 
 describe('bloques que se empujan en los niveles', () => {
-  it('uno en el nivel 5 y dos en el 8', () => {
+  it('uno en el nivel 5, el primero, y dos en el 8', () => {
     const count = EGIPTO.levels.map((l) => (l.features?.find((f) => f.kind === 'empujables')?.data as Pushable[] | undefined)?.length ?? 0);
     expect(count.findIndex((n) => n > 0) + 1).toBe(5);
     expect(count[4]).toBe(1);

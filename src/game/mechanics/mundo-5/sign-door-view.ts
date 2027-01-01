@@ -265,7 +265,7 @@ class SignDoorLook implements PieceLook {
 
 export const signDoor: ChallengeMechanic = pared<SignDoorChallenge>({
   size: SIGN_DOOR,
-  planner: (band, rng) => signDoors(band, rng),
+  planner: (band, rng, grade) => signDoors(band, rng, grade),
   options: (plan) => plan.options.length,
   look: (stage, plan) => new SignDoorLook(stage, plan),
 });

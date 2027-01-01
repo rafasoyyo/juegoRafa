@@ -19,7 +19,7 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 3 bis. Grado de los retos
 
-- [ ] 3.3 Con `escalera-de-dificultad` ya en `dev`: grados 1, 2 y 3 en `sign-door` y `scribe-bridge`; los retos C y D nacen ya con ellos. Verificar con Vitest y muchas semillas que cada grado respeta los valores de `docs/MUNDO-5.md`.
+- [x] 3.3 Con `escalera-de-dificultad` ya en `dev`: grados 1, 2 y 3 en `sign-door` y `scribe-bridge`; los retos C y D nacen ya con ellos. Verificar con Vitest y muchas semillas que cada grado respeta los valores de `docs/MUNDO-5.md`.
 
 ## 4. Reto C: la barca del Nilo (rama `mundo5-reto-nile-boat`, en paralelo)
 
@@ -48,24 +48,24 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 9. Mapa, meta y final (rama `mundo5-mapa`, en paralelo)
 
-- [ ] 9.1 Meta `pyramid-blocks` y mapa de dos pantallas. Verificar con pruebas de 0, 1 y 12 piezas, y que el selector no tapa nada a 844×390.
-- [ ] 9.2 Final del mundo. Verificar que se ve una vez, se salta tocando y se queda en el paso 2 si falta el mundo 6.
+- [x] 9.1 Meta `pyramid-blocks` y mapa de dos pantallas. Verificar con pruebas de 0, 1 y 12 piezas, y que el selector no tapa nada a 844×390.
+- [x] 9.2 Final del mundo. Verificar que se ve una vez, se salta tocando y se queda en el paso 2 si falta el mundo 6.
 
 ## 10. Castillo (rama `mundo5-castillo`, después de los retos)
 
-- [ ] 10.1 «El taller de la escriba» con la medalla del ojo. Verificar que siempre da la medalla y que se ve en el selector.
+- [x] 10.1 «El taller de la escriba» con la medalla del ojo. Verificar que siempre da la medalla y que se ve en el selector.
 
 ## 11. Contenido (rama `mundo5-niveles`, al final)
 
-- [ ] 11.1 12 paisajes y la paleta. Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
-- [ ] 11.2 12 recorridos en `content/levels/egipto/` según la tabla de `docs/MUNDO-5.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/egipto`.
+- [x] 11.1 12 paisajes y la paleta. Verificar con `npx vitest run src/game/levels/ambients.test.ts` y una captura de cada uno.
+- [x] 11.2 12 recorridos en `content/levels/egipto/` según la tabla de `docs/MUNDO-5.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/egipto`.
 - [ ] 11.3 Música y efectos. Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
 
 ## 12. Comprobación final
 
-- [ ] 12.1 Presupuesto de `performance` en el nivel más largo y en uno con la novedad, con la CPU frenada ×4. Verificar anotando media y percentil 95 en la PR.
-- [ ] 12.2 Recorrido completo del mundo y del castillo a 844×390 y a 1024×768 en las tres franjas de edad. Verificar con capturas.
-- [ ] 12.3 `npm test` y `npm run build` pasan.
+- [x] 12.1 Presupuesto de `performance` en el nivel más largo y en uno con la novedad, con la CPU frenada ×4. Verificar anotando media y percentil 95 en la PR.
+- [x] 12.2 Recorrido completo del mundo y del castillo a 844×390 y a 1024×768 en las tres franjas de edad. Verificar con capturas.
+- [x] 12.3 `npm test` y `npm run build` pasan.
 
 ## Workflow follow-up
 
