@@ -13,6 +13,12 @@ recursos de terceros con copyright (ni personajes, ni logos, ni música).
 La OFL permite usar, incrustar y redistribuir la fuente con el juego, siempre que se mantenga el aviso
 de copyright y la licencia, y que no se venda la fuente sola.
 
+## Voz de Lalo (`assets/voice/`)
+
+| Archivo | Origen | Licencia |
+|---|---|---|
+| `voice/*.mp3` | Frases propias (`scripts/voz-de-lalo/frases.json`) leídas por un generador de voz, Supertonic 2 de Supertone Inc. (https://huggingface.co/Supertone/supertonic-2), voz 8. **No es la voz de una persona: está generada por ordenador** | El modelo es OpenRAIL-M, que no reclama derechos sobre los audios y pide avisar de que son generados. El aviso está también en el bocadillo de Lalo. El modelo no va con el juego |
+
 ## Gráficos SVG (`assets/svg/`)
 
 Propios del proyecto. Los trazados salen del lienzo de diseño del juego («Juego educativo - diseños»,

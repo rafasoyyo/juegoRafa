@@ -3,12 +3,14 @@ import { midiToHz } from './notes';
 import { loadMuted, saveMutedLocally } from './mute-pref';
 import { eventsBetween, secondsPerBeat, TRACKS, type ScoreEvent, type Track, type TrackId } from './score';
 import { recipe, type Layer, type SfxName, type SfxOptions } from './sfx';
+import { loadClip } from './lalo-clips';
 import { Speech } from './speech';
 
 /** Mezcla fija (los deslizadores llegarán con el panel de padres). */
 const MASTER_GAIN = 0.6;
 const MUSIC_GAIN = 0.35;
 const SFX_GAIN = 0.8;
+const VOICE_GAIN = 1.5;
 
 /** Planificador de música: cada cuánto despierta y cuánto programa por delante (segundos). */
 const TICK_MS = 25;
@@ -51,7 +53,13 @@ class AudioEngine {
   private playing: Playing | undefined;
   private timer: ReturnType<typeof setInterval> | undefined;
   private lastTapAt = -Infinity;
+  /** Voz del dispositivo, para las frases sin audio. */
   private readonly speech = new Speech();
+  /** Última frase preparada: solo se guarda una. */
+  private clip: { text: string; buffer: Promise<AudioBuffer | null> } | undefined;
+  private voice: AudioBufferSourceNode | undefined;
+  /** Cambia con cada frase y al callarse: descarta un audio que llega tarde. */
+  private voiceTurn = 0;
 
   /** Se llama una vez al arrancar (en `BootScene`). */
   init(game: Phaser.Game): void {
@@ -59,7 +67,7 @@ class AudioEngine {
     this.game = game;
     game.sound.mute = this.isMuted;
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) this.speech.stop();
+      if (document.hidden) this.hush();
     });
     const manager = game.sound;
     if (!(manager instanceof Phaser.Sound.WebAudioSoundManager)) return;
@@ -117,7 +125,7 @@ class AudioEngine {
     if (muted === this.isMuted) return;
     this.isMuted = muted;
     saveMutedLocally(muted);
-    if (muted) this.speech.stop();
+    if (muted) this.hush();
     if (this.game) this.game.sound.mute = muted;
     const ctx = this.ctx;
     if (!ctx || !this.master) return;
@@ -154,13 +162,48 @@ class AudioEngine {
     for (const layer of recipe(name, opts).layers) this.playLayer(layer, t0, this.sfxBus);
   }
 
-  /** Lalo dice la frase con la voz del dispositivo. En silencio no dice nada. */
+  /** Deja lista una frase para que suene al momento cuando se pida. */
+  prepare(text: string): void {
+    if (this.ctx && this.clip?.text !== text) this.clip = { text, buffer: loadClip(this.ctx, text) };
+  }
+
+  /** Lalo dice la frase, desde el principio. En silencio no dice nada. */
   say(text: string): void {
-    if (this.started && !this.isMuted) this.speech.say(text);
+    if (!this.started || this.isMuted) return;
+    this.hush();
+    const ctx = this.ctx;
+    if (!ctx || !this.master) {
+      this.speech.say(text);
+      return;
+    }
+    const turn = this.voiceTurn;
+    const out = this.master;
+    this.prepare(text);
+    void this.clip?.buffer.then((buffer) => {
+      if (turn !== this.voiceTurn) return;
+      if (!buffer) {
+        // Puede haber fallado la red: la próxima vez se vuelve a intentar.
+        this.clip = undefined;
+        this.speech.say(text);
+        return;
+      }
+      const gain = ctx.createGain();
+      gain.gain.value = VOICE_GAIN;
+      gain.connect(out);
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(gain);
+      src.onended = () => gain.disconnect();
+      src.start();
+      this.voice = src;
+    });
   }
 
   /** Lalo se calla. */
   hush(): void {
+    this.voiceTurn += 1;
+    this.voice?.stop();
+    this.voice = undefined;
     this.speech.stop();
   }
 
