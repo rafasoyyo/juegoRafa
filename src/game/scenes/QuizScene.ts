@@ -47,6 +47,7 @@ import {
   marks,
   result,
   revealQuestion,
+  spokenHelp,
   tap,
   usedOptions,
   visualKey,
@@ -196,7 +197,10 @@ export class QuizScene extends Phaser.Scene {
     // Esc cierra el bocadillo; el listener se quita al apagar la escena.
     const onEsc = (): void => this.bubble?.close();
     this.input.keyboard?.on('keydown-ESC', onEsc);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.keyboard?.off('keydown-ESC', onEsc));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.input.keyboard?.off('keydown-ESC', onEsc);
+      audio.hush();
+    });
     onResize(this, (w) => {
       this.tweens.killAll();
       this.time.removeAllEvents();
@@ -221,10 +225,10 @@ export class QuizScene extends Phaser.Scene {
     const sky = skyKey(this.recap.ambient as AmbientId);
     addSky(this, !AREAS[this.kind].plainSky && this.textures.exists(sky) ? sky : 'sky');
     this.lalo = drawLalo(this, 32, 24, { question: true });
-    // Tocar a Lalo abre el bocadillo del adulto (la demostración se repite desde ahí).
+    // Tocar a Lalo le hace leer la ayuda al niño y abre el bocadillo del adulto (la demostración se repite desde ahí).
     const laloImg = this.lalo.list[0] as Phaser.GameObjects.Image;
     laloImg.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, () => {
-      if (!this.busy && !this.guideOpen && !isFinished(this.run)) this.openGuide();
+      if (!this.guideOpen && !isFinished(this.run) && (!this.busy || this.canCutHelp(false))) this.openGuide();
     });
 
     // En el castillo, el castillo en lugar del dibujo de la prueba.
@@ -247,8 +251,11 @@ export class QuizScene extends Phaser.Scene {
 
   private openGuide(): void {
     this.guideOpen = true;
-    this.stopDemo();
+    this.cutHelp();
     this.bubble?.open(this.guideText());
+    const q = currentQuestion(this.run);
+    // Al levantar el dedo: iOS solo deja hablar entonces. La voz sigue al cerrar el bocadillo, para oírla mirando la pregunta.
+    if (q) this.input.once(Phaser.Input.Events.POINTER_UP, () => audio.say(spokenHelp(q)));
   }
 
   /** Texto para el adulto: el de la prueba o, en el castillo, el de la prueba de la pregunta en pantalla. */
@@ -654,14 +661,17 @@ export class QuizScene extends Phaser.Scene {
 
   // --- Toques -------------------------------------------------------------------------------------
 
+  /** Si un toque puede cortar la ayuda en curso (spec `flag-quiz`, «Responder corta la ayuda»). */
+  private canCutHelp(spent: boolean): boolean {
+    const locked = !this.helping || this.introPlaying || (this.view?.helpLocked() ?? false);
+    return answersDuringHelp({ sinceMs: this.time.now - this.helpFrom, locked, spent });
+  }
+
   private onTap(id: number): void {
     if (this.guideOpen || isFinished(this.run)) return;
-    if (this.busy) {
-      const locked = !this.helping || this.introPlaying || (this.view?.helpLocked() ?? false);
-      const spent = dimmedOptions(this.run).has(id) || usedOptions(this.run).has(id);
-      if (!answersDuringHelp({ sinceMs: this.time.now - this.helpFrom, locked, spent })) return;
-    }
+    if (this.busy && !this.canCutHelp(dimmedOptions(this.run).has(id) || usedOptions(this.run).has(id))) return;
     this.cutHelp();
+    audio.hush();
     const q = currentQuestion(this.run)!;
     const ev = tap(this.run, id);
     this.react(q, ev);

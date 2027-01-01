@@ -3,6 +3,7 @@ import { midiToHz } from './notes';
 import { loadMuted, saveMutedLocally } from './mute-pref';
 import { eventsBetween, secondsPerBeat, TRACKS, type ScoreEvent, type Track, type TrackId } from './score';
 import { recipe, type Layer, type SfxName, type SfxOptions } from './sfx';
+import { Speech } from './speech';
 
 /** Mezcla fija (los deslizadores llegarán con el panel de padres). */
 const MASTER_GAIN = 0.6;
@@ -50,12 +51,16 @@ class AudioEngine {
   private playing: Playing | undefined;
   private timer: ReturnType<typeof setInterval> | undefined;
   private lastTapAt = -Infinity;
+  private readonly speech = new Speech();
 
   /** Se llama una vez al arrancar (en `BootScene`). */
   init(game: Phaser.Game): void {
     if (this.ctx) return;
     this.game = game;
     game.sound.mute = this.isMuted;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.speech.stop();
+    });
     const manager = game.sound;
     if (!(manager instanceof Phaser.Sound.WebAudioSoundManager)) return;
     const ctx = manager.context;
@@ -112,6 +117,7 @@ class AudioEngine {
     if (muted === this.isMuted) return;
     this.isMuted = muted;
     saveMutedLocally(muted);
+    if (muted) this.speech.stop();
     if (this.game) this.game.sound.mute = muted;
     const ctx = this.ctx;
     if (!ctx || !this.master) return;
@@ -146,6 +152,16 @@ class AudioEngine {
       this.lastTapAt = t0;
     }
     for (const layer of recipe(name, opts).layers) this.playLayer(layer, t0, this.sfxBus);
+  }
+
+  /** Lalo dice la frase con la voz del dispositivo. En silencio no dice nada. */
+  say(text: string): void {
+    if (this.started && !this.isMuted) this.speech.say(text);
+  }
+
+  /** Lalo se calla. */
+  hush(): void {
+    this.speech.stop();
   }
 
   // --- Música ---------------------------------------------------------------------------------
