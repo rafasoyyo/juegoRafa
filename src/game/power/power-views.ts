@@ -40,6 +40,7 @@ const VIEWS: Readonly<Record<PowerEffect, EffectView>> = {
   stomp: { width: 92, depth: 11.2, hidesLegs: true, place: (img, p, s) => img.setPosition(p.x, p.y - (p.airborne ? 16 : 20 + Math.abs(Math.sin(p.time / 90)) * (p.working ? 5 : 0))).setScale(s * p.side, s) },
   calm: { width: 74, depth: 11.2, glow: true, place: (img, p, s) => img.setPosition(p.x + p.side * 50, p.y - 66).setAngle(p.side * 14 + Math.sin(p.time / 120) * 2).setScale(s * (1 + Math.sin(p.time / 70) * 0.03), s) },
   fly: { width: 150, depth: 11.2, hidesLegs: true, place: (img, p, s) => img.setPosition(p.x, p.y - 20 + Math.sin(p.time / 160) * 2).setAngle(p.airborne ? -p.side * 5 : 0).setScale(s * (p.airborne ? 1 + Math.sin(p.time / 22) * 0.05 : 1), s) },
+  drive: { width: 138, depth: 11.2, hidesLegs: true, place: (img, p, s) => img.setPosition(p.x, p.y - 42 + (p.airborne ? 0 : Math.sin(p.time / 45) * (p.working ? 2 : 0))).setAngle(p.airborne ? -p.side * 6 : 0).setScale(s * p.side, s) },
 };
 
 /** Plegado: pequeño y apagado, a la espalda. */

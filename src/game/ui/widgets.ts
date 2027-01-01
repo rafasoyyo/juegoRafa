@@ -479,7 +479,7 @@ export function bump(scene: Phaser.Scene, target: Phaser.GameObjects.Components.
 /** Grosor dibujado de una plataforma (su cuerpo físico es algo más grueso, ver `LevelScene`). */
 export const PLATFORM_THICKNESS = 36;
 /** Piedra de las lajas. */
-const SLAB = { mid: 0x9aa3b2, dark: 0x6b7588 } as const;
+const GREY_SLAB = { mid: 0x9aa3b2, dark: 0x6b7588 } as const;
 
 /** Escalón: tierra con hierba encima, esquinas de arriba redondeadas; llega hasta dentro del suelo. */
 export function drawStep(scene: Phaser.Scene, x: number, width: number, top: number, groundTop: number, colors: GroundColors): Phaser.GameObjects.Image[] {
@@ -512,6 +512,7 @@ export function drawPlatform(scene: Phaser.Scene, x: number, width: number, top:
     // Piedra partida: cantos en ángulo, la cara de abajo en sombra y dos grietas.
     const points = (list: readonly (readonly [number, number])[]): Phaser.Math.Vector2[] => list.map(([px, py]) => ({ x: px, y: py })) as Phaser.Math.Vector2[];
     const r = x + width;
+    const SLAB = ambient.slab ?? GREY_SLAB;
     g.fillStyle(SLAB.dark).fillPoints(points([[x, top + 2], [r, top + 2], [r - 8, top + 22], [r - 34, top + h], [x + width * 0.55, top + h - 5], [x + 30, top + h + 3], [x + 6, top + 20]]), true);
     g.fillStyle(SLAB.mid).fillPoints(points([[x, top + 2], [r, top + 2], [r - 10, top + 19], [x + 8, top + 19]]), true);
     g.lineStyle(3, SLAB.dark).lineBetween(x + width * 0.3, top + 8, x + width * 0.36, top + 20).lineBetween(x + width * 0.72, top + 8, x + width * 0.68, top + 20);

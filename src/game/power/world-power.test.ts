@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GRAVITY, JUMP_SPEED } from '../level-course';
+import { GRAVITY, GROUND_TOP, JUMP_SPEED } from '../level-course';
 import { NORMAL_JUMP } from '../levels/jump';
 import { toWorld } from '../levels/parse';
 import { RUN_SPEED, TILE } from '../levels/types';
@@ -10,10 +10,13 @@ import { BOOST_HEIGHT, boostedJump } from './power';
 import {
   FLY_CAP,
   FLY_RISE,
+  fasterJump,
   FOLD_BEFORE,
   foldZones,
   freeTrack,
   GLIDE_FALL,
+  PAVE_REACH,
+  paveState,
   pickPowerBlock,
   POWER_RULES,
   powerBlocks,
@@ -81,6 +84,19 @@ describe('efectos', () => {
     expect(c.air({ ...AIR, vy: 900 })).toBeLessThan(900);
   });
 
+  it('carro: las losas salen al acercarse, aguantan hasta que Rufo sale y nunca lo pillan dentro', () => {
+    const pit = { index: 0, x: 1000, width: 144 };
+    const at = (x: number, on: boolean, driving: boolean, bottom = GROUND_TOP): boolean => paveState(pit, on, driving, x, 50, bottom);
+    expect(at(1000 - PAVE_REACH - 60, false, true)).toBe(false);
+    expect(at(1000 - PAVE_REACH, false, true)).toBe(true);
+    expect(at(900, false, false)).toBe(false);
+    // El poder se acaba o se pliega con Rufo encima: siguen hasta que pisa fuera.
+    expect(at(1050, true, false)).toBe(true);
+    expect(at(1150, true, false)).toBe(false);
+    // Lo coge cayendo dentro: no salen bajo sus pies.
+    expect(at(1050, false, true, GROUND_TOP + 30)).toBe(false);
+  });
+
   it('dura su tiempo de juego y, si se acaba en el aire, espera a que pise', () => {
     const c = clock('fly');
     expect(c.tick(0, WORLD_POWER_MS - 1, true, true)).toBe(false);
@@ -125,6 +141,8 @@ describe('ningún poder salta un reto', () => {
     expect(carry(0, ledge + RISE, RUN_SPEED)).toBeLessThan(before);
     expect(carry(JUMP_SPEED, ledge + RISE, RUN_SPEED)).toBeLessThan(before);
     expect(carry(FLY_RISE, Math.max(FLY_CAP, ledge + RISE), RUN_SPEED)).toBeLessThan(before);
+    // El carro corre más, pero salta lo de siempre.
+    expect(carry(JUMP_SPEED, ledge, fasterJump(NORMAL_JUMP, powerRule('drive').run!).run)).toBeLessThan(before);
     // También con la fuerza de la fresa.
     const berry = boostedJump(NORMAL_JUMP);
     expect(carry(berry.speed, RISE * BOOST_HEIGHT, berry.run)).toBeLessThan(before);

@@ -5,7 +5,8 @@
 
 import { GROUND_TOP } from '../level-course';
 import { challengeZone } from '../levels/challenge-shapes';
-import { TILE, type WorldLevel } from '../levels/types';
+import type { JumpProfile } from '../levels/jump';
+import { TILE, type WorldLevel, type WorldSpike } from '../levels/types';
 
 /** Lo que el poder necesita saber del fotograma. */
 export interface PowerMoment {
@@ -34,6 +35,10 @@ export interface PowerRule {
   rivals?: number;
   /** Cuánto crece la luz de Rufo en las cuevas. */
   light?: number;
+  /** Cuánto más corre, sin sumarse a la fresa. */
+  run?: number;
+  /** Cubre con losas los fosos por los que pasa. */
+  paves?: boolean;
 }
 
 /** Caída con la cometa y subida, bajada y tope (altura de los pies) del escarabajo. */
@@ -62,10 +67,28 @@ export const POWER_RULES = {
       return m.vy > FLY_FALL ? FLY_FALL : undefined;
     },
   },
+  /** Carro: corre más y los fosos se cubren de losas a su paso. */
+  drive: { folds: true, run: 1.25, paves: true },
 } as const satisfies Record<string, PowerRule>;
 
 export type PowerEffect = keyof typeof POWER_RULES;
 export const powerRule = (effect: PowerEffect): PowerRule => POWER_RULES[effect];
+
+/** El salto `jump` yendo `factor` veces más deprisa. */
+export const fasterJump = (jump: Readonly<JumpProfile>, factor: number): JumpProfile => ({ ...jump, run: jump.run * factor });
+
+/** Hasta dónde llegan las losas por delante y por detrás de Rufo, en px. */
+export const PAVE_REACH = 6 * TILE;
+
+/**
+ * ¿Hay losas sobre el foso `pit`? Salen al acercarse con el poder (nunca con Rufo ya dentro, que lo encajarían) y,
+ * si se acaba o se pliega encima, no se quitan hasta que sale. El cuerpo va de `x` a `x + width`, con los pies en `bottom`.
+ */
+export function paveState(pit: WorldSpike, on: boolean, driving: boolean, x: number, width: number, bottom: number): boolean {
+  const over = x < pit.x + pit.width && x + width > pit.x;
+  if (over) return on || (driving && bottom <= GROUND_TOP + 1);
+  return driving && x < pit.x + pit.width + PAVE_REACH && x + width > pit.x - PAVE_REACH;
+}
 
 /** Poder de un mundo: su efecto y el dibujo del objeto, `public/assets/svg/power/<item>.svg`. */
 export interface WorldPower {
