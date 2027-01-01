@@ -19,7 +19,7 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 3 bis. Grado de los retos
 
-- [ ] 3.3 Con `escalera-de-dificultad` ya en `dev`: grados 1, 2 y 3 en `sign-door` y `scribe-bridge`; los retos C y D nacen ya con ellos. Verificar con Vitest y muchas semillas que cada grado respeta los valores de `docs/MUNDO-5.md`.
+- [x] 3.3 Con `escalera-de-dificultad` ya en `dev`: grados 1, 2 y 3 en `sign-door` y `scribe-bridge`; los retos C y D nacen ya con ellos. Verificar con Vitest y muchas semillas que cada grado respeta los valores de `docs/MUNDO-5.md`.
 
 ## 4. Reto C: la barca del Nilo (rama `mundo5-reto-nile-boat`, en paralelo)
 

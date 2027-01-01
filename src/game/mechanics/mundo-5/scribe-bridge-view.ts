@@ -318,7 +318,7 @@ class ScribeBridgeLook implements PieceLook {
 
 export const scribeBridge: ChallengeMechanic = hueco<ScribeBridgeChallenge>({
   size: SCRIBE_BRIDGE,
-  planner: (band, rng) => scribeBridges(band, rng),
+  planner: (band, rng, grade) => scribeBridges(band, rng, grade),
   options: (plan) => plan.options.length,
   look: (stage, plan) => new ScribeBridgeLook(stage, plan),
 });
