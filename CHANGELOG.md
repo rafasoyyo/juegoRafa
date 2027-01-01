@@ -4,6 +4,11 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 ## Próxima versión
 
+- Lalo lee la ayuda con una voz más natural, igual en todos los dispositivos y también sin conexión.
+- El botón «ver otra vez» ya no tapa el texto del bocadillo de Lalo en las tablets.
+
+## 1.1.0 (1 de enero de 2027)
+
 - Las versiones de prueba muestran su propio número en la pantalla de inicio, con la rama y un contador.
 - Rufo ya no se queda rebotando dentro de un foso si el niño no suelta la flecha: siempre acaba el rebote fuera.
 - El tiranosaurio es más pequeño y más lento: se salta parado, de frente y cuando se aleja, también con un toque corto si está parado.

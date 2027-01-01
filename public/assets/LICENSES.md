@@ -13,6 +13,12 @@ recursos de terceros con copyright (ni personajes, ni logos, ni música).
 La OFL permite usar, incrustar y redistribuir la fuente con el juego, siempre que se mantenga el aviso
 de copyright y la licencia, y que no se venda la fuente sola.
 
+## Voz de Lalo (`assets/voice/`)
+
+| Archivo | Origen | Licencia |
+|---|---|---|
+| `voice/*.mp3` | Frases propias (`scripts/voz-de-lalo/frases.json`) leídas por un generador de voz, Supertonic 2 de Supertone Inc. (https://huggingface.co/Supertone/supertonic-2), voz 8. **No es la voz de una persona: está generada por ordenador** | El modelo es OpenRAIL-M, que no reclama derechos sobre los audios y pide avisar de que son generados. El aviso está también en el bocadillo de Lalo. El modelo no va con el juego |
+
 ## Gráficos SVG (`assets/svg/`)
 
 Propios del proyecto. Los trazados salen del lienzo de diseño del juego («Juego educativo - diseños»,
@@ -85,8 +91,8 @@ Licencia: la del repositorio.
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
 | `svg/lalo.svg` | lienzo de diseño |
 | `svg/icon-album.svg`, `svg/icon-den.svg` | propios: botones del álbum de amigos y de la madriguera |
-| `svg/friends/<mundo>/*.svg` | propios: los 60 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
-| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg` | propios: el poder de cada mundo |
+| `svg/friends/<mundo>/*.svg` | propios: los 72 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
+| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg` | propios: el poder de cada mundo |
 | `svg/den/*.svg` | propios: los muebles de la madriguera (camas, lámparas, plantas, alfombras y juguetes) |
 | `svg/snail.svg` | derivado: caracol propio (distractor de la prueba de la bandera), en la paleta y el estilo del lienzo |
 | `svg/star-empty.svg` | lienzo de diseño |
@@ -160,7 +166,15 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 
 ### Mundo 6: Roma
 
-Todavía no hay ninguno.
+| Archivo | Origen |
+|---|---|
+| `svg/roma-soldado.svg`, `svg/roma-ingeniera.svg` | propios: la legión del reto de las filas y la ingeniera que enseña el agua, del boceto del mundo 6 |
+| `svg/roma-buey.svg`, `svg/roma-rueda.svg` | propios: el buey del carro y su rueda |
+| `svg/roma-granada.svg`, `svg/roma-sandalia.svg`, `svg/roma-mano.svg`, `svg/roma-cubo.svg`, `svg/roma-anfora.svg` | propios: lo que se agrupa y se cuenta en los retos y las pruebas del mundo 6 |
+| `svg/roma-rata.svg`, `svg/roma-urraca.svg`, `svg/roma-urraca-ala.svg`, `svg/roma-urraca-ala-lejos.svg`, `svg/roma-oca.svg`, `svg/roma-jabali.svg`, `svg/roma-perro.svg` | propios: los rivales del mundo 6 (el ánfora que rueda es la de arriba), con las alas de la urraca aparte para moverlas |
+| `svg/roma-cipres.svg`, `svg/roma-pino.svg`, `svg/roma-olivo.svg`, `svg/roma-casa.svg`, `svg/roma-templo.svg`, `svg/roma-tienda.svg`, `svg/roma-barco.svg`, `svg/roma-puesto.svg`, `svg/roma-horno.svg`, `svg/roma-termas.svg`, `svg/roma-fuente.svg`, `svg/roma-columna.svg`, `svg/roma-anforas.svg`, `svg/roma-arcos.svg`, `svg/roma-obra.svg` | propios: los adornos de los paisajes y del mapa del mundo 6 |
+| `svg/roma-fuente-llena.svg`, `svg/roma-gente.svg`, `svg/roma-jardin.svg` | propios: el final del mundo 6, con la fuente llena, la gente y el jardín de la ciudad |
+| `svg/roma-casa-agua.svg`, `svg/roma-medalla.svg`, `svg/roma-icono.svg` | propios: el castillo del mundo 6 (la casa del agua), su medalla y el icono del selector |
 
 ### Mundo 7: los árabes
 

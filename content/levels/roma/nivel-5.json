@@ -1,0 +1,45 @@
+{
+  "ambient": "campamento",
+  "length": 202.9,
+  "steps": [
+    { "x": 59, "width": 2, "height": 1 },
+    { "x": 61, "width": 2, "height": 2 },
+    { "x": 144.9, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 63, "width": 4, "height": 2.85 },
+    { "x": 69.6, "width": 4, "height": 2.85 },
+    { "x": 76.2, "width": 4, "height": 2.85 },
+    { "x": 155, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 50.2, "row": "high" },
+    { "x": 51.4, "row": "high" },
+    { "x": 68.3, "row": "low" },
+    { "x": 71.6, "row": "low", "on": "platform" },
+    { "x": 74.9, "row": "low" },
+    { "x": 78.2, "row": "low", "on": "platform" },
+    { "x": 107.9, "row": "low" },
+    { "x": 109.1, "row": "low" },
+    { "x": 146.4, "row": "high", "on": "step" },
+    { "x": 156.4, "row": "low", "on": "platform" },
+    { "x": 157.6, "row": "low", "on": "platform" },
+    { "x": 186.7, "row": "high" },
+    { "x": 187.9, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 41.6, "width": 1 },
+    { "x": 136.8, "width": 1 }
+  ],
+  "caminos": [
+    { "inicio": 59, "fin": 80.2, "arriba": [71.6, 78.2], "abajo": [68.3, 74.9] }
+  ],
+  "challenges": [
+    { "kind": "arch-stones", "x": 29 },
+    { "kind": "arch-stones", "x": 94.8 },
+    { "kind": "arch-stones", "x": 124.2 },
+    { "kind": "arch-stones", "x": 173.6 }
+  ]
+}

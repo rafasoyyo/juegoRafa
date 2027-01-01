@@ -312,6 +312,7 @@ export class QuizScene extends Phaser.Scene {
       this.view = createView(q.kind, { scene: this, layer: this.layer, top, width: this.width, usefulW: this.usefulW, state: () => this.viewState() });
     }
     this.drawQuestion(q);
+    audio.prepare(spokenHelp(q));
 
     if (firstTime && !this.demoDone.has(this.run.index)) {
       this.demoDone.add(this.run.index);
