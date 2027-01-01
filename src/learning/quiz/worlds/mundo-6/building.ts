@@ -35,7 +35,7 @@ export function archPatternQuiz(band: AgeBand, rng: Rng): Question[] {
     }
     const first = rng.int(1, 3);
     const right = first + 3;
-    const shown = rng.shuffle([right, right - 1, right + 1]);
+    const shown = rng.shuffle([right, right - 1, right < 6 || band === 'big' ? right + 1 : right - 2]);
     const serie = [first, first + 1, first + 2, right];
     return row(serie, shown.map((k): Visual => (band === 'big' ? { type: 'digit', value: k * 5 } : arch(k))), shown.indexOf(right));
   });
@@ -81,7 +81,7 @@ export function leftoverQuiz(band: AgeBand, rng: Rng): Question[] {
     if (band === 'medium') {
       const n = rng.int(4, 9);
       const shown = rng.shuffle([0, 1]);
-      return choice('leftover', { type: 'roma-ranks', rows: [n] }, shown.map((loose) => ({ type: 'roma-groups', thing: 'soldado', groups: 2, size: 2, loose })), shown.indexOf(n % 2));
+      return choice('leftover', { type: 'roma-ranks', rows: [n] }, shown.map((loose) => ({ type: 'roma-groups', thing: 'soldado', groups: Math.floor(n / 2), size: 2, loose })), shown.indexOf(n % 2));
     }
     const n = rng.int(7, 14);
     return howMany('leftover', rng, { type: 'roma-ring', thing: 'anfora', n, size: 3 }, n % 3, [0, 1, 2]);

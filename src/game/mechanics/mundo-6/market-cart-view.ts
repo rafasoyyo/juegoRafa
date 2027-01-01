@@ -19,7 +19,7 @@ import { MARKET_CART } from './market-cart';
 
 const BOARD_W = 190;
 const BOARD_H = 150;
-const BOARD_LEFT = -112;
+const BOARD_LEFT = -149;
 const BOARD_UP = 350;
 
 /** Bueyes: centro respecto al del carro, alto y lo que se meten en el agua. */

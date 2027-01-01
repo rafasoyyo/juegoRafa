@@ -66,6 +66,7 @@ const sunny = <K extends (typeof AMBIENT_IDS)[number]>(
   cloud: { tint: 0xfff6e8, alpha: 0.8 },
   decor: 'plain',
   platform: 'slab',
+  slab: { mid: 0xdcc8a4, dark: 0xa88c62 },
   ground: 'sand',
   plants: plants.map(([name, every, scale]) => ({ key: `roma-${name}`, every, scale })),
   ...look,

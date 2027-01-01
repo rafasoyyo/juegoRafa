@@ -24,7 +24,7 @@ const INNER = 46;
 const DECK_H = 18;
 
 /** Cartel: borde izquierdo respecto a la muestra, ancho y altura de su centro sobre el suelo. */
-const BOARD_LEFT = -126;
+const BOARD_LEFT = -196;
 const BOARD_W = 236;
 const BOARD_UP = 340;
 /** Lado de cada piedra del cartel según el tamaño del grupo. */

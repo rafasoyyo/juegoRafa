@@ -38,6 +38,8 @@ export interface Ambient {
   cloud: { tint: number; alpha: number };
   decor: DecorKind;
   platform: PlatformStyle;
+  /** Cara y canto de las plataformas `slab`; si falta, piedra gris. */
+  slab?: { readonly mid: number; readonly dark: number };
   ground: GroundStyle;
   /** Cuánta tinta lleva la pared del foso de los pinchos (0 a 1); si falta, `PIT_WALL_MIX`. */
   pitMix?: number;

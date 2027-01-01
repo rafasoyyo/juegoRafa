@@ -18,7 +18,7 @@ import { BlockTrial, type Landing } from './block-trial';
 import { FRONT_END, FRONT_LEFT, LEGION_ROWS } from './legion-rows';
 
 /** Gradas: borde izquierdo respecto a la muestra, línea del suelo de la última y alto de cada una. */
-const STAND_LEFT = -126;
+const STAND_LEFT = -196;
 const STAND_W = 236;
 const STAND_BOTTOM = 516;
 const ROW_H = 84;

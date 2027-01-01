@@ -29,7 +29,7 @@ const cellW = (thing: Thing, h: number): number => Math.max(h * ASPECT[thing], h
 /** El modelo lleva detrás una losa; las respuestas, no: ya tienen su botón. */
 const isPrompt = (h: number): boolean => h > 200;
 /** Lo que puede ocupar un modelo: más ancho que el hueco común, que es para dibujos cuadrados. */
-const PROMPT_W = 1.4;
+const PROMPT_W = 1.7;
 
 /** Ajusta a `w` × `h` un dibujo de `nw` × `nh` centrado en (0, 0), con su losa si es el modelo. `max`: lo más que se agranda. */
 function fit(scene: Phaser.Scene, parts: Part[], nw: number, nh: number, w: number, h: number, max = 2.4): Box {
@@ -113,8 +113,9 @@ function box(scene: Phaser.Scene, thing: Thing, n: number): Block {
       if (n === 0) return [c];
       const cols = n <= 2 ? n : n === 4 ? 2 : 3;
       const rows = Math.ceil(n / cols);
-      const s = Math.min(44, (w - 8) / cols, (h - 8) / rows);
-      return [c, ...Array.from({ length: n }, (_, i) => thingAt(scene, thing, x + ((i % cols) - (cols - 1) / 2) * s, y - 2 + (Math.floor(i / cols) - (rows - 1) / 2) * s, s * 0.95, s * 0.95))];
+      const s = Math.min((h - 8) / rows, (w - 4) / cols / Math.max(0.55, ASPECT[thing]));
+      const cw = s * Math.max(0.55, ASPECT[thing]);
+      return [c, ...Array.from({ length: n }, (_, i) => thingAt(scene, thing, x + ((i % cols) - (cols - 1) / 2) * cw, y - 2 + (Math.floor(i / cols) - (rows - 1) / 2) * s, cw, s * 0.92))];
     },
   };
 }
@@ -150,13 +151,13 @@ function jarBlock(scene: Phaser.Scene, level: number): Block {
   };
 }
 
-const ARCH = { w: 124, course: 19, top: 62, most: 7 };
+const ARCH = { w: 124, course: 19, top: 62, most: 6 };
 
 /** Arco sobre sus hiladas; todos al mismo tamaño y apoyados en el mismo suelo. */
 function archBlock(scene: Phaser.Scene, courses: number, stones: 2 | 5, label: boolean): Block {
   const { w, course, top, most } = ARCH;
   const wall = most * course + top;
-  const h = wall + (label ? 46 : 0);
+  const h = wall + (label ? 58 : 0);
   return {
     w,
     h,
@@ -179,7 +180,7 @@ function archBlock(scene: Phaser.Scene, courses: number, stones: 2 | 5, label: b
           }
         }
       }).setPosition(x, y);
-      return label ? [arch, digits(scene, x, y + h / 2 - 19, String(courses * stones), 44)] : [arch];
+      return label ? [arch, digits(scene, x, y + h / 2 - 25, String(courses * stones), 62)] : [arch];
     },
   };
 }
