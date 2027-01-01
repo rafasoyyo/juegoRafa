@@ -1,0 +1,51 @@
+{
+  "ambient": "cueva-hielo",
+  "length": 235.9,
+  "penumbra": {
+    "antorchas": [
+      { "x": 20.5 },
+      { "x": 52.8 },
+      { "x": 99.2 },
+      { "x": 137.1 },
+      { "x": 163.0 }
+    ],
+    "pinturas": [
+      { "x": 17.1 },
+      { "x": 86.6 },
+      { "x": 209.6 }
+    ]
+  },
+  "steps": [
+    { "x": 69.5, "width": 4, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 175.1, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 71.5, "row": "high", "on": "step" },
+    { "x": 95.8, "row": "high" },
+    { "x": 97.0, "row": "high" },
+    { "x": 133.7, "row": "high" },
+    { "x": 134.9, "row": "high" },
+    { "x": 176.5, "row": "low", "on": "platform" },
+    { "x": 177.7, "row": "low", "on": "platform" },
+    { "x": 223.2, "row": "low" },
+    { "x": 224.4, "row": "low" },
+    { "x": 225.6, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 44.1, "width": 1 },
+    { "x": 80.5, "width": 2 },
+    { "x": 166.1, "width": 2 },
+    { "x": 213.7, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "trunk", "x": 30.1 },
+    { "kind": "hand-door", "x": 62.4 },
+    { "kind": "mammoth", "x": 114.4 },
+    { "kind": "ice-floes", "x": 143.7, "demo": true },
+    { "kind": "mammoth", "x": 189.2 }
+  ]
+}

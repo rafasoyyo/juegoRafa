@@ -84,6 +84,10 @@ Licencia: la del repositorio.
 | `svg/icon-speaker-off.svg` | derivado de `icon-speaker.svg`: mismo altavoz con un aspa en lugar de las ondas (silencio) |
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
 | `svg/lalo.svg` | lienzo de diseño |
+| `svg/icon-album.svg`, `svg/icon-den.svg` | propios: botones del álbum de amigos y de la madriguera |
+| `svg/friends/<mundo>/*.svg` | propios: los 60 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
+| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg` | propios: el poder de cada mundo |
+| `svg/den/*.svg` | propios: los muebles de la madriguera (camas, lámparas, plantas, alfombras y juguetes) |
 | `svg/snail.svg` | derivado: caracol propio (distractor de la prueba de la bandera), en la paleta y el estilo del lienzo |
 | `svg/star-empty.svg` | lienzo de diseño |
 | `svg/strawberry.svg` | derivado: fresa propia (fruta del modo invencible), en la paleta y el estilo del lienzo |
@@ -120,6 +124,67 @@ Licencia: la del repositorio.
 | Plataformas (tronco y nube mullida) | `src/game/ui/widgets.ts` (`drawPlatform`) | propio: plataformas de un solo sentido de los niveles |
 | Escalones (hierba sobre tierra) | `src/game/ui/widgets.ts` (`drawStep`) | propio: escalones de los niveles |
 | Colinas, suelo (hierba, arena, nieve y nube) y piernas del zorro | `src/game/ui/widgets.ts`, `src/game/scenes/LevelScene.ts` | propio |
+
+## Recursos de los mundos 4 en adelante
+
+Cada mundo anota lo suyo en su apartado, con el prefijo de su mundo en el nombre. Todo es propio del
+proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
+
+### Mundo 4: la prehistoria
+
+| Archivo | Origen |
+|---|---|
+| `svg/prehistoria-mamut.svg`, `svg/prehistoria-trompa.svg` | propios: el mamut del boceto del mundo 4, con la trompa aparte para moverla |
+| `svg/prehistoria-reno.svg` | propio: el reno del boceto del mundo 4 |
+| `svg/prehistoria-bisonte.svg`, `svg/prehistoria-cuerno.svg` | propios: la pintura de la pared y el cuerno con la brasa del boceto del mundo 4 |
+| `svg/prehistoria-carambano.svg`, `svg/prehistoria-murcielago.svg`, `svg/prehistoria-murcielago-ala.svg`, `svg/prehistoria-smilodon.svg`, `svg/prehistoria-smilodon-cabeza.svg` | propios: los enemigos del boceto del mundo 4, con las alas y la cabeza aparte para moverlas |
+| `svg/prehistoria-rinoceronte.svg`, `svg/prehistoria-cuervo.svg`, `svg/prehistoria-cuervo-ala.svg` | propios: la cría de rinoceronte lanudo y el cuervo del mundo 4, con el ala aparte para moverla |
+| `svg/prehistoria-persona.svg`, `svg/prehistoria-liebre.svg`, `svg/prehistoria-hacha.svg` | propios: gente del clan, liebre y hacha de sílex del boceto de las pruebas del mundo 4 |
+| `svg/prehistoria-cueva.svg`, `svg/prehistoria-abedul.svg`, `svg/prehistoria-choza.svg`, `svg/prehistoria-glaciar.svg`, `svg/prehistoria-pico.svg` | propios: los adornos del mapa del boceto del mundo 4 |
+| `svg/prehistoria-gruta.svg`, `svg/prehistoria-gruta-hielo.svg`, `svg/prehistoria-roca.svg`, `svg/prehistoria-mata.svg`, `svg/prehistoria-placas.svg`, `svg/prehistoria-manada.svg`, `svg/prehistoria-abrigo.svg`, `svg/prehistoria-silex.svg`, `svg/prehistoria-aurora.svg`, `svg/prehistoria-pared.svg`, `svg/prehistoria-clan.svg` | propios: los adornos de los 12 paisajes del mundo 4; el mamut lejano y el clan salen de los dibujos de arriba |
+| `svg/prehistoria-gran-hogar.svg`, `svg/prehistoria-medalla.svg` | propios: el castillo del mundo 4 (la cabaña de pieles y huesos junto a la hoguera) y su medalla de la mano, del boceto |
+
+### Mundo 5: Egipto
+
+| Archivo | Origen |
+|---|---|
+| `svg/egipto-signos.svg` | propio: los 12 signos inventados para el juego (no son jeroglíficos reales) y el dibujo de lo que significa cada uno, del boceto del mundo 5 |
+| `svg/egipto-barca.svg`, `svg/egipto-vela.svg` | propio: la barca de papiro y su vela del boceto del mundo 5 |
+| `svg/egipto-barquero.svg`, `svg/egipto-barquero-cabeza.svg` | propio: el barquero del boceto del mundo 5, con la cabeza aparte para que diga que no |
+| `svg/egipto-cocodrilo.svg`, `svg/egipto-martin.svg`, `svg/egipto-martin-ala.svg`, `svg/egipto-martin-ala-lejos.svg`, `svg/egipto-escarabajo.svg`, `svg/egipto-bola.svg`, `svg/egipto-cesto.svg`, `svg/egipto-cobra.svg`, `svg/egipto-remolino.svg`, `svg/egipto-remolino-rayas.svg`, `svg/egipto-milano.svg`, `svg/egipto-milano-ala.svg`, `svg/egipto-milano-ala-lejos.svg` | propios: los seis rivales del boceto del mundo 5, con las piezas que se mueven aparte |
+| `svg/egipto-mono.svg`, `svg/egipto-manta.svg` | propios: el mono y la manta de las palabras de la prueba «¿Qué significa?» |
+| `svg/egipto-papiros.svg`, `svg/egipto-ibis.svg`, `svg/egipto-palmera.svg`, `svg/egipto-adobe.svg`, `svg/egipto-velero.svg`, `svg/egipto-cantera.svg`, `svg/egipto-sillares.svg`, `svg/egipto-penasco.svg`, `svg/egipto-templo.svg`, `svg/egipto-columna.svg`, `svg/egipto-estanque.svg`, `svg/egipto-papel.svg`, `svg/egipto-rollos.svg`, `svg/egipto-obra.svg`, `svg/egipto-gran-piramide.svg`, `svg/egipto-muelle.svg` | propios: los adornos de los 12 paisajes y del mapa del mundo 5 |
+| `svg/egipto-escriba.svg`, `svg/egipto-obrero.svg`, `svg/egipto-bolsa.svg`, `svg/egipto-punta.svg`, `svg/egipto-trigo.svg`, `svg/egipto-arcos.svg` | propios: la escriba, el obrero, la bolsa de lino, la punta dorada, el barco del trigo y la ciudad de arcos del boceto del mundo 5 |
+| `svg/egipto-taller.svg`, `svg/egipto-medalla.svg` | propios: el castillo del mundo 5 (el taller de la escriba junto a la pirámide) y su medalla del ojo |
+| `svg/egipto-piramide.svg` | propio: la pirámide con su punta dorada del boceto del mundo 5 |
+
+### Mundo 6: Roma
+
+Todavía no hay ninguno.
+
+### Mundo 7: los árabes
+
+Todavía no hay ninguno.
+
+### Mundo 8: los caballeros
+
+Todavía no hay ninguno.
+
+### Mundo 9: el Renacimiento
+
+Todavía no hay ninguno.
+
+### Mundo 10: los inventos
+
+Todavía no hay ninguno.
+
+### Mundo 11: el universo
+
+Todavía no hay ninguno.
+
+### Mundo 12: la inteligencia artificial
+
+Todavía no hay ninguno.
 
 ## Sonido
 

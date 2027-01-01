@@ -20,6 +20,7 @@ import {
   PIT_TIP,
   pitUnder,
   reboundAirTime,
+  reboundLocked,
   reboundTarget,
   reboundVelocity,
   SPIKE_CONE_H,
@@ -213,6 +214,27 @@ describe('zonas de pinchos', () => {
         }
       }
     });
+  });
+});
+
+describe('control durante el rebote', () => {
+  it('en el rebote de un foso no vuelve hasta aterrizar, aunque haya pasado el tiempo del choque', () => {
+    expect(reboundLocked(100, 300, true, false)).toBe(true);
+    expect(reboundLocked(301, 300, true, false)).toBe(true);
+    expect(reboundLocked(560, 300, true, true)).toBe(false);
+  });
+
+  it('justo al despegar, apoyado aún en el fondo, sigue sin control', () => {
+    expect(reboundLocked(10, 300, true, true)).toBe(true);
+  });
+
+  it('tras chocar con un enemigo vuelve a su hora, también en el aire', () => {
+    expect(reboundLocked(299, 300, false, false)).toBe(true);
+    expect(reboundLocked(300, 300, false, false)).toBe(false);
+  });
+
+  it('con el salto normal dura menos de 0,6 s', () => {
+    expect(reboundAirTime()).toBeLessThan(0.6);
   });
 });
 

@@ -5,65 +5,49 @@
  * Envolvente de cada capa: sube de 0 a `gain` en `attack` y cae exponencialmente hasta el final
  * de la capa (`start + dur`). Timbres suaves (seno y triangular) para un público de 4 a 6 años.
  */
-import { midiToHz, noteToMidi } from './notes';
+import { WORLD_SFX } from '../mechanics/data';
+import { WORLD_SFX_NAMES } from '../mechanics/kinds';
+import { hz, tone, type Layer, type NoiseLayer, type Recipe, type ToneLayer, type Wave } from './layers';
+import { midiToHz } from './notes';
 import { secondsPerBeat, TRACKS } from './score';
 
-export type Wave = 'sine' | 'triangle' | 'square' | 'sawtooth';
+export type { Layer, NoiseLayer, Recipe, ToneLayer, Wave };
 
-interface LayerBase {
-  start: number;
-  dur: number;
-  attack: number;
-  /** Ganancia de pico (0..1). */
-  gain: number;
-}
-
-export interface ToneLayer extends LayerBase {
-  kind: 'tone';
-  wave: Wave;
-  /** Frecuencia fija o puntos `[segundos desde el inicio de la capa, Hz]` unidos con rampas. */
-  freq: number | readonly (readonly [number, number])[];
-  vibrato?: { rate: number; depth: number };
-}
-
-export interface NoiseLayer extends LayerBase {
-  kind: 'noise';
-  /** Frecuencia central del filtro paso banda. */
-  filterHz: number;
-  q?: number;
-}
-
-export type Layer = ToneLayer | NoiseLayer;
-export interface Recipe {
-  layers: readonly Layer[];
-}
-
-export type SfxName =
-  | 'tap'
-  | 'nope'
-  | 'jump'
-  | 'block'
-  | 'cookie'
-  | 'bump'
-  | 'spikes'
-  | 'fruit'
-  | 'power'
-  | 'power-off'
-  | 'prize'
-  | 'star'
-  | 'goal'
-  | 'gate'
-  | 'tick'
-  | 'scale'
-  | 'horn'
-  | 'band'
-  | 'roar'
-  | 'rumble'
-  | 'stone'
-  | 'glyph'
-  | 'brachio'
-  | 'hiss'
-  | 'steam';
+/** Todos los efectos; los de los mundos 4 en adelante, en su carpeta. */
+export const SFX_NAMES = [
+  'tap',
+  'nope',
+  'jump',
+  'block',
+  'cookie',
+  'bump',
+  'spikes',
+  'fruit',
+  'power',
+  'power-off',
+  'prize',
+  'star',
+  'goal',
+  'gate',
+  'tick',
+  'scale',
+  'horn',
+  'band',
+  'roar',
+  'rumble',
+  'stone',
+  'glyph',
+  'brachio',
+  'hiss',
+  'steam',
+  'giggle',
+  'rustle',
+  'friend',
+  'float',
+  'stomp',
+  ...WORLD_SFX_NAMES,
+] as const;
+export type SfxName = (typeof SFX_NAMES)[number];
 export interface SfxOptions {
   /**
    * Para `star`: 0, 1 o 2; cada una más aguda. Para `tick`: el número que se cuenta (1, 2…), cada uno más agudo.
@@ -72,18 +56,6 @@ export interface SfxOptions {
    */
   index?: number;
 }
-
-const hz = (note: string): number => midiToHz(noteToMidi(note));
-
-const tone = (start: number, dur: number, wave: Wave, freq: ToneLayer['freq'], gain: number, attack = 0.008): ToneLayer => ({
-  kind: 'tone',
-  start,
-  dur,
-  wave,
-  freq,
-  gain,
-  attack,
-});
 
 const STAR_NOTES = ['C6', 'E6', 'G6'];
 /** Notas de los grabados de la isla: pentatónica de Do, sin choques entre formas seguidas. */
@@ -261,11 +233,50 @@ export function recipe(name: SfxName, opts: SfxOptions = {}): Recipe {
           { kind: 'noise', start: 0.15, dur: 0.9, attack: 0.3, gain: 0.16, filterHz: 3600, q: 0.8 },
         ],
       };
+    case 'giggle':
+      // Risa de Rufo: cinco «ji» cortos que suben y bajan, redondos.
+      return {
+        layers: [[560, 760], [640, 860], [700, 940], [640, 840], [560, 720]].map(([from, to], i) =>
+          tone(i * 0.09, 0.085, 'triangle', [[0, from!], [0.05, to!]], 0.26, 0.008),
+        ),
+      };
+    case 'rustle':
+      // Hojas que se sacuden: dos soplidos cortos.
+      return {
+        layers: [0, 0.1].map((start): NoiseLayer => ({ kind: 'noise', start, dur: 0.14, attack: 0.02, gain: 0.2, filterHz: 2600, q: 0.8 })),
+      };
+    case 'friend':
+      // «¡Aquí estoy!»: un salto y una fanfarria corta y alegre.
+      return {
+        layers: [
+          tone(0, 0.16, 'triangle', [[0, 340], [0.13, 860]], 0.28, 0.006),
+          ...['G5', 'C6', 'E6', 'G6', 'E6', 'G6'].map((n, i) => tone(0.16 + i * 0.1, 0.24, 'triangle', hz(n), 0.24, 0.006)),
+          tone(0.66, 0.6, 'sine', hz('C6'), 0.16, 0.01),
+        ],
+      };
+    case 'float':
+      // Aire bajo la cometa o salto de la pompa: un «fiu» que sube.
+      return {
+        layers: [
+          tone(0, 0.28, 'sine', [[0, 420], [0.24, 980]], 0.26, 0.02),
+          { kind: 'noise', start: 0, dur: 0.3, attack: 0.08, gain: 0.1, filterHz: 1800, q: 0.7 },
+        ],
+      };
+    case 'stomp':
+      // Pisotón de dinosaurio: golpe grave y redondo con un poco de tierra.
+      return {
+        layers: [
+          tone(0, 0.34, 'sine', [[0, 130], [0.28, 66]], 0.6, 0.006),
+          { kind: 'noise', start: 0, dur: 0.22, attack: 0.01, gain: 0.24, filterHz: 260, q: 0.8 },
+        ],
+      };
     case 'tick': {
       // «Tic» de contar: corto, más agudo con cada número (una escala que sube).
       const k = Math.max(0, Math.min(20, Math.round(opts.index ?? 1) - 1));
       return { layers: [tone(0, 0.09, 'sine', 523 * Math.pow(2, k / 12), 0.3, 0.006)] };
     }
+    default:
+      return (WORLD_SFX as Record<string, (o: SfxOptions) => Recipe>)[name]!(opts);
   }
 }
 
@@ -288,31 +299,3 @@ export function recipeFrequencies(r: Recipe): number[] {
   }
   return out;
 }
-
-export const SFX_NAMES: readonly SfxName[] = [
-  'tap',
-  'nope',
-  'jump',
-  'block',
-  'cookie',
-  'bump',
-  'spikes',
-  'fruit',
-  'power',
-  'power-off',
-  'prize',
-  'star',
-  'goal',
-  'gate',
-  'tick',
-  'scale',
-  'horn',
-  'band',
-  'roar',
-  'rumble',
-  'stone',
-  'glyph',
-  'brachio',
-  'hiss',
-  'steam',
-];
