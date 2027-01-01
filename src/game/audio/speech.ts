@@ -1,6 +1,6 @@
 /**
- * Voz de Lalo con las voces del propio dispositivo (`speechSynthesis`), sin archivos ni dependencias. Es el
- * ensayo previo a la voz grabada: para cambiarla basta con sustituir este archivo.
+ * Voz de reserva con las voces del propio dispositivo (`speechSynthesis`), para las frases de Lalo que aún no
+ * tienen audio (`lalo-clips.ts`).
  *
  * Solo se usan voces instaladas en el dispositivo (`localService`): las otras mandan el texto a un servidor.
  * Sin una voz en español, no suena nada.

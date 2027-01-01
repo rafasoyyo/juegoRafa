@@ -136,7 +136,12 @@ export class LaloBubble {
     });
     replayBtn.addContent(this.label(0, 0, '↻  ver otra vez', 32, INK_CSS, '800').setOrigin(0.5));
 
-    this.root.add([dim, g, body, tag, tagText, title, goal, how, closeBtn, replayBtn]);
+    // Lo pide la licencia del generador de voz (`public/assets/LICENSES.md`). Bajo el bocadillo: dentro, en tablets, taparía el texto.
+    const notice = this.scene.add
+      .text(bx + bw / 2, H - 28, 'Voz generada por ordenador', { fontFamily: 'system-ui, sans-serif', fontSize: '24px', color: '#FFFFFF' })
+      .setOrigin(0.5);
+
+    this.root.add([dim, g, body, tag, tagText, title, goal, how, notice, closeBtn, replayBtn]);
   }
 
   private label(x: number, y: number, s: string, size: number, color: string, weight: string): Phaser.GameObjects.Text {
