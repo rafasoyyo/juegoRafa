@@ -134,7 +134,6 @@ export const ROMA: WorldDef = {
   map: MAP,
   selector: { color: 0xe6b27e, shadow: 0xb07a48, icon: 'roma-icono', iconSize: 78 },
   castle: CASTLE,
-  // En construcción: sin candado en desarrollo y en las previews. Al quitar `devOnly` se abrirá al llegar al
-  // nivel 12 de Egipto, sin atajo por edad.
-  gate: { devOnly: true, after: { world: 'egipto', level: 12 } },
+  // Se abre al superar el nivel 12 de Egipto, sin atajo por edad.
+  gate: { after: { world: 'egipto', level: 12 } },
 };

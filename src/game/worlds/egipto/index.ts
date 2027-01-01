@@ -132,7 +132,6 @@ export const EGIPTO: WorldDef = {
   map: MAP,
   selector: { color: 0x8fd6d8, shadow: 0x4aa3a8, icon: 'egipto-piramide', iconSize: 78 },
   castle: CASTLE,
-  // En construcción: sin candado en desarrollo y en las previews. Al quitar `devOnly` se abrirá al llegar al
-  // nivel 12 de la prehistoria, sin atajo por edad.
-  gate: { devOnly: true, after: { world: 'prehistoria', level: 12 } },
+  // Se abre al superar el nivel 12 de la prehistoria, sin atajo por edad.
+  gate: { after: { world: 'prehistoria', level: 12 } },
 };

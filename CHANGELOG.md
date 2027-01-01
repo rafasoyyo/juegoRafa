@@ -4,6 +4,11 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 ## Próxima versión
 
+- Tres mundos nuevos, con 12 niveles y un castillo cada uno. Cada uno se abre al superar el nivel 12 del mundo anterior, a cualquier edad:
+  - **La hoguera del clan** (comparar y medir), en la prehistoria.
+  - **La punta de la pirámide** (símbolos y códigos), en Egipto.
+  - **El agua de Roma** (agrupar), con los romanos.
+
 ## 1.2.0 (1 de enero de 2027)
 
 - Lalo lee la ayuda con una voz más natural, igual en todos los dispositivos y también sin conexión.
