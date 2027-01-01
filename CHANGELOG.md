@@ -4,6 +4,8 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 ## Próxima versión
 
+## 1.2.0 (1 de enero de 2027)
+
 - Lalo lee la ayuda con una voz más natural, igual en todos los dispositivos y también sin conexión.
 - El botón «ver otra vez» ya no tapa el texto del bocadillo de Lalo en las tablets.
 
