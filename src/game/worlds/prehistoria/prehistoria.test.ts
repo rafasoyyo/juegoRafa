@@ -25,23 +25,16 @@ import { CASTLE, PREHISTORIA } from '.';
 const { levels } = PREHISTORIA;
 const [first] = levels;
 
-describe('la prehistoria en construcción', () => {
-  it('publicada, aún no existe para nadie, tampoco con 8 años y la isla hecha', () => {
-    const done = createGameState();
-    completeLevel(done, 'isla', 12, 3, 0);
-    for (const age of [3, 5, 8, undefined]) expect(worldAccess(PREHISTORIA, done, age, false)).toBe('soon');
-  });
-
-  it('en desarrollo y en las previews se abre sin candado, sin haber jugado la isla', () => {
-    for (const age of [3, 5, 8, undefined]) expect(worldAccess(PREHISTORIA, createGameState(), age, true)).toBe('open');
-  });
-
-  it('terminada, se abrirá al llegar al nivel 12 de la isla, sin atajo por edad', () => {
-    const finished = { ...PREHISTORIA, gate: { ...PREHISTORIA.gate, devOnly: false } };
-    const state = createGameState();
-    expect(worldAccess(finished, state, 8, false)).toBe('locked');
-    completeLevel(state, 'isla', 12, 1, 0);
-    expect(worldAccess(finished, state, 4, false)).toBe('open');
+describe('la puerta de la prehistoria', () => {
+  it('se abre al superar el nivel 12 de la isla, sin atajo por edad, también en las previews', () => {
+    for (const dev of [false, true]) {
+      const state = createGameState();
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(PREHISTORIA, state, age, dev)).toBe('locked');
+      for (let level = 1; level <= 11; level++) completeLevel(state, 'isla', level, 3, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(PREHISTORIA, state, age, dev)).toBe('locked');
+      completeLevel(state, 'isla', 12, 1, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(PREHISTORIA, state, age, dev)).toBe('open');
+    }
   });
 });
 
@@ -62,13 +55,9 @@ describe('el mapa y los finales', () => {
     expect(new Set(crossed).size).toBe(12);
   });
 
-  it('el final de la isla enseña la cueva, y abre este mundo, solo si se puede abrir en esa versión', () => {
-    expect(hasNextWorld('isla', false)).toBe(false);
-    expect(hasNextWorld('isla', true)).toBe(true);
-    expect(opensAfter(PREHISTORIA, 'isla', 8, false)).toBe(false);
-    const finished = { ...PREHISTORIA, gate: { ...PREHISTORIA.gate, devOnly: false } };
-    expect(hasNextWorld('isla', false, [finished])).toBe(true);
-    expect(opensAfter(finished, 'isla', 8, false)).toBe(true);
+  it('el final de la isla enseña la cueva y abre este mundo, a cualquier edad', () => {
+    expect(hasNextWorld('isla', false)).toBe(true);
+    for (const age of [3, 5, 8, undefined]) expect(opensAfter(PREHISTORIA, 'isla', age, false)).toBe(true);
   });
 });
 

@@ -19,31 +19,21 @@ import { WORLD_SVGS } from '../../mechanics/data';
 import type { Scribe } from '../../mechanics/mundo-5/scribe';
 import { castleStatus, completeLevel, createGameState, winMedal } from '../../state';
 import { hasNextWorld, opensAfter, worldAccess } from '../access';
-import type { WorldDef } from '../types';
 import { CASTLE, EGIPTO } from '.';
 
 const { levels } = EGIPTO;
 const [level] = levels;
 
-describe('Egipto en construcción', () => {
-  it('publicado, aún no existe para nadie, tampoco con 8 años y la prehistoria hecha', () => {
-    const done = createGameState();
-    completeLevel(done, 'prehistoria', 12, 3, 0);
-    for (const age of [3, 5, 8, undefined]) expect(worldAccess(EGIPTO, done, age, false)).toBe('soon');
-  });
-
-  it('en desarrollo y en las previews se abre sin candado', () => {
-    expect(worldAccess(EGIPTO, createGameState(), 4, true)).toBe('open');
-  });
-
-  it('ya terminado, se abrirá al acabar el nivel 12 de la prehistoria, sin atajo por edad', () => {
-    const open: WorldDef = { ...EGIPTO, gate: { ...EGIPTO.gate, devOnly: false } };
-    const state = createGameState();
-    expect(worldAccess(open, state, 8, false)).toBe('locked');
-    completeLevel(state, 'prehistoria', 11, 3, 0);
-    expect(worldAccess(open, state, 8, false)).toBe('locked');
-    completeLevel(state, 'prehistoria', 12, 1, 0);
-    expect(worldAccess(open, state, 4, false)).toBe('open');
+describe('la puerta de Egipto', () => {
+  it('se abre al superar el nivel 12 de la prehistoria, sin atajo por edad, también en las previews', () => {
+    for (const dev of [false, true]) {
+      const state = createGameState();
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(EGIPTO, state, age, dev)).toBe('locked');
+      for (let level = 1; level <= 11; level++) completeLevel(state, 'prehistoria', level, 3, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(EGIPTO, state, age, dev)).toBe('locked');
+      completeLevel(state, 'prehistoria', 12, 1, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(EGIPTO, state, age, dev)).toBe('open');
+    }
   });
 });
 
@@ -119,11 +109,9 @@ describe('el mapa y el final', () => {
     for (const [, y] of map.nodes) expect(y).toBeLessThanOrEqual(540);
   });
 
-  it('el final de la prehistoria abre este mundo solo si se puede abrir en esa versión', () => {
-    expect(hasNextWorld('prehistoria', false)).toBe(false);
-    expect(hasNextWorld('prehistoria', true)).toBe(true);
-    const finished: WorldDef = { ...EGIPTO, gate: { ...EGIPTO.gate, devOnly: false } };
-    expect(opensAfter(finished, 'prehistoria', 8, false)).toBe(true);
+  it('el final de la prehistoria abre este mundo, a cualquier edad', () => {
+    expect(hasNextWorld('prehistoria', false)).toBe(true);
+    for (const age of [3, 5, 8, undefined]) expect(opensAfter(EGIPTO, 'prehistoria', age, false)).toBe(true);
   });
 });
 

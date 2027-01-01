@@ -69,9 +69,12 @@ Cada grupo es una rama y una PR contra `mundo4`. Los que dicen «en paralelo» s
 - [x] 11.3 `npm test` y `npm run build` pasan.
 - [x] 11.4 `risingDifficulty` en el mundo y grado en los cuatro retos. Verificar con `npx vitest run src/learning/challenges src/game/worlds` y con los niveles 1, 9 y 12 en las tres edades.
 
+## 12. Apertura (Rafael, 1-1-2027)
+
+- [x] 12.1 Quitar `devOnly`: el mundo se abre al superar el nivel 12 de la isla, sin atajo por edad. Verificar con `npx vitest run src/game/worlds` y en el navegador, con la versión compilada y un perfil de 8 años: candado con 11 niveles hechos y abierto con 12.
+
 ## Workflow follow-up
 
 - Hacer la prueba con niños del reto A antes de cerrar los valores: ¿Un niño de 4 años entiende que el tronco del bloque es el que cae?
-- Quitar `devOnly` solo cuando el mundo anterior esté abierto y Rafael lo pida.
 - Sincronizar y archivar el cambio cuando el mundo esté fusionado.
 - Al archivar, el requisito «Apertura de la prehistoria» sustituye a «La prehistoria en construcción», de `reto-tronco`.
