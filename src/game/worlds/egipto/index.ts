@@ -1,6 +1,6 @@
 /**
  * Mundo 5, «La punta de la pirámide» (`docs/MUNDO-5.md`), en construcción: de momento, diez niveles de
- * prueba, con las seis primeras pruebas de la bandera. Del 1 al 4, uno por reto; del 5 al 10 se repiten los recorridos
+ * prueba, con sus pruebas de la bandera. Del 1 al 4, uno por reto; del 5 al 10 se repiten los recorridos
  * de la puerta y del puente para ver los rivales en su nivel y, en el 5 y el 8, los bloques que se empujan. TypeScript puro (sin Phaser).
  */
 
@@ -24,8 +24,8 @@ const ENEMIES: EnemyRules = {
   ],
 };
 
-/** Prueba de la bandera de cada nivel. Las del 7 en adelante están por hacer: hasta entonces, una prestada. */
-const QUIZZES: readonly QuizKind[] = ['sign-pairs', 'sign-legend', 'egypt-count', 'sign-order', 'missing-sign', 'boat-load'];
+/** Prueba de la bandera de cada nivel; en el último, el repaso. */
+const QUIZZES: readonly QuizKind[] = ['sign-pairs', 'sign-legend', 'egypt-count', 'sign-order', 'missing-sign', 'boat-load', 'two-for-one', 'sign-hunt', 'write-message', 'secret-code', 'pyramid-rows'];
 
 const COURSE: CourseRules = {
   blockLimits: () => ({ min: 12, max: 25 }),
@@ -53,7 +53,7 @@ export const EGIPTO: WorldDef = {
   id: 'egipto',
   levels: LEVELS,
   levelCount: LEVELS.length,
-  quizFor: (level) => QUIZZES[level - 1] ?? 'order',
+  quizFor: (level) => QUIZZES[level - 1] ?? 'egypt-review',
   quizSkills: { sums: 'add', reading: 'words', max: { medium: 10, big: 20 } },
   enemies: ENEMIES,
   course: COURSE,

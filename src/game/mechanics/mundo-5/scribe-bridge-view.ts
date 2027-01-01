@@ -47,7 +47,7 @@ const STICK_MS = { min: 75, max: 280 };
 const COUNT_STAY_MS = 900;
 
 /** Piedra de `w` × `h` con el canto a la derecha y la luz arriba; (0, 0) es su centro. */
-function stone(scene: Phaser.Scene, w: number, h: number): Phaser.GameObjects.Image {
+export function stone(scene: Phaser.Scene, w: number, h: number): Phaser.GameObjects.Image {
   const width = Math.max(4, Math.round(w));
   const edge = Math.min(4, Math.max(1, width * 0.12));
   const light = Math.min(9, h * 0.22);
