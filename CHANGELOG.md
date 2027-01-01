@@ -4,6 +4,8 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 ## Próxima versión
 
+- Lalo lee la ayuda con una voz más natural, igual en todos los dispositivos y también sin conexión.
+
 ## 1.1.0 (1 de enero de 2027)
 
 - Las versiones de prueba muestran su propio número en la pantalla de inicio, con la rama y un contador.
