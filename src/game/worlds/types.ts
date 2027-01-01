@@ -8,11 +8,13 @@
 import type { TrackId } from '../audio/score';
 import type { QuizKind, QuizSkills } from '../../learning/quiz';
 import type { CastleDef } from '../castle/castle';
+import type { FriendId } from '../friends/friends';
 import type { EnemyRules } from '../enemies/enemy-layout';
 import type { DurationLimits } from '../levels/duration';
 import type { LevelData } from '../levels/types';
 import type { GoalPlace } from '../map/goal-kinds';
 import type { SkyStop } from '../map/map-sky';
+import type { WorldPower } from '../power/world-power';
 import type { WorldId, WorldShape } from '../state';
 import type { FinaleKind } from '../story/finale-kinds';
 
@@ -119,6 +121,12 @@ export interface WorldDef extends WorldShape {
   map: WorldMap;
   selector: SelectorButton;
   gate?: WorldGate;
+  /** Amigo escondido en cada nivel, en orden (`friends/`). Obligatorio al publicarlo, sin repetir los de otro mundo. */
+  friends?: readonly FriendId[];
+  /** Colores de las matas donde se esconden; sin ellos, los del suelo. */
+  bush?: { leaf: number; dark: number };
+  /** Poder que sale de un bloque «?» de cada nivel (`power/world-power.ts`). Obligatorio al publicarlo y distinto del de otro mundo. */
+  power?: WorldPower;
   /** Castillo tras el último nivel: sus retos y su paisaje. Sin él, el mapa acaba en el último nivel. */
   castle?: CastleDef;
 }

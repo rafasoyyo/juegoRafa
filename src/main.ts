@@ -2,7 +2,9 @@ import Phaser from 'phaser';
 import { audio } from './game/audio/audio-engine';
 import { fitWidth, GAME_H } from './game/config';
 import { GRAVITY } from './game/level-course';
+import { AlbumScene } from './game/scenes/AlbumScene';
 import { BootScene } from './game/scenes/BootScene';
+import { DenScene } from './game/scenes/DenScene';
 import { LevelCompleteScene } from './game/scenes/LevelCompleteScene';
 import { LevelScene } from './game/scenes/LevelScene';
 import { MapScene } from './game/scenes/MapScene';
@@ -21,7 +23,7 @@ const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { gravity: { x: 0, y: GRAVITY }, fixedStep: false, debug: false } },
   input: { activePointers: 4 },
-  scene: [BootScene, TitleScene, ProfilesScene, NewProfileScene, MapScene, LevelScene, QuizScene, LevelCompleteScene, WardrobeScene],
+  scene: [BootScene, TitleScene, ProfilesScene, NewProfileScene, MapScene, LevelScene, QuizScene, LevelCompleteScene, WardrobeScene, AlbumScene, DenScene],
 });
 
 // Solo en desarrollo: acceso desde la consola para probar.

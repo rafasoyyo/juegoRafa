@@ -126,6 +126,9 @@ export const EGIPTO: WorldDef = {
   horizonRainbow: false,
   // Al poner el último bloque: Rufo corona la pirámide con la punta dorada.
   finale: 'egipto-pyramid',
+  friends: ['oca', 'hipopotamo', 'gato', 'abubilla', 'camello', 'perro', 'gacela', 'mangosta', 'rana', 'flamenco', 'burro', 'leon'],
+  bush: { leaf: 0x8bb257, dark: 0x658d3c },
+  power: { effect: 'fly', item: 'escarabajo' },
   map: MAP,
   selector: { color: 0x8fd6d8, shadow: 0x4aa3a8, icon: 'egipto-piramide', iconSize: 78 },
   castle: CASTLE,

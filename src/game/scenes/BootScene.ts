@@ -86,6 +86,8 @@ export class BootScene extends Phaser.Scene {
     svg('icon-shapes', 'icon-shapes', 96, 48);
     svg('icon-ten-frame', 'icon-ten-frame', 112, 48);
     svg('icon-campfire', 'icon-campfire', 80);
+    svg('icon-album', 'icon-album', 96);
+    svg('icon-den', 'icon-den', 96);
 
     // De los mundos, solo lo que se ve fuera de ellos (la medalla y el icono de su botón).
     for (const a of WORLD_SVGS) if (a.common) svg(a.key ?? a.file, a.file, a.width, a.height);

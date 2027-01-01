@@ -150,6 +150,9 @@ export const ISLA: WorldDef = {
   horizonRainbow: false,
   // Al pintar la última mancha: el huevo se abre en el nido del cráter.
   finale: 'hatch',
+  friends: ['tortuga', 'estegosaurio', 'dimetrodon', 'triceratops', 'plesiosaurio', 'espinosaurio', 'diplodocus', 'paquicefalo', 'arqueopterix', 'parasaurolofo', 'anquilosaurio', 'velociraptor'],
+  bush: { leaf: 0x3f9e62, dark: 0x2a7a4c },
+  power: { effect: 'stomp', item: 'patas' },
   map: MAP,
   selector: { color: 0xe4f4e8, shadow: 0xbfe0c6, icon: 'icon-shapes', iconSize: 88 },
   castle: CASTLE,

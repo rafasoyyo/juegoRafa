@@ -16,6 +16,8 @@ export interface FeatureHost {
   readonly band: AgeBand;
   readonly lalo: LaloFlyer;
   readonly pressed: { readonly left: boolean; readonly right: boolean; readonly jump: boolean };
+  /** Cuánto crece la luz que lleva el zorro (1, la de siempre): con la antorcha, más. */
+  readonly light: number;
   /** El zorro está apoyado. */
   readonly grounded: boolean;
   /** Hace sólido para el zorro y la fresa un objeto con cuerpo físico; al destruirlo deja de serlo. */

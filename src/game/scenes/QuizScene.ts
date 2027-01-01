@@ -4,7 +4,7 @@ import { COLORS } from '../config';
 import type { AmbientId } from '../levels/types';
 import { skyKey } from '../levels/ambients';
 import { activeAge, activeAlias } from '../profile/active';
-import { drawLalo } from '../ui/characters';
+import { drawLalo, danceLalo } from '../ui/characters';
 import { LaloBubble } from '../ui/lalo-bubble';
 import {
   drawAmbientThumb,
@@ -779,10 +779,9 @@ export class QuizScene extends Phaser.Scene {
 
   // --- Animaciones --------------------------------------------------------------------------------
 
-  /** Lalo celebra y la opción acertada da un salto. */
+  /** Lalo baila y la opción acertada da un salto. */
   private celebrate(id: number): void {
-    const laloImg = this.lalo.list[0] as Phaser.GameObjects.Image;
-    this.tweens.add({ targets: laloImg, y: -22, duration: 160, yoyo: true, repeat: 1, ease: 'Quad.easeOut', onComplete: () => (laloImg.y = 0) });
+    danceLalo(this, this.lalo);
     const view = this.optionView(id);
     if (!view) return;
     const halo = this.add.circle(view.button.x, view.button.y, Math.max(view.button.btnWidth, view.button.btnHeight) * 0.6, COLORS.yellow, 0.45);
