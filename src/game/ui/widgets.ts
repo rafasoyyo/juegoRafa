@@ -3,7 +3,7 @@ import { COLORS, GAME_H, MAX_W } from '../config';
 import { INK, mixColor, pitWall, skyKey, type Ambient, type GroundStyle } from '../levels/ambients';
 import { horizonRainbow } from '../levels/horizon-rainbow';
 import { bakeGraphics, bakeShape } from './bake';
-import { PIT_DEPTH, PIT_LIP_RADIUS, type Span } from '../levels/spikes';
+import { PIT_DEPTH, PIT_LIP_RADIUS, PIT_TIP, type Span } from '../levels/spikes';
 import { digits, fitImage } from './round-button';
 
 /** Fondo de cielo en degradado, fijo a la cámara y del ancho máximo (no hay que recolocarlo). */
@@ -115,6 +115,31 @@ export function drawPit(scene: Phaser.Scene, x: number, width: number, top: numb
   return bakeGraphics(scene, g, { x: left, y: top, width: w, height: GAME_H - top });
 }
 
+/** Picos de una grieta de hielo: ancho, y color de cada cara. */
+const SHARD_W = 24;
+const ICE = { light: 0xf2fbff, mid: 0xbfe0ee, dark: 0x86b9d2 } as const;
+
+/**
+ * Fondo de una grieta de hielo de `x` a `x + width`, bajo el suelo en `top`: picos de hielo desiguales, con la
+ * punta más alta donde la tienen los pinchos (`PIT_TIP`), y vetas claras en la pared. Se juega igual que ellos.
+ */
+export function drawIceShards(scene: Phaser.Scene, x: number, width: number, top: number): Phaser.GameObjects.Image[] {
+  const g = scene.add.graphics();
+  const floor = top + PIT_DEPTH;
+  const n = Math.round(width / SHARD_W);
+  const w = width / n;
+  for (const [side, dir] of [[x, 1], [x + width, -1]] as const) g.fillStyle(ICE.dark, 0.7).fillTriangle(side, top + 8, side + dir * 13, top + 24, side, top + 46);
+  for (let i = 0; i < n; i++) {
+    const left = x + i * w;
+    const tip = left + w * (0.35 + 0.3 * jitter(i, 21));
+    const y = top + PIT_TIP + (i % 3 === 1 ? 0 : 5 + jitter(i, 22) * 9);
+    g.fillStyle(ICE.mid).fillTriangle(left - 2, floor, tip, y, left + w + 2, floor);
+    g.fillStyle(ICE.light).fillTriangle(left - 2, floor, tip, y, left + w * 0.45, floor);
+  }
+  g.fillStyle(ICE.dark).fillRect(x, floor - 5, width, 5);
+  return bakeGraphics(scene, g, { x, y: top, width, height: PIT_DEPTH });
+}
+
 /**
  * Colinas redondeadas que asoman por detrás del suelo: la misma elipse repetida cada `step`, como imágenes
  * de una sola textura. Solo se hornea la mitad de arriba: la de abajo queda siempre tapada por el suelo.
@@ -130,18 +155,22 @@ export function drawHills(scene: Phaser.Scene, groundTop: number, from: number, 
   return hills;
 }
 
-export function addClouds(scene: Phaser.Scene, from: number, to: number, step: number, scrollFactor: number, style = { tint: 0xffffff, alpha: 1 }): void {
+export function addClouds(scene: Phaser.Scene, from: number, to: number, step: number, scrollFactor: number, style = { tint: 0xffffff, alpha: 1 }): Phaser.GameObjects.Image[] {
+  const clouds: Phaser.GameObjects.Image[] = [];
   const ys = [150, 200, 120, 180];
   let i = 0;
   for (let x = from; x < to; x += step) {
-    scene.add
-      .image(x, ys[i % ys.length] ?? 150, 'cloud')
-      .setScale(0.8 + (i % 3) * 0.15)
-      .setScrollFactor(scrollFactor, 1)
-      .setTint(style.tint)
-      .setAlpha(style.alpha);
+    clouds.push(
+      scene.add
+        .image(x, ys[i % ys.length] ?? 150, 'cloud')
+        .setScale(0.8 + (i % 3) * 0.15)
+        .setScrollFactor(scrollFactor, 1)
+        .setTint(style.tint)
+        .setAlpha(style.alpha),
+    );
     i++;
   }
+  return clouds;
 }
 
 /** Número pseudoaleatorio fijo (0-1) para repartir la decoración igual cada vez. */
@@ -160,7 +189,8 @@ const DECOR_ALPHA = 0.72;
  * escenario de siempre (nubes, dos capas de colinas y suelo con los colores de la paleta). El suelo va
  * por tramos (`spans`) y entre ellos, los fosos de los pinchos (`pits`): primero los fosos y después
  * los tramos, con la esquina redondeada del lado del foso. Sin tramos, un solo suelo de todo el ancho.
- * Devuelve el arcoíris del horizonte, si lo hay (el prólogo lo hace destellar).
+ * Devuelve el arcoíris del horizonte, si lo hay (el prólogo lo hace destellar), y lo que responde al tocarlo, en
+ * orden de dibujo.
  */
 export function addScenery(
   scene: Phaser.Scene,
@@ -170,7 +200,8 @@ export function addScenery(
   horizon: { level: number; lastLevel: number } | null,
   viewW: number,
   ground: { spans: readonly Span[]; pits: readonly Span[] } = { spans: [{ from: 0, to: worldW }], pits: [] },
-): { rainbow?: Phaser.GameObjects.Image } {
+): { rainbow?: Phaser.GameObjects.Image; touchables: Phaser.GameObjects.Image[] } {
+  const touchables: Phaser.GameObjects.Image[] = [];
   addSky(scene, skyKey(ambient.id));
 
   // Arcoíris del horizonte: la capa más lejana, detrás del sol, la luna, las nubes y las colinas.
@@ -182,24 +213,26 @@ export function addScenery(
   }
 
   if (ambient.decor === 'sunset') {
-    scene.add.image(MAX_W * 0.62, groundTop - 90, 'decor-sun').setScrollFactor(0.03, 1);
+    touchables.push(scene.add.image(MAX_W * 0.62, groundTop - 90, 'decor-sun').setScrollFactor(0.03, 1));
   }
   if (ambient.decor === 'night' || ambient.decor === 'fireflies') {
-    scene.add.image(MAX_W * 0.72, 220, 'decor-moon').setScrollFactor(0.03, 1);
+    touchables.push(scene.add.image(MAX_W * 0.72, 220, 'decor-moon').setScrollFactor(0.03, 1));
     addStars(scene, worldW * 0.1 + MAX_W);
   }
   if (ambient.volcano) addVolcano(scene, groundTop);
 
-  addClouds(scene, 120, worldW * 0.3 + MAX_W, 520, 0.3, ambient.cloud);
+  touchables.push(...addClouds(scene, 120, worldW * 0.3 + MAX_W, 520, 0.3, ambient.cloud));
   if (ambient.decor === 'mountains') {
     // Picos nevados lejanos, detrás de las colinas.
     for (let i = 0, x = 120; x < worldW * 0.25 + MAX_W; i++, x += 520 + jitter(i) * 360) {
-      scene.add
-        .image(x, groundTop - 40, 'decor-peak')
-        .setOrigin(0.5, 1)
-        .setScale(0.8 + jitter(i, 2) * 0.45)
-        .setScrollFactor(0.25, 1)
-        .setAlpha(0.85);
+      touchables.push(
+        scene.add
+          .image(x, groundTop - 40, 'decor-peak')
+          .setOrigin(0.5, 1)
+          .setScale(0.8 + jitter(i, 2) * 0.45)
+          .setScrollFactor(0.25, 1)
+          .setAlpha(0.85),
+      );
     }
   }
   drawHills(scene, groundTop, -200, worldW * 0.45 + MAX_W, 900, ambient.hillLight, 0.45);
@@ -207,11 +240,13 @@ export function addScenery(
   if (ambient.decor === 'rainbow') {
     // Nubes grandes y bajas, delante del arcoíris.
     for (let i = 0, x = 200; x < worldW * 0.4 + MAX_W; i++, x += 700 + jitter(i) * 400) {
-      scene.add
-        .image(x, groundTop - 150 - jitter(i, 1) * 90, 'cloud')
-        .setScale(1.8 + jitter(i, 2) * 0.6)
-        .setScrollFactor(0.4, 1)
-        .setAlpha(0.9);
+      touchables.push(
+        scene.add
+          .image(x, groundTop - 150 - jitter(i, 1) * 90, 'cloud')
+          .setScale(1.8 + jitter(i, 2) * 0.6)
+          .setScrollFactor(0.4, 1)
+          .setAlpha(0.9),
+      );
     }
   }
 
@@ -230,26 +265,30 @@ export function addScenery(
     crystals: { key: 'decor-crystal', every: 300, scale: 0.6 },
     embers: { key: 'decor-basalt', every: 620, scale: 0.55 },
   };
-  const planted = groundDecor[ambient.decor];
-  if (planted) {
+  const common = groundDecor[ambient.decor];
+  for (const planted of [...(common ? [common] : []), ...(ambient.plants ?? [])]) {
     for (let i = 0, x = 60; x < decorTo; i++, x += planted.every + jitter(i) * planted.every) {
-      scene.add
-        .image(x, groundTop - 10 + jitter(i, 1) * 30, planted.key)
-        .setOrigin(0.5, 1)
-        .setScale(planted.scale + jitter(i, 2) * 0.4)
-        .setScrollFactor(DECOR_SCROLL, 1)
-        .setAlpha(DECOR_ALPHA);
+      touchables.push(
+        scene.add
+          .image(x, groundTop - 10 + jitter(i, 1) * 30, planted.key)
+          .setOrigin(0.5, 1)
+          .setScale(planted.scale + jitter(i, 2) * 0.4)
+          .setScrollFactor(DECOR_SCROLL, 1)
+          .setAlpha(DECOR_ALPHA),
+      );
     }
   }
   if (ambient.decor === 'jungle') {
     // Lianas que cuelgan desde arriba, entre la decoración y las colinas cercanas.
     for (let i = 0, x = 180; x < decorTo; i++, x += 380 + jitter(i, 8) * 300) {
-      scene.add
-        .image(x, -20 - jitter(i, 9) * 60, 'decor-vine')
-        .setOrigin(0.5, 0)
-        .setScale(0.8 + jitter(i, 3) * 0.4)
-        .setScrollFactor(DECOR_SCROLL, 1)
-        .setAlpha(DECOR_ALPHA);
+      touchables.push(
+        scene.add
+          .image(x, -20 - jitter(i, 9) * 60, 'decor-vine')
+          .setOrigin(0.5, 0)
+          .setScale(0.8 + jitter(i, 3) * 0.4)
+          .setScrollFactor(DECOR_SCROLL, 1)
+          .setAlpha(DECOR_ALPHA),
+      );
     }
   }
   if (ambient.decor === 'snow') addSnowflakes(scene, groundTop, worldW * 0.3 + MAX_W);
@@ -266,12 +305,14 @@ export function addScenery(
     for (let i = 0, x = 40; x < worldW * near.scroll + MAX_W; i++, x += 150 + jitter(i) * 200) {
       const top = hillTop(x, near);
       if (top > groundTop - 40) continue;
-      scene.add
-        .image(x, top + 14, 'decor-flowers')
-        .setOrigin(0.5, 1)
-        .setScale(0.75 + jitter(i, 2) * 0.35)
-        .setScrollFactor(near.scroll, 1)
-        .setAlpha(0.85);
+      touchables.push(
+        scene.add
+          .image(x, top + 14, 'decor-flowers')
+          .setOrigin(0.5, 1)
+          .setScale(0.75 + jitter(i, 2) * 0.35)
+          .setScrollFactor(near.scroll, 1)
+          .setAlpha(0.85),
+      );
     }
   }
   for (const pit of ground.pits) drawPit(scene, pit.from, pit.to - pit.from, groundTop, ambient);
@@ -279,7 +320,7 @@ export function addScenery(
     const round = { left: ground.pits.some((p) => p.to === span.from), right: ground.pits.some((p) => p.from === span.to) };
     drawGround(scene, span.from, span.to - span.from, groundTop, 36, ambient, round);
   }
-  return arc ? { rainbow: arc } : {};
+  return arc ? { rainbow: arc, touchables } : { touchables };
 }
 
 /** Altura (`y`) de la cima de una capa de colinas de `drawHills` en `x`. */
@@ -437,6 +478,8 @@ export function bump(scene: Phaser.Scene, target: Phaser.GameObjects.Components.
 
 /** Grosor dibujado de una plataforma (su cuerpo físico es algo más grueso, ver `LevelScene`). */
 export const PLATFORM_THICKNESS = 36;
+/** Piedra de las lajas. */
+const SLAB = { mid: 0x9aa3b2, dark: 0x6b7588 } as const;
 
 /** Escalón: tierra con hierba encima, esquinas de arriba redondeadas; llega hasta dentro del suelo. */
 export function drawStep(scene: Phaser.Scene, x: number, width: number, top: number, groundTop: number, colors: GroundColors): Phaser.GameObjects.Image[] {
@@ -452,7 +495,7 @@ export function drawStep(scene: Phaser.Scene, x: number, width: number, top: num
   return bakeGraphics(scene, g, { x, y: top, width, height: h });
 }
 
-/** Plataforma de un solo sentido: un tronco con musgo encima o una nube mullida, según el ambiente. */
+/** Plataforma de un solo sentido: un tronco con musgo encima, una nube mullida o una laja de piedra, según el ambiente. */
 export function drawPlatform(scene: Phaser.Scene, x: number, width: number, top: number, ambient: Ambient): Phaser.GameObjects.Image[] {
   const g = scene.add.graphics();
   const h = PLATFORM_THICKNESS;
@@ -463,6 +506,16 @@ export function drawPlatform(scene: Phaser.Scene, x: number, width: number, top:
     for (let px = x + 26; px < x + width - 10; px += 40) g.fillCircle(px, top + h - 2, 16);
     g.fillStyle(COLORS.white).fillRoundedRect(x, top, width, h - 4, (h - 4) / 2);
     for (let px = x + 26; px < x + width - 10; px += 40) g.fillCircle(px, top + h - 10, 14);
+    return bake();
+  }
+  if (ambient.platform === 'slab') {
+    // Piedra partida: cantos en ángulo, la cara de abajo en sombra y dos grietas.
+    const points = (list: readonly (readonly [number, number])[]): Phaser.Math.Vector2[] => list.map(([px, py]) => ({ x: px, y: py })) as Phaser.Math.Vector2[];
+    const r = x + width;
+    g.fillStyle(SLAB.dark).fillPoints(points([[x, top + 2], [r, top + 2], [r - 8, top + 22], [r - 34, top + h], [x + width * 0.55, top + h - 5], [x + 30, top + h + 3], [x + 6, top + 20]]), true);
+    g.fillStyle(SLAB.mid).fillPoints(points([[x, top + 2], [r, top + 2], [r - 10, top + 19], [x + 8, top + 19]]), true);
+    g.lineStyle(3, SLAB.dark).lineBetween(x + width * 0.3, top + 8, x + width * 0.36, top + 20).lineBetween(x + width * 0.72, top + 8, x + width * 0.68, top + 20);
+    g.fillStyle(ambient.grass).fillRoundedRect(x, top - 4, width, 12, 6);
     return bake();
   }
   g.fillStyle(0x7d5432).fillRoundedRect(x, top + 4, width, h, h / 2);

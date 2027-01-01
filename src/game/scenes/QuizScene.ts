@@ -4,7 +4,7 @@ import { COLORS } from '../config';
 import type { AmbientId } from '../levels/types';
 import { skyKey } from '../levels/ambients';
 import { activeAge, activeAlias } from '../profile/active';
-import { drawLalo } from '../ui/characters';
+import { drawLalo, danceLalo } from '../ui/characters';
 import { LaloBubble } from '../ui/lalo-bubble';
 import {
   drawAmbientThumb,
@@ -18,13 +18,16 @@ import {
   drawTopic,
 } from '../ui/quiz-art';
 import { drawExtraVisual } from '../ui/quiz/art';
-import { createView } from '../ui/quiz/views';
+import type { Counted } from '../ui/quiz/skills-art';
+import { AREAS, ROW_SIZE } from '../ui/quiz/areas';
+import { createView, hasView } from '../ui/quiz/views';
 import { HelpTrack } from '../ui/quiz/help-track';
-import { VIEW_KINDS, type DrawResult, type QuizView, type ViewState } from '../ui/quiz/view';
+import { type DrawResult, type QuizView, type ViewState } from '../ui/quiz/view';
 import { digits, fitImage, RoundButton } from '../ui/round-button';
 import { enter, goTo, onResize } from '../ui/transition';
 import { addSky } from '../ui/widgets';
 import { castleQuizPools, castleTexture } from '../castle/castle';
+import { loadWorld } from '../worlds/load-world';
 import { clampLevel, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
 import {
@@ -40,8 +43,11 @@ import {
   GUIDE_TEXT,
   type HintKind,
   isFinished,
+  isRevealed,
   marks,
   result,
+  revealQuestion,
+  spokenHelp,
   tap,
   usedOptions,
   visualKey,
@@ -71,64 +77,6 @@ const SHOW_ANSWER_MS = 2000;
 const END_MS = 700;
 
 type Point = { x: number; y: number };
-
-interface Area {
-  top: number;
-  bottom: number;
-}
-
-/** Tamaño normal de cada casilla de la fila del modelo (serie, alias…). */
-const ROW_SIZE = 120;
-
-/** Zonas de la pantalla (en y lógica) para el modelo y para las respuestas de cada tipo de prueba. */
-/**
- * `rowSize` es el tamaño máximo de cada casilla de la fila del modelo (por defecto, `ROW_SIZE`), y
- * `plainSky`, que la prueba va con el cielo neutro y no con el del nivel (lo delataría).
- * Una entrada por tipo (spec `world-isolation`).
- */
-const AREAS: Record<QuizKind, { prompt: Area; options: Area; cell: [number, number]; rowSize?: number; plainSky?: boolean }> = {
-  count: { prompt: { top: 140, bottom: 450 }, options: { top: 480, bottom: 690 }, cell: [160, 160] },
-  compare: { prompt: { top: 130, bottom: 250 }, options: { top: 270, bottom: 690 }, cell: [330, 380] },
-  series: { prompt: { top: 170, bottom: 420 }, options: { top: 470, bottom: 690 }, cell: [160, 160] },
-  shapes: { prompt: { top: 130, bottom: 290 }, options: { top: 310, bottom: 700 }, cell: [150, 150] },
-  'name-letters': { prompt: { top: 150, bottom: 380 }, options: { top: 420, bottom: 700 }, cell: [140, 140], rowSize: 110 },
-  recall: { prompt: { top: 130, bottom: 400 }, options: { top: 430, bottom: 690 }, cell: [190, 190], plainSky: true },
-  // Las pruebas nuevas las coloca su vista (`ui/quiz/`); estas zonas solo valen si la vista no da la suya.
-  share: { prompt: { top: 150, bottom: 400 }, options: { top: 450, bottom: 690 }, cell: [160, 200] },
-  order: { prompt: { top: 150, bottom: 400 }, options: { top: 450, bottom: 690 }, cell: [140, 150] },
-  'cable-car': { prompt: { top: 150, bottom: 520 }, options: { top: 545, bottom: 700 }, cell: [150, 150] },
-  tracks: { prompt: { top: 150, bottom: 690 }, options: { top: 190, bottom: 690 }, cell: [400, 120] },
-  balance: { prompt: { top: 150, bottom: 580 }, options: { top: 590, bottom: 705 }, cell: [150, 108] },
-  mirror: { prompt: { top: 150, bottom: 480 }, options: { top: 500, bottom: 705 }, cell: [200, 190] },
-  // Río de los números.
-  fingers: { prompt: { top: 150, bottom: 480 }, options: { top: 500, bottom: 700 }, cell: [150, 150] },
-  'ten-frame': { prompt: { top: 150, bottom: 480 }, options: { top: 500, bottom: 700 }, cell: [150, 150] },
-  memory: { prompt: { top: 150, bottom: 440 }, options: { top: 470, bottom: 700 }, cell: [130, 156] },
-  neighbor: { prompt: { top: 170, bottom: 420 }, options: { top: 470, bottom: 690 }, cell: [160, 160] },
-  'number-line': { prompt: { top: 150, bottom: 560 }, options: { top: 560, bottom: 700 }, cell: [96, 150] },
-  biggest: { prompt: { top: 130, bottom: 260 }, options: { top: 300, bottom: 690 }, cell: [200, 200] },
-  'ten-friends': { prompt: { top: 150, bottom: 480 }, options: { top: 500, bottom: 700 }, cell: [150, 150] },
-  train: { prompt: { top: 150, bottom: 600 }, options: { top: 600, bottom: 700 }, cell: [120, 120] },
-  socks: { prompt: { top: 150, bottom: 450 }, options: { top: 470, bottom: 700 }, cell: [200, 200] },
-  'frog-jumps': { prompt: { top: 150, bottom: 560 }, options: { top: 560, bottom: 700 }, cell: [96, 150] },
-  boats: { prompt: { top: 150, bottom: 400 }, options: { top: 450, bottom: 690 }, cell: [140, 150] },
-  // El repaso dibuja cada pregunta con las zonas de su propio tipo.
-  'river-review': { prompt: { top: 150, bottom: 480 }, options: { top: 500, bottom: 700 }, cell: [150, 150] },
-  // Isla de los dinosaurios.
-  'dino-shadows': { prompt: { top: 140, bottom: 420 }, options: { top: 450, bottom: 700 }, cell: [220, 210] },
-  'shape-things': { prompt: { top: 140, bottom: 420 }, options: { top: 450, bottom: 700 }, cell: [190, 190] },
-  'stego-plates': { prompt: { top: 140, bottom: 420 }, options: { top: 450, bottom: 700 }, cell: [190, 190] },
-  'turned-shapes': { prompt: { top: 140, bottom: 420 }, options: { top: 450, bottom: 700 }, cell: [190, 190] },
-  nest: { prompt: { top: 140, bottom: 420 }, options: { top: 450, bottom: 700 }, cell: [250, 220] },
-  'odd-egg': { prompt: { top: 140, bottom: 430 }, options: { top: 460, bottom: 700 }, cell: [160, 190] },
-  fossil: { prompt: { top: 140, bottom: 430 }, options: { top: 460, bottom: 700 }, cell: [200, 200] },
-  'skin-mosaic': { prompt: { top: 140, bottom: 430 }, options: { top: 460, bottom: 700 }, cell: [170, 170] },
-  'growing-neck': { prompt: { top: 150, bottom: 440 }, options: { top: 470, bottom: 700 }, cell: [170, 200], rowSize: 150 },
-  'roll-or-not': { prompt: { top: 140, bottom: 420 }, options: { top: 450, bottom: 700 }, cell: [190, 190] },
-  'hidden-triangles': { prompt: { top: 140, bottom: 440 }, options: { top: 470, bottom: 700 }, cell: [160, 160] },
-  // El repaso dibuja cada pregunta con las zonas de su propio tipo.
-  'island-review': { prompt: { top: 150, bottom: 480 }, options: { top: 500, bottom: 700 }, cell: [150, 150] },
-};
 
 interface OptionView {
   id: number;
@@ -178,6 +126,8 @@ export class QuizScene extends Phaser.Scene {
   private options: OptionView[] = [];
   /** Objetos del modelo (para la pista de contar) y huecos/elementos de la fila (para la serie y el nombre). */
   private promptObjects: Point[] = [];
+  /** Lo que ilumina la pista `reveal`, en coordenadas de la escena. */
+  private counted: Counted[] = [];
   private rowCells: { x: number; y: number; size: number }[] = [];
   private promptAnchor: Point = { x: 0, y: 0 };
   private modelFrame: { x: number; y: number; size: number } | null = null;
@@ -236,6 +186,10 @@ export class QuizScene extends Phaser.Scene {
     this.demoDone = new Set();
   }
 
+  preload(): void {
+    loadWorld(this, this.def);
+  }
+
   create(): void {
     enter(this);
     audio.stopMusic(200);
@@ -243,7 +197,10 @@ export class QuizScene extends Phaser.Scene {
     // Esc cierra el bocadillo; el listener se quita al apagar la escena.
     const onEsc = (): void => this.bubble?.close();
     this.input.keyboard?.on('keydown-ESC', onEsc);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.keyboard?.off('keydown-ESC', onEsc));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.input.keyboard?.off('keydown-ESC', onEsc);
+      audio.hush();
+    });
     onResize(this, (w) => {
       this.tweens.killAll();
       this.time.removeAllEvents();
@@ -268,10 +225,10 @@ export class QuizScene extends Phaser.Scene {
     const sky = skyKey(this.recap.ambient as AmbientId);
     addSky(this, !AREAS[this.kind].plainSky && this.textures.exists(sky) ? sky : 'sky');
     this.lalo = drawLalo(this, 32, 24, { question: true });
-    // Tocar a Lalo abre el bocadillo del adulto (la demostración se repite desde ahí).
+    // Tocar a Lalo le hace leer la ayuda al niño y abre el bocadillo del adulto (la demostración se repite desde ahí).
     const laloImg = this.lalo.list[0] as Phaser.GameObjects.Image;
     laloImg.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, () => {
-      if (!this.busy && !this.guideOpen && !isFinished(this.run)) this.openGuide();
+      if (!this.guideOpen && !isFinished(this.run) && (!this.busy || this.canCutHelp(false))) this.openGuide();
     });
 
     // En el castillo, el castillo en lugar del dibujo de la prueba.
@@ -294,8 +251,11 @@ export class QuizScene extends Phaser.Scene {
 
   private openGuide(): void {
     this.guideOpen = true;
-    this.stopDemo();
+    this.cutHelp();
     this.bubble?.open(this.guideText());
+    const q = currentQuestion(this.run);
+    // Al levantar el dedo: iOS solo deja hablar entonces. La voz sigue al cerrar el bocadillo, para oírla mirando la pregunta.
+    if (q) this.input.once(Phaser.Input.Events.POINTER_UP, () => audio.say(spokenHelp(q)));
   }
 
   /** Texto para el adulto: el de la prueba o, en el castillo, el de la prueba de la pregunta en pantalla. */
@@ -326,7 +286,7 @@ export class QuizScene extends Phaser.Scene {
   }
 
   private viewState(): ViewState {
-    return { used: usedOptions(this.run), fills: fillLevels(this.run), dimmed: dimmedOptions(this.run) };
+    return { used: usedOptions(this.run), fills: fillLevels(this.run), dimmed: dimmedOptions(this.run), revealed: isRevealed(this.run) };
   }
 
   private showQuestion(): void {
@@ -335,12 +295,7 @@ export class QuizScene extends Phaser.Scene {
     this.view?.destroy();
     this.view = null;
     this.drawResult = null;
-    this.layer.removeAll(true);
-    this.options = [];
-    this.promptObjects = [];
-    this.rowCells = [];
-    this.modelFrame = null;
-    this.collected = 0;
+    this.clearQuestion();
 
     const q = currentQuestion(this.run);
     if (!q) {
@@ -350,20 +305,13 @@ export class QuizScene extends Phaser.Scene {
     const firstTime = this.shownIndex !== this.run.index;
     this.shownIndex = this.run.index;
     this.willDemo = firstTime && !this.demoDone.has(this.run.index);
-    const rng = createRng(this.seed + this.run.index * 101);
     this.qkind = q.kind;
-    if (VIEW_KINDS.includes(q.kind)) {
+    if (hasView(q.kind)) {
       const top = this.add.container(0, 0);
       this.viewTopLayer = top;
       this.view = createView(q.kind, { scene: this, layer: this.layer, top, width: this.width, usefulW: this.usefulW, state: () => this.viewState() });
     }
-    this.drawPrompt(q, rng);
-    this.drawOptions(q);
-    if (this.view) {
-      const buttons = new Map(this.options.map((o) => [o.id, o.button] as const));
-      this.view.attach(buttons);
-    }
-    this.restoreProgress(q);
+    this.drawQuestion(q);
 
     if (firstTime && !this.demoDone.has(this.run.index)) {
       this.demoDone.add(this.run.index);
@@ -371,6 +319,28 @@ export class QuizScene extends Phaser.Scene {
       // Pequeña pausa para que el niño vea la pregunta antes de la demostración.
       this.startHelp(350, () => this.demo());
     }
+  }
+
+  private clearQuestion(): void {
+    this.layer.removeAll(true);
+    this.options = [];
+    this.promptObjects = [];
+    this.counted = [];
+    this.rowCells = [];
+    this.modelFrame = null;
+    this.collected = 0;
+  }
+
+  /** Dibuja el modelo, las respuestas y lo ya conseguido; con la pista `reveal`, si ya se ha dado. */
+  private drawQuestion(question: Question): void {
+    const q = !this.view && isRevealed(this.run) ? revealQuestion(question) : question;
+    this.drawPrompt(q, createRng(this.seed + this.run.index * 101));
+    this.drawOptions(q);
+    if (this.view) {
+      const buttons = new Map(this.options.map((o) => [o.id, o.button] as const));
+      this.view.attach(buttons);
+    }
+    this.restoreProgress(q);
   }
 
   /** Tras recolocar la pantalla, vuelve a mostrar lo ya conseguido en la pregunta actual. */
@@ -426,9 +396,12 @@ export class QuizScene extends Phaser.Scene {
       case 'row':
         this.drawRow(q, cx, cy, h);
         break;
-      case 'picture':
-        this.layer.add(this.drawVisual(p.items[0]!, Math.min(this.usefulW * 0.5, 440), h).setPosition(cx, cy));
+      case 'picture': {
+        const v = p.items[0]!;
+        if (v.type === 'operation' || v.type === 'word') this.drawSkill(v, cx, cy, h);
+        else this.layer.add(this.drawVisual(v, Math.min(this.usefulW * 0.5, 440), h).setPosition(cx, cy));
         break;
+      }
       case 'think': {
         const g = this.add.graphics();
         const bw = Math.min(360, this.usefulW * 0.5);
@@ -444,6 +417,18 @@ export class QuizScene extends Phaser.Scene {
         break;
       }
     }
+  }
+
+  /** Una cuenta o una palabra, en una tarjeta blanca para que se lea sobre cualquier cielo. */
+  private drawSkill(v: Visual, cx: number, cy: number, h: number): void {
+    const w = Math.min(this.usefulW, 860);
+    const card = this.add.graphics();
+    card.fillStyle(COLORS.shadow).fillRoundedRect(cx - w / 2, cy - h / 2 + 8, w, h - 8, 30);
+    card.fillStyle(COLORS.white).fillRoundedRect(cx - w / 2, cy - h / 2, w, h - 8, 30);
+    const counted: Counted[] = [];
+    const content = drawExtraVisual(this, v, w - 48, h - 40, counted) ?? this.add.container();
+    this.layer.add([card, content.setPosition(cx, cy - 4)]);
+    this.counted = counted.map((p) => ({ ...p, x: p.x + cx, y: p.y + cy - 4 }));
   }
 
   /** Objetos que hay que contar: sueltos (≤5), en filas de 5 o en marcos de 10. */
@@ -588,6 +573,9 @@ export class QuizScene extends Phaser.Scene {
     let [cw, ch] = rowArea?.cell ?? base.cell;
     if (opts.some((o) => o.visual.type === 'ambient')) cw = 250;
     const gap = 24;
+    // Las cuentas, las palabras y las frases piden respuestas más anchas; las frases, en una sola fila si caben.
+    if (opts.some((o) => o.visual.type === 'operation' || o.visual.type === 'word')) cw = Math.max(cw, 230);
+    if (opts.some((o) => o.visual.type === 'word' && o.visual.text.includes(' '))) cw = Math.max(250, Math.min(380, (availW + gap) / n - gap));
     const maxCols = Math.max(1, Math.floor((availW + gap) / (cw + gap)));
     // Repartir en filas equilibradas (8 → 4+4, 10 → 5+5).
     const rows = Math.ceil(n / maxCols);
@@ -673,14 +661,17 @@ export class QuizScene extends Phaser.Scene {
 
   // --- Toques -------------------------------------------------------------------------------------
 
+  /** Si un toque puede cortar la ayuda en curso (spec `flag-quiz`, «Responder corta la ayuda»). */
+  private canCutHelp(spent: boolean): boolean {
+    const locked = !this.helping || this.introPlaying || (this.view?.helpLocked() ?? false);
+    return answersDuringHelp({ sinceMs: this.time.now - this.helpFrom, locked, spent });
+  }
+
   private onTap(id: number): void {
     if (this.guideOpen || isFinished(this.run)) return;
-    if (this.busy) {
-      const locked = !this.helping || this.introPlaying || (this.view?.helpLocked() ?? false);
-      const spent = dimmedOptions(this.run).has(id) || usedOptions(this.run).has(id);
-      if (!answersDuringHelp({ sinceMs: this.time.now - this.helpFrom, locked, spent })) return;
-    }
+    if (this.busy && !this.canCutHelp(dimmedOptions(this.run).has(id) || usedOptions(this.run).has(id))) return;
     this.cutHelp();
+    audio.hush();
     const q = currentQuestion(this.run)!;
     const ev = tap(this.run, id);
     this.react(q, ev);
@@ -788,10 +779,9 @@ export class QuizScene extends Phaser.Scene {
 
   // --- Animaciones --------------------------------------------------------------------------------
 
-  /** Lalo celebra y la opción acertada da un salto. */
+  /** Lalo baila y la opción acertada da un salto. */
   private celebrate(id: number): void {
-    const laloImg = this.lalo.list[0] as Phaser.GameObjects.Image;
-    this.tweens.add({ targets: laloImg, y: -22, duration: 160, yoyo: true, repeat: 1, ease: 'Quad.easeOut', onComplete: () => (laloImg.y = 0) });
+    danceLalo(this, this.lalo);
     const view = this.optionView(id);
     if (!view) return;
     const halo = this.add.circle(view.button.x, view.button.y, Math.max(view.button.btnWidth, view.button.btnHeight) * 0.6, COLORS.yellow, 0.45);
@@ -1007,6 +997,22 @@ export class QuizScene extends Phaser.Scene {
           onComplete: () => ghost.destroy(),
         });
         done(1400);
+        return;
+      }
+      case 'reveal': {
+        // Salen las cosas de la cuenta o el dibujo de la palabra, y se iluminan una a una. Se quedan puestas.
+        this.clearQuestion();
+        this.drawQuestion(q);
+        const step = Math.min(380, 5000 / Math.max(1, this.counted.length));
+        const total = this.counted.length * step;
+        this.counted.forEach((p, i) => {
+          const ring = help.temp(this.add.circle(p.x, p.y, p.size * 0.54).setStrokeStyle(6, COLORS.coral).setScale(0));
+          this.layer.add(ring);
+          help.later(i * step, () => audio.sfx('tick', { index: Math.min(20, i + 1) }));
+          help.tween({ targets: ring, scale: 1, delay: i * step, duration: 200, ease: 'Back.easeOut' });
+          help.tween({ targets: ring, alpha: 0, delay: total + 900, duration: 400, onComplete: () => ring.destroy() });
+        });
+        done(total + 300);
         return;
       }
       case 'dim-wrong':
