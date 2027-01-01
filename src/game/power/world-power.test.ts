@@ -2,9 +2,11 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GRAVITY, JUMP_SPEED } from '../level-course';
+import { NORMAL_JUMP } from '../levels/jump';
 import { toWorld } from '../levels/parse';
 import { RUN_SPEED, TILE } from '../levels/types';
 import { WORLDS } from '../worlds/registry';
+import { BOOST_HEIGHT, boostedJump } from './power';
 import {
   FLY_CAP,
   FLY_RISE,
@@ -123,8 +125,11 @@ describe('ningún poder salta un reto', () => {
     expect(carry(0, ledge + RISE, RUN_SPEED)).toBeLessThan(before);
     expect(carry(JUMP_SPEED, ledge + RISE, RUN_SPEED)).toBeLessThan(before);
     expect(carry(FLY_RISE, Math.max(FLY_CAP, ledge + RISE), RUN_SPEED)).toBeLessThan(before);
-    // También con la mejora de la fresa: 1,25 más deprisa y 1,5 más alto.
-    expect(carry(JUMP_SPEED * Math.sqrt(1.5), RISE * 1.5, RUN_SPEED * 1.25)).toBeLessThan(before);
+    // También con la fuerza de la fresa.
+    const berry = boostedJump(NORMAL_JUMP);
+    expect(carry(berry.speed, RISE * BOOST_HEIGHT, berry.run)).toBeLessThan(before);
+    // Y si además sale de una plataforma, sin llegar ni a media baldosa de la entrada de la zona.
+    expect(carry(berry.speed, ledge + RISE * BOOST_HEIGHT, berry.run)).toBeLessThan(before + 0.5 * TILE);
   });
 
   it('las zonas de todos los retos de todos los niveles quedan cubiertas', () => {

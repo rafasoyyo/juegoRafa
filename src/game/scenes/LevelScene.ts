@@ -18,6 +18,7 @@ import { jumpAt } from '../features/registry';
 import { FEATURE_VIEWS } from '../features/views';
 import { BLOCK_SIZE, COYOTE_MS, GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE, VARIABLE_JUMP_CUT, VARIABLE_JUMP_MIN } from '../level-course';
 import { AMBIENTS, type Ambient } from '../levels/ambients';
+import { challengeZone } from '../levels/challenge-shapes';
 import { NORMAL_JUMP, type JumpProfile } from '../levels/jump';
 import { toWorld } from '../levels/parse';
 import {
@@ -37,7 +38,7 @@ import {
   STEEL,
 } from '../levels/spikes';
 import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike } from '../levels/types';
-import { FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
+import { blocksBoost, boostedJump, FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
 import { POWER_ART, powerKey, PowerView } from '../power/power-views';
 import { feetAbove, foldZones, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
 import { foxBodyFit } from '../fox-body';
@@ -225,6 +226,8 @@ export class LevelScene extends Phaser.Scene {
 
   /** Retos del recorrido (mundo 2) y Lalo volando para ayudar en ellos. */
   private challenges: ChallengeView[] = [];
+  /** Tramo de cada reto, en baldosas. */
+  private challengeZones: { from: number; to: number }[] = [];
   /** Retos generados para esta partida (con la edad del perfil), antes de dibujarlos. */
   /** Plan de cada reto del nivel; solo lo entiende la entrada de su tipo en `CHALLENGE_MECHANICS`. */
   private plannedChallenges: unknown[] = [];
@@ -240,6 +243,8 @@ export class LevelScene extends Phaser.Scene {
   /** Novedades del nivel (`features/`), el salto que toca ahora mismo y lo que ellas leen de cada fotograma. */
   private features: FeatureView[] = [];
   private jump: Readonly<JumpProfile> = NORMAL_JUMP;
+  /** Último salto con la fresa y el del tramo del que sale: solo se calcula al cambiar de tramo. */
+  private boosted: { from: Readonly<JumpProfile>; jump: Readonly<JumpProfile> } = { from: NORMAL_JUMP, jump: boostedJump(NORMAL_JUMP) };
   private pressed = { left: false, right: false, jump: false };
   private grounded = false;
   private legsHidden = false;
@@ -432,7 +437,7 @@ export class LevelScene extends Phaser.Scene {
     const input = this.controls.read();
     if (grounded) {
       this.lastGrounded = time;
-      this.applyJump();
+      this.applyJump(time);
     }
     // Agua y pinchos, una vez por fotograma (sin agua, el array de los pinchos tal cual).
     const water = this.water();
@@ -479,14 +484,26 @@ export class LevelScene extends Phaser.Scene {
     this.updateProgress();
   }
 
-  /** Salto del tramo en el que está el zorro: cambia solo al pisar, para que el arco no se corte en el aire. */
-  private applyJump(): void {
-    if (this.world.features.length === 0) return;
-    const jump = jumpAt(this.world.features, this.fox.x / TILE);
+  /**
+   * Salto del tramo en el que está el zorro, con la fuerza de la fresa si dura: cambia solo al pisar, para
+   * que el arco no se corte en el aire.
+   */
+  private applyJump(time: number): void {
+    let jump = this.world.features.length > 0 ? jumpAt(this.world.features, this.fox.x / TILE) : NORMAL_JUMP;
+    if (powerPhase(time, this.powerStartedAt) !== 'off' && !this.nearClosedChallenge()) {
+      if (this.boosted.from !== jump) this.boosted = { from: jump, jump: boostedJump(jump) };
+      jump = this.boosted.jump;
+    }
     if (jump === this.jump) return;
     this.jump = jump;
     this.fox.setGravityY(jump.gravity - GRAVITY);
     this.fox.setMaxVelocity(Math.max(MAX_VELOCITY.x, jump.run), jump.maxFall);
+  }
+
+  /** ¿Está el zorro en un reto cerrado o llegando a él? Con el salto de la fresa se lo saltaría. */
+  private nearClosedChallenge(): boolean {
+    const x = this.fox.x / TILE;
+    return this.challenges.some((c, i) => blocksBoost(this.challengeZones[i]!, x) && (!c.run.solved || c.holes().length > 0));
   }
 
   private updateFeatures(time: number, delta: number, left: boolean, right: boolean, jump: boolean): void {
@@ -655,6 +672,7 @@ export class LevelScene extends Phaser.Scene {
         this.fox.x += dx;
       },
     };
+    this.challengeZones = data.map((c) => challengeZone({ kind: c.kind, x: c.x / TILE }));
     this.challenges = data.map((c, i) => CHALLENGE_MECHANICS[c.kind].view(this, this.fox, c, this.plannedChallenges[i], hooks));
   }
 
