@@ -1,37 +1,39 @@
 {
-  "ambient": "delta-nilo",
-  "length": 161,
+  "ambient": "templo-columnas",
+  "length": 196.7,
   "steps": [],
   "platforms": [
-    { "x": 61.2, "width": 5, "height": 2.5 },
-    { "x": 108.2, "width": 5, "height": 2.5 }
+    { "x": 53.5, "width": 4.4, "height": 2.5 },
+    { "x": 137.6, "width": 4.4, "height": 2.5 }
   ],
   "blocks": [
-    { "x": 12.5, "row": "low" },
-    { "x": 13.7, "row": "low" },
-    { "x": 22.7, "row": "high" },
-    { "x": 23.9, "row": "high" },
-    { "x": 62.5, "row": "low", "on": "platform" },
-    { "x": 63.7, "row": "low", "on": "platform" },
-    { "x": 70.3, "row": "high" },
-    { "x": 71.5, "row": "high" },
-    { "x": 72.7, "row": "high" },
-    { "x": 109.5, "row": "low", "on": "platform" },
-    { "x": 110.7, "row": "low", "on": "platform" },
-    { "x": 115.9, "row": "high" },
-    { "x": 117.1, "row": "high" },
-    { "x": 148.1, "row": "low" },
-    { "x": 149.3, "row": "low" },
-    { "x": 150.5, "row": "low" }
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 54.5, "row": "low", "on": "platform" },
+    { "x": 55.7, "row": "low", "on": "platform" },
+    { "x": 56.9, "row": "low", "on": "platform" },
+    { "x": 96.8, "row": "high" },
+    { "x": 98, "row": "high" },
+    { "x": 138.6, "row": "low", "on": "platform" },
+    { "x": 139.8, "row": "low", "on": "platform" },
+    { "x": 141, "row": "low", "on": "platform" },
+    { "x": 181.9, "row": "low" },
+    { "x": 183.1, "row": "low" }
   ],
-  "spikes": [],
+  "spikes": [
+    { "x": 39.7, "width": 2 },
+    { "x": 89.2, "width": 1 },
+    { "x": 123.8, "width": 2 },
+    { "x": 173.3, "width": 2 }
+  ],
   "empujables": [
-    { "x": 57, "tope": 60, "alto": 1 },
-    { "x": 104, "tope": 107, "alto": 1 }
+    { "x": 49.8, "tope": 52.3, "alto": 1 },
+    { "x": 133.9, "tope": 136.4, "alto": 1 }
   ],
   "challenges": [
-    { "kind": "scribe-bridge", "x": 41 },
-    { "kind": "scribe-bridge", "x": 88 },
-    { "kind": "scribe-bridge", "x": 133 }
+    { "kind": "scribe-bridge", "x": 28.1 },
+    { "kind": "nile-boat", "x": 71.6 },
+    { "kind": "scribe-bridge", "x": 112.2 },
+    { "kind": "nile-boat", "x": 155.7 }
   ]
 }

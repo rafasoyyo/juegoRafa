@@ -1,31 +1,38 @@
 {
-  "ambient": "delta-nilo",
-  "length": 161,
+  "ambient": "taller-escriba",
+  "length": 210.4,
   "steps": [],
-  "platforms": [],
-  "blocks": [
-    { "x": 12.5, "row": "low" },
-    { "x": 13.7, "row": "low" },
-    { "x": 22.7, "row": "high" },
-    { "x": 23.9, "row": "high" },
-    { "x": 56.5, "row": "low" },
-    { "x": 57.7, "row": "low" },
-    { "x": 58.9, "row": "low" },
-    { "x": 70.3, "row": "high" },
-    { "x": 71.5, "row": "high" },
-    { "x": 72.7, "row": "high" },
-    { "x": 103.5, "row": "low" },
-    { "x": 104.7, "row": "low" },
-    { "x": 115.9, "row": "high" },
-    { "x": 117.1, "row": "high" },
-    { "x": 148.1, "row": "low" },
-    { "x": 149.3, "row": "low" },
-    { "x": 150.5, "row": "low" }
+  "platforms": [
+    { "x": 79.9, "width": 4.4, "height": 2.5 }
   ],
-  "spikes": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 80.9, "row": "low", "on": "platform" },
+    { "x": 82.1, "row": "low", "on": "platform" },
+    { "x": 83.3, "row": "low", "on": "platform" },
+    { "x": 127, "row": "low" },
+    { "x": 128.2, "row": "low" },
+    { "x": 158.8, "row": "high" },
+    { "x": 160, "row": "high" },
+    { "x": 195.6, "row": "low" },
+    { "x": 196.8, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 40.9, "width": 2 },
+    { "x": 90.4, "width": 2 },
+    { "x": 131, "width": 2 },
+    { "x": 162.8, "width": 1 }
+  ],
+  "empujables": [
+    { "x": 76.2, "tope": 78.7, "alto": 1 }
+  ],
   "challenges": [
-    { "kind": "scribe-bridge", "x": 41 },
-    { "kind": "scribe-bridge", "x": 88 },
-    { "kind": "scribe-bridge", "x": 133 }
+    { "kind": "scribe-bridge", "x": 29.3 },
+    { "kind": "nile-boat", "x": 56.6 },
+    { "kind": "temple-slabs", "x": 103.1 },
+    { "kind": "scribe-bridge", "x": 146.7 },
+    { "kind": "nile-boat", "x": 177.5 }
   ]
 }

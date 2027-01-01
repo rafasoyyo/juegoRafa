@@ -7,6 +7,9 @@ import { cobra, dustDevil, nileCroc, nileKite, piedKingfisher, scarab } from './
 import { nileBoat } from './nile-boat-view';
 import { pushablesView } from './pushables-view';
 import { QUIZ_LOOKS, QUIZ_VISUALS } from './quiz-art';
+import { pyramidFinale } from './pyramid-finale';
+import { pyramidBlocks } from './pyramid-goal-view';
+import { scribeView } from './scribe-view';
 import { scribeBridge } from './scribe-bridge-view';
 import { signDoor } from './sign-door-view';
 import { templeSlabsMechanic } from './temple-slabs-view';
@@ -24,7 +27,7 @@ export const ENEMIES: EnemyViews<(typeof ENEMY_KINDS)[number], EnemySpawn> = {
 };
 
 /** Comportamiento y dibujo de cada novedad de nivel. */
-export const FEATURES: FeatureViews<(typeof FEATURE_KINDS)[number]> = { empujables: pushablesView };
+export const FEATURES: FeatureViews<(typeof FEATURE_KINDS)[number]> = { empujables: pushablesView, escriba: scribeView };
 
 /** Zonas de la pantalla, pictograma y, si la tiene, vista propia de cada prueba. */
 export const QUIZZES: QuizLooks<(typeof QUIZ_KINDS)[number]> = QUIZ_LOOKS;
@@ -33,7 +36,7 @@ export const QUIZZES: QuizLooks<(typeof QUIZ_KINDS)[number]> = QUIZ_LOOKS;
 export const VISUALS: VisualDrawers<Visual> = QUIZ_VISUALS;
 
 /** Meta de 12 piezas del mapa. */
-export const GOALS: GoalDrawers<(typeof GOAL_KINDS)[number]> = {};
+export const GOALS: GoalDrawers<(typeof GOAL_KINDS)[number]> = { 'egipto-pyramid-blocks': pyramidBlocks };
 
 /** Final del mundo, por pasos. */
-export const FINALES: FinaleDefs<(typeof FINALE_KINDS)[number]> = {};
+export const FINALES: FinaleDefs<(typeof FINALE_KINDS)[number]> = { 'egipto-pyramid': pyramidFinale };

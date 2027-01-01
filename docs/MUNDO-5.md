@@ -47,7 +47,7 @@ Propuestas aprobadas ese mismo día con el boceto:
 - **Números egipcios simplificados**: un palito vale 1 y un asa vale 10, como en los de verdad.
 - **Sin tumbas, momias ni maldiciones**: la pirámide es una obra en marcha.
 - **El signo girado no vale**: en «El mismo signo», a los 7-8 años, es una trampa; la respuesta es el que está derecho.
-- **Parejas que forman otra cosa**: casa y agua hacen barca; sol y junco hacen flor.
+- **Parejas que forman otra cosa**: casa y agua hacen barca; sol y junco hacen flor; ave y agua hacen pez.
 - **Regla de la pirámide**: en «La pirámide de bloques», a los 7-8 años, dos signos iguales suben igual y dos distintos suben como estrella.
 
 De Rafael (28 de diciembre de 2026):
@@ -143,7 +143,7 @@ Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con 
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
-| 1 | Delta al amanecer | `delta-nilo` | A ×3 | El mismo signo | Reto A con demostración; aparece: cría de cocodrilo |
+| 1 | Delta al amanecer | `delta-nilo` | A ×3 | El mismo signo | La escriba da a Rufo la bolsa con la punta; reto A con demostración; aparece: cría de cocodrilo |
 | 2 | Orilla de papiros | `papiros` | A ×3 | ¿Qué significa? | Primeros escalones; aparece: martín pescador |
 | 3 | Aldea de adobe | `aldea-adobe` | A ×3 | El número de los palitos | Aparece: escarabajo |
 | 4 | Palmeral | `palmeral` | A ×2, B ×2 | El mensaje en orden | Reto B con demostración; primeros fosos |
