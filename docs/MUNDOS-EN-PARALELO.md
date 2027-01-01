@@ -60,6 +60,14 @@ La regla está en «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. Al programa
   - `worlds.test.ts` falla si los rivales, los fosos o los retos bajan de un nivel al siguiente, si los rivales o los fosos bajan respecto a un mundo anterior, o si un rival no es suyo.
   - El `planner` de cada reto recibe su grado (1, 2 o 3) como tercer dato: `planner: each((band, rng, grade = 2) => …)`. Con más grado, las respuestas malas se parecen más a la buena. No cambia los límites de la edad, el número de opciones ni las pistas. Un reto que no lo use sigue igual.
 
+## Amigos, poder y paisaje que responde
+
+Todo mundo que se publica trae estas tres cosas en sus datos, y el motor hace el resto (cambio `diversion`):
+
+- **Amigos:** `friends` en su definición, con un animal por nivel y en orden. Ninguno puede repetirse en otro mundo ni ser uno de sus rivales, y debe tener sentido que salga de una mata. El dibujo va en `public/assets/svg/friends/<id>/<amigo>.svg`; se hace con `scripts/make-friends.mjs` o a mano. Las matas se colocan solas; `bush` les da color.
+- **Poder:** `power: { effect, item }`. Los efectos están en `src/game/power/world-power.ts`. Si el mundo necesita otro, se añade allí una entrada, con su dibujo en `power-views.ts`. Ningún poder puede servir para saltarse un reto: cerca de ellos se pliega solo, y `world-power.test.ts` lo comprueba. El mundo 9 ya planea con sus alas (`alas`), así que su poder debe ser otra cosa.
+- **Paisaje:** `drop` en el alta de cada dibujo del paisaje dice qué suelta al tocarlo (`src/game/levels/touch-drops.ts`). Sin él, suelta hojitas del color del suelo.
+
 ## Cuentas y lectura en una prueba
 
 La tercera pregunta de una prueba se monta con las piezas comunes:

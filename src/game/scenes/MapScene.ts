@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import { COLORS, GAME_H, MAX_W } from '../config';
+import { TOUCH_DROPS } from '../levels/touch-drops';
 import { skyColorAt, type SkyStop } from '../map/map-sky';
 import type { GoalStage, MapGoal } from '../map/goal';
 import { GOALS } from '../map/goals';
@@ -11,8 +12,10 @@ import { FINALES } from '../story/finales';
 import { markSeen, shouldPlayFinale } from '../story/story';
 import { canBuySomething, castleStatus, currentLevel, levelStatus, session, type CastleStatus } from '../state';
 import { dropOtherFurs, furTexture } from '../ui/fox-colors';
-import { drawFox, drawLalo } from '../ui/characters';
+import { drawFox, drawLalo, ticklish } from '../ui/characters';
+import { FallingBits } from '../ui/falling-bits';
 import { digits, fitImage, RoundButton } from '../ui/round-button';
+import { Touchables } from '../ui/touchables';
 import { enter, goTo, onResize } from '../ui/transition';
 import { cookieCounter, fixToCamera } from '../ui/widgets';
 import { WorldSelector, type SelectorEntry } from '../ui/world-selector';
@@ -69,6 +72,8 @@ export class MapScene extends Phaser.Scene {
   /** Mundos que se abren al acabar el final: su botón lleva candado hasta entonces. */
   private unlocking: WorldId[] = [];
   private selector?: WorldSelector;
+  /** Adornos y nubes que responden al tocarlos. */
+  private touchables?: Touchables;
   /** Cambia cada vez que se construye el mapa: los pasos pendientes de una animación anterior se descartan. */
   private buildId = 0;
 
@@ -134,8 +139,10 @@ export class MapScene extends Phaser.Scene {
       }
       if (drag.dragging) this.scrollTo(drag.startScroll - dx);
     });
-    const end = (p: Phaser.Input.Pointer): void => {
+    const end = (p: Phaser.Input.Pointer, over?: Phaser.GameObjects.GameObject[]): void => {
       this.selector?.release(p);
+      // Un toque suelto en el paisaje (no un arrastre ni un botón).
+      if (this.drag && !this.drag.dragging && Array.isArray(over) && over.length === 0) this.touchables?.touch(p.x, p.y);
       this.drag = undefined;
     };
     this.input.on(Phaser.Input.Events.POINTER_UP, end);
@@ -181,9 +188,11 @@ export class MapScene extends Phaser.Scene {
 
     if (map.skyline) this.add.image(0, 0, this.skylineTexture(map.skyline, map.screens)).setOrigin(0, 0).setDisplaySize(worldW, GAME_H);
     else this.add.image(0, 0, map.sky).setOrigin(0, 0).setDisplaySize(MAX_W, GAME_H).setScrollFactor(0);
+    const scenery: Phaser.GameObjects.Image[] = [];
     for (const d of map.decor) {
       const p = at(d.at);
       const img = this.add.image(p.x, p.y, d.key).setOrigin(0.5, 1);
+      scenery.push(img);
       if (d.size > 0) img.setScale(d.size / Math.max(img.width, img.height));
       if (d.prologue) {
         // La madriguera: tocarla abre el nivel 1 con el prólogo (arrastrar desde ella no abre nada).
@@ -196,7 +205,7 @@ export class MapScene extends Phaser.Scene {
         });
       }
     }
-    for (const c of map.clouds) this.add.image(width * c.x, c.y, 'cloud').setScale(c.scale);
+    for (const c of map.clouds) scenery.push(this.add.image(width * c.x, c.y, 'cloud').setScale(c.scale));
     const fresh = this.animating;
     const goal =
       map.goal &&
@@ -234,6 +243,8 @@ export class MapScene extends Phaser.Scene {
     const fromNode = lastFresh !== undefined && goal ? nodes[lastFresh - 1] : undefined;
     const foxStart = fromNode ? at(fromNode).add(new Phaser.Math.Vector2(0, -48 + 6)) : foxEnd;
     const fox = drawFox(this, foxStart.x, foxStart.y, 'idle', session.outfit, 104);
+    ticklish(this, fox, 104, () => !this.busy && !this.drag?.dragging);
+    this.touchables = new Touchables(this, scenery, new FallingBits(this, 5), TOUCH_DROPS['green-leaves']);
     const bob = (): void => {
       this.tweens.add({ targets: fox, y: foxEnd.y - 8, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     };
@@ -270,6 +281,10 @@ export class MapScene extends Phaser.Scene {
       this.tweens.add({ targets: wardrobe, y: 76 - 16, duration: 170, yoyo: true, repeat: -1, delay: 900, repeatDelay: 2400, ease: 'Quad.easeOut' });
     }
     hud.push(wardrobe);
+    // A su izquierda, la madriguera y el álbum.
+    const place = (i: number, icon: string, scene: string): RoundButton =>
+      new RoundButton(this, width - 32 - 48 - 112 * i, 76, { width: 96, color: COLORS.white, shadowColor: COLORS.shadow, icon, iconSize: 64, onTap: () => goTo(this, scene) });
+    hud.push(place(1, 'icon-den', 'Den'), place(2, 'icon-album', 'Album'));
     this.selector = this.buildSelector(width);
     hud.push(this.selector.panel, this.selector.strip);
     hud.push(...this.buildArrows(width));

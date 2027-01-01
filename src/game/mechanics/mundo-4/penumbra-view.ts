@@ -160,6 +160,7 @@ export const penumbraView = featureView<Penumbra>((host, data) => {
     scene.tweens.add({ targets: gift, given: 1, duration: GIVE_MS, ease: 'Sine.easeInOut' });
   };
   // La física mueve a Rufo después de `update`: la luz y el cuerno lo siguen entonces, como lo que lleva puesto.
+  let light = 1;
   const follow = (time: number): void => {
     // Rufo está dibujado mirando a la izquierda.
     const dir = fox.flipX ? 1 : -1;
@@ -176,7 +177,8 @@ export const penumbraView = featureView<Penumbra>((host, data) => {
     }
     const pulse = Math.sin(time / 210) * 0.5 + Math.sin(time / 130) * 0.5;
     flicker.setPosition(horn.x + 9 * dir, horn.y - 11).setDisplaySize(78 + pulse * 6, 78 + pulse * 6).setAlpha(horn.alpha);
-    shade.setPosition(lightX, fox.y - 60).setScale((1 + pulse * 0.008) / SHADE_SCALE);
+    light += (host.light - light) * 0.12;
+    shade.setPosition(lightX, fox.y - 60).setScale((light * (1 + pulse * 0.008)) / SHADE_SCALE);
   };
   scene.events.on(Phaser.Scenes.Events.POST_UPDATE, follow);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.POST_UPDATE, follow));

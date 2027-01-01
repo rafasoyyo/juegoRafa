@@ -7,6 +7,7 @@ import type { Reach, Spawner } from '../enemies/enemy-layout';
 import type { FeatureShape } from '../features/feature';
 import type { Ambient } from '../levels/ambients';
 import type { ChallengeShape } from '../levels/challenge-shapes';
+import type { TouchDropId } from '../levels/touch-drops';
 
 export type ChallengeShapes<K extends string> = Readonly<Record<K, ChallengeShape>>;
 
@@ -37,4 +38,6 @@ export interface SvgAsset {
   height?: number;
   /** Se ve también fuera de su mundo (la medalla y el icono del selector): se carga al arrancar. */
   common?: boolean;
+  /** Lo que suelta al tocarlo, si es del paisaje (`levels/touch-drops.ts`). */
+  drop?: TouchDropId;
 }

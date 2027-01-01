@@ -216,3 +216,62 @@ export function drawLalo(
   scene.time.addEvent({ delay: 3800, loop: true, callback: blink });
   return container;
 }
+
+const TICKLE_MS = 95;
+
+/**
+ * Un zorro de `drawFox` que se ríe y se menea al hacerle cosquillas. `allow` dice si el toque cuenta (p. ej. no, al
+ * arrastrar el mapa).
+ */
+export function ticklish(scene: Phaser.Scene, fox: Phaser.GameObjects.Container, size: number, allow: () => boolean = () => true): void {
+  // Sin la franja de los pies: en el mapa, debajo está el botón del nivel.
+  fox.setInteractive({ hitArea: new Phaser.Geom.Rectangle(-size * 0.42, -size, size * 0.84, size * 0.9), hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
+  let busy = false;
+  fox.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, () => {
+    if (busy || !allow()) return;
+    busy = true;
+    audio.sfx('giggle');
+    scene.tweens.add({
+      targets: fox,
+      angle: { from: -8, to: 8 },
+      duration: TICKLE_MS,
+      yoyo: true,
+      repeat: 3,
+      ease: 'Sine.easeInOut',
+      onComplete: () => {
+        fox.setAngle(0);
+        busy = false;
+      },
+    });
+  });
+}
+
+const DANCE_MS = 760;
+const DANCE_COLORS = [COLORS.yellow, 0xb48cf2, 0x8fd3ff, 0xff9ec4] as const;
+
+/** Lalo (el de `drawLalo`) baila: salta meciéndose de lado a lado, con destellos. Dura menos que la celebración del acierto. */
+export function danceLalo(scene: Phaser.Scene, lalo: Phaser.GameObjects.Container): void {
+  const bird = lalo.list[0] as Phaser.GameObjects.Image;
+  const dance = { t: 0 };
+  scene.tweens.killTweensOf(bird);
+  scene.tweens.add({
+    targets: dance,
+    t: 1,
+    duration: DANCE_MS,
+    onUpdate: () => {
+      if (!bird.active) return;
+      // Dos vaivenes con cuatro saltitos; gira sobre sus pies aunque su origen sea la esquina de arriba.
+      const a = Phaser.Math.DegToRad(16) * Math.sin(dance.t * Math.PI * 4);
+      const hop = 20 * Math.abs(Math.sin(dance.t * Math.PI * 4));
+      const w = bird.width / 2;
+      const h = bird.height;
+      bird.setRotation(a).setPosition(w - (w * Math.cos(a) - h * Math.sin(a)), h - (w * Math.sin(a) + h * Math.cos(a)) - hop);
+    },
+    onComplete: () => bird.active && bird.setRotation(0).setPosition(0, 0),
+  });
+  const { x, y } = lalo;
+  for (let i = 0; i < DANCE_COLORS.length; i++) {
+    const note = scene.add.image(x + 12 + i * 22, y + 30, 'sparkle').setTint(DANCE_COLORS[i]!).setDepth(lalo.depth + 1).setScrollFactor(lalo.scrollFactorX, lalo.scrollFactorY).setAlpha(0);
+    scene.tweens.add({ targets: note, y: y - 46 - (i % 2) * 18, alpha: { from: 1, to: 0 }, angle: 120, delay: i * 90, duration: 560, ease: 'Quad.easeOut', onComplete: () => note.destroy() });
+  }
+}

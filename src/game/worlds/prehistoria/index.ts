@@ -126,6 +126,9 @@ export const PREHISTORIA: WorldDef = {
   horizonRainbow: false,
   // Al encender la última piedra: la brasa llega al hogar y el clan se acerca a calentarse.
   finale: 'prehistoria-hearth',
+  friends: ['lobezno', 'perdiz', 'oso', 'foca', 'mamut', 'marmota', 'buho-nival', 'lemming', 'gloton', 'bisonte', 'ciervo', 'caballo'],
+  bush: { leaf: 0x7d9a86, dark: 0x5a7868 },
+  power: { effect: 'calm', item: 'antorcha' },
   map: MAP,
   selector: { color: 0xf1ecfb, shadow: 0xd9cfe0, icon: 'icon-campfire', iconSize: 72 },
   castle: CASTLE,

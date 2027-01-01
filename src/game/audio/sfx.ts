@@ -40,6 +40,11 @@ export const SFX_NAMES = [
   'brachio',
   'hiss',
   'steam',
+  'giggle',
+  'rustle',
+  'friend',
+  'float',
+  'stomp',
   ...WORLD_SFX_NAMES,
 ] as const;
 export type SfxName = (typeof SFX_NAMES)[number];
@@ -226,6 +231,43 @@ export function recipe(name: SfxName, opts: SfxOptions = {}): Recipe {
         layers: [
           { kind: 'noise', start: 0, dur: 1.1, attack: 0.25, gain: 0.3, filterHz: 1400, q: 0.6 },
           { kind: 'noise', start: 0.15, dur: 0.9, attack: 0.3, gain: 0.16, filterHz: 3600, q: 0.8 },
+        ],
+      };
+    case 'giggle':
+      // Risa de Rufo: cinco «ji» cortos que suben y bajan, redondos.
+      return {
+        layers: [[560, 760], [640, 860], [700, 940], [640, 840], [560, 720]].map(([from, to], i) =>
+          tone(i * 0.09, 0.085, 'triangle', [[0, from!], [0.05, to!]], 0.26, 0.008),
+        ),
+      };
+    case 'rustle':
+      // Hojas que se sacuden: dos soplidos cortos.
+      return {
+        layers: [0, 0.1].map((start): NoiseLayer => ({ kind: 'noise', start, dur: 0.14, attack: 0.02, gain: 0.2, filterHz: 2600, q: 0.8 })),
+      };
+    case 'friend':
+      // «¡Aquí estoy!»: un salto y una fanfarria corta y alegre.
+      return {
+        layers: [
+          tone(0, 0.16, 'triangle', [[0, 340], [0.13, 860]], 0.28, 0.006),
+          ...['G5', 'C6', 'E6', 'G6', 'E6', 'G6'].map((n, i) => tone(0.16 + i * 0.1, 0.24, 'triangle', hz(n), 0.24, 0.006)),
+          tone(0.66, 0.6, 'sine', hz('C6'), 0.16, 0.01),
+        ],
+      };
+    case 'float':
+      // Aire bajo la cometa o salto de la pompa: un «fiu» que sube.
+      return {
+        layers: [
+          tone(0, 0.28, 'sine', [[0, 420], [0.24, 980]], 0.26, 0.02),
+          { kind: 'noise', start: 0, dur: 0.3, attack: 0.08, gain: 0.1, filterHz: 1800, q: 0.7 },
+        ],
+      };
+    case 'stomp':
+      // Pisotón de dinosaurio: golpe grave y redondo con un poco de tierra.
+      return {
+        layers: [
+          tone(0, 0.34, 'sine', [[0, 130], [0.28, 66]], 0.6, 0.006),
+          { kind: 'noise', start: 0, dur: 0.22, attack: 0.01, gain: 0.24, filterHz: 260, q: 0.8 },
         ],
       };
     case 'tick': {

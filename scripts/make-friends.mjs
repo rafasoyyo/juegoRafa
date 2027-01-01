@@ -1,0 +1,344 @@
+/**
+ * Dibuja a los amigos escondidos: un SVG de 120×120 por amigo en `public/assets/svg/friends/<mundo>/`. Cada
+ * animal se compone con piezas comunes (cuadrúpedo, ave, reptil) y sus rasgos. Mira a la derecha, con los
+ * pies en y = 114. En los mundos 1 a 3 llevan sonrisa y coloretes; desde el 4, no (`docs/PLAN-MUNDOS.md`).
+ *
+ * Uso: node scripts/make-friends.mjs
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'assets', 'svg', 'friends');
+const INK = '#2B2340';
+const BLUSH = '#FF8F8F';
+const FEET = 114;
+
+const n = (v) => +v.toFixed(1);
+const el = (cx, cy, rx, ry, f, rot = 0) => `<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${f}"${rot ? ` transform="rotate(${rot} ${n(cx)} ${n(cy)})"` : ''}/>`;
+const ci = (x, y, r, f) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${f}"/>`;
+const re = (x, y, w, h, r, f) => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${r}" fill="${f}"/>`;
+const pa = (d, f) => `<path d="${d}" fill="${f}"/>`;
+const li = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const eye = (x, y, r = 4.2) => ci(x, y, r, INK) + ci(x + r * 0.35, y - r * 0.4, r * 0.36, '#FFFFFF');
+const smile = (x, y, w = 5) => li(`M${n(x - w)} ${n(y)}q${w} ${n(w * 0.9)} ${2 * w} 0`, INK, 2);
+/** Sonrisa y colorete, solo en los mundos 1 a 3. */
+const cheer = (cute, x, y, bx, by, w) => (cute ? el(bx, by, 4.6, 3.2, BLUSH) + smile(x, y, w) : '');
+
+/** Orejas: `x`, `y` es lo alto de la cabeza y `r`, su radio. */
+const EARS = {
+  none: () => '',
+  round: (x, y, r, c, i) => ci(x - r * 0.72, y + r * 0.22, r * 0.38, c) + ci(x + r * 0.5, y + r * 0.1, r * 0.38, c) + ci(x + r * 0.5, y + r * 0.14, r * 0.2, i),
+  point: (x, y, r, c, i) =>
+    pa(`M${n(x - r * 0.95)} ${n(y + r * 0.6)}L${n(x - r * 0.75)} ${n(y - r * 0.5)}L${n(x - r * 0.05)} ${n(y + r * 0.15)}Z`, c) +
+    pa(`M${n(x + r * 0.05)} ${n(y + r * 0.15)}L${n(x + r * 0.6)} ${n(y - r * 0.5)}L${n(x + r * 0.88)} ${n(y + r * 0.55)}Z`, c) +
+    pa(`M${n(x + r * 0.3)} ${n(y + r * 0.1)}L${n(x + r * 0.56)} ${n(y - r * 0.2)}L${n(x + r * 0.7)} ${n(y + r * 0.3)}Z`, i),
+  long: (x, y, r, c, i) => el(x - r * 0.45, y - r * 0.75, r * 0.27, r * 1.05, c, -14) + el(x + r * 0.2, y - r * 0.8, r * 0.27, r * 1.05, c, 6) + el(x + r * 0.2, y - r * 0.75, r * 0.13, r * 0.75, i, 6),
+  tall: (x, y, r, c, i) => el(x - r * 0.45, y - r * 0.2, r * 0.22, r * 0.62, c, -18) + el(x + r * 0.15, y - r * 0.25, r * 0.22, r * 0.62, c, 4) + el(x + r * 0.15, y - r * 0.2, r * 0.1, r * 0.4, i, 4),
+  side: (x, y, r, c) => el(x - r * 0.95, y + r * 0.6, r * 0.5, r * 0.24, c, 20),
+};
+const TAILS = {
+  none: () => '',
+  puff: (x, y, c) => ci(x - 3, y - 2, 8, c),
+  thin: (x, y, c) => li(`M${x + 4} ${y}q-16 2 -16 18`, c, 4.5) + ci(x - 12, y + 20, 4.5, c),
+  up: (x, y, c) => li(`M${x + 5} ${y + 2}q-20 0 -15 -28q2 -8 9 -6`, c, 7),
+  bushy: (x, y, c) => el(x - 9, y + 4, 17, 8.5, c, -24),
+  short: (x, y, c) => el(x - 2, y - 2, 8, 4.5, c, 30),
+  horse: (x, y, c) => pa(`M${x + 6} ${y - 4}q-22 -2 -20 36q8 -4 11 -14q6 -8 9 -16z`, c),
+  curl: (x, y, c) => li(`M${x + 4} ${y}q-18 4 -18 -12q0 -10 8 -9`, c, 3.5),
+};
+
+/** Cuadrúpedo de perfil. */
+function quad(o) {
+  const { c, b = c, d, cute = true, w = 56, h = 36, leg = 20, legW = 10, r = 20, hx = 8, hy = -6, snout = 0.5, ears = 'round', tail = 'short', tailC = c, hoof, inner = BLUSH, nose = INK } = o;
+  const cx = o.cx ?? 50;
+  const cy = FEET - leg - h / 2 + 4;
+  const x = cx + w / 2 + hx;
+  const y = cy - h / 2 + hy;
+  const g = { cx, cy, w, h, x, y, r };
+  const legs = (xs, f) => xs.map((lx) => re(lx - legW / 2, cy, legW, FEET - cy, legW / 2, f) + (hoof ? re(lx - legW / 2, FEET - 7, legW, 7, 3, hoof) : '')).join('');
+  const neckW = o.neckW ?? r * 1.3;
+  return [
+    o.behind?.(g) ?? '',
+    TAILS[tail](cx - w / 2, cy - h * 0.2, tailC),
+    legs([cx - w * 0.22, cx + w * 0.36], d),
+    o.neck === false ? '' : li(`M${n(cx + w * 0.3)} ${n(cy)}L${n(x - r * 0.15)} ${n(y + r * 0.2)}`, c, n(neckW)),
+    el(cx, cy, w / 2, h / 2, c),
+    b === c ? '' : el(cx + 2, cy + h * 0.24, w * 0.34, h * 0.22, b),
+    legs([cx - w * 0.34, cx + w * 0.24], c),
+    o.body?.(g) ?? '',
+    EARS[ears](x, y - r, r, o.earC ?? c, inner),
+    o.back?.(g) ?? '',
+    el(x, y, r, r * 0.94, c),
+    el(x + r * 0.7, y + r * 0.3, r * snout, r * snout * 0.78, o.snoutC ?? b),
+    el(x + r * (0.62 + snout), y + r * 0.16, r * 0.15, r * 0.12, nose),
+    o.face?.(g) ?? '',
+    eye(x + r * 0.3, y - r * 0.14, o.eye ?? Math.max(3, r * 0.2)),
+    cheer(cute, x + r * 0.78, y + r * 0.5, x - r * 0.05, y + r * 0.34, r * 0.2),
+    o.front?.(g) ?? '',
+  ].join('');
+}
+
+/** Ave de perfil. */
+function bird(o) {
+  const { c, b = '#FFFFFF', wing = c, d = '#F0A03C', cute = true, w = 50, h = 42, leg = 14, r = 17, hx = -2, hy = -10, beak = [14, 9], beakC = d, tail = [22, 12] } = o;
+  const cx = o.cx ?? 52;
+  const cy = FEET - leg - h / 2 + 2;
+  const x = cx + w / 2 + hx;
+  const y = cy - h / 2 + hy;
+  const g = { cx, cy, w, h, x, y, r };
+  const foot = (fx) => (leg < 4 ? '' : li(`M${fx} ${n(cy + h * 0.35)}V${FEET - 3}M${fx - 3} ${FEET - 2}h11`, o.legC ?? d, 4));
+  return [
+    o.behind?.(g) ?? '',
+    pa(`M${n(cx - w * 0.3)} ${n(cy - h * 0.18)}L${n(cx - w / 2 - tail[0])} ${n(cy - tail[1])}L${n(cx - w / 2 - tail[0] * 0.75)} ${n(cy + 6)}L${n(cx - w * 0.2)} ${n(cy + h * 0.3)}Z`, o.tailC ?? wing),
+    foot(cx - 7) + foot(cx + 7),
+    o.curve ? li(o.curve(g), c, o.neckW ?? 11) : li(`M${n(cx + w * 0.22)} ${n(cy)}L${n(x)} ${n(y)}`, c, r * 1.3),
+    el(cx, cy, w / 2, h / 2, c, o.tilt ?? -8),
+    el(cx + w * 0.12, cy + h * 0.2, w * 0.32, h * 0.27, b),
+    el(cx - w * 0.1, cy - h * 0.02, w * 0.34, h * 0.28, wing, 14),
+    o.back?.(g) ?? '',
+    pa(`M${n(x + r * 0.7)} ${n(y - beak[1] / 2)}L${n(x + r * 0.7 + beak[0])} ${n(y + 2 + (o.drop ?? 0))}L${n(x + r * 0.6)} ${n(y + beak[1] / 2 + 2)}Z`, beakC),
+    ci(x, y, r, o.headC ?? c),
+    o.face?.(g) ?? '',
+    eye(x + r * 0.3, y - r * 0.16, o.eye ?? Math.max(2.6, r * 0.22)),
+    cute ? el(x - r * 0.02, y + r * 0.42, 4.2, 3, BLUSH) : '',
+    o.front?.(g) ?? '',
+  ].join('');
+}
+
+/** Dinosaurio o reptil: lomo redondo, cola larga y cuello. */
+function dino(o) {
+  const { c, b, d, w = 54, h = 34, leg = 18, r = 15, neck = [20, -22], neckW = 15, tail = 'M34 82Q14 84 6 66', tailW = 13, snout = 0.62, legW = 12 } = o;
+  const cx = o.cx ?? 54;
+  const cy = FEET - leg - h / 2 + 4;
+  const x = cx + w * 0.38 + neck[0];
+  const y = cy + neck[1];
+  const g = { cx, cy, w, h, x, y, r };
+  const legs = (xs, f) => xs.map((lx) => re(lx - legW / 2, cy, legW, FEET - cy, 5, f)).join('');
+  return [
+    o.behind?.(g) ?? '',
+    li(tail, c, tailW),
+    o.biped ? '' : legs([cx - w * 0.16, cx + w * 0.36], d),
+    li(`M${n(cx + w * 0.26)} ${n(cy)}Q${n(cx + w * 0.38 + neck[0] * 0.5)} ${n(cy)} ${n(x - 2)} ${n(y)}`, c, neckW),
+    el(cx, cy, w / 2, h / 2, c),
+    el(cx + 3, cy + h * 0.25, w * 0.34, h * 0.2, b),
+    o.biped ? legs([cx - 8, cx + 8], d) + re(cx - 10, FEET - 7, 20, 7, 3.5, c) + re(cx + 6, FEET - 7, 20, 7, 3.5, d) : legs([cx - w * 0.3, cx + w * 0.22], c),
+    o.body?.(g) ?? '',
+    o.back?.(g) ?? '',
+    el(x, y, r, r * 0.92, c),
+    el(x + r * 0.72, y + r * 0.26, r * snout, r * snout * 0.72, o.snoutC ?? c),
+    o.face?.(g) ?? '',
+    ci(x + r * (0.62 + snout), y + r * 0.1, 1.5, INK),
+    eye(x + r * 0.2, y - r * 0.16, 3.8),
+    cheer(true, x + r * 0.8, y + r * 0.52, x - r * 0.1, y + r * 0.42, 3.4),
+    o.front?.(g) ?? '',
+  ].join('');
+}
+
+const plates = (pts, f) => pts.map(([x, y, s, a = 0]) => `<path d="M${n(x - s * 0.6)} ${n(y)}L${n(x)} ${n(y - s * 1.5)}L${n(x + s * 0.6)} ${n(y)}Z" fill="${f}"${a ? ` transform="rotate(${a} ${n(x)} ${n(y)})"` : ''}/>`).join('');
+const spots = (pts, f) => pts.map(([x, y, rx, ry = rx]) => el(x, y, rx, ry, f)).join('');
+const whiskers = ({ x, y, r }, c = '#FFFFFF') => li(`M${n(x + r * 0.7)} ${n(y + r * 0.45)}l${n(r * 0.7)} 3M${n(x + r * 0.7)} ${n(y + r * 0.3)}l${n(r * 0.75)} -1`, c, 1.3);
+
+const WORLDS = {
+  arcoiris: {
+    conejo: quad({ c: '#F4EBDD', b: '#FFFFFF', d: '#DCCDB8', w: 48, h: 40, leg: 14, r: 21, hx: 2, hy: -10, ears: 'long', tail: 'puff', tailC: '#FFFFFF', snout: 0.38, nose: BLUSH }),
+    mariposa:
+      el(40, 46, 27, 24, '#B48CF2', -24) + el(44, 84, 20, 18, '#FF9EC4', 20) + el(82, 46, 27, 24, '#B48CF2', 24) + el(78, 84, 20, 18, '#FF9EC4', -20) +
+      spots([[36, 44, 11], [86, 44, 11], [42, 86, 7], [80, 86, 7]], '#FFE48A') + li('M56 34Q50 18 42 18M66 34Q72 18 80 18', INK, 3) + ci(42, 18, 4, INK) + ci(80, 18, 4, INK) +
+      el(61, 72, 9, 32, '#6B4E9E') + ci(61, 42, 14, '#8A68C4') + eye(56, 40, 3.4) + eye(67, 40, 3.4) + el(51, 47, 3, 2.2, BLUSH) + el(71, 47, 3, 2.2, BLUSH) + smile(61, 47, 3.4),
+    ardilla: quad({
+      c: '#C9733C', b: '#FBE3C8', d: '#A65A2B', w: 42, h: 40, leg: 12, r: 19, cx: 56, hx: 0, hy: -10, ears: 'point', tail: 'none', snout: 0.4,
+      behind: () => pa('M44 104C8 108 2 70 18 50C26 38 46 40 42 56C34 54 28 62 32 72C36 82 48 84 50 94Z', '#E0894C') + li('M42 98C18 96 12 74 24 58', '#F6B27C', 5),
+      front: () => el(82, 92, 7, 8, '#8A5A34') + el(82, 86, 8, 4.5, '#5F3C20'),
+    }),
+    raton: quad({ c: '#B9BCC8', b: '#F1F1F6', d: '#989CAB', w: 48, h: 36, leg: 10, legW: 8, r: 18, hx: 2, hy: -2, ears: 'none', tail: 'curl', tailC: '#F2A9B5', snout: 0.46, nose: BLUSH, back: ({ x, y }) => ci(x - 15, y - 15, 13, '#B9BCC8') + ci(x - 15, y - 15, 8, '#F7BFC8') + ci(x + 8, y - 18, 12, '#B9BCC8') + ci(x + 8, y - 17, 7, '#F7BFC8') }),
+    mariquita:
+      li('M84 58Q92 40 102 40M78 54Q80 36 88 30', INK, 3) + ci(102, 40, 3.6, INK) + ci(88, 30, 3.6, INK) + li('M34 100v10M54 104v8M74 100v10', INK, 5) +
+      ci(86, 76, 20, '#3B3152') + pa('M12 102A38 46 0 0 1 88 102Z', '#F0503F') + li('M50 58V100', '#3B3152', 3.5) + spots([[32, 78, 7], [66, 74, 7], [38, 96, 5], [66, 95, 5]], '#3B3152') +
+      ci(92, 74, 7.5, '#FFFFFF') + ci(94, 74, 4.4, INK) + ci(95.4, 72, 1.5, '#FFFFFF') + el(90, 87, 4, 2.8, BLUSH) + li('M95 87q4 3 7 0', '#FFFFFF', 2),
+    luciernaga:
+      ci(36, 82, 32, '#FFF3A6') + ci(36, 82, 23, '#FFE25E') + el(52, 50, 11, 26, '#DDF1FB', -38) + el(70, 46, 11, 27, '#EAF7FE', -8) + li('M88 46Q92 28 102 26M80 44Q80 26 88 20', INK, 3) + ci(102, 26, 3.4, INK) + ci(88, 20, 3.4, INK) +
+      el(40, 84, 22, 15, '#FFD23F', -18) + el(62, 74, 18, 14, '#6B4A3A', -18) + ci(84, 62, 18, '#8A6048') + eye(90, 59, 4) + el(82, 70, 4, 2.8, BLUSH) + smile(91, 68, 4),
+    'cangrejo-ermitano':
+      li('M74 98l10 14M62 102l4 11M88 94l14 14', '#D9583F', 6) + pa('M14 104C6 64 34 36 58 46C84 56 86 92 70 106Z', '#F3C58F') + li('M26 100C22 74 36 56 54 62C68 68 66 86 54 88C46 88 44 78 52 76', '#C98A4E', 6) +
+      li('M84 76L84 58M94 76L98 60', '#F0705A', 5) + el(88, 88, 20, 16, '#F0705A') + ci(84, 54, 7.5, '#FFFFFF') + ci(98, 56, 7.5, '#FFFFFF') + ci(86, 54, 4, INK) + ci(100, 56, 4, INK) + smile(94, 90, 5) + el(82, 92, 4, 2.8, BLUSH) +
+      ci(108, 92, 10, '#F0705A') + pa('M106 92L120 82L118 96Z', '#FFFFFF') + li('M110 84q6 -6 6 -10', '#F0705A', 5),
+    loro: bird({ c: '#EF5B4C', b: '#FFD23F', wing: '#3E9BE0', d: '#6B5A55', r: 20, w: 46, h: 50, leg: 10, tail: [22, -24], tailC: '#3FA652', beak: [15, 16], beakC: '#4B4058', drop: 8, face: ({ x, y }) => el(x + 7, y - 1, 11, 10, '#FFFFFF') }),
+    cabra: quad({
+      c: '#F5F1EA', b: '#FFFFFF', d: '#D8CFC2', hoof: '#6B5A55', w: 52, h: 34, leg: 28, legW: 9, r: 17, hx: 8, hy: -12, ears: 'side', tail: 'short', snout: 0.55, snoutC: '#E8DCCB',
+      back: ({ x, y }) => li(`M${n(x - 2)} ${n(y - 13)}q-2 -18 -18 -18`, '#A58B6C', 6) + li(`M${n(x + 6)} ${n(y - 13)}q2 -18 -10 -22`, '#C2A584', 6),
+      front: ({ x, y }) => pa(`M${n(x + 8)} ${n(y + 13)}l10 0l-6 14z`, '#D8CFC2'),
+    }),
+    pinguino:
+      el(46, 110, 13, 6, '#F0A03C') + el(74, 110, 13, 6, '#F0A03C') + el(60, 72, 34, 42, '#3D4A6B') + el(60, 80, 24, 32, '#FFFFFF') + ci(60, 40, 27, '#3D4A6B') + el(50, 43, 13, 14, '#FFFFFF') + el(70, 43, 13, 14, '#FFFFFF') +
+      el(26, 76, 8, 22, '#2F3A58', 18) + el(94, 76, 8, 22, '#2F3A58', -18) + eye(51, 41, 4.4) + eye(69, 41, 4.4) + pa('M53 48h14l-7 10z', '#F0A03C') + el(42, 52, 4.4, 3, BLUSH) + el(78, 52, 4.4, 3, BLUSH),
+    lagartija:
+      li('M26 92Q4 94 8 74Q12 60 26 66', '#7CC66A', 9) + li('M44 92l-10 18M72 92l-8 18', '#5BA64E', 8) + el(56, 88, 32, 14, '#7CC66A') + el(60, 94, 24, 7, '#DFF2B8') + li('M54 92l6 18M80 90l8 20', '#7CC66A', 8) +
+      spots([[36, 82, 4], [50, 79, 4.6], [66, 80, 4]], '#4F9F55') + el(92, 74, 22, 15, '#7CC66A', -10) + ci(88, 62, 9, '#7CC66A') + eye(90, 61, 5) + el(84, 78, 4.4, 3, BLUSH) + li('M94 80q9 3 16 -5', INK, 2.2),
+    oveja: quad({
+      c: '#5A4B52', b: '#5A4B52', d: '#463A41', w: 50, h: 34, leg: 24, legW: 9, r: 16, hx: 8, hy: 0, ears: 'side', tail: 'none', snout: 0.5, snoutC: '#6E5D65', neck: false, nose: '#2B2340',
+      body: ({ cx, cy }) => [[-24, 2, 14], [-14, -14, 15], [4, -18, 16], [20, -10, 15], [22, 6, 13], [4, 10, 17], [-12, 10, 15], [0, -2, 20]].map(([dx, dy, r]) => ci(cx + dx, cy + dy, r, '#FFFFFF')).join(''),
+      face: ({ x, y, r }) => ci(x + r * 0.3, y - r * 0.14, 5.6, '#FFFFFF'),
+      front: ({ x, y }) => ci(x - 6, y - 14, 9, '#FFFFFF') + ci(x + 5, y - 16, 8, '#FFFFFF'),
+    }),
+  },
+  rio: {
+    nutria: quad({ c: '#9A6B4A', b: '#E9CDAE', d: '#7C5338', w: 62, h: 32, leg: 10, legW: 11, r: 19, hx: 0, hy: -10, ears: 'round', tail: 'none', snout: 0.5, behind: () => pa('M34 84Q8 84 2 108Q24 112 44 98Z', '#8A5E40'), front: whiskers }),
+    pato: bird({ c: '#FFD23F', b: '#FFE88F', wing: '#F5B82E', d: '#F28A2E', w: 54, h: 40, leg: 12, r: 20, hy: -12, beak: [17, 11], tail: [12, 16] }),
+    mapache: quad({
+      c: '#9AA0AE', b: '#D5D8E0', d: '#7A8090', w: 50, h: 36, leg: 14, legW: 10, r: 20, hx: 2, hy: -8, ears: 'round', tail: 'none', snout: 0.44, inner: '#E6E8EE',
+      behind: () => li('M30 88Q4 90 10 58', '#9AA0AE', 17) + li('M20 86l-4 7M10 76l-9 2M8 64l-7 -3', '#4B4F5E', 7),
+      face: ({ x, y }) => el(x + 3, y - 1, 15, 7.5, '#4B4F5E', 8) + ci(x + 6, y - 3, 6, '#FFFFFF'),
+    }),
+    castor: quad({
+      c: '#8A5A3C', b: '#C79468', d: '#6E452C', w: 50, h: 42, leg: 10, legW: 12, r: 21, hx: 0, hy: -6, ears: 'round', tail: 'none', snout: 0.48,
+      behind: () => el(16, 98, 20, 9, '#5A3B2A', -14) + li('M6 100l20 -6M10 106l18 -6', '#7C5740', 2),
+      front: ({ x, y, r }) => re(x + r * 0.6, y + r * 0.62, 9, 9, 2, '#FFFFFF') + li(`M${n(x + r * 0.6 + 4.5)} ${n(y + r * 0.66)}v7`, '#C9CEDA', 1.3),
+    }),
+    libelula:
+      el(38, 44, 32, 9, '#CDEBFA', 24) + el(76, 36, 32, 9, '#E2F4FC', -52) + el(34, 66, 26, 8, '#CDEBFA', -6) + el(64, 34, 28, 8, '#E2F4FC', -84) +
+      li('M70 70L12 100', '#3FA8A0', 10) + li('M36 84l5 8M22 92l4 7', '#2E8780', 3) + el(72, 68, 17, 12, '#4FC0B6', -26) + ci(92, 54, 17, '#5CD0C5') + eye(96, 50, 5.4) + el(88, 62, 4, 2.8, BLUSH) + smile(99, 60, 4),
+    cisne:
+      pa('M14 74Q4 62 6 50Q24 58 34 72Z', '#FFFFFF') + el(50, 88, 42, 24, '#FFFFFF') + li('M80 88Q104 70 88 50Q78 38 88 28', '#FFFFFF', 14) + el(44, 82, 28, 15, '#E6EDF6', 12) + el(38, 78, 20, 9, '#FFFFFF', 12) +
+      ci(90, 28, 14, '#FFFFFF') + pa('M100 22L120 32L100 36Z', '#F28A2E') + pa('M98 21l8 4l-7 8z', INK) + eye(92, 25, 3.6) + el(88, 34, 3.8, 2.6, BLUSH),
+    garza: bird({ c: '#A9BBD0', b: '#E8EFF7', wing: '#7F96B2', d: '#E0A04A', w: 44, h: 30, leg: 38, r: 11, hx: 8, hy: -28, beak: [24, 7], tail: [14, -4], tilt: -14, neckW: 9, curve: ({ cx, cy, x, y }) => `M${cx + 14} ${n(cy)}Q${cx + 40} ${n(cy - 10)} ${n(x - 4)} ${n(y + 16)}Q${n(x - 12)} ${n(y + 6)} ${n(x)} ${n(y)}`, back: ({ x, y }) => li(`M${n(x - 2)} ${n(y - 7)}q-14 -2 -20 6`, '#4B5A73', 3.5) }),
+    triton:
+      li('M34 92Q10 100 6 78', '#F28A4A', 11) + li('M42 94l-8 16M74 94l-6 16', '#D9703A', 8) + el(56, 88, 30, 13, '#F28A4A') + el(58, 95, 24, 6, '#FFD9A0') + li('M52 94l6 16M82 92l8 18', '#F28A4A', 8) + plates([[36, 80, 6], [46, 77, 7], [56, 76, 7], [66, 77, 6]], '#FFC24F') +
+      spots([[40, 88, 3], [52, 84, 3.4], [66, 87, 3]], '#C95A2C') + el(92, 80, 20, 15, '#F28A4A') + eye(96, 74, 4.8) + el(88, 84, 4.2, 3, BLUSH) + li('M94 87q8 3 14 -3', INK, 2.2),
+    vaca: quad({
+      c: '#FFFFFF', d: '#DAD6DE', hoof: '#5A4B52', w: 60, h: 40, leg: 24, legW: 11, r: 19, hx: 6, hy: -2, ears: 'side', tail: 'thin', tailC: '#4B4058', snout: 0.56, snoutC: '#F7BFC8', nose: '#C77F8E',
+      body: ({ cx, cy }) => el(cx - 14, cy - 7, 13, 9, '#4B4058') + el(cx + 12, cy + 5, 10, 8, '#4B4058') + el(cx - 4, cy + 19, 9, 6, '#F7BFC8'),
+      back: ({ x, y }) => li(`M${n(x - 8)} ${n(y - 15)}q-6 -4 -5 -12M${n(x + 8)} ${n(y - 16)}q5 -4 4 -12`, '#E3D3B4', 5),
+      face: ({ x, y }) => el(x - 8, y - 6, 9, 10, '#4B4058'),
+    }),
+    caracol:
+      li('M96 78L100 52M104 78L114 56', '#F0C48E', 5) + pa('M10 112Q10 96 34 96H84Q86 74 102 74Q116 76 114 96Q112 112 92 112Z', '#F0C48E') + ci(50, 74, 34, '#E07C8C') + li('M50 100A26 26 0 1 1 74 76A19 19 0 1 1 54 58A13 13 0 1 1 52 82', '#B9566A', 6) +
+      ci(100, 50, 6, '#FFFFFF') + ci(114, 54, 6, '#FFFFFF') + ci(101, 50, 3.4, INK) + ci(115, 54, 3.4, INK) + smile(105, 90, 4.4) + el(95, 93, 4, 2.8, BLUSH),
+    gaviota: bird({ c: '#FFFFFF', b: '#FFFFFF', wing: '#A9B7C9', d: '#F0A03C', w: 54, h: 34, leg: 20, r: 17, hy: -8, beak: [18, 8], tail: [20, 4], tailC: '#4B5A73' }),
+    pelicano: bird({
+      c: '#FFFFFF', b: '#FFFFFF', wing: '#C9D6E6', d: '#F0A03C', w: 54, h: 40, leg: 14, r: 14, hx: -4, hy: -24, beak: [34, 7], drop: 4, tail: [14, 2], tailC: '#4B5A73', neckW: 13,
+      curve: ({ cx, cy, x, y }) => `M${cx + 18} ${n(cy)}Q${cx + 32} ${n(cy - 14)} ${n(x)} ${n(y)}`,
+      back: ({ x, y }) => pa(`M${n(x + 8)} ${n(y + 2)}Q${n(x + 18)} ${n(y + 30)} ${n(x + 42)} ${n(y + 7)}Z`, '#FFC46B'),
+    }),
+  },
+  isla: {
+    tortuga:
+      li('M38 98L24 112M70 98L82 112', '#6FB58C', 11) + el(94, 78, 17, 14, '#86CBA0') + li('M82 90L92 84', '#86CBA0', 14) + pa('M14 96Q18 52 52 52Q86 52 90 96Z', '#C98A4E') + pa('M10 94H92Q94 104 84 104H18Q8 104 10 94Z', '#F3D9A4') + spots([[52, 70, 11, 10], [30, 82, 8, 9], [74, 82, 8, 9]], '#A86B38') + eye(99, 74, 4) + el(91, 82, 4, 2.8, BLUSH) + smile(102, 82, 3.6),
+    dimetrodon: dino({ c: '#E8895A', b: '#FFE0B0', d: '#C76C40', h: 28, leg: 14, neck: [14, -10], tail: 'M34 92Q14 96 4 84', behind: () => pa('M24 86Q26 24 54 22Q80 26 82 86Z', '#F7C15C') + li('M36 84L42 40M52 84V28M68 84L64 38', '#DB8F3C', 3.5) }),
+    estegosaurio: dino({ c: '#7CC68A', b: '#DFF2B8', d: '#5BA66C', h: 40, r: 13, neck: [16, -2], neckW: 15, tail: 'M32 88Q14 90 6 76', behind: () => plates([[26, 78, 14, -40], [38, 66, 18, -18], [54, 62, 20, 0], [70, 66, 17, 18], [80, 76, 12, 38]], '#F28A6A') + plates([[10, 78, 8, -70], [16, 86, 8, -50]], '#F7E6C4') }),
+    triceratops: dino({
+      c: '#6FB7D9', b: '#D9F0FA', d: '#4F93B5', h: 38, r: 17, neck: [14, -8], tail: 'M32 88Q16 92 8 84',
+      back: ({ x, y }) => el(x - 7, y - 6, 20, 24, '#F29FB5', -14) + [[-26, -8], [-22, -22], [-10, -29], [4, -27]].map(([a, b]) => ci(x + a, y + b, 4, '#FFD9E2')).join(''),
+      front: ({ x, y }) => plates([[x + 6, y - 12, 7, 24], [x + 22, y - 2, 6, 24]], '#FFF3D6'),
+    }),
+    plesiosaurio:
+      li('M28 88Q12 92 6 78', '#5C8FD6', 12) + pa('M36 94Q22 112 32 114Q48 112 52 96Z', '#4474B8') + li('M70 82Q94 76 88 48Q86 36 92 32', '#5C8FD6', 14) + el(50, 86, 32, 19, '#5C8FD6') + el(54, 94, 24, 9, '#DCEBFC') + pa('M62 94Q56 112 68 114Q82 108 80 90Z', '#5C8FD6') + spots([[36, 78, 4], [48, 74, 5], [62, 77, 4]], '#4474B8') +
+      el(94, 30, 15, 12, '#5C8FD6') + el(104, 34, 11, 8, '#5C8FD6') + eye(95, 27, 3.8) + el(90, 36, 4, 2.6, BLUSH) + li('M100 38q7 2 12 -2', INK, 2),
+    anquilosaurio: dino({
+      c: '#C9A36A', b: '#F6E6C2', d: '#A68250', w: 62, h: 34, leg: 14, r: 15, neck: [10, -2], tail: 'M28 92Q16 94 14 86', tailW: 9,
+      behind: () => ci(10, 82, 11, '#8F6C40'),
+      body: ({ cx, cy }) => pa(`M${cx - 32} ${cy + 2}Q${cx - 26} ${cy - 24} ${cx} ${cy - 24}Q${cx + 26} ${cy - 24} ${cx + 32} ${cy + 2}Z`, '#A67C48') + plates([[cx - 22, cy - 12, 7, -36], [cx - 9, cy - 20, 7, -14], [cx + 7, cy - 20, 7, 12], [cx + 21, cy - 12, 7, 36]], '#FFF3D6') + spots([[cx - 12, cy - 7, 4], [cx + 2, cy - 10, 4.4], [cx + 15, cy - 6, 4]], '#C9A36A'),
+    }),
+    diplodocus: dino({ c: '#9C8AD9', b: '#E6DFFA', d: '#7C6ABB', w: 50, h: 32, leg: 22, r: 12, cx: 50, neck: [26, -56], neckW: 13, tail: 'M32 84Q12 82 4 102', tailW: 10, body: ({ cx, cy }) => spots([[cx - 12, cy - 8, 4], [cx, cy - 11, 4.6], [cx + 12, cy - 7, 4]], '#7C6ABB') }),
+    arqueopterix: bird({ c: '#3FA8A0', b: '#FFE3A8', wing: '#2E7F9E', d: '#8A6A4A', w: 46, h: 36, leg: 18, r: 16, beak: [16, 9], beakC: '#F0B45A', tail: [28, 8], tailC: '#F28A4A', behind: () => '', front: ({ cx, cy }) => li(`M${cx - 18} ${cy + 2}l-10 10M${cx - 12} ${cy + 7}l-8 11M${cx - 4} ${cy + 9}l-5 11`, '#F7C15C', 4.5), back: ({ x, y }) => plates([[x - 9, y - 12, 7, -30], [x - 1, y - 15, 8, -8]], '#F28A4A') }),
+    paquicefalo: dino({ biped: true, c: '#E58FA8', b: '#FFE2EA', d: '#C46E88', w: 44, h: 34, leg: 26, cx: 48, r: 17, neck: [14, -26], tail: 'M32 80Q14 84 4 72', back: ({ x, y }) => el(x - 3, y - 11, 14, 13, '#C46E88') + spots([[x - 16, y - 2, 3], [x - 14, y - 9, 3], [x + 10, y - 12, 2.6]], '#FFF3D6'), body: ({ cx, cy }) => li(`M${cx + 16} ${cy + 2}q8 6 4 12`, '#C46E88', 6) }),
+    parasaurolofo: dino({ biped: true, c: '#8CCB5E', b: '#EEF7C6', d: '#6BA843', w: 46, h: 34, leg: 24, cx: 50, r: 14, neck: [18, -32], tail: 'M34 84Q14 88 4 76', snout: 0.8, behind: ({ x, y }) => li(`M${n(x)} ${n(y - 6)}Q${n(x - 16)} ${n(y - 18)} ${n(x - 30)} ${n(y - 12)}`, '#F2764F', 10), body: ({ cx, cy }) => li(`M${cx - 14} ${cy - 10}v8M${cx - 4} ${cy - 13}v9M${cx + 6} ${cy - 12}v9`, '#5E9A3A', 4) + li(`M${cx + 18} ${cy + 2}q8 6 4 12`, '#6BA843', 6) }),
+    espinosaurio: dino({ biped: true, c: '#5FA9B8', b: '#DDF1EE', d: '#43869A', w: 50, h: 32, leg: 22, cx: 50, r: 13, neck: [18, -22], snout: 0.95, tail: 'M32 86Q14 90 4 78', behind: () => pa('M26 84Q30 36 52 34Q72 38 76 84Z', '#F26D5B') + li('M38 82L42 50M51 82V40M64 82L62 50', '#C94C3E', 3.5), body: ({ cx, cy }) => li(`M${cx + 20} ${cy + 2}q8 6 4 12`, '#43869A', 6) }),
+    velociraptor: dino({ biped: true, c: '#D9A24E', b: '#FFEBC2', d: '#B38036', w: 42, h: 28, leg: 30, legW: 9, cx: 48, r: 13, neck: [20, -28], snout: 0.85, tail: 'M32 78Q16 78 2 62', tailW: 9, body: ({ cx, cy }) => li(`M${cx - 10} ${cy - 11}v8M${cx} ${cy - 13}v8M${cx + 10} ${cy - 11}v8`, '#8F5F22', 4) + li(`M${cx + 16} ${cy + 1}q10 4 6 12`, '#B38036', 5), back: ({ x, y }) => plates([[x - 9, y - 7, 6, -50], [x - 4, y - 11, 7, -24]], '#E0553F') }),
+  },
+  prehistoria: {
+    lobezno: quad({ cute: false, c: '#8E96A3', b: '#E3E5E8', d: '#6E7683', w: 54, h: 30, leg: 26, r: 16, hx: 6, hy: -8, ears: 'point', tail: 'bushy', snout: 0.58, inner: '#C9B8B4' }),
+    perdiz: bird({ cute: false, c: '#F2F2EE', b: '#FFFFFF', wing: '#D9D5CB', d: '#8C8375', w: 54, h: 42, leg: 10, r: 15, hy: -6, beak: [9, 7], beakC: '#4B4440', tail: [14, 4], tailC: '#4B4440', legC: '#CFC9BC', front: ({ cx, cy, x, y }) => spots([[cx - 16, cy - 8, 3], [cx - 4, cy - 13, 3], [cx + 6, cy - 8, 2.6], [cx - 10, cy + 3, 2.8]], '#A89A86') + li(`M${n(x + 1)} ${n(y - 7)}q5 -3 9 1`, '#C9503F', 3) }),
+    oso: quad({ cute: false, c: '#7A5539', b: '#8F6848', d: '#5E4029', w: 64, h: 46, leg: 20, legW: 15, r: 20, cx: 48, hx: 6, hy: 2, ears: 'round', tail: 'puff', snout: 0.52, snoutC: '#B08A64', inner: '#5E4029' }),
+    ciervo: quad({
+      cute: false, c: '#B57A48', b: '#EAD3B4', d: '#8F5C32', hoof: '#4B3A2E', w: 48, h: 28, leg: 36, legW: 7, r: 12, cx: 46, hx: 12, hy: -20, neckW: 13, ears: 'side', tail: 'short', tailC: '#F3E6D2', snout: 0.66,
+      back: ({ x, y }) => li(`M${n(x - 3)} ${n(y - 9)}q-10 -10 -8 -24M${n(x - 9)} ${n(y - 18)}l-10 -6M${n(x + 4)} ${n(y - 10)}q6 -10 0 -24M${n(x + 6)} ${n(y - 20)}l9 -7`, '#8A6B4A', 4),
+      body: ({ cx, cy }) => spots([[cx - 12, cy - 6, 2.4], [cx - 2, cy - 8, 2.4], [cx + 8, cy - 5, 2.4], [cx - 6, cy, 2.2]], '#EAD3B4'),
+    }),
+    caballo: quad({
+      cute: false, c: '#CFA36B', b: '#EBD3AC', d: '#9F7644', hoof: '#4B3A2E', w: 54, h: 32, leg: 32, legW: 9, r: 14, cx: 46, hx: 12, hy: -16, neckW: 20, ears: 'tall', tail: 'horse', tailC: '#4B382A', snout: 0.8, snoutC: '#DDB988',
+      back: ({ cx, cy, x, y }) => li(`M${n(cx + 22)} ${n(cy - 16)}L${n(x - 8)} ${n(y - 12)}`, '#4B382A', 10),
+    }),
+    lemming: quad({ cute: false, c: '#B98A56', b: '#EBD6B2', d: '#8F673B', w: 58, h: 42, leg: 7, legW: 10, r: 19, cx: 50, hx: -2, hy: 8, ears: 'round', tail: 'none', snout: 0.42, inner: '#8F673B', body: ({ cx, cy }) => li(`M${cx - 24} ${cy - 6}Q${cx} ${cy - 24} ${cx + 22} ${cy - 12}`, '#5C422A', 8), front: whiskers }),
+    bisonte: quad({
+      cute: false, c: '#6B4730', b: '#7D563C', d: '#4F3322', hoof: '#33241A', w: 62, h: 38, leg: 22, legW: 10, r: 18, cx: 46, hx: 6, hy: 10, ears: 'none', tail: 'thin', snout: 0.5, snoutC: '#4F3322', nose: '#33241A',
+      body: ({ cx, cy }) => el(cx + 16, cy - 10, 26, 25, '#553624') + el(cx + 20, cy + 6, 18, 18, '#553624'),
+      front: ({ x, y }) => li(`M${n(x - 6)} ${n(y - 14)}q-8 -6 -4 -16M${n(x + 10)} ${n(y - 14)}q8 -6 4 -15`, '#E3D3B4', 5) + pa(`M${n(x - 2)} ${n(y + 14)}h14l-7 14z`, '#33241A') + el(x + 1, y - 14, 12, 7, '#33241A'),
+    }),
+    gloton: quad({ cute: false, c: '#4E3A2E', b: '#4E3A2E', d: '#3A2A20', w: 62, h: 34, leg: 14, legW: 12, r: 16, hx: 4, hy: 0, ears: 'round', tail: 'bushy', tailC: '#5E473A', snout: 0.5, snoutC: '#3A2A20', inner: '#8F7A62', body: ({ cx, cy }) => li(`M${cx - 26} ${cy - 4}Q${cx} ${cy - 20} ${cx + 26} ${cy - 6}`, '#C2A070', 7), face: ({ x, y }) => el(x + 2, y - 7, 11, 4.5, '#C2A070') }),
+    foca:
+      pa('M24 100Q2 90 4 78Q14 82 18 88Q16 76 26 76Q34 88 34 98Z', '#6E7C8C') + pa('M20 106Q28 78 66 74Q78 58 92 60Q110 64 108 82Q106 96 94 110H30Q20 112 20 106Z', '#93A2B2') + pa('M40 110Q70 102 96 82Q104 96 94 110Z', '#D6DEE6') + pa('M62 98Q52 112 66 114Q80 110 78 96Z', '#6E7C8C') +
+      spots([[44, 90, 4], [56, 84, 3.6], [68, 84, 3], [36, 98, 3]], '#6E7C8C') + el(104, 80, 8, 6, '#D6DEE6') + el(109, 76, 3, 2.4, INK) + eye(95, 73, 4.4) + li('M104 83l10 3M104 81l11 0', '#FFFFFF', 1.3),
+    'buho-nival':
+      el(48, 111, 8, 4.5, '#B9A98C') + el(70, 111, 8, 4.5, '#B9A98C') + el(59, 76, 32, 38, '#F4F4F0') + el(32, 80, 11, 27, '#DDDCD4', 10) + el(86, 80, 11, 27, '#DDDCD4', -10) + spots([[50, 78, 3, 2], [62, 82, 3, 2], [70, 74, 3, 2], [54, 92, 3, 2], [66, 96, 3, 2], [32, 76, 3, 2], [32, 88, 3, 2], [86, 76, 3, 2], [86, 88, 3, 2]], '#8C8375') +
+      ci(59, 38, 26, '#F4F4F0') + el(48, 40, 13, 14, '#FFFFFF') + el(70, 40, 13, 14, '#FFFFFF') + ci(49, 38, 7, '#F2C14A') + ci(69, 38, 7, '#F2C14A') + ci(49, 38, 4, INK) + ci(69, 38, 4, INK) + ci(50.4, 36.4, 1.4, '#FFFFFF') + ci(70.4, 36.4, 1.4, '#FFFFFF') + pa('M55 44h8l-4 10z', '#3E3A40') + spots([[50, 20, 2.6, 2], [60, 17, 2.6, 2], [69, 20, 2.6, 2]], '#8C8375'),
+    marmota: quad({
+      cute: false, c: '#A88258', b: '#D9BE94', d: '#84623E', w: 56, h: 42, leg: 10, legW: 12, r: 18, cx: 50, hx: -2, hy: -8, ears: 'round', tail: 'bushy', tailC: '#6B4E32', snout: 0.5, snoutC: '#E3CDA8', inner: '#84623E',
+      front: (g) => re(g.x + g.r * 0.72, g.y + g.r * 0.62, 6, 7, 1.5, '#FFFFFF') + whiskers(g, '#6B4E32'),
+    }),
+    mamut: quad({
+      cute: false, c: '#8A5A3A', b: '#8A5A3A', d: '#6B432A', hoof: '#C9B08C', w: 58, h: 46, leg: 20, legW: 15, r: 22, cx: 44, hx: 4, hy: 4, ears: 'none', tail: 'thin', snout: 0.1, snoutC: '#8A5A3A', nose: '#8A5A3A',
+      body: ({ cx, cy }) => li(`M${cx - 20} ${cy + 18}v8M${cx - 8} ${cy + 20}v9M${cx + 4} ${cy + 20}v9`, '#6B432A', 7),
+      back: ({ x, y }) => el(x - 2, y - 18, 14, 10, '#6B432A'),
+      front: ({ x, y }) => li(`M${n(x + 16)} ${n(y + 4)}Q${n(x + 24)} ${n(y + 22)} ${n(x + 18)} ${n(y + 32)}Q${n(x + 20)} ${n(y + 42)} ${n(x + 30)} ${n(y + 36)}`, '#8A5A3A', 10) + li(`M${n(x + 8)} ${n(y + 14)}q3 12 14 11`, '#F3E8D2', 5) + el(x - 11, y + 2, 9, 13, '#6B432A', 10),
+    }),
+  },
+  egipto: {
+    oca: bird({ cute: false, c: '#A98B6A', b: '#E8DCC6', wing: '#7D6248', d: '#D98A4A', w: 56, h: 36, leg: 18, r: 11, hx: 2, hy: -30, beak: [14, 8], tail: [14, 6], tailC: '#4B3F38', neckW: 11, curve: ({ cx, cy, x, y }) => `M${cx + 20} ${n(cy - 2)}Q${n(x + 4)} ${n(cy - 14)} ${n(x)} ${n(y)}`, headC: '#D9C6A8', face: ({ x, y }) => el(x + 3, y - 1, 6, 5, '#8A5A3A') }),
+    hipopotamo: quad({ cute: false, c: '#9A8494', b: '#C9AEB4', d: '#7C6878', w: 66, h: 46, leg: 14, legW: 15, r: 18, cx: 46, hx: 4, hy: 8, ears: 'round', tail: 'curl', snout: 0.86, snoutC: '#B097A4', inner: '#C9AEB4', nose: '#6B5868', front: ({ x, y }) => ci(x + 22, y - 3, 2, '#6B5868') + li(`M${n(x + 8)} ${n(y + 15)}q10 5 20 -2`, '#6B5868', 2) }),
+    gato: quad({
+      cute: false, c: '#D2A468', b: '#F0DDBB', d: '#AD8148', w: 48, h: 26, leg: 30, legW: 8, r: 15, hx: 8, hy: -12, neckW: 13, ears: 'point', tail: 'up', snout: 0.4, nose: '#8A5A4A', inner: '#E8B9A0',
+      body: ({ cx, cy, x, y }) => li(`M${cx - 14} ${cy - 11}v9M${cx - 4} ${cy - 12}v9M${cx + 6} ${cy - 12}v9`, '#8F6434', 3.5) + li(`M${n(x - 14)} ${n(y + 12)}l12 6`, '#2F9DA3', 5),
+      front: (g) => whiskers(g) + li(`M${n(g.x - 5)} ${n(g.y - 15)}l2 6M${n(g.x + 2)} ${n(g.y - 15)}l1 6`, '#8F6434', 2.6),
+    }),
+    abubilla: bird({
+      cute: false, c: '#E0A070', b: '#F2D2B4', wing: '#3B3440', d: '#7A6A60', w: 48, h: 32, leg: 16, r: 13, hy: -8, beak: [26, 5], drop: 5, beakC: '#4B4248', tail: [22, 2], tailC: '#3B3440',
+      back: ({ x, y }) => [-62, -40, -18, 4].map((a) => `<g transform="rotate(${a} ${n(x - 2)} ${n(y)})">${el(x - 2, y - 22, 4.2, 15, '#E8894C')}${el(x - 2, y - 34, 3.6, 4, '#3B3440')}</g>`).join(''),
+      front: ({ cx, cy }) => li(`M${cx - 18} ${cy - 2}l12 10M${cx - 8} ${cy - 7}l12 10`, '#FFFFFF', 4),
+    }),
+    camello: quad({
+      cute: false, c: '#D3A567', b: '#E6C692', d: '#AC8145', hoof: '#7A5A34', w: 54, h: 30, leg: 36, legW: 8, r: 11, cx: 44, hx: 20, hy: -18, neck: false, ears: 'round', tail: 'thin', snout: 0.85, inner: '#AC8145',
+      behind: ({ cx, cy, x, y }) => el(cx - 2, cy - 16, 17, 18, '#C2934F') + li(`M${cx + 18} ${cy + 2}Q${n(x + 2)} ${cy + 8} ${n(x - 3)} ${n(y)}`, '#D3A567', 13),
+      body: ({ cx, cy }) => pa(`M${cx - 18} ${cy - 12}Q${cx - 2} ${cy - 22} ${cx + 14} ${cy - 12}L${cx + 12} ${cy + 4}H${cx - 16}Z`, '#C8503F') + li(`M${cx - 15} ${cy}H${cx + 12}`, '#F2C14A', 3.5),
+    }),
+    perro: quad({
+      cute: false, c: '#E3C59A', b: '#F7EBD3', d: '#BF9C6C', w: 50, h: 26, leg: 34, legW: 8, r: 13, cx: 46, hx: 10, hy: -14, neckW: 12, ears: 'none', tail: 'curl', tailC: '#E3C59A', snout: 0.72,
+      body: ({ cx, cy, x, y }) => li(`M${n(x - 15)} ${n(y + 10)}l11 7`, '#C8503F', 5) + el(cx - 12, cy - 4, 11, 7, '#C49458'),
+      front: ({ x, y }) => el(x - 8, y + 4, 6, 13, '#C49458', 12),
+    }),
+    gacela: quad({
+      cute: false, c: '#D99A5C', b: '#FFFFFF', d: '#B5783E', hoof: '#4B3A2E', w: 46, h: 26, leg: 38, legW: 6.5, r: 12, cx: 46, hx: 12, hy: -18, neckW: 11, ears: 'side', tail: 'short', tailC: '#4B3A2E', snout: 0.64,
+      body: ({ cx, cy }) => li(`M${cx - 18} ${cy + 4}Q${cx} ${cy + 9} ${cx + 18} ${cy + 1}`, '#6B4428', 4),
+      back: ({ x, y }) => li(`M${n(x - 3)} ${n(y - 9)}q-12 -14 -4 -30M${n(x + 4)} ${n(y - 10)}q-6 -14 4 -28`, '#4B3A2E', 4.5),
+      face: ({ x, y }) => li(`M${n(x + 3)} ${n(y + 1)}l9 5`, '#FFFFFF', 2.4),
+    }),
+    mangosta: quad({ cute: false, c: '#A58A68', b: '#D9C5A2', d: '#806848', w: 66, h: 24, leg: 14, legW: 9, r: 13, cx: 54, hx: 2, hy: -6, ears: 'round', tail: 'none', snout: 0.66, inner: '#806848', behind: () => pa('M32 84Q8 78 0 92Q14 100 36 98Z', '#806848'), body: ({ cx, cy }) => [-22, -12, -2, 8, 18].map((a) => li(`M${cx + a} ${cy - 8}l-3 7`, '#806848', 3)).join('') }),
+    rana:
+      el(38, 96, 24, 15, '#5E9A4E', -14) + el(62, 88, 34, 23, '#78B85E') + el(70, 96, 25, 14, '#E6EDBE') + li('M30 104Q20 114 8 112M44 106l2 6h-14', '#5E9A4E', 7) + li('M82 100l4 12h12M66 104v9h12', '#78B85E', 7) + el(82, 68, 24, 17, '#78B85E') + ci(74, 54, 10, '#78B85E') + ci(92, 54, 10, '#78B85E') +
+      ci(75, 53, 6.4, '#F2D98A') + ci(93, 53, 6.4, '#F2D98A') + el(76, 53, 4.4, 3, INK) + el(94, 53, 4.4, 3, INK) + li('M70 74Q86 80 104 70', '#3F7034', 2.4) + spots([[44, 80, 4.4], [56, 76, 4], [40, 92, 4]], '#4B8440'),
+    flamenco:
+      li('M54 76V112M54 112h10M64 74L70 92L58 98', '#E0707F', 4) + pa('M30 56L8 66L22 76L46 72Z', '#E8899A') + li('M70 62Q96 60 84 40Q72 26 86 18', '#F6A5B3', 9) + el(50, 62, 27, 17, '#F6A5B3', -8) + el(44, 62, 19, 10, '#E8788C', 10) + ci(88, 19, 10, '#F6A5B3') + pa('M95 14Q110 16 108 32Q100 32 94 25Z', '#FBE3D6') + pa('M107 24Q110 32 106 36Q101 33 102 29Z', INK) + eye(89, 17, 2.8),
+    burro: quad({
+      cute: false, c: '#98928F', b: '#EAE4DC', d: '#77706E', hoof: '#3E3838', w: 54, h: 32, leg: 30, legW: 9, r: 15, cx: 44, hx: 10, hy: -12, neckW: 18, ears: 'long', earC: '#827B79', tail: 'thin', snout: 0.72, snoutC: '#EAE4DC', inner: '#D9C9C0', nose: '#5E5656',
+      body: ({ cx, cy, x, y }) => li(`M${cx + 14} ${cy - 15}v16M${n(cx + 22)} ${n(cy - 14)}L${n(x - 12)} ${n(y - 6)}`, '#4E4747', 4.5) + el(cx - 12, cy, 13, 14, '#C8934F') + li(`M${cx - 23} ${cy - 3}h22M${cx - 22} ${cy + 5}h20`, '#9A6C34', 2.4),
+    }),
+    leon: quad({ cute: false, c: '#DDAF66', b: '#F2DDB0', d: '#B88A44', w: 56, h: 32, leg: 22, legW: 12, r: 18, hx: 4, hy: -4, ears: 'round', tail: 'up', tailC: '#C99A52', snout: 0.48, inner: '#B88A44', nose: '#7A4B3A', back: ({ x, y }) => ci(x - 4, y + 2, 21, '#B9783C'), body: ({ cx, cy }) => spots([[cx - 16, cy - 8, 2.6], [cx - 5, cy - 11, 2.6], [cx - 9, cy - 2, 2.4]], '#C4924C'), front: ({ x, y }) => ci(x - 10, y - 15, 6, '#DDAF66') + ci(x + 9, y - 16, 6, '#DDAF66') + ci(x + 9, y - 15, 3, '#B88A44') }),
+  },
+};
+
+/** Los que se salen de la caja se encogen un poco sobre sus pies; el número es lo que se mueven a la derecha. */
+const TIGHT = {
+  'cangrejo-ermitano': 0, conejo: 0, gacela: 0, hipopotamo: 1, mangosta: 1, caracol: 0, castor: 3, cisne: 0, bisonte: 1, ciervo: 0, gloton: 7, lobezno: 4, mamut: 0, marmota: 2, mapache: 2,
+  anquilosaurio: 1, dimetrodon: 1, diplodocus: 0, espinosaurio: 1, estegosaurio: 1, paquicefalo: 2, parasaurolofo: 1, plesiosaurio: 0, velociraptor: 1,
+};
+const fitted = (id, art) => (TIGHT[id] === undefined ? art : `<g transform="translate(${n(60 * 0.08 + TIGHT[id])} ${n(FEET * 0.08)}) scale(0.92)">${art}</g>`);
+
+let count = 0;
+for (const [world, friends] of Object.entries(WORLDS)) {
+  mkdirSync(join(OUT, world), { recursive: true });
+  for (const [id, art] of Object.entries(friends)) {
+    writeFileSync(join(OUT, world, `${id}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">${fitted(id, art)}</svg>\n`);
+    count++;
+  }
+}
+console.log(`${count} amigos`);

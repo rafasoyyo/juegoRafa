@@ -155,18 +155,22 @@ export function drawHills(scene: Phaser.Scene, groundTop: number, from: number, 
   return hills;
 }
 
-export function addClouds(scene: Phaser.Scene, from: number, to: number, step: number, scrollFactor: number, style = { tint: 0xffffff, alpha: 1 }): void {
+export function addClouds(scene: Phaser.Scene, from: number, to: number, step: number, scrollFactor: number, style = { tint: 0xffffff, alpha: 1 }): Phaser.GameObjects.Image[] {
+  const clouds: Phaser.GameObjects.Image[] = [];
   const ys = [150, 200, 120, 180];
   let i = 0;
   for (let x = from; x < to; x += step) {
-    scene.add
-      .image(x, ys[i % ys.length] ?? 150, 'cloud')
-      .setScale(0.8 + (i % 3) * 0.15)
-      .setScrollFactor(scrollFactor, 1)
-      .setTint(style.tint)
-      .setAlpha(style.alpha);
+    clouds.push(
+      scene.add
+        .image(x, ys[i % ys.length] ?? 150, 'cloud')
+        .setScale(0.8 + (i % 3) * 0.15)
+        .setScrollFactor(scrollFactor, 1)
+        .setTint(style.tint)
+        .setAlpha(style.alpha),
+    );
     i++;
   }
+  return clouds;
 }
 
 /** Número pseudoaleatorio fijo (0-1) para repartir la decoración igual cada vez. */
@@ -185,7 +189,8 @@ const DECOR_ALPHA = 0.72;
  * escenario de siempre (nubes, dos capas de colinas y suelo con los colores de la paleta). El suelo va
  * por tramos (`spans`) y entre ellos, los fosos de los pinchos (`pits`): primero los fosos y después
  * los tramos, con la esquina redondeada del lado del foso. Sin tramos, un solo suelo de todo el ancho.
- * Devuelve el arcoíris del horizonte, si lo hay (el prólogo lo hace destellar).
+ * Devuelve el arcoíris del horizonte, si lo hay (el prólogo lo hace destellar), y lo que responde al tocarlo, en
+ * orden de dibujo.
  */
 export function addScenery(
   scene: Phaser.Scene,
@@ -195,7 +200,8 @@ export function addScenery(
   horizon: { level: number; lastLevel: number } | null,
   viewW: number,
   ground: { spans: readonly Span[]; pits: readonly Span[] } = { spans: [{ from: 0, to: worldW }], pits: [] },
-): { rainbow?: Phaser.GameObjects.Image } {
+): { rainbow?: Phaser.GameObjects.Image; touchables: Phaser.GameObjects.Image[] } {
+  const touchables: Phaser.GameObjects.Image[] = [];
   addSky(scene, skyKey(ambient.id));
 
   // Arcoíris del horizonte: la capa más lejana, detrás del sol, la luna, las nubes y las colinas.
@@ -207,24 +213,26 @@ export function addScenery(
   }
 
   if (ambient.decor === 'sunset') {
-    scene.add.image(MAX_W * 0.62, groundTop - 90, 'decor-sun').setScrollFactor(0.03, 1);
+    touchables.push(scene.add.image(MAX_W * 0.62, groundTop - 90, 'decor-sun').setScrollFactor(0.03, 1));
   }
   if (ambient.decor === 'night' || ambient.decor === 'fireflies') {
-    scene.add.image(MAX_W * 0.72, 220, 'decor-moon').setScrollFactor(0.03, 1);
+    touchables.push(scene.add.image(MAX_W * 0.72, 220, 'decor-moon').setScrollFactor(0.03, 1));
     addStars(scene, worldW * 0.1 + MAX_W);
   }
   if (ambient.volcano) addVolcano(scene, groundTop);
 
-  addClouds(scene, 120, worldW * 0.3 + MAX_W, 520, 0.3, ambient.cloud);
+  touchables.push(...addClouds(scene, 120, worldW * 0.3 + MAX_W, 520, 0.3, ambient.cloud));
   if (ambient.decor === 'mountains') {
     // Picos nevados lejanos, detrás de las colinas.
     for (let i = 0, x = 120; x < worldW * 0.25 + MAX_W; i++, x += 520 + jitter(i) * 360) {
-      scene.add
-        .image(x, groundTop - 40, 'decor-peak')
-        .setOrigin(0.5, 1)
-        .setScale(0.8 + jitter(i, 2) * 0.45)
-        .setScrollFactor(0.25, 1)
-        .setAlpha(0.85);
+      touchables.push(
+        scene.add
+          .image(x, groundTop - 40, 'decor-peak')
+          .setOrigin(0.5, 1)
+          .setScale(0.8 + jitter(i, 2) * 0.45)
+          .setScrollFactor(0.25, 1)
+          .setAlpha(0.85),
+      );
     }
   }
   drawHills(scene, groundTop, -200, worldW * 0.45 + MAX_W, 900, ambient.hillLight, 0.45);
@@ -232,11 +240,13 @@ export function addScenery(
   if (ambient.decor === 'rainbow') {
     // Nubes grandes y bajas, delante del arcoíris.
     for (let i = 0, x = 200; x < worldW * 0.4 + MAX_W; i++, x += 700 + jitter(i) * 400) {
-      scene.add
-        .image(x, groundTop - 150 - jitter(i, 1) * 90, 'cloud')
-        .setScale(1.8 + jitter(i, 2) * 0.6)
-        .setScrollFactor(0.4, 1)
-        .setAlpha(0.9);
+      touchables.push(
+        scene.add
+          .image(x, groundTop - 150 - jitter(i, 1) * 90, 'cloud')
+          .setScale(1.8 + jitter(i, 2) * 0.6)
+          .setScrollFactor(0.4, 1)
+          .setAlpha(0.9),
+      );
     }
   }
 
@@ -258,23 +268,27 @@ export function addScenery(
   const common = groundDecor[ambient.decor];
   for (const planted of [...(common ? [common] : []), ...(ambient.plants ?? [])]) {
     for (let i = 0, x = 60; x < decorTo; i++, x += planted.every + jitter(i) * planted.every) {
-      scene.add
-        .image(x, groundTop - 10 + jitter(i, 1) * 30, planted.key)
-        .setOrigin(0.5, 1)
-        .setScale(planted.scale + jitter(i, 2) * 0.4)
-        .setScrollFactor(DECOR_SCROLL, 1)
-        .setAlpha(DECOR_ALPHA);
+      touchables.push(
+        scene.add
+          .image(x, groundTop - 10 + jitter(i, 1) * 30, planted.key)
+          .setOrigin(0.5, 1)
+          .setScale(planted.scale + jitter(i, 2) * 0.4)
+          .setScrollFactor(DECOR_SCROLL, 1)
+          .setAlpha(DECOR_ALPHA),
+      );
     }
   }
   if (ambient.decor === 'jungle') {
     // Lianas que cuelgan desde arriba, entre la decoración y las colinas cercanas.
     for (let i = 0, x = 180; x < decorTo; i++, x += 380 + jitter(i, 8) * 300) {
-      scene.add
-        .image(x, -20 - jitter(i, 9) * 60, 'decor-vine')
-        .setOrigin(0.5, 0)
-        .setScale(0.8 + jitter(i, 3) * 0.4)
-        .setScrollFactor(DECOR_SCROLL, 1)
-        .setAlpha(DECOR_ALPHA);
+      touchables.push(
+        scene.add
+          .image(x, -20 - jitter(i, 9) * 60, 'decor-vine')
+          .setOrigin(0.5, 0)
+          .setScale(0.8 + jitter(i, 3) * 0.4)
+          .setScrollFactor(DECOR_SCROLL, 1)
+          .setAlpha(DECOR_ALPHA),
+      );
     }
   }
   if (ambient.decor === 'snow') addSnowflakes(scene, groundTop, worldW * 0.3 + MAX_W);
@@ -291,12 +305,14 @@ export function addScenery(
     for (let i = 0, x = 40; x < worldW * near.scroll + MAX_W; i++, x += 150 + jitter(i) * 200) {
       const top = hillTop(x, near);
       if (top > groundTop - 40) continue;
-      scene.add
-        .image(x, top + 14, 'decor-flowers')
-        .setOrigin(0.5, 1)
-        .setScale(0.75 + jitter(i, 2) * 0.35)
-        .setScrollFactor(near.scroll, 1)
-        .setAlpha(0.85);
+      touchables.push(
+        scene.add
+          .image(x, top + 14, 'decor-flowers')
+          .setOrigin(0.5, 1)
+          .setScale(0.75 + jitter(i, 2) * 0.35)
+          .setScrollFactor(near.scroll, 1)
+          .setAlpha(0.85),
+      );
     }
   }
   for (const pit of ground.pits) drawPit(scene, pit.from, pit.to - pit.from, groundTop, ambient);
@@ -304,7 +320,7 @@ export function addScenery(
     const round = { left: ground.pits.some((p) => p.to === span.from), right: ground.pits.some((p) => p.from === span.to) };
     drawGround(scene, span.from, span.to - span.from, groundTop, 36, ambient, round);
   }
-  return arc ? { rainbow: arc } : {};
+  return arc ? { rainbow: arc, touchables } : { touchables };
 }
 
 /** Altura (`y`) de la cima de una capa de colinas de `drawHills` en `x`. */
