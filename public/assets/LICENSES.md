@@ -84,6 +84,10 @@ Licencia: la del repositorio.
 | `svg/icon-speaker-off.svg` | derivado de `icon-speaker.svg`: mismo altavoz con un aspa en lugar de las ondas (silencio) |
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
 | `svg/lalo.svg` | lienzo de diseño |
+| `svg/icon-album.svg`, `svg/icon-den.svg` | propios: botones del álbum de amigos y de la madriguera |
+| `svg/friends/<mundo>/*.svg` | propios: los 60 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
+| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg` | propios: el poder de cada mundo |
+| `svg/den/*.svg` | propios: los muebles de la madriguera (camas, lámparas, plantas, alfombras y juguetes) |
 | `svg/snail.svg` | derivado: caracol propio (distractor de la prueba de la bandera), en la paleta y el estilo del lienzo |
 | `svg/star-empty.svg` | lienzo de diseño |
 | `svg/strawberry.svg` | derivado: fresa propia (fruta del modo invencible), en la paleta y el estilo del lienzo |

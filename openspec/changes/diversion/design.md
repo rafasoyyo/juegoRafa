@@ -24,7 +24,7 @@ El amigo se guarda al encontrarlo, no al llegar a la bandera: el niño ya lo ha 
 
 Otro bloque «?» del nivel, distinto del de la fresa, suelta el objeto del poder. Los efectos son un registro común (`glide`, `bubble`, `stomp`, `calm`, `fly`) y cada mundo elige uno con su dibujo. Un mundo que quiera otro efecto añade una entrada. Dura 12 segundos.
 
-**Retos protegidos:** a menos de 3 baldosas de la zona de un reto, los poderes que cambian el salto se pliegan y su tiempo se para; al salir, vuelven. Así un poder nunca sirve para saltarse un reto y el niño no lo pierde por pararse a pensar. Tres baldosas bastan: cayendo desde lo más alto que se llega, Rufo toca suelo antes de entrar en la zona.
+**Retos protegidos:** a menos de 6 baldosas de la entrada de un reto (y hasta media baldosa después de él), los poderes que cambian el salto se pliegan y su tiempo se para; al salir, vuelven. Así un poder nunca sirve para saltarse un reto y el niño no lo pierde por pararse a pensar. Seis baldosas bastan, también con la fuerza de la fresa: cayendo desde lo más alto que se llega, Rufo toca suelo antes de poder saltárselo. Lo comprueba una prueba.
 
 El bloque se elige entre los que tienen delante sitio para usar el poder.
 
@@ -32,7 +32,7 @@ El escarabajo sí deja llegar a las plataformas altas del mundo 5 sin empujar el
 
 ### Toques: una lista de cosas que responden
 
-`addScenery` devuelve sus imágenes y `ui/touchables.ts` mira cuál hay bajo el dedo solo al tocar. Qué suelta cada textura está en `levels/touch-drops.ts`; una planta de un mundo lo dice en su `plants` (`drop`). Sin dato, se mueve y suelta hojitas del color del paisaje. Los toques en las zonas de los mandos no cuentan: el niño está jugando.
+`addScenery` devuelve sus imágenes y `ui/touchables.ts` mira cuál hay bajo el dedo solo al tocar. Qué suelta cada textura está en `levels/touch-drops.ts`; el dibujo de un mundo lo dice en su alta (`drop` en su `SvgAsset`). Sin dato, se mueve y suelta hojitas del color del paisaje. Los toques en las zonas de los mandos no cuentan: el niño está jugando.
 
 ### Madriguera: huecos fijos
 
@@ -46,4 +46,4 @@ Propios. Los amigos salen de `scripts/make-friends.mjs`, que compone cada animal
 
 - [Las galletas se reparten entre la tienda y la madriguera] → Precios parecidos a los de la tienda; se ajustan al ver jugar a los niños.
 - [Buscar la mata distrae de la bandera] → Están en el camino y nunca obligan a volver atrás; un nivel sin su amigo se termina igual.
-- [Choque con la mejora de la fresa, en otra rama] → El poder del mundo va en archivos propios y se aplica sobre el salto que haya en cada momento.
+- [Choque con la mejora de la fresa, en otra rama] → El poder del mundo va en archivos propios y se aplica sobre el salto que haya en cada momento. Las dos se han juntado y probado a la vez.

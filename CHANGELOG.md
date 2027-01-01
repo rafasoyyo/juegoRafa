@@ -9,6 +9,10 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 - El tiranosaurio es más pequeño y más lento: se salta parado, de frente y cuando se aleja, también con un toque corto si está parado.
 - En las preguntas de la bandera, al tocar a Lalo una voz le lee la ayuda al niño (de prueba, con la voz del dispositivo).
 - Con la fresa, Rufo también corre más y salta más alto. Cerca de un reto sin resolver salta como siempre, para que no se lo salte.
+- Álbum de amigos: en cada nivel hay un animalito escondido en una de tres matas que se mueven. Al encontrarlo entra en el álbum del mapa; los que faltan se ven en silueta.
+- El mundo responde al tocarlo: Rufo se ríe con las cosquillas, los árboles y las plantas sueltan hojas, flores o dátiles, y Lalo baila cuando se acierta.
+- La madriguera de Rufo: una casa que se decora con las galletas, donde viven los amigos del álbum y se cuelgan las medallas.
+- Un poder en cada mundo, que sale de un bloque «?»: la cometa planea, la pompa da un segundo salto, las patas de dinosaurio abren bloques de un pisotón, la antorcha frena a los rivales y el escarabajo vuela.
 
 ## 1.0.0 (24 de diciembre de 2026)
 
