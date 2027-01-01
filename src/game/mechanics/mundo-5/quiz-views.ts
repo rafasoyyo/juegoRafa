@@ -22,11 +22,11 @@ const SIGN_CSS = '#B23F26';
 /** Contar todo dura más o menos esto, sin pasar de estos ritmos por cosa. */
 const COUNT_MS = 3800;
 const STEP_MS = { min: 75, max: 300 };
-const STAY_MS = 900;
+export const STAY_MS = 900;
 
-const stepFor = (n: number): number => Math.min(STEP_MS.max, Math.max(STEP_MS.min, COUNT_MS / n));
+export const stepFor = (n: number): number => Math.min(STEP_MS.max, Math.max(STEP_MS.min, COUNT_MS / n));
 
-abstract class PromptView extends ViewBase {
+export abstract class PromptView extends ViewBase {
   protected put(...objects: Phaser.GameObjects.GameObject[]): void {
     this.host.layer.add(objects);
   }

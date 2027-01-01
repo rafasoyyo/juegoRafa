@@ -17,6 +17,11 @@ export function choice(kind: QuizKind, model: Visual, options: Visual[], answer:
   return { kind, prompt: { layout: 'picture', items: [model] }, options: toOptions(options), answer: { form: 'choice', correct: [answer] }, hint };
 }
 
+/** Tocar `targets` en su orden entre `options`, que ya vienen en el orden en que se ven. */
+export function inOrder(kind: QuizKind, model: Visual, options: Visual[], targets: number[], hint: HintKind = 'dim-wrong'): Question {
+  return { kind, prompt: { layout: 'picture', items: [model] }, options: toOptions(options), answer: { form: 'multi', targets, ordered: true }, hint };
+}
+
 /** Una cuenta con tres cifras para elegir. `offsets`: los errores que se ofrecen antes. */
 export function sumChoice(kind: QuizKind, rng: Rng, sum: OperationVisual, offsets?: number[]): Question {
   const right = resultOf(sum);

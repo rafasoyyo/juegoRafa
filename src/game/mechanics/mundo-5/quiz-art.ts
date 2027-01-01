@@ -1,33 +1,17 @@
-/** Dibujos y zonas de las pruebas de la bandera de los egipcios (niveles 1 a 6). */
+/** Dibujos y zonas de las pruebas de la bandera de los egipcios. */
 
 import type Phaser from 'phaser';
 import type { Sign } from '../../../learning/challenges/egypt-signs';
 import type { QUIZ_KINDS, Visual } from '../../../learning/quiz/worlds/mundo-5/kinds';
 import type { QuizLooks, VisualDrawers } from '../view-entry';
-import { CREAM, LIMESTONE_LINE, OCHRE, paintSlab, signImage, WOOD } from './art';
+import { CREAM, LIMESTONE_LINE, OCHRE, signImage } from './art';
 import { numeralImages } from './numeral-art';
+import { drawAt, drawLegend, LEGEND_W, paintArrow, paintHole, rowOf, signRows, slabAt } from './quiz-kit';
+import { codeView, huntView, paintPyramid, pyramidView, writeView } from './quiz-sign-views';
 import { boatLoadView, egyptCountView } from './quiz-views';
 import { amount } from './scribe-bridge-view';
 
-type G = Phaser.GameObjects.Graphics;
 type Part = Phaser.GameObjects.GameObject;
-
-/** Losa centrada en (x, y). */
-export function slabAt(g: G, x: number, y: number, w: number, h: number): void {
-  paintSlab(g, x - w / 2, y - h / 2, w, h);
-}
-
-/** Flecha de `x0` a `x1`. */
-function paintArrow(g: G, x0: number, x1: number, y: number, thick: number, color: number): void {
-  const head = thick * 2.2;
-  g.fillStyle(color).fillRoundedRect(x0, y - thick / 2, x1 - x0 - head * 0.6, thick, thick / 2);
-  g.fillTriangle(x1, y, x1 - head, y - head * 0.75, x1 - head, y + head * 0.75);
-}
-
-/** Signos o dibujos de `side` px en fila, centrados en (x, y). */
-export function rowOf(scene: Phaser.Scene, signs: readonly Sign[], as: 'sign' | 'thing', x: number, y: number, side: number, step = side): Phaser.GameObjects.Image[] {
-  return signs.map((s, i) => signImage(scene, s, as, x + (i - (signs.length - 1) / 2) * step, y, side));
-}
 
 const BOAT = { w: 336, h: 126, scale: 1.02 };
 
@@ -36,8 +20,9 @@ export function boatAt(scene: Phaser.Scene, x: number, y: number): Phaser.GameOb
   return scene.add.image(x, y, 'egipto-barca').setDisplaySize(BOAT.w * BOAT.scale, BOAT.h * BOAT.scale);
 }
 
-/** Casillas de una carga: hasta tres en fila; más, en dos o tres filas. */
+/** Casillas de varias cosas: hasta tres en fila, porque su orden se lee; más, en dos o tres filas. */
 function grid(n: number, w: number, h: number): { cols: number; side: number } {
+  if (n <= 3) return { cols: n, side: Math.min(w / n, h) };
   let best = { cols: n, side: 0 };
   for (let cols = 1; cols <= n; cols++) {
     const side = Math.min(w / cols, h / Math.ceil(n / cols));
@@ -67,26 +52,13 @@ export const QUIZ_VISUALS: VisualDrawers<Visual> = {
     return scene.add.container(0, 0, parts);
   },
   'egipto-legend': (scene, v, _w, h) => {
-    const n = v.legend.length;
-    const row = Math.min(82, (h - 30) / n);
-    const side = row * 0.94;
-    const legendW = 270;
     const messageSide = v.message.length > 1 ? 124 : 150;
     const messageW = messageSide * v.message.length + 44;
-    const gap = 70;
-    const total = legendW + gap + messageW;
-    const lx = -total / 2 + legendW / 2;
+    const total = LEGEND_W + 70 + messageW;
     const mx = total / 2 - messageW / 2;
     const g = scene.add.graphics();
-    slabAt(g, lx, -3, legendW, n * row + 30);
     slabAt(g, mx, -3, messageW, messageSide + 44);
-    const parts: Part[] = [g];
-    v.legend.forEach((s, i) => {
-      const y = (i - (n - 1) / 2) * row - 3;
-      paintArrow(g, lx - 22, lx + 24, y, 8, WOOD);
-      parts.push(signImage(scene, s, 'sign', lx - 76, y, side), signImage(scene, s, 'thing', lx + 76, y, side));
-    });
-    return scene.add.container(0, 0, [...parts, ...rowOf(scene, v.message, 'sign', mx, -3, messageSide)]);
+    return scene.add.container(0, 0, [drawLegend(scene, signRows(v.legend), h).setX(-total / 2 + LEGEND_W / 2), g, ...rowOf(scene, v.message, 'sign', mx, -3, messageSide)]);
   },
   'egipto-message': (scene, v, _w, _h) => {
     const n = v.signs.length;
@@ -114,7 +86,7 @@ export const QUIZ_VISUALS: VisualDrawers<Visual> = {
     return scene.add.container(0, 0, [g, signImage(scene, v.sign, 'sign', 0, -SLOT_UP, w * 0.92)]);
   },
   'egipto-number': (scene, v, _w, h) => scene.add.container(0, 0, numeralImages(scene, v.n, h * 0.8)),
-  'egipto-stones': (scene, v, w, _h) => scene.add.container(0, 0, [scene.add.container(0, 5, amount(scene, v.n)).setScale(v.n < 10 ? w / LOOSE_W : (w * 0.94) / STONES_W)]),
+  'egipto-stones': (scene, v, w, _h) => scene.add.container(0, 0, [scene.add.container(0, 5, amount(scene, v.n)).setScale(v.fill ? w / STONE_W : v.n < 10 ? w / LOOSE_W : (w * 0.94) / STONES_W)]),
   'egipto-boat': (scene, v, _w, h) => {
     const n = v.message.length;
     const side = 118;
@@ -133,12 +105,61 @@ export const QUIZ_VISUALS: VisualDrawers<Visual> = {
     return scene.add.container(0, 0, [...parts, boatAt(scene, bx, 20)]);
   },
   'egipto-word-picture': (scene, v, w, h) => scene.add.container(0, 0, [scene.add.image(0, 0, `egipto-${v.of}`).setDisplaySize(Math.min(w, h), Math.min(w, h))]),
+  'egipto-join': (scene, v, _w, _h) => {
+    const side = 150;
+    const step = side + 34;
+    const g = scene.add.graphics();
+    const c = scene.add.container(0, 0, [g]);
+    const xs = v.halves ? [-250, -250 + side * 0.72] : [-290, -290 + step];
+    v.pieces.forEach((p, i) => {
+      const x = xs[i]!;
+      if (p === 'hole') c.add(paintHole(scene, x, 0, side));
+      else if (v.halves) {
+        // La mitad izquierda o la derecha del signo, en su trozo de losa.
+        const image = signImage(scene, p, 'sign', 0, 0, side);
+        const { width, height } = image.frame;
+        slabAt(g, x, -3, side / 2 + 20, side + 24);
+        image.setCrop(i === 0 ? 0 : width / 2, 0, width / 2, height).setPosition(x + (i === 0 ? side / 4 : -side / 4), -3);
+        c.add(image);
+      } else {
+        slabAt(g, x, -3, side + 14, side + 14);
+        c.add(signImage(scene, p, 'sign', x, -3, side * 0.86));
+      }
+    });
+    const from = xs[1]! + (v.halves ? side * 0.45 : side * 0.62);
+    paintArrow(g, from, from + 84, 0, 16, OCHRE);
+    const rx = from + 84 + side * 0.62;
+    if (v.result === 'hole') c.add(paintHole(scene, rx, 0, side));
+    else {
+      slabAt(g, rx, -3, side + 14, side + 14);
+      c.add(signImage(scene, v.result, 'thing', rx, -3, side * 0.86));
+    }
+    // Centrado según lo que ocupa.
+    const left = xs[0]! - (v.halves ? side / 4 + 10 : side / 2);
+    const mid = (left + rx + side / 2) / 2;
+    c.list.forEach((o) => ((o as Phaser.GameObjects.Image).x -= mid));
+    return scene.add.container(0, 0, [c]);
+  },
+  'egipto-color': (scene, v, w, h) => {
+    const r = Math.min(w, h) * 0.4;
+    const g = scene.add.graphics();
+    g.fillStyle(v.color).fillEllipse(0, 0, r * 2.1, r * 1.85).fillCircle(r * 0.7, r * 0.5, r * 0.45).fillCircle(-r * 0.75, -r * 0.35, r * 0.4);
+    return scene.add.container(0, 0, [g]);
+  },
+  // Los cinco siguientes los dibuja su vista; aquí, lo justo para verlos sueltos.
+  'egipto-wall': (scene, v, w, h) => drawAt(scene, { type: 'egipto-signs', signs: v.signs, as: 'sign', slab: true }, 0, 0, w, h),
+  'egipto-write': (scene, v, _w, h) => scene.add.container(0, 0, v.items.map((t, i) => drawAt(scene, t, (i - (v.items.length - 1) / 2) * 150, 0, 140, h))),
+  'egipto-syllable': (scene, v, w, h) => drawAt(scene, v.rest.picture, 0, 0, w, h),
+  'egipto-code': (scene, v, _w, h) => drawLegend(scene, v.rows, h),
+  'egipto-pyramid': (scene, v, _w, h) => paintPyramid(scene, v.rows, h),
 };
 
 /** Ancho de las piedras más anchas de una respuesta: una cesta y tres sueltas. */
 const STONES_W = 104;
 /** Y sin cestas: las sueltas se ven más grandes. */
 const LOOSE_W = 84;
+/** Una sola que llena su sitio. */
+const STONE_W = 23;
 /** Lado de las respuestas de «El mensaje en orden»: la losa pone sus signos a la misma distancia. */
 const ORDER_CELL = 160;
 /** Lo que sube el signo de una casilla por encima de ella. */
@@ -183,5 +204,45 @@ export const QUIZ_LOOKS: QuizLooks<(typeof QUIZ_KINDS)[number]> = {
     area: { prompt: { top: 140, bottom: 410 }, options: { top: 440, bottom: 700 }, cell: [210, 190] },
     pictogram: (scene, size) => [icon(scene, 'pan', 'thing', size, 0.36, 0, -0.14), scene.add.image(0, size * 0.12, 'egipto-barca').setDisplaySize(size * 0.76, size * 0.285)],
     view: boatLoadView,
+  },
+  'two-for-one': {
+    area: { prompt: { top: 150, bottom: 400 }, options: { top: 440, bottom: 700 }, cell: [180, 180] },
+    pictogram: (scene, size) => {
+      const g = scene.add.graphics();
+      paintArrow(g, size * 0.02, size * 0.17, 0, size * 0.06, OCHRE);
+      return [g, icon(scene, 'casa', 'sign', size, 0.3, -0.16, -0.15), icon(scene, 'agua', 'sign', size, 0.3, -0.16, 0.15), icon(scene, 'barca', 'thing', size, 0.32, 0.31)];
+    },
+  },
+  'sign-hunt': {
+    area: { prompt: { top: 130, bottom: 480 }, options: { top: 520, bottom: 705 }, cell: [170, 150] },
+    pictogram: (scene, size) => {
+      const g = scene.add.graphics();
+      g.lineStyle(size * 0.07, OCHRE).strokeCircle(-size * 0.05, -size * 0.05, size * 0.25).lineBetween(size * 0.14, size * 0.14, size * 0.3, size * 0.3);
+      return [icon(scene, 'pez', 'sign', size, 0.36, -0.05, -0.05), g];
+    },
+    view: huntView,
+  },
+  'write-message': {
+    area: { prompt: { top: 130, bottom: 440 }, options: { top: 470, bottom: 700 }, cell: [170, 170] },
+    pictogram: (scene, size) => [icon(scene, 'sol', 'thing', size, 0.38, 0, -0.2), ...paintHole(scene, 0, size * 0.19, size * 0.32, false)],
+    view: writeView,
+  },
+  'secret-code': {
+    area: { prompt: { top: 138, bottom: 460 }, options: { top: 480, bottom: 700 }, cell: [250, 170] },
+    pictogram: (scene, size) => {
+      const g = scene.add.graphics();
+      paintArrow(g, -size * 0.08, size * 0.1, 0, size * 0.06, OCHRE);
+      return [g, icon(scene, 'sol', 'sign', size, 0.34, -0.25), icon(scene, 'pez', 'thing', size, 0.34, 0.26)];
+    },
+    view: codeView,
+  },
+  'pyramid-rows': {
+    area: { prompt: { top: 130, bottom: 440 }, options: { top: 470, bottom: 700 }, cell: [180, 170] },
+    pictogram: (scene, size) => [paintPyramid(scene, [['hole'], ['agua', 'agua']], size * 0.56)],
+    view: pyramidView,
+  },
+  'egypt-review': {
+    area: { prompt: { top: 150, bottom: 480 }, options: { top: 500, bottom: 700 }, cell: [150, 150] },
+    pictogram: (scene, size) => [scene.add.image(0, 0, 'egipto-piramide').setDisplaySize(size * 0.66, size * 0.66)],
   },
 };
