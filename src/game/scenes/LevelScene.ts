@@ -40,7 +40,8 @@ import {
 import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike } from '../levels/types';
 import { blocksBoost, boostedJump, FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
 import { POWER_ART, powerKey, PowerView } from '../power/power-views';
-import { feetAbove, foldZones, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
+import { Paving } from '../power/paving';
+import { fasterJump, feetAbove, foldZones, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
 import { foxBodyFit } from '../fox-body';
 import { stepCount } from '../physics-steps';
 import { activeAge, saveActive } from '../profile/active';
@@ -213,6 +214,9 @@ export class LevelScene extends Phaser.Scene {
   /** Poder del mundo (`power/world-power.ts`): su regla, su reloj y su dibujo. En el castillo no hay. */
   private power?: { rule: PowerRule; clock: PowerClock; view: PowerView };
   private powerWorking = false;
+  /** Losas sobre los fosos y el salto del poder que corre (`drive`). */
+  private paving?: Paving;
+  private faster: { from?: Readonly<JumpProfile>; jump: Readonly<JumpProfile> } = { jump: NORMAL_JUMP };
   /** Lo que llevan de retraso los rivales cuando van despacio, en ms. */
   private rivalLag = 0;
   /** Amigo escondido en este nivel y sus matas. */
@@ -294,6 +298,7 @@ export class LevelScene extends Phaser.Scene {
     this.prizes = [];
     this.power = undefined;
     this.powerWorking = false;
+    this.paving = undefined;
     this.rivalLag = 0;
     this.friend = this.castle ? undefined : this.def.friends?.[this.level - 1];
     this.hideouts = undefined;
@@ -450,7 +455,7 @@ export class LevelScene extends Phaser.Scene {
     if (!knocked) this.spikeRebound = false;
     if (!knocked) this.fox.setVelocityX(dir * this.jump.run);
     // Parado en el borde de un foso casi sobre el hueco: se desliza hacia el suelo firme.
-    if (!knocked && !this.held && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2) {
+    if (!knocked && !this.held && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2 && !this.paving?.under(body.x, body.width)) {
       const nudge = lipNudge(body.x, body.width, hazards);
       if (nudge !== 0) this.fox.setVelocityX(nudge * LIP_NUDGE_SPEED);
     }
@@ -473,6 +478,7 @@ export class LevelScene extends Phaser.Scene {
 
     const free = !knocked && !this.held;
     this.updatePower(delta, grounded, free, input.jump, pressed && !canJump);
+    this.paving?.update(body, this.powerActs);
     this.hideouts?.update(time, this.fox.x, body.bottom);
     this.updateFeatures(time, delta, free && input.left, free && input.right, free && input.jump);
 
@@ -493,11 +499,19 @@ export class LevelScene extends Phaser.Scene {
     if (powerPhase(time, this.powerStartedAt) !== 'off' && !this.nearClosedChallenge()) {
       if (this.boosted.from !== jump) this.boosted = { from: jump, jump: boostedJump(jump) };
       jump = this.boosted.jump;
+    } else if (this.power?.rule.run && this.powerActs) {
+      if (this.faster.from !== jump) this.faster = { from: jump, jump: fasterJump(jump, this.power.rule.run) };
+      jump = this.faster.jump;
     }
     if (jump === this.jump) return;
     this.jump = jump;
     this.fox.setGravityY(jump.gravity - GRAVITY);
     this.fox.setMaxVelocity(Math.max(MAX_VELOCITY.x, jump.run), jump.maxFall);
+  }
+
+  /** El poder del mundo dura y no está plegado. */
+  private get powerActs(): boolean {
+    return this.power !== undefined && this.power.clock.active && !this.power.clock.folded;
   }
 
   /** ¿Está el zorro en un reto cerrado o llegando a él? Con el salto de la fresa se lo saltaría. */
@@ -950,6 +964,7 @@ export class LevelScene extends Phaser.Scene {
     const view = new PowerView(this, power);
     const clock = new PowerClock(rule, foldZones(this.world));
     this.power = { rule, view, clock };
+    if (rule.paves) this.paving = new Paving(this, this.fox, this.world.spikes);
     // Tras la física, como lo que Rufo lleva puesto.
     const place = (): void => view.place(this.fox, this.faceLeft, this.now, clock, !this.grounded, this.powerWorking);
     this.events.on(Phaser.Scenes.Events.POST_UPDATE, place);
@@ -970,7 +985,7 @@ export class LevelScene extends Phaser.Scene {
     const { body } = this.fox;
     if (rule.stomp && grounded && !this.wasGrounded && this.fallSpeed > 300) this.stomp(rule.stomp);
     const vy = !grounded && free ? clock.air({ vy: body.velocity.y, feet: feetAbove(body.bottom), held, pressed: airJump, jump: this.jump.speed }) : undefined;
-    const working = vy !== undefined || (rule.stomp !== undefined && grounded && body.velocity.x !== 0);
+    const working = vy !== undefined || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
     if (vy !== undefined) {
       if (airJump || !this.powerWorking) audio.sfx('float');
       if (airJump) this.jumpBufferedAt = -Infinity;
