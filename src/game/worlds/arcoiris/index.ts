@@ -82,7 +82,7 @@ const MAP: WorldMap = {
     // El castillo, sobre una nube al pie derecho del arcoíris.
     [2280, 385],
   ],
-  rainbow: { center: [1940, 395], radius: 300, band: 13 },
+  goal: { kind: 'rainbow', center: [1940, 395], size: 300 },
   decor: [
     { at: [95, 640], key: 'decor-burrow', size: 190, prologue: true },
     { at: [265, 420], key: 'tree', size: 0 },
@@ -125,6 +125,9 @@ export const ARCOIRIS: WorldDef = {
   horizonRainbow: true,
   prologue: true,
   finale: 'rain',
+  friends: ['conejo', 'mariposa', 'ardilla', 'raton', 'mariquita', 'luciernaga', 'cangrejo-ermitano', 'loro', 'cabra', 'pinguino', 'lagartija', 'oveja'],
+  bush: { leaf: 0x49ab52, dark: 0x2f8742 },
+  power: { effect: 'glide', item: 'cometa' },
   map: MAP,
   selector: { color: 0xffe9e6, shadow: 0xf2c4bd, label: '123' },
   castle: CASTLE,

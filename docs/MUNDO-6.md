@@ -50,6 +50,13 @@ Aprobadas con el boceto el mismo día:
 
 De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
 
+De Claude, al programarlo (1 de enero de 2027); Rafael puede cambiarlas:
+
+- **Dos caminos** en los niveles 5, 8, 10 y 12. El acueducto va a 2,85 baldosas: desde el suelo no se alcanza, se sube por su escalera y se baja por cualquier hueco.
+- **Poder del mundo: el carro** (`drive`). Rufo corre un 25 % más y, a su paso, los fosos se cubren de losas. Cerca de un reto se pliega, como los demás.
+- **Doce amigos**, uno por nivel: cormorán, golondrina, gallina, mochuelo, águila, lirón, tejón, comadreja, pico picapinos, salamandra, faisán y cigüeña.
+- **El perro guardián** corre a 90 px/s y pincha solo en el cuerpo, para que haya tiempo de saltarlo.
+
 ## Dirección de arte
 
 - **Paleta y luz**: piedra clara, terracota, rojo de teja y verde olivo, con luz de tarde mediterránea.
@@ -132,7 +139,7 @@ Un tramo de calzada inundado con losas que llevan grupos de puntos y, en la oril
 
 ## Los 12 tramos
 
-Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma.
+Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma; hasta 165 s desde el 10, que llevan cinco retos y más fosos y rivales que ningún mundo anterior. Además del 5, tienen un tramo con dos caminos el 8, el 10 y el 12.
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|

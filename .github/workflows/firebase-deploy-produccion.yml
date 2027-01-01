@@ -1,27 +1,42 @@
 # Despliegue a producción en Firebase Hosting (proyecto juegorafa-edu).
 # Solo se lanza a mano desde la pestaña Actions (Run workflow) y únicamente
 # desde la rama main: mergear en main NO despliega.
+#
+# Al lanzarlo se elige mayor, minor o patch y el número se pone solo
+# (scripts/version.mjs). Como main solo admite cambios por PR, el commit con el
+# número va en la etiqueta v<número> y se copia a dev.
 name: Despliegue a producción (Firebase)
 
 on:
   workflow_dispatch:
+    inputs:
+      tipo:
+        description: 'Qué número sube. Desde la 1.4.2: mayor → 2.0.0, minor → 1.5.0, patch → 1.4.3'
+        type: choice
+        required: true
+        default: patch
+        options: [mayor, minor, patch]
 
 concurrency:
   group: firebase-produccion
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   desplegar:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      numero: ${{ steps.version.outputs.numero }}
     environment:
       name: produccion
       url: https://juegorafa-edu.web.app
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
@@ -34,6 +49,20 @@ jobs:
       - name: Pruebas
         run: npm test
 
+      - name: Poner el número de la versión
+        id: version
+        env:
+          TIPO: ${{ inputs.tipo }}
+        run: |
+          ultima=$(git tag --list 'v[0-9]*' --sort=-v:refname | head -n 1)
+          numero=$(node scripts/version.mjs publicar "$TIPO" "$ultima")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Versión $numero" package.json package-lock.json CHANGELOG.md
+          git tag "v$numero"
+          echo "numero=$numero" >> "$GITHUB_OUTPUT"
+          echo "Número de versión ($TIPO): ${ultima#v} → $numero" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Compilar
         run: npm run build
 
@@ -44,3 +73,51 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: juegorafa-edu
           channelId: live
+
+      # Solo si se ha publicado bien; si falla antes, el número queda libre.
+      - name: Subir la etiqueta
+        env:
+          NUMERO: ${{ steps.version.outputs.numero }}
+        run: |
+          git push origin "refs/tags/v$NUMERO"
+          echo "Versión $NUMERO publicada en https://juegorafa-edu.web.app" >> "$GITHUB_STEP_SUMMARY"
+
+  # Aparte, para poder repetirlo («Re-run failed jobs») sin publicar otra versión.
+  registrar:
+    needs: desplegar
+    runs-on: ubuntu-latest
+    env:
+      NUMERO: ${{ needs.desplegar.outputs.numero }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/v${{ needs.desplegar.outputs.numero }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Crear la versión de GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/version.mjs notas "$NUMERO" > "$RUNNER_TEMP/notas.md"
+          gh release view "v$NUMERO" > /dev/null 2>&1 ||
+            gh release create "v$NUMERO" --verify-tag --title "Versión $NUMERO" --notes-file "$RUNNER_TEMP/notas.md"
+
+      - name: Llevar el número y el CHANGELOG a dev
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp scripts/version.mjs CHANGELOG.md "$RUNNER_TEMP/"
+          # Se repite por si alguien fusiona en dev justo a la vez.
+          for intento in 1 2 3; do
+            git fetch origin dev
+            git switch --force-create dev origin/dev
+            node "$RUNNER_TEMP/version.mjs" registrar "$RUNNER_TEMP/CHANGELOG.md" "$NUMERO"
+            git diff --quiet && exit 0
+            git commit -m "Versión $NUMERO" package.json package-lock.json CHANGELOG.md
+            git push origin dev && exit 0
+          done
+          exit 1

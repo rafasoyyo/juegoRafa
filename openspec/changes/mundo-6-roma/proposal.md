@@ -12,6 +12,7 @@ La fuente de la ciudad está seca. Rufo sigue la calzada hasta el manantial y ay
 - **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso. En diez de ellos, la tercera pregunta es de sumar, restar o leer una palabra corta, según la edad.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (acueducto de 12 arcos), el final y el castillo «La casa del agua».
+- **Amigos y poder**, que pide desde el 1 de enero de 2027 el cambio `diversion`: doce animales escondidos, uno por nivel, y el carro, que corre más y cubre los fosos de losas a su paso.
 - **Apertura** al acabar el nivel 12 de Egipto, sin atajo por edad.
 
 Habilidad educativa: ver «La idea» en `docs/MUNDO-6.md`.
@@ -35,12 +36,13 @@ Ninguna.
 - `world-castle`: el castillo y su medalla.
 - `visual-style`: la paleta.
 - `game-audio`: música y efectos.
+- `hidden-friends` y `world-powers`, del cambio `diversion`: los amigos y el poder de Roma.
 
 ## Impact
 
 **Propio del mundo** (nadie más lo toca): `src/game/worlds/roma/`, `content/levels/roma/`, y los archivos nuevos con su prefijo en `src/learning/`, `src/game/challenges/`, `src/game/enemies/` y `public/assets/svg/`.
 
-**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-6/` y `src/learning/quiz/worlds/mundo-6/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
+**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-6/` y `src/learning/quiz/worlds/mundo-6/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Hay dos añadidos comunes, que los demás mundos no usan: el efecto `drive` en `src/game/power/` (con su losa en `paving.ts` y su enganche en `LevelScene`) y el color de las plataformas de un paisaje (`slab`, en `ambients.ts`).
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con dos caminos a la vez.
 
