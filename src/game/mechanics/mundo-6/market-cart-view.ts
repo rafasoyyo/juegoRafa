@@ -327,6 +327,7 @@ class CartLook implements RideLook {
     this.trial.keep();
     scene.time.delayedCall(landed, () => {
       // Desde aquí viaja con el carro.
+      this.trial.settle(pieces);
       for (const { image, x, y } of pieces) this.body.add(image.setPosition(x - at.vehicle.x, y - at.ground));
       audio.sfx('scale');
       this.bob();
@@ -346,8 +347,8 @@ class CartLook implements RideLook {
 
   onRide(progress: number): void {
     if (this.boat) {
-      const wave = progress * Math.PI * 6;
-      this.body.setPosition(0, Math.sin(wave) * 3).setAngle(Math.sin(wave / 2) * 0.7);
+      // Solo sube y baja: inclinada, algunos motores recortan la fruta y el casco.
+      this.body.y = Math.sin(progress * Math.PI * 6) * 4;
       return;
     }
     const step = progress * Math.PI * 14;
@@ -361,7 +362,7 @@ class CartLook implements RideLook {
   }
 
   onArrive(): void {
-    this.body.setPosition(0, 0).setAngle(0);
+    this.body.y = 0;
     this.oxen.forEach((ox, k) => {
       ox.setAngle(0);
       if (!this.boat) ox.y = k ? 0 : -10;

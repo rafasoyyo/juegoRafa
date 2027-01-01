@@ -231,6 +231,7 @@ class LegionLook implements PieceLook {
     const landed = this.trial.send(i, pieces, FLY_MS, 200);
     this.trial.keep();
     this.scene.time.delayedCall(landed, () => {
+      this.trial.settle(pieces);
       for (const { image } of pieces) {
         if (this.plan.ask === 'total') this.leaf.add(image);
         else this.soldiers[this.soldiers.length - 1]!.push(image as Phaser.GameObjects.Image);

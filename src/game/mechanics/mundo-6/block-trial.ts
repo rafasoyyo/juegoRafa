@@ -14,6 +14,8 @@ export interface Landing {
 export class BlockTrial {
   private readonly contents: Phaser.GameObjects.Container[] = [];
   private out: { block: number; pieces: Landing[] } | undefined;
+  /** Escala de cada pieza cuando llega. */
+  private readonly sizes = new WeakMap<Movable, [number, number]>();
   /** Cambia con cada pista: lo que quedaba de la anterior se descarta. */
   private turn = 0;
 
@@ -48,6 +50,7 @@ export class BlockTrial {
     this.out = { block: i, pieces };
     pieces.forEach(({ image, x, y }, k) => {
       const { scaleX, scaleY } = image;
+      this.sizes.set(image, [scaleX, scaleY]);
       image.setPosition(from.x, from.y + FACE_Y).setScale(scaleX * 0.4, scaleY * 0.4);
       this.scene.tweens.add({ targets: image, x, y, scaleX, scaleY, delay: (k * spread) / pieces.length, duration: ms, ease: 'Sine.easeInOut' });
     });
@@ -67,6 +70,16 @@ export class BlockTrial {
   /** Era lo que faltaba: se queda donde está. */
   keep(): void {
     this.out = undefined;
+  }
+
+  /** Deja `pieces` quietas en su sitio aunque su vuelo no haya acabado: con fotogramas lentos puede durar más que la espera. */
+  settle(pieces: readonly Landing[]): void {
+    for (const { image, x, y } of pieces) {
+      this.scene.tweens.killTweensOf(image);
+      const size = this.sizes.get(image);
+      image.setPosition(x, y);
+      if (size) image.setScale(...size);
+    }
   }
 
   private takeBack(): void {

@@ -66,6 +66,6 @@ function drawSlab(scene: Phaser.Scene, pit: WorldSpike): Phaser.GameObjects.Imag
       g.fillStyle(0xfbf1dc).fillRoundedRect(x + 8, 3, w / n - 24, 4, 2);
     }
   })
-    .setPosition(pit.x - 8 + w / 2, GROUND_TOP)
+    .setPosition(pit.x - 8, GROUND_TOP)
     .setDepth(5);
 }

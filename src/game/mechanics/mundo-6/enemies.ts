@@ -7,7 +7,7 @@ export const RAT_SPEED = 55;
 export const GOOSE_SPEED = 35;
 export const AMPHORA_SPEED = 85;
 export const BOAR_SPEED = 50;
-export const DOG_SPEED = 95;
+export const DOG_SPEED = 90;
 
 /** Rata de puerto: corretea pegada al suelo; es baja y se salta. El rabo no pincha. */
 export const HARBOR_RAT = patrulla({ box: { w: 66, h: 30 }, half: 64, speed: RAT_SPEED, travel: 150 });
@@ -27,4 +27,4 @@ export const AMPHORA = rueda({ box: { w: 46, h: 46 }, half: 52, speed: AMPHORA_S
 export const BOAR = patrullaConParada({ box: { w: 72, h: 44 }, half: 66, speed: BOAR_SPEED, travel: 150, walkMs: 2400, stopMs: 2000 });
 
 /** Perro guardián: vigila quieto, se agacha y gruñe, y corre hasta el otro extremo. Solo pincha al correr. */
-export const GUARD_DOG = rueda({ box: { w: 70, h: 44 }, half: 72, speed: DOG_SPEED, travel: 170, restMs: 1700, warnMs: 1100 });
+export const GUARD_DOG = rueda({ box: { w: 58, h: 42 }, half: 72, speed: DOG_SPEED, travel: 170, restMs: 1700, warnMs: 1100 });
