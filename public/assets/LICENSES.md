@@ -148,6 +148,7 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 | `svg/egipto-barca.svg`, `svg/egipto-vela.svg` | propio: la barca de papiro y su vela del boceto del mundo 5 |
 | `svg/egipto-barquero.svg`, `svg/egipto-barquero-cabeza.svg` | propio: el barquero del boceto del mundo 5, con la cabeza aparte para que diga que no |
 | `svg/egipto-cocodrilo.svg`, `svg/egipto-martin.svg`, `svg/egipto-martin-ala.svg`, `svg/egipto-martin-ala-lejos.svg`, `svg/egipto-escarabajo.svg`, `svg/egipto-bola.svg`, `svg/egipto-cesto.svg`, `svg/egipto-cobra.svg`, `svg/egipto-remolino.svg`, `svg/egipto-remolino-rayas.svg`, `svg/egipto-milano.svg`, `svg/egipto-milano-ala.svg`, `svg/egipto-milano-ala-lejos.svg` | propios: los seis rivales del boceto del mundo 5, con las piezas que se mueven aparte |
+| `svg/egipto-mono.svg`, `svg/egipto-manta.svg` | propios: el mono y la manta de las palabras de la prueba «¿Qué significa?» |
 | `svg/egipto-piramide.svg` | propio: la pirámide con su punta dorada del boceto del mundo 5 |
 
 ### Mundo 6: Roma

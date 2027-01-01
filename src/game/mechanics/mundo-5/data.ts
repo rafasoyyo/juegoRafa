@@ -118,6 +118,8 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'egipto-milano', width: 239, height: 81 },
   { file: 'egipto-milano-ala', width: 70, height: 125 },
   { file: 'egipto-milano-ala-lejos', width: 117, height: 122 },
+  { file: 'egipto-mono', width: 200, height: 200 },
+  { file: 'egipto-manta', width: 200, height: 200 },
   // El icono del selector se ve desde otros mundos.
   { file: 'egipto-piramide', width: 192, common: true },
 ];

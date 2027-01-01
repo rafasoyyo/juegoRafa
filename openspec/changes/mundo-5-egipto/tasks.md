@@ -42,7 +42,7 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 
 ## 8. Pruebas de la bandera (ramas `mundo5-pruebas-1` y `mundo5-pruebas-2`, en paralelo)
 
-- [ ] 8.1 Pruebas de los niveles 1 a 6, con generador, texto para el adulto y dibujo. Verificar con sus pruebas de Vitest por franja y en la pantalla de la bandera a 844×390.
+- [x] 8.1 Pruebas de los niveles 1 a 6, con generador, texto para el adulto y dibujo. Verificar con sus pruebas de Vitest por franja y en la pantalla de la bandera a 844×390.
 - [ ] 8.2 Pruebas de los niveles 7 a 11 y el repaso. Verificar igual, y que el repaso no repite prueba.
 - [ ] 8.3 Tercera pregunta de cuentas o de lectura en los niveles 2, 3, 6, 9, 10 y 11, con su lista de palabras. Verificar con Vitest y muchas semillas: ninguna a los 3-4 años, solo la tercera en las demás franjas, sin pasar de 10 ni de 20 y con una sola solución.
 
