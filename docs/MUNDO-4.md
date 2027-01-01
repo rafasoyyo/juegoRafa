@@ -281,7 +281,7 @@ El botón de la hoguera, el cuarto del selector, deja de temblar. Se abre al com
 
 ## Plan con OpenSpec: de boceto a mundo jugable en doce pasos
 
-El mundo queda oculto con `gate.devOnly: true` en su definición hasta el paso 10. Lo propio va en `src/game/worlds/prehistoria/` y `content/levels/prehistoria/`; lo que el motor necesita de nuevo (penumbra por nivel, enemigo que cae, final del hogar, piedras del mapa) entra como pieza común configurable desde los datos, sin preguntar en qué mundo está. Los retos, enemigos y pruebas se dan de alta en sus registros (`openspec/specs/world-isolation`). Cada cambio va en una rama `mundo4-<nombre del cambio>` nacida de `mundo4`, con su PR contra `mundo4`.
+El mundo estuvo oculto con `gate.devOnly: true` hasta el 1-1-2027; desde entonces se abre al superar el nivel 12 de la isla. Lo propio va en `src/game/worlds/prehistoria/` y `content/levels/prehistoria/`; lo que el motor necesita de nuevo (penumbra por nivel, enemigo que cae, final del hogar, piedras del mapa) entra como pieza común configurable desde los datos, sin preguntar en qué mundo está. Los retos, enemigos y pruebas se dan de alta en sus registros (`openspec/specs/world-isolation`). Cada cambio va en una rama `mundo4-<nombre del cambio>` nacida de `mundo4`, con su PR contra `mundo4`.
 
 Ciclo de cada cambio: `openspec-explore` (si hay dudas) → `openspec-propose` → `openspec-apply-change` → `npm test`, `npm run build`, móvil a 844×390 y la medida de `openspec/specs/performance` en el nivel más cargado → `openspec-sync-specs` → `openspec-archive-change`.
 

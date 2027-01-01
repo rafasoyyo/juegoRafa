@@ -71,8 +71,11 @@ Cada grupo es una rama y una PR contra `mundo6`. Los que dicen «en paralelo» s
 - [x] 13.1 Doce amigos con su dibujo, sin repetir. Verificar con `npx vitest run src/game/friends`.
 - [x] 13.2 Poder `drive`: velocidad, losas y dibujo del carro. Verificar con `npx vitest run src/game/power` y cruzando un foso a 844×390.
 
+## 14. Apertura (Rafael, 1-1-2027)
+
+- [x] 14.1 Quitar `devOnly`: el mundo se abre al superar el nivel 12 de Egipto, sin atajo por edad. Verificar con `npx vitest run src/game/worlds` y en el navegador, con la versión compilada y un perfil de 8 años: candado con 11 niveles hechos y abierto con 12.
+
 ## Workflow follow-up
 
 - Hacer la prueba con niños del reto A antes de cerrar los valores: ¿Un niño de 6 años cuenta los grupos de un vistazo o vuelve a contar de uno en uno?
-- Quitar `devOnly` solo cuando el mundo anterior esté abierto y Rafael lo pida.
 - Sincronizar y archivar el cambio cuando el mundo esté fusionado.

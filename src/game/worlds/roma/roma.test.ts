@@ -17,31 +17,21 @@ import { WORLD_SVGS } from '../../mechanics/data';
 import type { Engineer } from '../../mechanics/mundo-6/engineer';
 import { castleStatus, completeLevel, createGameState, winMedal } from '../../state';
 import { hasNextWorld, opensAfter, worldAccess } from '../access';
-import type { WorldDef } from '../types';
 import { CASTLE, ROMA } from '.';
 
 const { levels } = ROMA;
 const [level] = levels;
 
-describe('Roma en construcción', () => {
-  it('publicado, aún no existe para nadie, tampoco con 8 años y Egipto hecho', () => {
-    const done = createGameState();
-    completeLevel(done, 'egipto', 12, 3, 0);
-    for (const age of [3, 5, 8, undefined]) expect(worldAccess(ROMA, done, age, false)).toBe('soon');
-  });
-
-  it('en desarrollo y en las previews se abre sin candado', () => {
-    expect(worldAccess(ROMA, createGameState(), 4, true)).toBe('open');
-  });
-
-  it('ya terminado, se abrirá al acabar el nivel 12 de Egipto, sin atajo por edad', () => {
-    const open: WorldDef = { ...ROMA, gate: { ...ROMA.gate, devOnly: false } };
-    const state = createGameState();
-    expect(worldAccess(open, state, 8, false)).toBe('locked');
-    completeLevel(state, 'egipto', 11, 3, 0);
-    expect(worldAccess(open, state, 8, false)).toBe('locked');
-    completeLevel(state, 'egipto', 12, 1, 0);
-    expect(worldAccess(open, state, 4, false)).toBe('open');
+describe('la puerta de Roma', () => {
+  it('se abre al superar el nivel 12 de Egipto, sin atajo por edad, también en las previews', () => {
+    for (const dev of [false, true]) {
+      const state = createGameState();
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(ROMA, state, age, dev)).toBe('locked');
+      for (let level = 1; level <= 11; level++) completeLevel(state, 'egipto', level, 3, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(ROMA, state, age, dev)).toBe('locked');
+      completeLevel(state, 'egipto', 12, 1, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(ROMA, state, age, dev)).toBe('open');
+    }
   });
 });
 
@@ -117,11 +107,9 @@ describe('el mapa y el final', () => {
     for (const [, y] of map.nodes) expect(y).toBeLessThanOrEqual(540);
   });
 
-  it('el final de Egipto abre este mundo solo si se puede abrir en esa versión', () => {
-    expect(hasNextWorld('egipto', false)).toBe(false);
-    expect(hasNextWorld('egipto', true)).toBe(true);
-    const finished: WorldDef = { ...ROMA, gate: { ...ROMA.gate, devOnly: false } };
-    expect(opensAfter(finished, 'egipto', 8, false)).toBe(true);
+  it('el final de Egipto abre este mundo, a cualquier edad', () => {
+    expect(hasNextWorld('egipto', false)).toBe(true);
+    for (const age of [3, 5, 8, undefined]) expect(opensAfter(ROMA, 'egipto', age, false)).toBe(true);
   });
 });
 

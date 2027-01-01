@@ -237,7 +237,7 @@ Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan 
 
 ## Selector y desbloqueo
 
-El botón del mundo lleva tres arcos de acueducto. Se abre al terminar el nivel 12 de Egipto (`gate: { after: { world: 'egipto', level: 12 } }`, sin `openAge`). Mientras se construye lleva `devOnly: true`.
+El botón del mundo lleva tres arcos de acueducto. Se abre al terminar el nivel 12 de Egipto (`gate: { after: { world: 'egipto', level: 12 } }`, sin `openAge`). Abierto desde el 1-1-2027.
 
 ## Prueba con niños
 

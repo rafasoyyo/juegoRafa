@@ -67,8 +67,11 @@ Cada grupo es una rama y una PR contra `mundo5`. Los que dicen «en paralelo» s
 - [x] 12.2 Recorrido completo del mundo y del castillo a 844×390 y a 1024×768 en las tres franjas de edad. Verificar con capturas.
 - [x] 12.3 `npm test` y `npm run build` pasan.
 
+## 13. Apertura (Rafael, 1-1-2027)
+
+- [x] 13.1 Quitar `devOnly`: el mundo se abre al superar el nivel 12 de la prehistoria, sin atajo por edad. Verificar con `npx vitest run src/game/worlds` y en el navegador, con la versión compilada y un perfil de 8 años: candado con 11 niveles hechos y abierto con 12.
+
 ## Workflow follow-up
 
 - Hacer la prueba con niños del reto A antes de cerrar los valores: ¿Un niño de 5 años usa la leyenda o elige el dibujo que más le gusta?
-- Quitar `devOnly` solo cuando el mundo anterior esté abierto y Rafael lo pida.
 - Sincronizar y archivar el cambio cuando el mundo esté fusionado.
