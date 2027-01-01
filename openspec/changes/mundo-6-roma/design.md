@@ -54,6 +54,22 @@ Mientras `egipto` no esté en la rama, el mundo se abre en desarrollo sin candad
 
 La tercera pregunta la crea el mismo generador de la prueba, según la franja; no hay tipos nuevos en el registro. Así el repaso puede usarlas y cada operación habla de lo que se acaba de contar. *Alternativa descartada:* una prueba suelta de cálculo o de lectura, que quitaría un nivel a lo que enseña el mundo.
 
+### El poder es el carro y no cambia el salto
+
+`drive` corre a 1,25 y pone losas sobre los fosos al acercarse Rufo. Como no da más salto, no sirve para pasar un reto; aun así se pliega cerca de ellos, igual que los otros. Las losas son un cuerpo que se enciende y se apaga, hecho al crear el nivel, y no se quitan con Rufo encima. *Alternativas descartadas:* planear o volar, que ya son de Arcoíris, Egipto y el mundo 9.
+
+### La escalera de los dos caminos son escalones y plataformas normales
+
+`caminos` solo añade las parejas de bloques y las reglas que lo validan; la física es la de siempre. El acueducto va a 2,85 baldosas: por debajo cabe un bloque con sitio para saltar y por encima, otro sin llegar al marcador.
+
+### La barca es otro tipo de reto
+
+`market-boat` comparte vista y generador con `market-cart`; solo cambia el vehículo. La barca sube y baja sin inclinarse.
+
+### Lo que vuela se asienta antes de cambiar de dueño
+
+Al acertar, la fruta y los soldados pasan al carro o a la puerta. Con fotogramas lentos el vuelo podía seguir y sacarlos de la pantalla: `BlockTrial.settle` los deja en su sitio antes.
+
 ## Risks / Trade-offs
 
 - [Dos caminos a la vez] → El recuento de galletas de la fase cambia: las parejas cuentan una vez, y se prueba con los dos caminos.
