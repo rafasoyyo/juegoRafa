@@ -9,6 +9,7 @@ Rafael ha escuchado el ensayo de `lalo-lee-la-ayuda` y la voz del dispositivo su
 - Las frases de ayuda de Lalo son audios ya hechos que van con el juego: suenan igual en todos los dispositivos y también sin conexión.
 - Una frase que aún no tenga audio, como las de un mundo en construcción, se lee con la voz del dispositivo, como hasta ahora.
 - El bocadillo del adulto avisa de que la voz está generada por ordenador, como pide la licencia del modelo.
+- El botón «ver otra vez» deja de tapar el texto del bocadillo en las tablets cuadradas.
 - No cambian las frases, ni cuándo habla o se calla Lalo.
 
 Habilidad educativa: ninguna nueva.

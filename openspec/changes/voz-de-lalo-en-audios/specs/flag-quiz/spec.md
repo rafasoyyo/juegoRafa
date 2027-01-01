@@ -9,6 +9,13 @@ El bocadillo de Lalo para el adulto SHALL avisar de que la voz está generada po
 - **WHEN** se abre el bocadillo de Lalo
 - **THEN** se lee «Voz generada por ordenador», fuera del cuadro del bocadillo, sin tapar su texto ni sus botones
 
+### Requirement: El texto del bocadillo no queda tapado
+En cualquier pantalla, de 4:3 a 21:9, el objetivo y la frase del bocadillo SHALL verse enteros, sin que los tape el botón «ver otra vez» ni la X. Un texto largo SHALL encogerse lo justo para caber.
+
+#### Scenario: Tablet cuadrada
+- **WHEN** se abre el bocadillo de la prueba con el texto más largo en una tablet de 1024×768
+- **THEN** se leen enteros el objetivo y la frase, por encima del botón «ver otra vez»
+
 ## MODIFIED Requirements
 
 ### Requirement: Lalo lee la ayuda en voz alta
