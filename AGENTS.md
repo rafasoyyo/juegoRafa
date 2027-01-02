@@ -72,7 +72,7 @@ Reglas de `openspec/config.yaml`: artefactos en español, encabezados estructura
 
 ## Estado
 
-Versión actual en `package.json` (ver [CHANGELOG.md](CHANGELOG.md)). Hecho: esqueleto y despliegue, mundos 1 a 8 (12 niveles y castillo cada uno) con mapa, retos, enemigos, pinchos, fresa y pruebas de la bandera, galletas y tienda, perfiles locales, audio sintetizado. Pendiente: Auth y Firestore, panel de padres, voz grabada, mundo 9 y siguientes.
+Versión actual en `package.json` (ver [CHANGELOG.md](CHANGELOG.md)). Hecho: esqueleto y despliegue, mundos 1 a 9 (12 niveles y castillo cada uno) con mapa, retos, enemigos, pinchos, fresa y pruebas de la bandera, galletas y tienda, perfiles locales, audio sintetizado. Pendiente: Auth y Firestore, panel de padres, voz grabada, mundo 10 y siguientes.
 
 Plan de los mundos 4 a 12 (aprobado): [docs/PLAN-MUNDOS.md](docs/PLAN-MUNDOS.md).
 

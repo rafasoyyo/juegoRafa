@@ -1,0 +1,41 @@
+{
+  "ambient": "colinas-cipreses",
+  "length": 158.22,
+  "steps": [],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 60.94, "row": "low" },
+    { "x": 62.14, "row": "low" },
+    { "x": 63.34, "row": "low" },
+    { "x": 64.54, "row": "low" },
+    { "x": 94.48, "row": "low" },
+    { "x": 95.68, "row": "high" },
+    { "x": 96.88, "row": "low" },
+    { "x": 126.82, "row": "low" },
+    { "x": 128.02, "row": "low" },
+    { "x": 129.22, "row": "low" },
+    { "x": 130.42, "row": "low" },
+    { "x": 140.32, "row": "high" },
+    { "x": 141.52, "row": "high" },
+    { "x": 142.72, "row": "high" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "paint-studio", "x": 47.9, "demo": true },
+    { "kind": "paint-studio", "x": 81.44 },
+    { "kind": "paint-studio", "x": 113.78 }
+  ],
+  "bocetos": [
+    { "x": 23.0, "dibujo": 1 },
+    { "x": 53.0, "dibujo": 2 },
+    { "x": 72.5, "dibujo": 6 },
+    { "x": 101.0, "dibujo": 8 },
+    { "x": 127.0, "dibujo": 4 }
+  ],
+  "pintor": [
+    { "x": 27.1 }
+  ]
+}

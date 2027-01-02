@@ -4,6 +4,8 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 ## Próxima versión
 
+- Un mundo nuevo, **El cuaderno del inventor** (mirar y representar: colores, reflejos y puntos de vista), en el Renacimiento, con 12 niveles y un castillo. Se abre al superar el nivel 12 del torneo de la mesa redonda, a cualquier edad. Trae alas de tela para planear, dibujos que se pintan al pasar y un pincel mágico que convierte a los rivales en cuadros.
+
 ## 1.4.0 (2 de enero de 2027)
 
 - Dos mundos nuevos, con 12 niveles y un castillo cada uno. Cada uno se abre al superar el nivel 12 del mundo anterior, a cualquier edad:
