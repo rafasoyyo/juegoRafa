@@ -1,0 +1,42 @@
+{
+  "ambient": "puerta-ciudad",
+  "length": 158.72,
+  "steps": [
+    { "x": 43.74, "width": 2, "height": 1 },
+    { "x": 45.74, "width": 2, "height": 2 },
+    { "x": 85.98, "width": 3, "height": 1 },
+    { "x": 127.22, "width": 2, "height": 2 },
+    { "x": 129.22, "width": 2, "height": 1 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "high" },
+    { "x": 15.1, "row": "low" },
+    { "x": 16.3, "row": "high" },
+    { "x": 56.14, "row": "low" },
+    { "x": 57.34, "row": "low" },
+    { "x": 58.54, "row": "low" },
+    { "x": 87.48, "row": "low", "on": "step" },
+    { "x": 97.38, "row": "high" },
+    { "x": 98.58, "row": "high" },
+    { "x": 99.78, "row": "high" },
+    { "x": 139.62, "row": "low" },
+    { "x": 140.82, "row": "low" },
+    { "x": 142.02, "row": "low" },
+    { "x": 143.22, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "paint-studio", "x": 32.2 },
+    { "kind": "paint-studio", "x": 74.44 },
+    { "kind": "paint-studio", "x": 115.68 }
+  ],
+  "bocetos": [
+    { "x": 23.0, "dibujo": 3 },
+    { "x": 49.5, "dibujo": 4 },
+    { "x": 79.5, "dibujo": 2 },
+    { "x": 101.5, "dibujo": 12 },
+    { "x": 125.5, "dibujo": 13 }
+  ]
+}

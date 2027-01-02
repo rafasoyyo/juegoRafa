@@ -1,0 +1,45 @@
+{
+  "ambient": "canal",
+  "length": 183.58,
+  "steps": [
+    { "x": 111.68, "width": 3, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 47.64, "width": 4, "height": 1.5 },
+    { "x": 158.28, "width": 3, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 49.04, "row": "low", "on": "platform" },
+    { "x": 50.24, "row": "low", "on": "platform" },
+    { "x": 85.04, "row": "high" },
+    { "x": 86.24, "row": "low" },
+    { "x": 87.44, "row": "high" },
+    { "x": 129.78, "row": "low" },
+    { "x": 130.98, "row": "low" },
+    { "x": 132.18, "row": "low" },
+    { "x": 159.78, "row": "low", "on": "platform" },
+    { "x": 168.08, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 39.34, "width": 2 },
+    { "x": 77.24, "width": 1 },
+    { "x": 120.98, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "paint-studio", "x": 29.4 },
+    { "kind": "mirror-bridge", "x": 65.44 },
+    { "kind": "paint-studio", "x": 101.74 },
+    { "kind": "mirror-bridge", "x": 146.48 }
+  ],
+  "bocetos": [
+    { "x": 20.5, "dibujo": 2 },
+    { "x": 46.0, "dibujo": 3 },
+    { "x": 75.0, "dibujo": 5 },
+    { "x": 107.0, "dibujo": 1 },
+    { "x": 126.5, "dibujo": 13 },
+    { "x": 153.5, "dibujo": 6 }
+  ]
+}

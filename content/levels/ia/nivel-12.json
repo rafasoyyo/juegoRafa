@@ -1,0 +1,44 @@
+{
+  "ambient": "sala-observatorio",
+  "length": 247.99,
+  "steps": [],
+  "platforms": [
+    { "x": 61.3, "width": 4, "height": 2.8 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "high" },
+    { "x": 15.1, "row": "low" },
+    { "x": 16.3, "row": "low" },
+    { "x": 62.7, "row": "low", "on": "platform" },
+    { "x": 63.9, "row": "low", "on": "platform" },
+    { "x": 183.99, "row": "high" },
+    { "x": 185.19, "row": "high" },
+    { "x": 186.39, "row": "high" },
+    { "x": 228.89, "row": "low" },
+    { "x": 230.09, "row": "low" },
+    { "x": 231.29, "row": "low" },
+    { "x": 232.49, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 41.8, "width": 2 },
+    { "x": 71.3, "width": 1 },
+    { "x": 105.8, "width": 2 },
+    { "x": 140.69, "width": 2 },
+    { "x": 176.49, "width": 1 },
+    { "x": 220.39, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "fix-robot", "x": 30.3 },
+    { "kind": "predict-robot", "x": 85.8 },
+    { "kind": "teach-robot", "x": 121.3 },
+    { "kind": "secret-rule", "x": 153.19 },
+    { "kind": "predict-robot", "x": 200.39 }
+  ],
+  "companero": [
+    { "x": 49.8, "width": 9, "boton": 55.8 }
+  ],
+  "fotos": [
+    { "x": 132.09, "recuerdo": 12 }
+  ]
+}

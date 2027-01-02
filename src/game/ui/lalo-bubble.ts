@@ -6,6 +6,9 @@ import { RoundButton } from './round-button';
 /** Alto lógico de la pantalla (720) sobre el alto mínimo de un móvil horizontal (390): 44 px reales ≈ 81 lógicos. */
 const TOUCH = 84;
 const DEPTH = 100;
+/** Tamaño del objetivo y la frase, y hasta dónde se encogen si no caben. */
+const TEXT_SIZE = 30;
+const MIN_TEXT_SIZE = 24;
 
 export interface LaloBubbleOptions {
   /** Se llama al cerrar el bocadillo, sea cual sea la forma. */
@@ -68,9 +71,10 @@ export class LaloBubble {
 
   private build(text: GuideText): void {
     const { width: W, height: H } = this;
-    const bw = Math.round(Math.min(W * 0.57, 820));
     const bh = 470;
     const bx = Math.round(Math.max(W * 0.155, this.tail.x + 90));
+    // En pantallas cuadradas (tablets) ocupa casi todo el ancho: más estrecho, el texto llega al botón.
+    const bw = Math.round(Math.min(Math.max(W * 0.57, 760), 820, W - bx - 24));
     const by = 150;
 
     // Fondo atenuado: tocar fuera cierra, y ese toque no llega a nada que haya debajo.
@@ -103,11 +107,18 @@ export class LaloBubble {
       .setOrigin(0, 0);
     const bodyY = title.y + title.height + 14;
     const goal = this.scene.add
-      .text(bx + pad, bodyY, `Objetivo: ${text.goal}`, { fontFamily: 'system-ui, sans-serif', fontSize: '30px', color: INK_CSS, wordWrap: { width: bw - pad * 2 }, lineSpacing: 6 })
+      .text(bx + pad, bodyY, `Objetivo: ${text.goal}`, { fontFamily: 'system-ui, sans-serif', fontSize: `${TEXT_SIZE}px`, color: INK_CSS, wordWrap: { width: bw - pad * 2 }, lineSpacing: 6 })
       .setOrigin(0, 0);
     const how = this.scene.add
-      .text(bx + pad, goal.y + goal.height + 18, `Pregunte: «${text.how}»`, { fontFamily: 'system-ui, sans-serif', fontStyle: 'italic', fontSize: '30px', color: '#5B4B8A', wordWrap: { width: bw - pad * 2 }, lineSpacing: 6 })
+      .text(bx + pad, goal.y + goal.height + 18, `Pregunte: «${text.how}»`, { fontFamily: 'system-ui, sans-serif', fontStyle: 'italic', fontSize: `${TEXT_SIZE}px`, color: '#5B4B8A', wordWrap: { width: bw - pad * 2 }, lineSpacing: 6 })
       .setOrigin(0, 0);
+
+    // Un texto largo se encoge hasta quedar por encima de «ver otra vez».
+    const textBottom = by + bh - 30 - TOUCH - 8;
+    for (let size = TEXT_SIZE - 1; size >= MIN_TEXT_SIZE && how.y + how.height > textBottom; size--) {
+      goal.setFontSize(size);
+      how.setFontSize(size).setY(goal.y + goal.height + 18);
+    }
 
     // X arriba a la derecha.
     const closeBtn = new RoundButton(this.scene, bx + bw - TOUCH / 2 - 18, by + TOUCH / 2 + 14, {
@@ -136,7 +147,12 @@ export class LaloBubble {
     });
     replayBtn.addContent(this.label(0, 0, '↻  ver otra vez', 32, INK_CSS, '800').setOrigin(0.5));
 
-    this.root.add([dim, g, body, tag, tagText, title, goal, how, closeBtn, replayBtn]);
+    // Lo pide la licencia del generador de voz (`public/assets/LICENSES.md`). Bajo el bocadillo: dentro, en tablets, taparía el texto.
+    const notice = this.scene.add
+      .text(bx + bw / 2, H - 28, 'Voz generada por ordenador', { fontFamily: 'system-ui, sans-serif', fontSize: '24px', color: '#FFFFFF' })
+      .setOrigin(0.5);
+
+    this.root.add([dim, g, body, tag, tagText, title, goal, how, notice, closeBtn, replayBtn]);
   }
 
   private label(x: number, y: number, s: string, size: number, color: string, weight: string): Phaser.GameObjects.Text {

@@ -6,6 +6,7 @@
  * complementos son del perfil, compartidos por todos los mundos.
  */
 
+import { createDen, type Den } from './den/den';
 import { isItem, ITEMS, itemPrice, SLOTS, START_OUTFIT, withItem, type ItemId, type Outfit, type Slot } from './outfit';
 
 /** Identificador de un mundo (p. ej. `arcoiris`); los mundos se registran en `src/game/worlds/`. */
@@ -18,7 +19,8 @@ export interface WorldShape {
 }
 
 
-export type LevelStatus = 'done' | 'pending' | 'current' | 'locked';
+/** `open`: se puede jugar sin ser el que toca (con todo abierto o tras jugar salteado). */
+export type LevelStatus = 'done' | 'pending' | 'current' | 'open' | 'locked';
 
 /** Progreso de un mundo. */
 export interface WorldProgress {
@@ -40,6 +42,15 @@ export interface GameState {
   outfit: Outfit;
   /** Escenas de historia ya vistas (p. ej. `prologo:arcoiris`): solo una marca por escena. */
   seen: Set<string>;
+  /** Amigos encontrados en cada mundo, por su nombre (`friends/friends.ts`). */
+  friends: Map<WorldId, Set<string>>;
+  /** Muebles de la madriguera: conseguidos y colocados. */
+  den: Den;
+  /**
+   * Todo abierto con el gesto oculto de la pantalla de inicio. Es del juego en marcha, no del perfil: ni se
+   * guarda ni cambia al elegir otro, y al recargar vuelve a `false`.
+   */
+  openAll: boolean;
 }
 
 export function createWorldProgress(): WorldProgress {
@@ -53,7 +64,7 @@ function startOwned(): Record<Slot, Set<ItemId>> {
 }
 
 export function createGameState(): GameState {
-  return { worlds: new Map(), cookies: 0, owned: startOwned(), outfit: { ...START_OUTFIT }, seen: new Set() };
+  return { worlds: new Map(), cookies: 0, owned: startOwned(), outfit: { ...START_OUTFIT }, seen: new Set(), friends: new Map(), den: createDen(), openAll: false };
 }
 
 /** Progreso del mundo `world`; si aún no tiene, se crea vacío y se guarda en el estado. */
@@ -91,10 +102,10 @@ export function currentLevel(state: GameState, world: WorldShape): number | null
   return null;
 }
 
-/** El nivel 1 de cada mundo siempre está desbloqueado; los demás, si el anterior está hecho o pendiente. */
+/** El nivel 1 de cada mundo siempre está desbloqueado; los demás, si el anterior está hecho o pendiente (o con todo abierto). */
 export function isUnlocked(state: GameState, world: WorldShape, level: number): boolean {
   if (level < 1 || level > world.levelCount) return false;
-  return level === 1 || reached(read(state, world.id), level - 1);
+  return state.openAll || level === 1 || reached(read(state, world.id), level - 1);
 }
 
 export function levelStatus(state: GameState, world: WorldShape, level: number): LevelStatus {
@@ -102,7 +113,7 @@ export function levelStatus(state: GameState, world: WorldShape, level: number):
   if (progress.stars.has(level)) return 'done';
   if (currentLevel(state, world) === level) return 'current';
   if (progress.pending.has(level)) return 'pending';
-  return isUnlocked(state, world, level) ? 'current' : 'locked';
+  return isUnlocked(state, world, level) ? 'open' : 'locked';
 }
 
 export function canPlay(state: GameState, world: WorldShape, level: number): boolean {
@@ -110,15 +121,15 @@ export function canPlay(state: GameState, world: WorldShape, level: number): boo
 }
 
 /**
- * Estado del castillo de un mundo: cerrado hasta jugar (hecho o pendiente) el último nivel; abierto
- * hasta ganar la medalla y, después, hecho (se puede volver a jugar).
+ * Estado del castillo de un mundo: cerrado hasta jugar (hecho o pendiente) el último nivel, salvo
+ * con todo abierto; abierto hasta ganar la medalla y, después, hecho (se puede volver a jugar).
  */
 export type CastleStatus = 'locked' | 'open' | 'done';
 
 export function castleStatus(state: GameState, world: WorldShape): CastleStatus {
   const progress = read(state, world.id);
   if (progress.medal) return 'done';
-  return reached(progress, world.levelCount) ? 'open' : 'locked';
+  return state.openAll || reached(progress, world.levelCount) ? 'open' : 'locked';
 }
 
 /** Castillo terminado: siempre da la medalla del mundo (sin estrellas) y suma las galletas. */

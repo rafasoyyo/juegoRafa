@@ -52,6 +52,18 @@ Aprobadas por Rafael con el boceto (24 de diciembre de 2026):
 
 De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
 
+De Claude, al programarlo (2 de enero de 2027), que Rafael puede cambiar:
+
+- **Poder: el eco** (`echo`). Una copia de luz de Rufo va por delante y repite sus saltos: abre los bloques «?» que golpea y deja quietos unos segundos a los rivales que toca. No cambia el salto.
+- **Amigos**, del nivel 1 al 12: panda rojo, capibara, iguana, reno, ibis, armadillo, suricata, perezoso, koala, cuco, zarigüeya y panda.
+- **Una cámara en cada nivel**: si Rufo toca su botón saltando, sale una foto suya en esa época, con la ropa que lleve. Es un dibujo del juego: no usa la cámara del móvil ni guarda nada. No da galletas.
+- **El robot que imita** sale en los niveles 5, 7, 8, 10, 11 y 12: su botón baja un escalón de luz que lleva a un piso alto con bloques.
+- **El robot despierta** en el nivel 1, con Lalo y el arcoíris.
+- **Hasta 165 s con calma** desde el nivel 9, como en los mundos 7 a 10.
+- **Las palabras y frases de la bandera son las que tienen dibujo en el mundo**, para que la pista pueda enseñarlas.
+- **En «Dos cajas», con 7 y 8 años**, la caja compartida es un tercer sitio entre las otras dos.
+- **Sin `devOnly`**: lleva candado hasta superar el nivel 12 del mundo 11, como pidió Rafael para el 7 y el 8. Si el juego se publica sin el mundo 11, el 12 se queda con candado.
+
 ## Dirección de arte
 
 - **Paleta y luz**: cada recuerdo, en dos tonos suaves con un solo color vivo, como una foto que se va coloreando; el observatorio, en azul noche con luces cálidas.
@@ -135,7 +147,7 @@ Un foso con plataformas dibujadas y el robot, que enseña un ejemplo que cumple 
 
 ## Los 12 tramos
 
-Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma.
+Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma, y hasta 165 desde el 9.
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
@@ -199,10 +211,10 @@ En siete pruebas, la tercera de las tres preguntas usa cuentas o palabras. Las o
 
 | Nivel | Prueba | 5-6 años | 7-8 años |
 |---|---|---|---|
-| 1 | ¿Con quién va? | la palabra de la misma clase: con un gato y un pez dibujados va «pato», no «sol» ni «pan» | todo en palabras: con «gato» y «pez» va «pájaro», no «barco» ni «mesa» |
+| 1 | ¿Con quién va? | la palabra de la misma clase: con un pez y un pájaro dibujados va «gato», no «llave» ni «flor» | todo en palabras: con «gato» y «pez» va «pájaro», no «barco» ni «llave» |
 | 2 | El que no va | la suma que da otro resultado, con puntos: 2+2 entre 2+3, 4+1 y 3+2 | la división que da otro resultado: 10÷2 entre 8÷2, 12÷3 y 20÷5 |
 | 3 | La respuesta del robot | una máquina de grupos iguales dibujados: 1 plato da 2 galletas y 2 platos dan 4; con 3, salen 6 | una máquina que multiplica o divide, con un ejemplo que dice que no: 2→4 y 3→6 sí, 3→5 no; con el 5, sale 10 |
-| 4 | Corrige la etiqueta | una palabra mal puesta de tres: el barco dice «sol» | dos de cuatro: la manzana dice «pera» y el pájaro dice «gato» |
+| 4 | Corrige la etiqueta | una palabra mal puesta de tres: la casa dice «gato» | dos de cuatro: la manzana dice «pera» y el pájaro dice «gato» |
 | 8 | Los pasos del robot | sin cambios | la frase que sobra entre cuatro: «Clava un clavo» entre los pasos para tener una flor |
 | 9 | Dos cajas | un reparto exacto dibujado: 6 manzanas en dos cajas, 3 en cada una | las tablas de dos números, con una caja compartida: el 10 está en la del 2 y en la del 5 |
 | 11 | ¿Lo decide el robot? | sin cambios | la pregunta que hay que consultar con un adulto: «¿En qué calle vives?» |
@@ -230,7 +242,7 @@ Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan 
 
 ## Selector y desbloqueo
 
-El botón del mundo lleva la cara del pequeño robot. Se abre al terminar el nivel 12 del universo (`gate: { after: { world: 'universo', level: 12 } }`, sin `openAge`). Mientras se construye lleva `devOnly: true`.
+El botón del mundo lleva la cara del pequeño robot. Se abre al terminar el nivel 12 del universo (`gate: { after: { world: 'universo', level: 12 } }`, sin `openAge`). No lleva `devOnly`: en desarrollo y en las previews, mientras falte el mundo 11, sale abierto; en el juego publicado, con candado.
 
 ## Prueba con niños
 
@@ -238,7 +250,6 @@ Antes de cerrar los valores, con el reto A jugable: ¿Un niño de 5 años dice q
 
 ## Fuera de este mundo
 
-- La voz grabada: todo se explica con dibujos, animación y Lalo.
 - La dificultad adaptativa y el repaso de lo fallado.
 - Cambiar otros mundos o las piezas comunes: si hace falta algo de ellas, se pide en un cambio aparte contra `dev`.
 - Sincronizar el progreso fuera del dispositivo.

@@ -18,8 +18,9 @@ Plataformas 2D de estilo vectorial plano y redondeado (la referencia inicial fue
 ## 1. Propuesta educativa
 
 ### 1.1 Qué puede hacer un niño de 4 a 6 años (y qué no)
-- No lee: toda instrucción es **voz + dibujo**. Nunca hay una palabra que haya que leer.
-- No suma: no hay operaciones. Trabajamos lo que viene *antes* de sumar.
+- No lee: toda instrucción es **voz + dibujo**. Nunca hay una palabra que haya que leer para saber qué hacer.
+- No suma: en los mundos 1 a 3 no hay operaciones. Trabajamos lo que viene *antes* de sumar.
+- Crece con el juego: a partir del mundo 4, las pruebas de la bandera pueden incluir sumas, restas y primeras palabras; a partir del 8, multiplicaciones, divisiones y frases cortas (decisión de Rafael, 24-12-2026). Nunca para los de 3 y 4 años. Reglas en [PLAN-MUNDOS.md](PLAN-MUNDOS.md).
 - Atención de 5 a 10 minutos: niveles de 1 a 2 minutos.
 - Motricidad fina limitada: controles grandes y tolerantes.
 
@@ -43,7 +44,7 @@ La respuesta se da **jugando**, no parando para un examen:
 - **Puertas/tubos**: piden una cantidad (puntos en el cartel). Se atraviesan al llevar esa cantidad.
 - **Enemigo** (erizo, abeja): no mata. Tocarlo, también cayéndole encima, es un **pinchazo**: Rufo brinca hacia arriba y hacia atrás, parpadea 1 s protegido y **pierde una galleta del contador del nivel** (nunca baja de 0). No hay vidas, ni derrota, ni se pierde nada del total guardado; solo cuenta para las estrellas esa galleta menos. Idea futura: «derrotar» saltando sobre el que lleva el patrón o la cantidad correcta.
 - **Zonas de pinchos** (niveles 7 a 12): tramos de suelo de 1 baldosa (niveles 7–8) o de 1–2 (desde el 9), con conos morados redondeados de aspecto amable, que se saltan con un salto normal. Son fijas, están en el JSON del nivel y las pruebas comprueban que quedan lejos de la salida, la bandera, los bloques, los escalones, las plataformas y las otras zonas. Pisarlas es un **pinchazo** como el de un enemigo (−1 galleta del nivel, nunca bajo 0), con su propio «¡uy!» suave: Rufo rebota hacia el lado por el que entró, aterriza fuera de la zona y parpadea 1 s protegido. El suelo sigue siendo continuo debajo: no hay hoyos ni caídas.
-- **Fresa del modo invencible**: en cada nivel, un bloque «?» elegido al azar al entrar esconde una **fresa**. Al golpearlo da su galleta y suelta la fresa, que se posa junto al bloque (nunca sobre pinchos). Al comerla, Rufo brilla con destellos de colores durante **8 s** (el brillo acelera en los 2 últimos): atraviesa erizos y abejas y corre sobre los pinchos sin pincharse ni perder galletas.
+- **Fresa del modo invencible**: en cada nivel, un bloque «?» elegido al azar al entrar esconde una **fresa**. Al golpearlo da su galleta y suelta la fresa, que se posa junto al bloque (nunca sobre pinchos). Al comerla, Rufo brilla con destellos de colores durante **8 s** (el brillo acelera en los 2 últimos): atraviesa erizos y abejas y corre sobre los pinchos sin pincharse ni perder galletas. Además corre a **1,25** veces su velocidad y salta **1,5** veces su altura, salvo al llegar a un reto sin resolver, que no se puede saltar.
 - **Meta**: bandera al final, con celebración.
 
 ### 1.4 Pruebas y puntuación (sin presión)
@@ -57,14 +58,15 @@ La respuesta se da **jugando**, no parando para un examen:
 - **Repaso espaciado**: lo fallado reaparece en niveles posteriores con otro disfraz.
 
 ### 1.5 Estructura
-- **4 mundos** (la versión 1.0.0 trae los 3 primeros, de **12 niveles** cada uno).
+- **12 mundos** de **12 niveles** cada uno (la versión 1.0.0 trae los 3 primeros). Del 3 en adelante siguen la historia, de los dinosaurios a la inteligencia artificial.
 - Cada nivel = un recorrido corto con 3 a 5 retos y una meta, donde espera la prueba de la bandera.
 - Mundo 1: los niveles 1 a 6 duran de 1 a 2 min con calma; los niveles 7 a 12 son más largos (de 1,5 a 2,5 min), con más bloques, escalones, plataformas y enemigos, y añaden las zonas de pinchos. Cada nivel tiene su ambiente: prado, flores, bosque, otoño, atardecer, noche, playa, selva, montaña, nieve, desierto y nubes con arcoíris.
 - **Mapa del mundo**: un camino de 12 niveles más ancho que la pantalla, que se desplaza en horizontal arrastrando o con flechas grandes a los lados y se abre centrado en el nivel actual. El contador de galletas, Lalo, mi personaje y el selector de mundos quedan fijos. La bandera de final de mundo está en el nivel 12.
-- **Orden de los mundos** (el del selector): 1. *El camino del arcoíris* (contar, 1-5), 2. *El río de los números* (cómo está hecho un número, 1-10), 3. *La isla de los dinosaurios* (patrones y formas), 4. la prehistoria (por diseñar). Cada mundo guarda su propio progreso. El mundo 2 se abre desde el principio con 6 años o más; para los menores, al completar el nivel 12 del mundo 1. El mundo 3 se abre desde el principio con 7 años o más; para los menores, al completar el nivel 12 del mundo 2.
+- **Orden de los mundos** (el del selector): 1. *El camino del arcoíris* (contar, 1-5), 2. *El río de los números* (cómo está hecho un número, 1-10), 3. *La isla de los dinosaurios* (patrones y formas), 4. *La prehistoria* (comparar y medir), 5. *Los egipcios* (símbolos y códigos), 6. *Los romanos* (agrupar), 7. *Los árabes* (sumar, restar y equilibrar), 8. *Los caballeros* (partes iguales), 9. *El Renacimiento* (color, simetría y punto de vista), 10. *Inventos y revolución industrial* (causa y efecto, horas), 11. *El universo* (orientarse y pensar por pasos), 12. *La inteligencia artificial* (enseñar con ejemplos). Cada mundo guarda su propio progreso. El mundo 2 se abre desde el principio con 6 años o más; para los menores, al completar el nivel 12 del mundo 1. El mundo 3 se abre desde el principio con 7 años o más; para los menores, al completar el nivel 12 del mundo 2. Los mundos 4 a 12 no tienen atajo por edad: cada uno se abre al completar el nivel 12 del anterior.
 - **Tema del mundo 1** (aprobado; detalle en [MUNDO-1.md](MUNDO-1.md)): Rufo sale de su madriguera en la colina hacia un arcoíris lejano. Los niveles 1 a 6 son un día fuera de casa (del prado a la noche) y los 7 a 12, el gran viaje (de la playa a las nubes). Sin texto: el arcoíris crece en el fondo de cada nivel, el mapa tiene un arco de 12 gajos que se pinta al terminar cada nivel, un prólogo en el que Lalo lo señala (una vez por perfil) y un final en el que la nube llueve sobre la montaña y hace nacer el manantial del mundo 2.
 - **Mundo 2: el río** (aprobado; detalle en [MUNDO-2.md](MUNDO-2.md)): Rufo sigue un río desde el manantial hasta el mar, en 12 niveles y un castillo junto a la desembocadura, como parada propia después del nivel 12 (igual que en el mundo 1). Los retos entran en el recorrido y se resuelven con el mismo gesto de siempre, golpear un bloque desde abajo: **bloques que cuentan** (cantidad y cifra), **el puente de los números** (recta numérica con una tabla que falta) y **la barca de diez** (completar el 10). Nunca atascan: al tercer fallo, Lalo lo resuelve; fallar no quita galletas. Enemigos nuevos: rana y cangrejo. Fosos de pinchos desde el nivel 4.
 - **Mundo 3: la isla de los dinosaurios** (aprobado; detalle en [MUNDO-3.md](MUNDO-3.md)): la barca del río deja a Rufo en una isla con un volcán, donde encuentra un huevo de dinosaurio perdido y lo devuelve a su mamá en el cráter. 12 niveles y el castillo (el nido del cráter) como parada propia después del nivel 12. Tema: patrones y formas. Cuatro retos en el recorrido: **el camino de huellas** (series), **la puerta de la cueva** (encajar formas), **paseo en braquiosaurio** (componer) y **las piedras del géiser** (pisar la forma buena). Los herbívoros son amigos; enemigos nuevos: tiranosaurio, pterosaurios y volcancitos que lanzan una piedra en vertical. El huevo del mapa se pinta mancha a mancha y su eclosión lleva a una cueva con pinturas, la entrada a la prehistoria (mundo 4).
+- **Mundos 4 a 12** (plan aprobado el 24 de diciembre de 2026; detalle en [PLAN-MUNDOS.md](PLAN-MUNDOS.md)): qué se aprende, historia, cuatro retos por edades, novedad de juego, enemigos y cómo cada final abre el mundo siguiente. El detalle de cada uno se escribe en su `MUNDO-N.md` cuando le toca.
 
 ## 2. Propuesta de interfaz y control (móvil táctil)
 
@@ -175,7 +177,7 @@ Reglas de seguridad: solo el `uid` dueño lee/escribe `families/{uid}/**`. Sin l
 | **3. Núcleo** | Auth anónima, progreso en Firestore, adaptación | Retomar donde lo dejó |
 | **4. Mundo 1 completo** | 12 niveles (los 7–12 con pinchos), mapa que se desplaza, galletas, cosméticos, prueba final | Sesiones de 10 min |
 | **5. Padres** | Candado, panel, límite de tiempo, idioma | Lo configuras tú |
-| **6. Ampliar** | Mundos 2 y 3 (hechos), mundo 4 (la prehistoria) y siguientes, letras | — |
+| **6. Ampliar** | Mundos 2 y 3 (hechos), mundos 4 a 12 ([PLAN-MUNDOS.md](PLAN-MUNDOS.md)); letras, cuando haya voz grabada | — |
 
 La fase 1 y 2 deciden si el juego funciona. Se prueba con él lo antes posible.
 

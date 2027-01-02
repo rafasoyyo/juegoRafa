@@ -1,0 +1,39 @@
+{
+  "ambient": "recuerdo-hoguera",
+  "length": 183.98,
+  "steps": [
+    { "x": 85.09, "width": 3, "height": 2 },
+    { "x": 156.38, "width": 3, "height": 1 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 47.19, "row": "high" },
+    { "x": 48.39, "row": "high" },
+    { "x": 49.59, "row": "high" },
+    { "x": 119.68, "row": "low" },
+    { "x": 120.88, "row": "low" },
+    { "x": 122.08, "row": "low" },
+    { "x": 123.28, "row": "low" },
+    { "x": 157.88, "row": "low", "on": "step" },
+    { "x": 166.08, "row": "low" },
+    { "x": 167.28, "row": "high" },
+    { "x": 168.48, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 39.49, "width": 1 },
+    { "x": 94.29, "width": 1 },
+    { "x": 129.98, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "teach-robot", "x": 29.3 },
+    { "kind": "fix-robot", "x": 63.79, "demo": true },
+    { "kind": "teach-robot", "x": 108.99 },
+    { "kind": "fix-robot", "x": 144.68 }
+  ],
+  "fotos": [
+    { "x": 76.29, "recuerdo": 4 }
+  ]
+}

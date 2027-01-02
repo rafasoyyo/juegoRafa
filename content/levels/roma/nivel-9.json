@@ -1,0 +1,35 @@
+{
+  "ambient": "colina-pinos",
+  "length": 227.2,
+  "steps": [],
+  "platforms": [
+    { "x": 47.7, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "high" },
+    { "x": 13.9, "row": "high" },
+    { "x": 49.1, "row": "low", "on": "platform" },
+    { "x": 50.3, "row": "low", "on": "platform" },
+    { "x": 97.3, "row": "low" },
+    { "x": 98.5, "row": "low" },
+    { "x": 163, "row": "high" },
+    { "x": 164.2, "row": "high" },
+    { "x": 165.4, "row": "high" },
+    { "x": 209.8, "row": "low" },
+    { "x": 211, "row": "low" },
+    { "x": 212.2, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 39.6, "width": 1 },
+    { "x": 87.7, "width": 2 },
+    { "x": 153.4, "width": 2 },
+    { "x": 200.2, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "legion-rows", "x": 29 },
+    { "kind": "road-slabs", "x": 63.3, "demo": true },
+    { "kind": "market-cart", "x": 113.6 },
+    { "kind": "arch-stones", "x": 140.8 },
+    { "kind": "market-cart", "x": 180.5 }
+  ]
+}

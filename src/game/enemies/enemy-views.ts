@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
-import { audio } from '../audio/audio-engine';
-import type { SfxName } from '../audio/sfx';
+import { WORLD_ENEMY_VIEWS } from '../mechanics/views';
 import type { BeeSpawn, CrabSpawn, EnemyKind, EnemySpawn, FrogSpawn, HedgehogSpawn, PteroSpawn, SpawnOf, TrexSpawn, VolcanoSpawn } from './enemy-layout';
 import {
   beeBox,
@@ -14,6 +13,7 @@ import {
   pteroBox,
   pteroPosition,
   rockBox,
+  TREX_ART,
   trexBox,
   trexState,
   VOLCANO_H,
@@ -21,6 +21,7 @@ import {
   volcanoState,
   type Rect,
 } from './enemy-motion';
+import { warn } from './warn';
 
 /** Por debajo del zorro (10) y sus piernas (9), por encima de la bandera (5). */
 const ENEMY_DEPTH = 8;
@@ -54,15 +55,8 @@ const ENEMY_VIEWS: { readonly [K in EnemyKind]: ViewFactory<K> } = {
   ptero: (scene, spawn, groundY) => pteroView(scene, spawn, groundY),
   volcano: (scene, spawn, groundY) => volcanoView(scene, spawn, groundY),
   trex: (scene, spawn, groundY) => trexView(scene, spawn, groundY),
+  ...WORLD_ENEMY_VIEWS,
 };
-
-/** Suena `name` y tiembla un poco la pantalla solo si `x` está a la vista (o casi). */
-function warn(scene: Phaser.Scene, x: number, name: SfxName, shake: number): void {
-  const view = scene.cameras.main.worldView;
-  if (x < view.x - 200 || x > view.right + 200) return;
-  audio.sfx(name);
-  if (shake > 0) scene.cameras.main.shake(shake, 0.003);
-}
 
 /**
  * Fila de pterosaurios: cada uno aletea y sube y baja con la ola. Su sombra en el suelo crece y se
@@ -146,7 +140,8 @@ function volcanoView(scene: Phaser.Scene, spawn: VolcanoSpawn, groundY: number):
  * andar. Al pararse levanta la cabeza y ruge: suena un rugido grave que crece y el suelo tiembla un poco.
  */
 function trexView(scene: Phaser.Scene, spawn: TrexSpawn, groundY: number): EnemyView {
-  const img = scene.add.image(spawn.minX, groundY + 4, 'trex').setOrigin(0.5, 1).setDepth(ENEMY_DEPTH);
+  const img = scene.add.image(spawn.minX, groundY + 4, 'trex').setOrigin(0.5, 1).setDisplaySize(TREX_ART.w, TREX_ART.h).setDepth(ENEMY_DEPTH);
+  const scaleY = img.scaleY;
   const boxes: Rect[] = [trexBox(spawn.minX, groundY)];
   let last = '';
   return {
@@ -166,8 +161,8 @@ function trexView(scene: Phaser.Scene, spawn: TrexSpawn, groundY: number): Enemy
     boxes: () => boxes,
     gesture() {
       scene.tweens.killTweensOf(img);
-      img.setScale(1);
-      scene.tweens.add({ targets: img, scaleY: 1.06, duration: 100, yoyo: true });
+      img.scaleY = scaleY;
+      scene.tweens.add({ targets: img, scaleY: scaleY * 1.06, duration: 100, yoyo: true });
     },
   };
 }

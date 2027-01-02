@@ -3,14 +3,18 @@
 ## ADDED Requirements
 
 ### Requirement: Apertura de la inteligencia artificial
-Mientras el mundo 12 esté en construcción, su botón SHALL temblar en el juego publicado como el de un mundo que aún no existe. Terminado, SHALL abrirse cuando el nivel 12 del universo esté hecho o pendiente, para todas las edades, y mostrar un candado hasta entonces. Su botón SHALL llevar la cara del pequeño robot.
+El mundo 12 SHALL abrirse cuando el nivel 12 del universo esté hecho o pendiente, para todas las edades, y mostrar un candado hasta entonces. Si el universo no está en esa versión del juego publicado, SHALL seguir con candado. Su botón SHALL llevar la cara del pequeño robot.
 
 #### Scenario: Con 8 años y sin terminar
-- **WHEN** un perfil de 8 años que no ha terminado el nivel 12 del universo toca el botón, con el mundo ya terminado
+- **WHEN** un perfil de 8 años que no ha terminado el nivel 12 del universo toca el botón
 - **THEN** tiembla con candado y el mapa no cambia
 
+#### Scenario: Una versión sin el mundo 11
+- **WHEN** el juego publicado lleva el mundo 12 pero aún no el universo
+- **THEN** el botón del mundo 12 muestra un candado a todas las edades y no falla nada
+
 #### Scenario: Al terminar
-- **WHEN** un perfil termina el nivel 12 del universo, con el mundo ya terminado
+- **WHEN** un perfil termina el nivel 12 del universo
 - **THEN** el botón se abre y muestra su mapa
 
 ### Requirement: Meta del mapa de la inteligencia artificial

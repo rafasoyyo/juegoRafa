@@ -1,0 +1,48 @@
+{
+  "ambient": "tejados",
+  "length": 226.5,
+  "steps": [],
+  "platforms": [
+    { "x": 52.4, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 53.8, "row": "low", "on": "platform" },
+    { "x": 55.0, "row": "low", "on": "platform" },
+    { "x": 135.8, "row": "high" },
+    { "x": 137.0, "row": "low" },
+    { "x": 138.2, "row": "high" },
+    { "x": 139.4, "row": "low" },
+    { "x": 181.8, "row": "low" },
+    { "x": 183.0, "row": "high" },
+    { "x": 184.2, "row": "low" },
+    { "x": 185.4, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 46.3, "width": 3.5 },
+    { "x": 59.0, "width": 3.5 },
+    { "x": 100.3, "width": 1 },
+    { "x": 146.0, "width": 2 },
+    { "x": 173.2, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "mirror-bridge", "x": 29.2 },
+    { "kind": "flying-machine", "x": 82.2 },
+    { "kind": "canvases", "x": 111.9 },
+    { "kind": "mirror-bridge", "x": 161.6 },
+    { "kind": "flying-machine", "x": 199.5 }
+  ],
+  "alas": [
+    { "inicio": 41.8, "fin": 66.5 }
+  ],
+  "bocetos": [
+    { "x": 20.0, "dibujo": 13 },
+    { "x": 64.0, "dibujo": 10 },
+    { "x": 96.0, "dibujo": 11 },
+    { "x": 131.0, "dibujo": 15 },
+    { "x": 152.5, "dibujo": 14 },
+    { "x": 190.5, "dibujo": 12 }
+  ]
+}
