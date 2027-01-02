@@ -1,0 +1,43 @@
+{
+  "ambient": "recuerdo-estrellas",
+  "length": 246.09,
+  "steps": [],
+  "platforms": [
+    { "x": 94.59, "width": 4, "height": 2.8 }
+  ],
+  "blocks": [
+    { "x": 48.5, "row": "low" },
+    { "x": 49.7, "row": "low" },
+    { "x": 50.9, "row": "high" },
+    { "x": 52.1, "row": "low" },
+    { "x": 95.99, "row": "low", "on": "platform" },
+    { "x": 97.19, "row": "low", "on": "platform" },
+    { "x": 184.99, "row": "high" },
+    { "x": 186.19, "row": "high" },
+    { "x": 228.99, "row": "low" },
+    { "x": 230.19, "row": "low" },
+    { "x": 231.39, "row": "low" },
+    { "x": 232.59, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 40.0, "width": 2 },
+    { "x": 76.09, "width": 2 },
+    { "x": 104.59, "width": 2 },
+    { "x": 140.09, "width": 2 },
+    { "x": 176.49, "width": 2 },
+    { "x": 220.49, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "secret-rule", "x": 16.7 },
+    { "kind": "teach-robot", "x": 66.1 },
+    { "kind": "predict-robot", "x": 120.09 },
+    { "kind": "fix-robot", "x": 164.99 },
+    { "kind": "secret-rule", "x": 197.19 }
+  ],
+  "companero": [
+    { "x": 84.09, "width": 8, "boton": 89.09 }
+  ],
+  "fotos": [
+    { "x": 148.89, "recuerdo": 11 }
+  ]
+}

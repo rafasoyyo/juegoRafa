@@ -1,0 +1,39 @@
+{
+  "ambient": "recuerdo-arcoiris",
+  "length": 157.87,
+  "steps": [],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 51.89, "row": "low" },
+    { "x": 53.09, "row": "high" },
+    { "x": 54.29, "row": "low" },
+    { "x": 90.28, "row": "low" },
+    { "x": 91.48, "row": "low" },
+    { "x": 92.68, "row": "low" },
+    { "x": 93.88, "row": "low" },
+    { "x": 101.58, "row": "high" },
+    { "x": 102.78, "row": "high" },
+    { "x": 103.98, "row": "high" },
+    { "x": 129.87, "row": "high" },
+    { "x": 131.07, "row": "low" },
+    { "x": 132.27, "row": "high" },
+    { "x": 139.97, "row": "low" },
+    { "x": 141.17, "row": "low" },
+    { "x": 142.37, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "teach-robot", "x": 40.7, "demo": true },
+    { "kind": "teach-robot", "x": 79.09 },
+    { "kind": "teach-robot", "x": 118.68 }
+  ],
+  "fotos": [
+    { "x": 62.29, "recuerdo": 1 }
+  ],
+  "despertar": [
+    { "x": 23.3 }
+  ]
+}

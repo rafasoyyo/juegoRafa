@@ -47,6 +47,8 @@ export interface PowerRule {
   bounces?: boolean;
   /** Los rivales que toca se quedan quietos, hechos un retrato (`portraits.ts`). */
   paints?: boolean;
+  /** Una copia de luz va a esta distancia por delante: abre los bloques que golpea y deja quietos a los rivales (`echo.ts`). */
+  echo?: number;
 }
 
 /** Caída con la cometa y subida, bajada y tope (altura de los pies) del escarabajo. */
@@ -85,6 +87,8 @@ export const POWER_RULES = {
   paint: { folds: false, paints: true },
   /** Electroimán: abre de lejos los bloques por los que pasa. */
   magnet: { folds: false, magnet: 2.9 * TILE },
+  /** Eco: una copia de luz repite sus saltos un poco más adelante. */
+  echo: { folds: false, echo: 2.3 * TILE },
 } as const satisfies Record<string, PowerRule>;
 
 export type PowerEffect = keyof typeof POWER_RULES;

@@ -1,0 +1,43 @@
+{
+  "ambient": "recuerdo-nilo",
+  "length": 190.7,
+  "steps": [],
+  "platforms": [
+    { "x": 51.3, "width": 4, "height": 2.8 },
+    { "x": 133.8, "width": 4, "height": 1.45 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 52.1, "row": "low", "on": "platform" },
+    { "x": 53.3, "row": "low", "on": "platform" },
+    { "x": 54.5, "row": "low", "on": "platform" },
+    { "x": 89.1, "row": "high" },
+    { "x": 90.3, "row": "low" },
+    { "x": 91.5, "row": "high" },
+    { "x": 135.2, "row": "low", "on": "platform" },
+    { "x": 136.4, "row": "low", "on": "platform" },
+    { "x": 171.6, "row": "low" },
+    { "x": 172.8, "row": "low" },
+    { "x": 174.0, "row": "low" },
+    { "x": 175.2, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 61.4, "width": 2 },
+    { "x": 98.1, "width": 1 },
+    { "x": 163.0, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "fix-robot", "x": 29.2 },
+    { "kind": "fix-robot", "x": 77.0 },
+    { "kind": "fix-robot", "x": 112.7 },
+    { "kind": "fix-robot", "x": 151.4 }
+  ],
+  "companero": [
+    { "x": 40.8, "width": 8, "boton": 45.8 }
+  ],
+  "fotos": [
+    { "x": 125.1, "recuerdo": 5 }
+  ]
+}
