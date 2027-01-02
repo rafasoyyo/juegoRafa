@@ -62,7 +62,7 @@ export const QUIZZES: Readonly<Record<(typeof QUIZ_KINDS)[number], QuizEntry>> =
   },
   'who-sees': {
     generate: whoSeesQuiz,
-    guide: { title: '¿Quién lo ve así?', goal: 'Ponerse en el lugar de otro para imaginar qué ve.', how: 'Ponte donde está el que mira. ¿Qué lado tiene delante?' },
+    guide: { title: '¿Quién lo ve así?', goal: 'Ponerse en el lugar de otro para imaginar qué ve.', how: 'Ponte en su sitio. ¿Qué lado tiene delante?' },
   },
   'spot-difference': {
     generate: spotDifferenceQuiz,
