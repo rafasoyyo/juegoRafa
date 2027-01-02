@@ -64,6 +64,7 @@ Licencia: la del repositorio.
 | `svg/icon-glasses.svg` | lienzo de diseño |
 | `svg/icon-home.svg` | lienzo de diseño |
 | `svg/icon-lock.svg` | lienzo de diseño |
+| `svg/icon-lock-open.svg` | derivado: `icon-lock` abierto |
 | `svg/icon-map.svg` | lienzo de diseño |
 | `svg/icon-next-white.svg` | flechas del lienzo |
 | `svg/icon-no-hat.svg` | lienzo de diseño |

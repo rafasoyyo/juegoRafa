@@ -363,3 +363,19 @@ describe('amigos y madriguera guardados', () => {
     expect(back.den).toEqual(createGameState().den);
   });
 });
+
+describe('todo abierto', () => {
+  it('no se guarda y sigue al cambiar de perfil', () => {
+    useStore(new FakeStore());
+    session.openAll = true;
+    try {
+      expect(encodeProgress(session)).not.toHaveProperty('openAll');
+      expect(decodeProgress(encodeProgress(session)).openAll).toBe(false);
+      startProfile('LUCIA', 4);
+      expect(session.openAll).toBe(true);
+      expect(session.worlds.size).toBe(0);
+    } finally {
+      session.openAll = false;
+    }
+  });
+});
