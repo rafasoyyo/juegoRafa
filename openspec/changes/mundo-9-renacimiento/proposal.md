@@ -12,11 +12,12 @@ El viento se ha llevado las 12 páginas del cuaderno del inventor. Rufo las busc
 - **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso. En nueve, la tercera pregunta es de cuentas o de lectura, según la edad.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (cuaderno de 12 dibujos), el final y el castillo «El taller de la inventora».
-- **Apertura** al acabar el nivel 12 de los caballeros, sin atajo por edad.
+- **Para que divierta** (`docs/MUNDO-9.md`, «Decisiones»): un poder propio, el pincel que convierte a los rivales en cuadros; 12 amigos escondidos; bocetos que se pintan al pasar y aire caliente que sube a Rufo.
+- **Apertura** al acabar el nivel 12 de los caballeros, sin atajo por edad ni `devOnly`.
 
 Habilidad educativa: ver «La idea» en `docs/MUNDO-9.md`.
 
-**Fuera de alcance:** la voz grabada, los demás mundos y las piezas comunes, que tienen sus propios cambios.
+**Fuera de alcance:** los demás mundos y las piezas comunes, que tienen sus propios cambios.
 
 ## Capabilities
 
@@ -34,13 +35,15 @@ Ninguna.
 - `world-map`: mapa, meta, final y apertura.
 - `world-castle`: el castillo y su medalla.
 - `visual-style`: la paleta.
-- `game-audio`: música y efectos.
+- `game-audio`: música, efectos y la ayuda de Lalo en voz alta.
+- `world-powers`: el pincel mágico.
+- `hidden-friends`: los 12 amigos.
 
 ## Impact
 
 **Propio del mundo** (nadie más lo toca): `src/game/worlds/renacimiento/`, `content/levels/renacimiento/`, y los archivos nuevos con su prefijo en `src/learning/`, `src/game/challenges/`, `src/game/enemies/` y `public/assets/svg/`.
 
-**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-9/` y `src/learning/quiz/worlds/mundo-9/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
+**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-9/` y `src/learning/quiz/worlds/mundo-9/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` su apartado de `LICENSES.md`, los 12 amigos en `scripts/make-friends.mjs` y los audios de Lalo. El poder añade una regla a `src/game/power/`, su dibujo en `portraits.ts` y unas líneas en `LevelScene`.
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con planear con alas de tela.
 

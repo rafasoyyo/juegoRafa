@@ -31,7 +31,7 @@ La prueba del nivel 3 del mundo 9 (`art-mirror`) SHALL plantear, de 3 a 4 años:
 - **THEN** las dos primeras preguntas son distintas y plantean: la mitad con detalles; la tercera, cuántas ventanas suman dos mitades iguales
 
 ### Requirement: Prueba «Cerca y lejos»
-La prueba del nivel 4 del mundo 9 (`near-far`) SHALL plantear, de 3 a 4 años: cuál está más cerca; de 5 a 6: ordenar 3 por cercanía; de 7 a 8: qué se ve al alejarse. Cada pregunta SHALL tener una sola solución y su consigna SHALL entenderse sin leer.
+La prueba del nivel 4 del mundo 9 (`near-far`) SHALL plantear, de 3 a 4 años: cuál está más cerca; de 5 a 6: ordenar 3 por cercanía, de cerca a lejos o al revés, según el cartel; de 7 a 8: qué se ve al alejarse. Cada pregunta SHALL tener una sola solución y su consigna SHALL entenderse sin leer.
 
 #### Scenario: Perfil de 6 años
 - **WHEN** un perfil de 6 años llega a la bandera del nivel 4
@@ -56,7 +56,7 @@ La prueba del nivel 7 del mundo 9 (`half-face`) SHALL plantear, de 3 a 4 años: 
 
 #### Scenario: Perfil de 6 años
 - **WHEN** un perfil de 6 años llega a la bandera del nivel 7
-- **THEN** las dos primeras preguntas son distintas y plantean: qué expresión sigue; la tercera, leer una palabra y elegir su retrato
+- **THEN** las dos primeras preguntas son distintas y plantean: qué expresión sigue; la tercera, leer un gesto o una parte de la cara y elegir su dibujo
 
 ### Requirement: Prueba «La trama»
 La prueba del nivel 8 del mundo 9 (`pattern-tiles`) SHALL plantear, de 3 a 4 años: la misma trama; de 5 a 6: la trama que sigue; de 7 a 8: la trama girada. Cada pregunta SHALL tener una sola solución y entenderse sin leer.
@@ -120,7 +120,7 @@ La tercera pregunta SHALL ser de lectura en estos casos: de 5 a 6 años, una pal
 
 #### Scenario: Leer quién lo dice
 - **WHEN** a un perfil de 7 años le sale «la veo desde arriba» en la prueba del nivel 10
-- **THEN** elige entre Rufo, Lalo y la inventora, y solo Lalo es correcto
+- **THEN** elige entre escenas en las que Rufo mira una jarra, y solo es correcta aquella en la que la ve desde arriba
 
 #### Scenario: Aún no lee
 - **WHEN** el niño necesita la pista en una pregunta de lectura

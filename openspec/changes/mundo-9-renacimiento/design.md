@@ -25,7 +25,13 @@ La lógica va en `src/learning/challenges/<tipo>.ts`, pura y con semilla. La vis
 
 ### La novedad es un dato del nivel
 
-`alas` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. Un niño de 3 o 4 años puede no mantener el botón: en su franja los huecos del tramo llevan debajo un toldo que lo devuelve arriba.
+`alas` se da de alta en el registro de novedades: su lectura y validación en la parte pura, y su comportamiento en la del juego. Un niño de 3 o 4 años puede no mantener el botón: en su franja los huecos del tramo llevan debajo un toldo que lo devuelve arriba. Los bocetos (`bocetos`) y el principio (`pintor`) son otras dos novedades, que solo se ven.
+
+Desde el final del tramo hasta la zona de un reto quedan al menos 8 baldosas: ni con la fresa se llega planeando.
+
+### El poder cambia a los rivales, no a Rufo
+
+`paint` no toca el salto ni la velocidad, así que no hay que plegarlo cerca de los retos ni estudiar atajos. `Portraits` guarda qué rivales son ya un cuadro; la escena no los mueve ni comprueba sus golpes. *Alternativa descartada:* un poder de volar o planear, que repetiría las alas.
 
 ### Enemigos con movimientos del catálogo
 
@@ -40,11 +46,11 @@ El primero y el segundo ocupan el lugar del erizo y la abeja, que no son de esta
 
 ### La dificultad es un dato del mundo
 
-`perLevel` es [3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 11, 12], `spikesPerLevel` es [0, 0, 0, 2, 3, 3, 4, 4, 5, 5, 5, 6] y `narrowSpikesUntil`, 5. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-9.md`.
+`perLevel` es [3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 11, 12], `spikesPerLevel` es [0, 0, 0, 2, 3, 3, 4, 4, 5, 5, 5, 6] y `narrowSpikesUntil`, 4: en el 5, el único foso ancho es el del tramo con alas. Cada reto recibe su grado de la pieza común `escalera-de-dificultad` y lo aplica dentro de los límites de la edad, como dice la tabla de `docs/MUNDO-9.md`.
 
 ### Cuentas y lectura, dentro de cada prueba
 
-No hay tipos nuevos: cada generador decide si su tercera pregunta es de cuentas o de lectura, según la tabla «Calcular y leer» de `docs/MUNDO-9.md`. Lo común (números, límites y respuestas falsas creíbles) va en `src/learning/quiz/worlds/mundo-9/calcular.ts`, y los textos, en `frases.ts`, cada uno con el dibujo que lo acompaña en la pista. *Alternativa descartada:* un tipo de prueba solo de cuentas, que rompería «un nivel, una prueba» y separaría la cuenta de lo que enseña el mundo. La regla general para todos los mundos está en las specs comunes; aquí solo se aplica.
+No hay tipos nuevos: cada generador decide si su tercera pregunta es de cuentas o de lectura, según la tabla «Calcular y leer» de `docs/MUNDO-9.md`. Lo común (números, límites y respuestas falsas creíbles) sale de las piezas que ya usan los otros mundos (`sums`, `words` y `skills`); cada texto lleva el dibujo que lo acompaña en la pista. *Alternativa descartada:* un tipo de prueba solo de cuentas, que rompería «un nivel, una prueba» y separaría la cuenta de lo que enseña el mundo. La regla general para todos los mundos está en las specs comunes; aquí solo se aplica.
 
 ### La trama de una mezcla se calcula
 
@@ -52,7 +58,7 @@ El color es un dato con sus componentes y la trama se dibuja a partir de ellos: 
 
 ### Nombres reservados
 
-Ambientes: `colinas-cipreses`, `camino-carros`, `puerta-ciudad`, `mercado-colores`, `talleres`, `canal`, `puente-casas`, `jardin-setos`, `plaza-estatuas`, `tejados`, `andamios`, `cupula`. Pruebas: `mix-colors`, `light-dark`, `art-mirror`, `near-far`, `top-view`, `shadow-artist`, `half-face`, `pattern-tiles`, `blueprint`, `who-sees`, `spot-difference` y `workshop-review`. Meta: `notebook`. Texturas, SVG y efectos llevan el prefijo `renacimiento-`. Nadie más usa estos nombres.
+Ambientes: `colinas-cipreses`, `camino-carros`, `puerta-ciudad`, `mercado-colores`, `talleres`, `canal`, `puente-casas`, `jardin-setos`, `plaza-estatuas`, `tejados`, `andamios`, `cupula`. Pruebas: `mix-colors`, `light-dark`, `art-mirror`, `near-far`, `top-view`, `shadow-artist`, `half-face`, `pattern-tiles`, `blueprint`, `who-sees`, `spot-difference` y `workshop-review`. Meta: `renacimiento-notebook`. Final: `renacimiento-gears`. Novedades: `alas`, `bocetos` y `pintor`. Texturas, SVG y efectos llevan el prefijo `renacimiento-`. Nadie más usa estos nombres.
 
 ### El mundo anterior no hace falta para programar
 
