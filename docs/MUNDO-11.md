@@ -66,6 +66,21 @@ Propuestas aprobadas con el documento (se ajustan si la prueba con niños dice o
 
 De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
 
+De Claude, al programarlo (2 de enero de 2027), que Rafael puede cambiar:
+
+- **Poder: el anillo de gravedad** (`orbit`). Los rivales que se acercan a Rufo se quedan girando a su alrededor como lunas, sin molestar, y al acabar vuelven a su camino. No cambia el salto.
+- **Amigos**, del nivel 1 al 12: kiwi, gecko, ajolote, tardígrado, mofeta, pulpo, rinoceronte, frailecillo, cebra, medusa, oso hormiguero y tapir.
+- **Casco y gafas**: el casco de burbuja de Rufo va por encima de lo que lleve de la tienda, también en el mapa y en las pruebas. Lalo lleva gafas de piloto.
+- **El despegue** se ve al principio del nivel 1: cae la estrellita y el cohete la espera.
+- **Una constelación en cada nivel**: estrellas apagadas que se encienden al pasar saltando, cada una con su nota, hasta formar una figura. No dan galletas.
+- **Asteroides que flotan** y llevan a Rufo en los niveles 6, 8, 9, 10, 11 y 12.
+- **Gravedad baja también en el castillo**, porque el observatorio está en la puerta de las constelaciones. La demostración de Lalo sale solo en el nivel 4.
+- **Hasta 165 s con calma** desde el nivel 9, como en los mundos 7 a 10.
+- **Sin `devOnly`**: lleva candado hasta superar el nivel 12 del mundo 10, como pidió Rafael para el 7 y el 8. Si el juego se publica sin el mundo 10, el 11 se queda con candado.
+- **Tiras de flechas del reto A**: con 7-8 años van en un letrero encima de cada bloque, para que se lean grandes.
+- **Pistas de la lanzadera** en un letrero sobre el techo, para que en las tablets no las tape el botón de saltar.
+- **Asteroides del reto D**: con 7-8 años cada flecha se cuenta desde el asteroide anterior, y con 3-4 solo son buenos los de arriba.
+
 ## Dirección de arte
 
 El mundo 11 sigue el registro de la isla, pensado para que un niño de 7 u 8 años no lo vea de pequeños: es una **misión de exploración**, no un dibujo de cuento. Rufo lleva un casco de burbuja y Lalo unas gafas de piloto; ninguno de los dos cambia de forma.

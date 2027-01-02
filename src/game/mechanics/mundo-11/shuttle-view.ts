@@ -20,6 +20,8 @@ const DECK_Y = 92;
 const LEFT = -18;
 /** Ventanilla de las pistas y cabina del piloto, en esas unidades. */
 const WINDOW = { x: 38, y: 11, h: 70, step: 68 };
+/** Cuánto sube el letrero de las pistas sobre la ventanilla: así no lo tapa el botón de saltar. */
+const RAISED = 118;
 const CABIN = { x: 255, y: 36 };
 const CLUE = 58;
 
@@ -59,10 +61,13 @@ class ShuttleLook implements RideLook {
     const n = plan.clues.length;
     const w = n * WINDOW.step + 8;
     const win = scene.add.graphics();
-    win.fillStyle(art.NIGHT).fillRoundedRect(0, 0, w * u, WINDOW.h * u, 14 * u);
-    const glass = bakePiece(scene, win, { x: 0, y: 0, width: w * u, height: WINDOW.h * u }).setPosition(this.ux(WINDOW.x), (WINDOW.y - DECK_Y) * u);
+    const mid = (w / 2) * u;
+    win.fillStyle(art.METAL_DARK).fillRect(mid - 5, WINDOW.h * u, 10, (RAISED - WINDOW.h + 16) * u);
+    win.fillStyle(art.NIGHT).fillRoundedRect(0, RAISED * u, w * u, WINDOW.h * u, 14 * u);
+    win.fillStyle(art.METAL).fillRoundedRect(-5, -5, w * u + 10, WINDOW.h * u + 10, 16 * u).fillStyle(art.NIGHT).fillRoundedRect(0, 0, w * u, WINDOW.h * u, 14 * u);
+    const glass = bakePiece(scene, win, { x: -5, y: -5, width: w * u + 10, height: (RAISED + WINDOW.h) * u + 5 }).setPosition(this.ux(WINDOW.x), (WINDOW.y - RAISED - DECK_Y) * u);
     const cx = (k: number): number => this.ux(WINDOW.x + 4 + (k + 0.5) * WINDOW.step);
-    const cy = (WINDOW.y + WINDOW.h / 2 - DECK_Y) * u;
+    const cy = (WINDOW.y - RAISED + WINDOW.h / 2 - DECK_Y) * u;
     const side = CLUE * u;
     const frame = (k: number, color: number): Phaser.GameObjects.Image => {
       const f = scene.add.graphics();

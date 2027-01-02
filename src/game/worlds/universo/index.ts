@@ -9,6 +9,7 @@
 import type { QuizKind } from '../../../learning/quiz';
 import type { CastleDef } from '../../castle/castle';
 import type { EnemyRules } from '../../enemies/enemy-layout';
+import { gravity } from '../../mechanics/mundo-11/gravity';
 import { levelsFrom } from '../load-levels';
 import type { CourseRules, WorldDef, WorldMap } from '../types';
 
@@ -46,6 +47,8 @@ const COURSE: CourseRules = {
 export const CASTLE: CastleDef = {
   ambient: 'puerta-constelaciones',
   steps: [{ challenge: 'arrow-robot' }, { quiz: QUIZZES }, { challenge: 'ship-lights' }, { quiz: QUIZZES }, { challenge: 'shuttle' }],
+  // Como en la puerta de las constelaciones, Rufo salta despacio y alto.
+  features: [{ kind: 'gravedad', shape: gravity, data: [{ demo: 0 }] }],
   medal: 'universo-medalla',
   icon: 'universo-castillo',
 };

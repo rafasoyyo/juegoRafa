@@ -54,6 +54,18 @@ Cada luz de la nave tiene color y forma, para quien no distingue bien los colore
 
 Ambientes: `base-lanzamiento`, `estacion-espacial`, `invernadero-espacial`, `crateres-luna`, `cara-oculta`, `asteroides`, `planeta-rojo`, `luna-hielo`, `planeta-anillos`, `nebulosa`, `cola-cometa`, `puerta-constelaciones`. Pruebas: `rocket-way`, `light-sequence`, `robot-program`, `astronaut-sides`, `planet-row`, `who-is-alien`, `copy-constellation`, `launch-strip`, `sort-one-box`, `ship-from-above`, `comet-maze` y `space-review`. Meta: `constellation`. Texturas, SVG y efectos llevan el prefijo `universo-`. Nadie más usa estos nombres.
 
+### El poder aparta a los rivales sin borrarlos
+
+El anillo (`orbit`) no cambia el salto, así que no puede saltarse un reto ni sumarse a la gravedad baja. Cada rival atrapado deja de seguir su camino y de pinchar, y vuelve al acabar sin aparecer encima de Rufo. *Alternativa descartada:* un propulsor para volar, que en gravedad baja se saltaría las puertas.
+
+### El traje es un dato del mundo
+
+`WorldDef.suit` nombra el casco y las gafas; las escenas los dibujan sin saber en qué mundo están. El casco va por encima de lo de la tienda.
+
+### El castillo admite novedades de nivel
+
+`CastleDef.features` recibe las mismas novedades que un nivel, y el recorrido se valida con ese salto. Aquí solo se usa para la gravedad baja.
+
 ### El mundo anterior no hace falta para programar
 
 Mientras `inventos` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.

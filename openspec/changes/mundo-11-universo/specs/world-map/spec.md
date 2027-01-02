@@ -3,14 +3,14 @@
 ## ADDED Requirements
 
 ### Requirement: Apertura del universo
-Mientras el mundo 11 esté en construcción, su botón SHALL temblar en el juego publicado como el de un mundo que aún no existe. Terminado, SHALL abrirse cuando el nivel 12 de los inventos esté hecho o pendiente, para todas las edades, y mostrar un candado hasta entonces. Su botón SHALL llevar un cohete.
+El mundo 11 SHALL abrirse cuando el nivel 12 de los inventos esté hecho o pendiente, para todas las edades, y mostrar un candado hasta entonces. Su botón SHALL llevar un cohete.
 
 #### Scenario: Con 8 años y sin terminar
-- **WHEN** un perfil de 8 años que no ha terminado el nivel 12 de los inventos toca el botón, con el mundo ya terminado
+- **WHEN** un perfil de 8 años que no ha terminado el nivel 12 de los inventos toca el botón
 - **THEN** tiembla con candado y el mapa no cambia
 
 #### Scenario: Al terminar
-- **WHEN** un perfil termina el nivel 12 de los inventos, con el mundo ya terminado
+- **WHEN** un perfil termina el nivel 12 de los inventos
 - **THEN** el botón se abre y muestra su mapa
 
 ### Requirement: Meta del mapa del universo

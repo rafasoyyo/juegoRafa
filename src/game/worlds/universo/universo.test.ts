@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../../../learning/quiz/rng';
 import { ageBand, generateCastleQuiz } from '../../../learning/quiz';
 import { recipe } from '../../audio/sfx';
-import { castleChallenges, castleQuizPools, medalTexture } from '../../castle/castle';
+import { castleChallenges, castleCourse, castleQuizPools, medalTexture } from '../../castle/castle';
 import { courseFor, enemyCount, freeStretches } from '../../enemies/enemy-layout';
+import { jumpAt } from '../../features/registry';
 import { AMBIENTS } from '../../levels/ambients';
 import { CHALLENGE_SHAPES } from '../../levels/challenge-shapes';
 import { NORMAL_JUMP } from '../../levels/jump';
@@ -144,6 +145,12 @@ describe('el observatorio', () => {
       expect(pool).toHaveLength(11);
       expect(pool).not.toContain('space-review');
     }
+  });
+
+  it('también tiene la gravedad baja, y ningún reto se salta con ella', () => {
+    const course = castleCourse(CASTLE);
+    expect(jumpAt(course.features!, 20)).toBe(MOON_JUMP);
+    expect(validateLevel({ ...course, blocks: [] }).filter((e) => /se salta|no cabe/.test(e))).toEqual([]);
   });
 
   it('las dos preguntas son de pruebas distintas y solo la última puede ser de cuentas o de lectura', () => {
