@@ -45,6 +45,7 @@ export const SFX_NAMES = [
   'friend',
   'float',
   'stomp',
+  'rebound',
   ...WORLD_SFX_NAMES,
 ] as const;
 export type SfxName = (typeof SFX_NAMES)[number];
@@ -262,6 +263,11 @@ export function recipe(name: SfxName, opts: SfxOptions = {}): Recipe {
           { kind: 'noise', start: 0, dur: 0.3, attack: 0.08, gain: 0.1, filterHz: 1800, q: 0.7 },
         ],
       };
+    case 'rebound': {
+      // Escudo que rebota: un muelle corto y, encima, la nota de la cadena, cada vez más aguda.
+      const note = BAND_NOTES[Math.max(0, Math.min(BAND_NOTES.length - 1, Math.round(opts.index ?? 0)))]!;
+      return { layers: [tone(0, 0.18, 'sine', [[0, 190], [0.15, 430]], 0.3, 0.005), tone(0.02, 0.4, 'triangle', hz(note), 0.3, 0.005)] };
+    }
     case 'stomp':
       // Pisotón de dinosaurio: golpe grave y redondo con un poco de tierra.
       return {

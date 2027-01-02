@@ -28,6 +28,8 @@ export interface FeatureHost {
   carry(dx: number, dy: number): void;
   /** Esconde las piernas del zorro (p. ej. montado). */
   hideLegs(hidden: boolean): void;
+  /** Sube `px` el dibujo del zorro sin mover su cuerpo: va montado. Mientras, el poder del mundo espera plegado. */
+  lift(px: number): void;
   /** Apaga un bloque «?» sin dar su galleta. */
   spendBlock(index: number): void;
 }

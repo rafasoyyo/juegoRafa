@@ -1,0 +1,36 @@
+{
+  "ambient": "bosque-robles",
+  "length": 174,
+  "steps": [
+    { "x": 77.2, "width": 4.2, "height": 1 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 15.2, "row": "low" },
+    { "x": 16.4, "row": "low" },
+    { "x": 49.2, "row": "high" },
+    { "x": 50.4, "row": "high" },
+    { "x": 78.7, "row": "high", "on": "step" },
+    { "x": 79.9, "row": "high", "on": "step" },
+    { "x": 88.1, "row": "low" },
+    { "x": 89.3, "row": "low" },
+    { "x": 90.5, "row": "low" },
+    { "x": 123.6, "row": "low" },
+    { "x": 124.8, "row": "low" },
+    { "x": 151.8, "row": "high" },
+    { "x": 153, "row": "low" },
+    { "x": 154.2, "row": "high" },
+    { "x": 162.1, "row": "low" },
+    { "x": 163.3, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 41.4, "width": 1 },
+    { "x": 115.2, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "split-shield", "x": 31.3 },
+    { "kind": "drawbridge", "x": 65.2, "demo": true },
+    { "kind": "split-shield", "x": 105.2 },
+    { "kind": "drawbridge", "x": 139.5 }
+  ]
+}

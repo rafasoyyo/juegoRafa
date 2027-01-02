@@ -4,6 +4,10 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 ## Próxima versión
 
+- Dos mundos nuevos, con 12 niveles y un castillo cada uno. Cada uno se abre al superar el nivel 12 del mundo anterior, a cualquier edad:
+  - **La estrella de azulejos** (sumar, restar y equilibrar), con los árabes: azulejos mágicos para subir por el aire y surtidores que elevan.
+  - **El torneo de la mesa redonda** (partes iguales, mitades y dobles), con los caballeros: tramos a caballo para ensartar anillas y un escudo que rebota sobre los rivales.
+- Las imágenes inclinadas ya no salen recortadas en algunos dispositivos, en ningún mundo.
 - Los botones de los tres primeros mundos llevan un dibujo de su mundo: el arcoíris, el río que baja de la montaña y un dinosaurio con su volcán.
 
 ## 1.3.0 (1 de enero de 2027)

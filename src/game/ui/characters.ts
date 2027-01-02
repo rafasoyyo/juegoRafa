@@ -70,7 +70,7 @@ export class FoxWear {
   }
 
   /**
-   * Coloca todo sobre el zorro copiando su posición, giro y escala. `fox` debe tener origen (0.5, 1).
+   * Coloca todo sobre el zorro copiando su posición, giro y escala. `fox` debe tener origen (0.5, 1), o más abajo si va montado.
    * `faceLeft` voltea el gorro (la visera mira hacia donde va). `sway` es el vaivén de la capa.
    */
   place(fox: Phaser.GameObjects.Image, pose: FoxPose, faceLeft = false, sway: Readonly<CapeSway> = STILL_CAPE): this {
@@ -134,10 +134,11 @@ export class FoxWear {
   }
 }
 
-/** Pone `img` en el punto (`lx`, `ly`) del zorro, en px desde sus pies, girado con él. */
+/** Pone `img` en el punto (`lx`, `ly`) del zorro, en px desde sus pies, girado con él. A caballo los pies van más altos que su punto de apoyo. */
 function pin(img: Phaser.GameObjects.Image, fox: Phaser.GameObjects.Image, lx: number, ly: number): Phaser.GameObjects.Image {
   const cos = Math.cos(fox.rotation);
   const sin = Math.sin(fox.rotation);
+  ly -= (fox.displayOriginY - fox.height) * fox.scaleY;
   return img.setPosition(fox.x + lx * cos - ly * sin, fox.y + lx * sin + ly * cos).setRotation(fox.rotation);
 }
 

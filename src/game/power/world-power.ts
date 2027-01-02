@@ -41,6 +41,8 @@ export interface PowerRule {
   paves?: boolean;
   /** Al saltar en el aire pone un azulejo bajo los pies (`tile-steps.ts`). */
   tiles?: boolean;
+  /** Rebota al caer sobre un rival y al pisar con el salto pulsado; ni rivales ni pinchos quitan galletas. */
+  bounces?: boolean;
 }
 
 /** Caída con la cometa y subida, bajada y tope (altura de los pies) del escarabajo. */
@@ -73,6 +75,8 @@ export const POWER_RULES = {
   drive: { folds: true, run: 1.25, paves: true },
   /** Azulejo mágico: al saltar en el aire, un azulejo bajo los pies; Rufo sube por la escalera que se hace. */
   tiles: { folds: true, tiles: true },
+  /** Escudo: rebota sobre los rivales y sobre el suelo. */
+  bounce: { folds: true, bounces: true },
 } as const satisfies Record<string, PowerRule>;
 
 export type PowerEffect = keyof typeof POWER_RULES;
@@ -80,6 +84,10 @@ export const powerRule = (effect: PowerEffect): PowerRule => POWER_RULES[effect]
 
 /** El salto `jump` yendo `factor` veces más deprisa. */
 export const fasterJump = (jump: Readonly<JumpProfile>, factor: number): JumpProfile => ({ ...jump, run: jump.run * factor });
+
+/** ¿Cae Rufo sobre el rival? Con los pies por encima de su centro, o casi: un roce por arriba también vale. */
+export const landsOn = (vy: number, feetY: number, boxY: number, boxH: number): boolean => vy > 0 && feetY <= boxY + boxH / 2 + BOUNCE_SLACK;
+const BOUNCE_SLACK = 12;
 
 /** Hasta dónde llegan las losas por delante y por detrás de Rufo, en px. */
 export const PAVE_REACH = 6 * TILE;
@@ -185,10 +193,10 @@ export class PowerClock {
     this.landing = false;
   }
 
-  /** Un fotograma. `free`: Rufo no va montado ni rebotando. Devuelve `true` si el poder se acaba en este. */
-  tick(x: number, delta: number, grounded: boolean, free: boolean): boolean {
+  /** Un fotograma. `free`: Rufo no va rebotando sin control. `mounted`: va a caballo, y el poder espera plegado. Devuelve `true` si el poder se acaba en este. */
+  tick(x: number, delta: number, grounded: boolean, free: boolean, mounted = false): boolean {
     if (!this.active) return false;
-    this.folded = this.rule.folds && this.zones.some((z) => x >= z.from && x < z.to);
+    this.folded = mounted || (this.rule.folds && this.zones.some((z) => x >= z.from && x < z.to));
     if (grounded) this.spare = true;
     if (this.landing) {
       if (!grounded && !this.folded) return false;

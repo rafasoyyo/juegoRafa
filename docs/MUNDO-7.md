@@ -227,7 +227,7 @@ Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan 
 
 ## Selector y desbloqueo
 
-El botón del mundo lleva una estrella de azulejos. Se abre al terminar el nivel 12 de Roma (`gate: { after: { world: 'roma', level: 12 } }`, sin `openAge`). Mientras se construye lleva `devOnly: true`.
+El botón del mundo lleva una estrella de azulejos. Se abre al terminar el nivel 12 de Roma (`gate: { after: { world: 'roma', level: 12 } }`, sin `openAge`). Abierto desde el 2-1-2027.
 
 ## Prueba con niños
 
