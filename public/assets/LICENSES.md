@@ -91,8 +91,8 @@ Licencia: la del repositorio.
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
 | `svg/lalo.svg` | lienzo de diseño |
 | `svg/icon-album.svg`, `svg/icon-den.svg` | propios: botones del álbum de amigos y de la madriguera |
-| `svg/friends/<mundo>/*.svg` | propios: los 72 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
-| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg` | propios: el poder de cada mundo |
+| `svg/friends/<mundo>/*.svg` | propios: los 84 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
+| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg`, `svg/power/escudo.svg` | propios: el poder de cada mundo |
 | `svg/den/*.svg` | propios: los muebles de la madriguera (camas, lámparas, plantas, alfombras y juguetes) |
 | `svg/snail.svg` | derivado: caracol propio (distractor de la prueba de la bandera), en la paleta y el estilo del lienzo |
 | `svg/star-empty.svg` | lienzo de diseño |
@@ -175,6 +175,19 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 | `svg/roma-cipres.svg`, `svg/roma-pino.svg`, `svg/roma-olivo.svg`, `svg/roma-casa.svg`, `svg/roma-templo.svg`, `svg/roma-tienda.svg`, `svg/roma-barco.svg`, `svg/roma-puesto.svg`, `svg/roma-horno.svg`, `svg/roma-termas.svg`, `svg/roma-fuente.svg`, `svg/roma-columna.svg`, `svg/roma-anforas.svg`, `svg/roma-arcos.svg`, `svg/roma-obra.svg` | propios: los adornos de los paisajes y del mapa del mundo 6 |
 | `svg/roma-fuente-llena.svg`, `svg/roma-gente.svg`, `svg/roma-jardin.svg` | propios: el final del mundo 6, con la fuente llena, la gente y el jardín de la ciudad |
 | `svg/roma-casa-agua.svg`, `svg/roma-medalla.svg`, `svg/roma-icono.svg` | propios: el castillo del mundo 6 (la casa del agua), su medalla y el icono del selector |
+
+### Mundo 8: Caballeros
+
+| Archivo | Origen |
+|---|---|
+| `svg/caballeros-escudero.svg`, `svg/caballeros-caballo.svg`, `svg/caballeros-caballo-salta.svg` | propios: el escudero y el caballo de los tramos a caballo, también en el salto |
+| `svg/caballeros-comensal-1.svg`, `svg/caballeros-comensal-2.svg`, `svg/caballeros-comensal-3.svg`, `svg/caballeros-comensal-4.svg`, `svg/caballeros-dama.svg`, `svg/caballeros-cocinera.svg` | propios: los invitados del banquete, la dama que dirige el torneo y la cocinera |
+| `svg/caballeros-pintor.svg`, `svg/caballeros-lienzo.svg` | propios: el pintor viajero del final y su lienzo con la cúpula |
+| `svg/caballeros-carnero.svg`, `svg/caballeros-libelula.svg`, `svg/caballeros-muneco.svg`, `svg/caballeros-paca.svg`, `svg/caballeros-cometa.svg`, `svg/caballeros-armadura.svg`, `svg/caballeros-yelmo.svg`, `svg/caballeros-pica.svg` | propios: los rivales del mundo 8 y sus piezas sueltas, con la paca que también adorna el campo |
+| `svg/caballeros-manzana.svg`, `svg/caballeros-jarra.svg` | propios: lo que se reparte y se cuenta en las pruebas del mundo 8 |
+| `svg/caballeros-estandarte-1.svg`, `svg/caballeros-estandarte-2.svg`, `svg/caballeros-estandarte-3.svg`, `svg/caballeros-estandarte-4.svg`, `svg/caballeros-estandarte-5.svg`, `svg/caballeros-estandarte-6.svg`, `svg/caballeros-estandarte-7.svg`, `svg/caballeros-estandarte-8.svg`, `svg/caballeros-estandarte-9.svg`, `svg/caballeros-estandarte-10.svg`, `svg/caballeros-estandarte-11.svg`, `svg/caballeros-estandarte-12.svg` | propios: los 12 estandartes de la mesa redonda, sin escudos reales |
+| `svg/caballeros-casa.svg`, `svg/caballeros-casa-teja.svg`, `svg/caballeros-molino.svg`, `svg/caballeros-tienda.svg`, `svg/caballeros-tienda-verde.svg`, `svg/caballeros-roble.svg`, `svg/caballeros-roble-niebla.svg`, `svg/caballeros-roble-otono.svg`, `svg/caballeros-pino.svg`, `svg/caballeros-puente.svg`, `svg/caballeros-posada.svg`, `svg/caballeros-farol.svg`, `svg/caballeros-vides.svg`, `svg/caballeros-ruina.svg`, `svg/caballeros-telas.svg`, `svg/caballeros-carretes.svg`, `svg/caballeros-hogar.svg`, `svg/caballeros-cazuelas.svg`, `svg/caballeros-almenas.svg`, `svg/caballeros-torre.svg`, `svg/caballeros-torre-tejado.svg`, `svg/caballeros-banderola.svg`, `svg/caballeros-vidriera.svg` | propios: los adornos de los 12 paisajes, del mapa y de la sala del banquete |
+| `svg/caballeros-castillo.svg`, `svg/caballeros-medalla.svg`, `svg/caballeros-icono.svg` | propios: el castillo del mundo 8, su medalla del escudo y el icono del selector |
 
 ### Mundo 7: los árabes
 

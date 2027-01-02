@@ -57,7 +57,7 @@ De Claude, al programarlo (2 de enero de 2027), que Rafael puede cambiar:
 
 - **Anillas de torneo** en los tramos a caballo: Rufo las ensarta al pasar y el poste muestra una cinta por cada una. No dan galletas.
 - **Tramos a caballo** en los niveles 5, 8, 10, 11 y 12. Sus fosos son anchos también en el 5.
-- **Poder: el escudo que rebota** (`bounce`). Rufo cae sobre un rival y sale hacia arriba; ni rivales ni pinchos le quitan galletas.
+- **Poder: el escudo que rebota** (`bounce`). Rufo cae sobre un rival y sale hacia arriba; ni rivales ni pinchos le quitan galletas, y sobre un foso bota y sigue adelante.
 - **Amigos**, del nivel 1 al 12: cerdo, topo, grillo, lince, culebra, gineta, estornino, petirrojo, gusano de seda, cangrejo de río, armiño y dragoncito.
 - **Hasta 165 s con calma** desde el nivel 10, como en Roma.
 

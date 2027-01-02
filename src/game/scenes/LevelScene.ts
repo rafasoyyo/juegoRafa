@@ -885,7 +885,13 @@ export class LevelScene extends Phaser.Scene {
       this.spikeRebound = true;
       return;
     }
-    const costsCookie = powerPhase(time, this.powerStartedAt) === 'off' && !this.shielded && time >= this.protectedUntil;
+    if (this.shielded) {
+      // El escudo bota en las puntas sin quitarle a Rufo ni el impulso ni el mando: sigue hacia donde iba.
+      this.bounceUp(this.jump.speed);
+      this.spikeRebound = true;
+      return;
+    }
+    const costsCookie = powerPhase(time, this.powerStartedAt) === 'off' && time >= this.protectedUntil;
     const side = exitSide(zone, this.lastSafeX, this.fox.x);
     this.knock(time, side, reboundVelocity(zone, side, this.fox.x, this.jump.gravity), 'spikes', costsCookie);
     if (this.ambient.pit === 'lava') audio.sfx('hiss');

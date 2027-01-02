@@ -79,7 +79,7 @@ export const banquetFinale: FinaleDef = ({ scene, card, w, h, at, tween }) => {
   const { scaleX: lastX, scaleY: lastY } = last;
   last.setScale(lastX * 2.4, lastY * 2.4);
   hall.add(last);
-  const arriving = [-1, 1, -1, 1].map((side, k) => stand(hall, `comensal-${k + 1}`, side * (w / 2 + 60), 60 + (k > 1 ? 74 : 0), 118));
+  const arriving = [-1, 1, -1, 1].map((side, k) => stand(hall, `comensal-${k + 1}`, side * (w / 2 - 50), 60 + (k > 1 ? 74 : 0), 118).setAlpha(0));
   const host = drawFox(scene, 0, FLOOR + 62, 'idle', session.outfit, 88);
   hall.add(host);
 
@@ -97,12 +97,12 @@ export const banquetFinale: FinaleDef = ({ scene, card, w, h, at, tween }) => {
   });
   stand(field, 'tienda', -236, FLOOR - 24, 150);
   stand(field, 'tienda-verde', 240, FLOOR - 24, 140);
-  stand(field, 'dama', 178, FLOOR + 30, 128);
+  stand(field, 'dama', -150, FLOOR + 30, 128);
   const ringG = scene.add.graphics();
   ringG.lineStyle(8, GOLD_DARK).strokeCircle(0, 1, 15).lineStyle(6, GOLD).strokeCircle(0, 0, 15);
   const ring = bakePiece(scene, ringG, { x: -20, y: -20, width: 40, height: 42 }).setPosition(46, -76);
   field.add(ring);
-  const rider = scene.add.container(-w / 2 - 130, FLOOR + 40);
+  const rider = scene.add.container(-w / 2 + 96, FLOOR + 40).setAlpha(0);
   const squire = scene.add.image(-4, -66, 'caballeros-escudero').setOrigin(0.5, 1);
   squire.setScale(112 / squire.height).setCrop(0, 0, squire.width, squire.height * 0.62).setY(-14);
   const horse = scene.add.image(0, 0, 'caballeros-caballo-salta').setOrigin(0.5, 1);
@@ -167,7 +167,7 @@ export const banquetFinale: FinaleDef = ({ scene, card, w, h, at, tween }) => {
       ms: 1900,
       run: () => {
         audio.sfx('caballeros-trompeta');
-        arriving.forEach((g, k) => tween({ targets: g, x: (k % 2 ? 1 : -1) * (164 + (k > 1 ? 14 : 0)), delay: k * 160, duration: 700, ease: 'Sine.easeOut' }));
+        arriving.forEach((g, k) => tween({ targets: g, alpha: 1, x: (k % 2 ? 1 : -1) * (164 + (k > 1 ? 14 : 0)), delay: k * 160, duration: 700, ease: 'Sine.easeOut' }));
         at(1100, () => hop(host, 24, 1));
       },
     },
@@ -177,13 +177,14 @@ export const banquetFinale: FinaleDef = ({ scene, card, w, h, at, tween }) => {
       ms: 2100,
       run: () => {
         for (let i = 0; i < 8; i++) at(i * 210, () => audio.sfx('caballeros-casco'));
-        tween({ targets: rider, x: w / 2 - 90, duration: 1900, ease: 'Sine.easeInOut' });
+        tween({ targets: rider, alpha: 1, duration: 260 });
+        tween({ targets: rider, x: w / 2 - 134, duration: 1900, ease: 'Sine.easeInOut' });
         tween({ targets: rider, y: rider.y - 10, duration: 150, yoyo: true, repeat: 5 });
         // La punta de la lanza pasa por la anilla a mitad de camino.
         at(1000, () => {
           audio.sfx('caballeros-anilla', { index: 6 });
           field.bringToTop(ring);
-          tween({ targets: ring, x: w / 2 - 8, duration: 900, ease: 'Sine.easeOut' });
+          tween({ targets: ring, x: w / 2 - 44, duration: 900, ease: 'Sine.easeOut' });
           tween({ targets: ring, y: FLOOR - 58, duration: 300 });
           sparks(field, 46, -76, 5, GOLD);
         });

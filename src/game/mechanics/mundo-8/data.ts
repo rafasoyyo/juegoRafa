@@ -82,7 +82,7 @@ export const AMBIENTS: AmbientDefs<(typeof AMBIENT_IDS)[number]> = {
   // El taller, con las telas tendidas.
   'taller-estandartes': realm('taller-estandartes', ['#7FB4CF', '#E4E6D4', '#F8E6C0'], 0xc9bd92, 0xaa9f74, 0xb9a980, 0x8f8160, 0x7d6449, { ground: 'sand', plants: [['telas', 480, 0.85], ['carretes', 380, 0.7], ['casa', 1000, 0.7]] }),
   // Las cocinas, a la luz del hogar.
-  cocinas: realm('cocinas', ['#5B5048', '#756654', '#8A7A68'], 0x6f6253, 0x5d5145, 0xa9a69c, 0x84827b, 0x5d564e, { ground: 'sand', cloud: { tint: 0xe8d8c0, alpha: 0.25 }, plants: [['hogar', 620, 0.95], ['cazuelas', 440, 0.85]] }),
+  cocinas: realm('cocinas', ['#8C6A50', '#B98F66', '#E0BC88'], 0x9a7d60, 0x84694f, 0xb59a80, 0x8f775f, 0x5d564e, { ground: 'sand', cloud: { tint: 0xe8d8c0, alpha: 0 }, plants: [['hogar', 620, 0.95], ['cazuelas', 440, 0.85]] }),
   // Lo alto de la muralla.
   muralla: realm('muralla', ['#6FA9CB', '#D5E8E8', '#F3EFD4'], 0x8fb89c, 0x6f9f7c, 0xa9a69c, 0x84827b, 0x6f6c65, { ground: 'sand', plants: [['almenas', 420, 0.9], ['torre', 760, 0.9], ['banderola', 530, 0.7]] }),
   // El patio de armas, al atardecer.
@@ -208,7 +208,7 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'caballeros-cometa', width: 260, height: 184 },
   { file: 'caballeros-armadura', width: 160, height: 201 },
   { file: 'caballeros-muneco', width: 102, height: 309 },
-  { file: 'caballeros-paca', width: 150, height: 150 },
+  { file: 'caballeros-paca', width: 150, height: 150, drop: 'dry-leaves' },
   { file: 'caballeros-manzana', width: 90, height: 90 },
   { file: 'caballeros-farol', width: 76, height: 120 },
   { file: 'caballeros-jarra', width: 90, height: 92 },

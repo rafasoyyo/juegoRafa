@@ -43,7 +43,7 @@ Ninguna.
 
 **Propio del mundo** (nadie más lo toca): `src/game/worlds/caballeros/`, `content/levels/caballeros/`, y los archivos nuevos con su prefijo en `src/learning/`, `src/game/challenges/`, `src/game/enemies/` y `public/assets/svg/`.
 
-**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-8/` y `src/learning/quiz/worlds/mundo-8/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. La escena del nivel cambia en dos puntos comunes y pequeños: una novedad puede levantar el dibujo de Rufo sin mover su cuerpo (`FeatureHost.lift`) y el poder `bounce` responde al tocar a un rival. Ninguna otra escena cambia.
+**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-8/` y `src/learning/quiz/worlds/mundo-8/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. La escena del nivel cambia en dos puntos comunes y pequeños: una novedad puede levantar el dibujo de Rufo sin mover su cuerpo (`FeatureHost.lift`) y el poder `bounce` responde al tocar a un rival. Ninguna otra escena cambia. Al girar las piezas de los rivales apareció un fallo del motor que recortaba las imágenes inclinadas en todos los mundos; se arregla en `src/game/ui/texture-pick.ts` (ver `visual-style`).
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con tramos a caballo.
 
