@@ -1,0 +1,44 @@
+{
+  "ambient": "luna-hielo",
+  "length": 202.9,
+  "steps": [
+    { "x": 184.9, "width": 3, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 49.5, "width": 5, "height": 2.8 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 50.8, "row": "low", "on": "platform" },
+    { "x": 52.0, "row": "low", "on": "platform" },
+    { "x": 53.2, "row": "low", "on": "platform" },
+    { "x": 130.6, "row": "high" },
+    { "x": 131.8, "row": "high" },
+    { "x": 133.0, "row": "high" },
+    { "x": 174.6, "row": "low" },
+    { "x": 175.8, "row": "low" },
+    { "x": 177.0, "row": "low" },
+    { "x": 178.2, "row": "low" },
+    { "x": 186.4, "row": "low", "on": "step" }
+  ],
+  "spikes": [
+    { "x": 39.0, "width": 2 },
+    { "x": 97.5, "width": 1 },
+    { "x": 121.9, "width": 2 },
+    { "x": 165.9, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "ship-lights", "x": 29.3 },
+    { "kind": "shuttle", "x": 68.2 },
+    { "kind": "ship-lights", "x": 112.2 },
+    { "kind": "shuttle", "x": 147.2 }
+  ],
+  "flotantes": [
+    { "x": 48.3, "y": 1.4, "dx": 0, "dy": 1 }
+  ],
+  "constelaciones": [
+    { "x": 86.9, "forma": 2 }
+  ]
+}

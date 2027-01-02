@@ -9,8 +9,8 @@ import Phaser from 'phaser';
 import { audio } from '../audio/audio-engine';
 import type { LaloFlyer } from '../challenges/lalo-flyer';
 import { COLORS } from '../config';
-import type { HatId } from '../state';
-import { drawFox } from '../ui/characters';
+import type { Outfit } from '../outfit';
+import { drawFox, type FoxWear } from '../ui/characters';
 
 /** Momentos del prólogo, en ms desde que empieza. */
 export const PROLOGUE_TIMES = { lalo: 1000, rainbow: 2000, hop: 3500, end: 4100 } as const;
@@ -22,8 +22,9 @@ const DEPTH = 15;
 export interface PrologueCast {
   /** Rufo del nivel (se oculta mientras su doble sale de la madriguera). */
   fox: Phaser.GameObjects.Components.Visible & Phaser.GameObjects.Components.Transform;
-  hat: Phaser.GameObjects.Image;
-  hatId: HatId;
+  /** Lo que lleva puesto: sus dibujos y qué es. */
+  wear: FoxWear;
+  outfit: Outfit;
   foxSize: number;
   /** Boca de la madriguera, en el mundo. */
   burrowMouth: { x: number; y: number };
@@ -53,12 +54,12 @@ export class Prologue {
     const r = cast.rainbow;
     if (r) this.rainbowBase = { alpha: r.alpha, scaleX: r.scaleX, scaleY: r.scaleY };
     cast.fox.setVisible(false);
-    cast.hat.setVisible(false);
+    cast.wear.setVisible(false);
 
     // 0 s: Rufo asoma de la madriguera y se despereza.
     const standX = cast.fox.x;
     const standY = cast.fox.y;
-    const double = drawFox(scene, cast.burrowMouth.x, cast.burrowMouth.y + 20, 'idle', cast.hatId, cast.foxSize).setDepth(DEPTH).setScale(0.4).setAlpha(0);
+    const double = drawFox(scene, cast.burrowMouth.x, cast.burrowMouth.y + 20, 'idle', cast.outfit, cast.foxSize).setDepth(DEPTH).setScale(0.4).setAlpha(0);
     this.temp.push(double);
     scene.tweens.add({ targets: double, alpha: 1, duration: 150 });
     scene.tweens.add({ targets: double, x: standX, y: standY, scale: 1, duration: 600, ease: 'Back.easeOut' });
@@ -87,7 +88,7 @@ export class Prologue {
     this.at(PROLOGUE_TIMES.hop, () => {
       this.clearTemp();
       cast.fox.setVisible(true);
-      cast.hat.setVisible(true);
+      cast.wear.setVisible(true);
       cast.lalo.home();
       cast.hop();
     });
@@ -110,7 +111,7 @@ export class Prologue {
       r.setAlpha(this.rainbowBase.alpha).setScale(this.rainbowBase.scaleX, this.rainbowBase.scaleY);
     }
     this.cast.fox.setVisible(true);
-    this.cast.hat.setVisible(true);
+    this.cast.wear.setVisible(true);
     this.cast.lalo.home();
     this.finish();
   }

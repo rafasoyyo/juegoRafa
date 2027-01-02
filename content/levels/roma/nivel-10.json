@@ -1,0 +1,44 @@
+{
+  "ambient": "termas",
+  "length": 245.2,
+  "steps": [
+    { "x": 87.2, "width": 2, "height": 1 },
+    { "x": 89.2, "width": 2, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 91.2, "width": 4, "height": 2.85 },
+    { "x": 97.8, "width": 4, "height": 2.85 },
+    { "x": 104.4, "width": 4, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 96.5, "row": "low" },
+    { "x": 99.8, "row": "low", "on": "platform" },
+    { "x": 103.1, "row": "low" },
+    { "x": 106.4, "row": "low", "on": "platform" },
+    { "x": 182.2, "row": "high" },
+    { "x": 183.4, "row": "high" },
+    { "x": 227.8, "row": "low" },
+    { "x": 229, "row": "low" },
+    { "x": 230.2, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 42.8, "width": 2 },
+    { "x": 79.1, "width": 1 },
+    { "x": 144.4, "width": 2 },
+    { "x": 173.6, "width": 1 },
+    { "x": 218.2, "width": 2 }
+  ],
+  "caminos": [
+    { "inicio": 87.2, "fin": 108.4, "arriba": [99.8, 106.4], "abajo": [96.5, 103.1] }
+  ],
+  "challenges": [
+    { "kind": "arch-stones", "x": 30.2 },
+    { "kind": "market-cart", "x": 59.4 },
+    { "kind": "road-slabs", "x": 120 },
+    { "kind": "arch-stones", "x": 161 },
+    { "kind": "market-cart", "x": 198.5 }
+  ]
+}

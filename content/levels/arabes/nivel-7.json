@@ -1,0 +1,46 @@
+{
+  "ambient": "huerta-norias",
+  "length": 207.9,
+  "steps": [
+    { "x": 144.1, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 57.85, "width": 4, "height": 1.9 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "high" },
+    { "x": 13.9, "row": "high" },
+    { "x": 15.1, "row": "high" },
+    { "x": 59.85, "row": "low", "on": "platform" },
+    { "x": 102.3, "row": "low" },
+    { "x": 103.5, "row": "low" },
+    { "x": 104.7, "row": "low" },
+    { "x": 162.2, "row": "low" },
+    { "x": 163.4, "row": "low" },
+    { "x": 190.0, "row": "low" },
+    { "x": 191.2, "row": "low" },
+    { "x": 192.4, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 47.2, "width": 2 },
+    { "x": 111.5, "width": 1 },
+    { "x": 153.4, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "caravan", "x": 29.4, "demo": true },
+    { "kind": "souk-scale", "x": 75.65 },
+    { "kind": "caravan", "x": 126.3 },
+    { "kind": "souk-scale", "x": 177.7 }
+  ],
+  "surtidores": [
+    { "x": 56.6, "height": 2 }
+  ],
+  "melodia": [
+    { "x": 88.35, "height": 1.49 },
+    { "x": 89.6, "height": 1.49 },
+    { "x": 90.85, "height": 2.17 },
+    { "x": 92.1, "height": 1.49 },
+    { "x": 93.35, "height": 2.51 },
+    { "x": 94.6, "height": 2.17 }
+  ]
+}

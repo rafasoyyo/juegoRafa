@@ -210,3 +210,42 @@ El agua libre del lago SHALL comportarse como el hueco del puente: el zorro que 
 #### Scenario: Caer al lago
 - **WHEN** el zorro cae al agua del lago desde la barca
 - **THEN** rebota hacia la barca y el contador de galletas no cambia
+
+### Requirement: Lomo del braquiosaurio
+El lomo del braquiosaurio SHALL ser una plataforma que se mueve como la barca: firme a ras del suelo, lleva al zorro sin control mientras cruza y SHALL NOT dejarlo caer. El agua libre del río SHALL comportarse como el agua del lago: rebote fuera sin perder galletas.
+
+#### Scenario: Cruzar en el braquiosaurio
+- **WHEN** el braquiosaurio cruza con Rufo en el lomo y el niño pulsa saltar o una flecha
+- **THEN** Rufo sigue en el lomo hasta la otra orilla y entonces vuelve a responder
+
+### Requirement: Piedras que se hunden
+Una piedra del géiser que se hunde SHALL devolver al zorro en un arco suave a la última piedra buena que pisó (o a la orilla), sin control durante el arco y sin perder galletas ni parpadear. La lava entre las piedras SHALL comportarse como el hueco del puente: rebote fuera sin perder galletas.
+
+#### Scenario: Volver a la anterior
+- **WHEN** el zorro cae sobre una piedra que se hunde
+- **THEN** vuelve en un saltito a la piedra buena anterior y recupera el control al llegar
+
+### Requirement: Suelo firme aunque el juego se congele
+El zorro SHALL aterrizar siempre sobre la superficie que tiene debajo (suelo, escalón, plataforma o
+bloque), aunque el juego se congele o vaya lento mientras cae. SHALL NOT quedar hundido en ella ni
+atravesarla.
+
+#### Scenario: Parón al caer al suelo
+- **WHEN** el juego se congela un instante justo antes de que el zorro toque el suelo, a cualquier velocidad de caída
+- **THEN** al seguir, el zorro está de pie sobre el suelo y se puede mover y saltar
+
+#### Scenario: Parón al caer sobre una plataforma
+- **WHEN** el juego se congela un instante mientras el zorro cae sobre una plataforma
+- **THEN** al seguir, el zorro está de pie sobre la plataforma
+
+#### Scenario: Dispositivo lento
+- **WHEN** el juego va a 15 fotogramas por segundo de forma continuada
+- **THEN** el zorro aterriza en el suelo y en las plataformas igual que a 60
+
+### Requirement: Cuerpo de tamaño fijo
+La caja con la que choca el zorro SHALL medir siempre lo mismo. Estirarse al saltar, aplastarse al
+aterrizar o respirar SHALL cambiar solo el dibujo. El zorro SHALL NOT atravesar una pared cerrada.
+
+#### Scenario: Aterrizar pegado a una pared
+- **WHEN** el zorro aterriza aplastándose pegado a una pared mientras el niño mantiene la flecha hacia ella
+- **THEN** la pared lo sigue frenando y no se mete en ella

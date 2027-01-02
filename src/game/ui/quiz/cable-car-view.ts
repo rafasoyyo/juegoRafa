@@ -224,11 +224,11 @@ export class CableCarView extends ViewBase implements QuizView {
           const p = this.seat(shown.length - 1);
           const ring = sc.add.circle(p.x, p.y, this.cellSize() * 0.6, COLORS.yellow, 0.75);
           stage.addAt(ring, 0);
-          this.scene.tweens.add({ targets: ring, alpha: 0, delay: 500, duration: 300, onComplete: () => ring.destroy() });
+          void this.tween({ targets: ring, alpha: 0, delay: 500, duration: 300 }).then(() => ring.destroy());
           count += 1;
         } else {
           const icon = shown.pop();
-          if (icon) this.scene.tweens.add({ targets: icon, alpha: 0, duration: 250, onComplete: () => icon.destroy() });
+          if (icon) void this.tween({ targets: icon, alpha: 0, duration: 250 }).then(() => icon.destroy());
           count -= 1;
         }
         setLabel(count);
@@ -237,8 +237,13 @@ export class CableCarView extends ViewBase implements QuizView {
     }
     await this.sleep(700);
     if (!this.alive) return;
+    this.restoreHelp();
+  }
+
+  /** La cabina deja de ser transparente. */
+  protected override restoreHelp(): void {
     this.clearTemps();
-    inside.setAlpha(1);
+    this.inside.setAlpha(1);
     this.setDoorAlpha(1);
   }
 

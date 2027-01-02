@@ -19,6 +19,10 @@ const PEEK_MS = 1300;
 
 export class MemoryView extends ViewBase implements QuizView {
   private covers = new Map<number, Phaser.GameObjects.Container>();
+  /** Las cartas están boca arriba. */
+  private peeking = false;
+  /** Avisos que vuelven a tapar las cartas falladas. */
+  private readonly recover: Phaser.Time.TimerEvent[] = [];
 
   constructor(host: ViewHost) {
     super(host);
@@ -35,8 +39,10 @@ export class MemoryView extends ViewBase implements QuizView {
     this.covers.clear();
     q.options.forEach((o, i) => slots.set(o.id, { x: cx + (i - (n - 1) / 2) * step, y: CARDS_Y, w: Math.min(CARD_W, step - 16), h: CARD_H, radius: 20 }));
     // Se ven un momento y se dan la vuelta.
+    this.peeking = true;
     this.scene.time.delayedCall(s.showMs, () => {
       if (!this.alive) return;
+      this.peeking = false;
       for (const o of q.options) if (!this.host.state().dimmed.has(o.id)) this.cover(o.id, true);
     });
     return { slots, anchor: { x: cx, y: PROMPT_Y - 90 } };
@@ -85,25 +91,41 @@ export class MemoryView extends ViewBase implements QuizView {
   onWrong(id: number): boolean {
     // Se destapa, se ve que no es y se vuelve a tapar.
     this.cover(id, false);
-    this.scene.time.delayedCall(900, () => this.alive && this.cover(id, true));
+    this.recover.push(this.scene.time.delayedCall(900, () => this.alive && this.cover(id, true)));
     return false;
   }
 
+  /** Con las cartas a la vista no se puede responder: se acertaría sin recordar. */
+  override helpLocked(): boolean {
+    return this.peeking;
+  }
+
+  /** Lo que se destapa a partir de ahora ya no lo vuelve a tapar un fallo anterior. */
+  private keepOpen(): void {
+    for (const t of this.recover) t.remove(false);
+    this.recover.length = 0;
+  }
+
   async onCorrect(id: number): Promise<void> {
+    this.keepOpen();
     this.cover(id, false);
     await this.sleep(500);
   }
 
   async hint(_kind: HintKind, ctx: HintContext): Promise<void> {
     const ids = ctx.question.options.map((o) => o.id);
+    this.keepOpen();
+    this.peeking = true;
     for (const id of ids) this.cover(id, false);
     await this.sleep(PEEK_MS);
     if (!this.alive) return;
+    this.peeking = false;
     for (const id of ids) this.cover(id, true);
     await this.sleep(250);
   }
 
   showAnswer(ids: number[]): boolean {
+    this.keepOpen();
     for (const id of ids) this.cover(id, false);
     return false;
   }

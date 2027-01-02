@@ -5,7 +5,9 @@
  * (estrellas y pendientes sueltos) pasa al mundo en el que se jugó, `LEGACY_WORLD`.
  */
 
-import { HATS, createGameState, worldProgress, type GameState, type HatId, type WorldShape } from '../state';
+import { DEN_SLOTS, isDenItem, placeItem, type DenSlot } from '../den/den';
+import { isItem, SLOTS, type Slot } from '../outfit';
+import { createGameState, wearItem, worldProgress, type GameState, type WorldShape } from '../state';
 import { LEGACY_WORLD, WORLDS } from '../worlds/registry';
 
 export interface SavedWorldProgress {
@@ -25,10 +27,17 @@ export interface SavedProgress {
   /** Formato antiguo: niveles pendientes del primer mundo. Falta en el guardado antes de las pruebas. */
   pending?: number[];
   cookies: number;
+  /** Gorros, sueltos desde antes de que hubiera más complementos. */
   ownedHats: string[];
   hat: string;
+  /** Los demás complementos: conseguidos y puesto en cada hueco. Falta en lo guardado antes de ellos. */
+  wardrobe?: Partial<Record<Slot, { owned: string[]; worn: string }>>;
   /** Escenas de historia ya vistas; falta si no hay ninguna (o en lo guardado antes de ellas). */
   seen?: string[];
+  /** Amigos encontrados en cada mundo; falta si no hay ninguno (o en lo guardado antes de ellos). */
+  friends?: Record<string, string[]>;
+  /** Muebles de la madriguera: conseguidos y colocado en cada hueco. Falta en lo guardado antes de ella. */
+  den?: Partial<Record<DenSlot, { owned: string[]; placed: string }>>;
 }
 
 export function encodeProgress(state: GameState): SavedProgress {
@@ -36,10 +45,53 @@ export function encodeProgress(state: GameState): SavedProgress {
   for (const [id, progress] of state.worlds) {
     worlds[id] = { stars: [...progress.stars], pending: [...progress.pending], ...(progress.medal ? { medal: true } : {}) };
   }
-  return { worlds, cookies: state.cookies, ownedHats: [...state.ownedHats], hat: state.hat, ...(state.seen.size > 0 ? { seen: [...state.seen] } : {}) };
+  const wardrobe: SavedProgress['wardrobe'] = {};
+  for (const slot of SLOTS) if (slot !== 'hat') wardrobe[slot] = { owned: [...state.owned[slot]], worn: state.outfit[slot] };
+  const friends = Object.fromEntries([...state.friends].filter(([, found]) => found.size > 0).map(([id, found]) => [id, [...found]]));
+  const den: SavedProgress['den'] = {};
+  for (const slot of DEN_SLOTS) den[slot] = { owned: [...state.den.owned[slot]], placed: state.den.placed[slot] };
+  return {
+    worlds,
+    cookies: state.cookies,
+    ownedHats: [...state.owned.hat],
+    hat: state.outfit.hat,
+    wardrobe,
+    den,
+    ...(state.seen.size > 0 ? { seen: [...state.seen] } : {}),
+    ...(Object.keys(friends).length > 0 ? { friends } : {}),
+  };
 }
 
-const isHat = (v: unknown): v is HatId => typeof v === 'string' && (HATS as readonly string[]).includes(v);
+/** Lee los complementos de un hueco; lo que no esté en el catálogo se ignora. */
+function decodeSlot(state: GameState, slot: Slot, owned: unknown, worn: unknown): void {
+  if (Array.isArray(owned)) for (const id of owned as unknown[]) if (isItem(slot, id)) state.owned[slot].add(id);
+  if (isItem(slot, worn)) wearItem(state, slot, worn);
+}
+
+/** Nombres cortos: lo demás es basura. */
+const isName = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v.length <= 64;
+
+/** Lee los amigos. Se guardan también los que esta versión no conoce (p. ej. de un mundo de otra rama). */
+function decodeFriends(state: GameState, raw: unknown): void {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return;
+  for (const [world, found] of Object.entries(raw)) {
+    if (!isName(world) || !Array.isArray(found)) continue;
+    const names = (found as unknown[]).filter(isName);
+    if (names.length > 0) state.friends.set(world, new Set(names));
+  }
+}
+
+/** Lee los muebles; lo que no esté en el catálogo se ignora. */
+function decodeDen(state: GameState, raw: unknown): void {
+  if (typeof raw !== 'object' || raw === null) return;
+  const saved = raw as Partial<Record<DenSlot, { owned?: unknown; placed?: unknown } | null>>;
+  for (const slot of DEN_SLOTS) {
+    const owned = saved[slot]?.owned;
+    const placed = saved[slot]?.placed;
+    if (Array.isArray(owned)) for (const id of owned as unknown[]) if (isDenItem(slot, id)) state.den.owned[slot].add(id);
+    if (isDenItem(slot, placed)) placeItem(state.den, slot, placed);
+  }
+}
 
 const isLevel = (v: unknown, world: WorldShape): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= world.levelCount;
 
@@ -89,8 +141,13 @@ export function decodeProgress(raw: unknown, worlds: readonly WorldShape[] = WOR
     if (legacy) decodeWorld(state, legacy, r.stars, r.pending);
   }
   if (typeof r.cookies === 'number' && Number.isFinite(r.cookies)) state.cookies = Math.max(0, Math.floor(r.cookies));
-  if (Array.isArray(r.ownedHats)) for (const h of r.ownedHats) if (isHat(h)) state.ownedHats.add(h);
-  if (isHat(r.hat) && state.ownedHats.has(r.hat)) state.hat = r.hat;
-  if (Array.isArray(r.seen)) for (const id of r.seen) if (typeof id === 'string' && id.length > 0 && id.length <= 64) state.seen.add(id);
+  decodeSlot(state, 'hat', r.ownedHats, r.hat);
+  if (typeof r.wardrobe === 'object' && r.wardrobe !== null) {
+    const saved = r.wardrobe as Partial<Record<Slot, { owned?: unknown; worn?: unknown } | null>>;
+    for (const slot of SLOTS) if (slot !== 'hat') decodeSlot(state, slot, saved[slot]?.owned, saved[slot]?.worn);
+  }
+  if (Array.isArray(r.seen)) for (const id of r.seen) if (isName(id)) state.seen.add(id);
+  decodeFriends(state, r.friends);
+  decodeDen(state, r.den);
   return state;
 }

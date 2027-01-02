@@ -1,0 +1,35 @@
+{
+  "ambient": "desierto-rojo",
+  "length": 180.8,
+  "steps": [
+    { "x": 79.2, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 137, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 54.3, "row": "high" },
+    { "x": 55.5, "row": "high" },
+    { "x": 80.7, "row": "high", "on": "step" },
+    { "x": 121.1, "row": "low" },
+    { "x": 122.3, "row": "low" },
+    { "x": 138.4, "row": "low", "on": "platform" },
+    { "x": 139.6, "row": "low", "on": "platform" },
+    { "x": 164.8, "row": "high" },
+    { "x": 166, "row": "high" },
+    { "x": 167.2, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 45.7, "width": 2 },
+    { "x": 88.3, "width": 1 },
+    { "x": 128.9, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "nile-boat", "x": 28.1, "demo": true },
+    { "kind": "sign-door", "x": 69.6 },
+    { "kind": "nile-boat", "x": 103 },
+    { "kind": "sign-door", "x": 154.7 }
+  ]
+}

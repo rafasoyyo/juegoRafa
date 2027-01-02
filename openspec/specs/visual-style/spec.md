@@ -43,8 +43,8 @@ sólida, y SHALL hundirse visiblemente mientras se pulsa.
 - **THEN** el botón baja y su sombra se reduce mientras el dedo está encima
 
 ### Requirement: Sin texto que leer
-Ninguna pantalla SHALL mostrar palabras. Solo se permiten iconos, dibujos, dígitos y los símbolos de
-los mundos (`123`, `Aa`).
+Ninguna pantalla SHALL mostrar palabras. Solo se permiten iconos, dibujos, dígitos y el símbolo del
+mundo de los números (`123`).
 
 #### Scenario: Celebración
 - **WHEN** el niño completa un nivel
@@ -72,3 +72,10 @@ Todo arcoíris del juego SHALL ser el mismo dibujo: un semicírculo de 6 bandas 
 #### Scenario: Arcoíris grande nítido
 - **WHEN** se abre el nivel 12 en un iPad horizontal de 1180×820
 - **THEN** las bandas del arcoíris tienen los bordes limpios, sin verse borrosas ni pixeladas
+
+### Requirement: Paleta de la isla
+Los paisajes del mundo 3 SHALL usar la paleta de expedición de `docs/MUNDO-3.md`: cielo de atardecer volcánico (de azul pizarra a rosa óxido), selva verde profundo, basalto oscuro y piedra de ruinas, con la luz naranja de la lava y del cráter. Su decoración (helechos, géiseres, columnas en ruinas, basalto, cristales, luciérnagas y brasas) SHALL ser plana, sin contornos negros y propia. La paleta de los mundos 1 y 2 SHALL NOT cambiar.
+
+#### Scenario: Zorro sobre la isla
+- **WHEN** Rufo corre por cualquier paisaje de la isla
+- **THEN** el zorro y los bloques «?» destacan sobre el cielo y el suelo igual que en los demás mundos

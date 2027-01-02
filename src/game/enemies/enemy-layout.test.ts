@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import type { AgeBand } from '../../learning/quiz/types';
 import { toWorld } from '../levels/parse';
-import { challengeZone, TILE } from '../levels/types';
+import { challengeZone } from '../levels/challenge-shapes';
+import { TILE } from '../levels/types';
 import { ARCOIRIS, ENEMIES } from '../worlds/arcoiris';
 import { ENEMIES as RIO_ENEMIES, RIO } from '../worlds/rio';
 import {
@@ -9,8 +11,11 @@ import {
   FLAG_CLEAR,
   freeStretches,
   layoutEnemies,
+  spawnReach,
+  SMALL_MAX,
   START_CLEAR,
   type Course,
+  type EnemyRules,
   type EnemySpawn,
 } from './enemy-layout';
 import { BEE_DRIFT, CRAB_PATROL_MAX } from './enemy-motion';
@@ -39,10 +44,33 @@ const HALF_BODY = 50;
 
 /** Intervalo horizontal que puede ocupar el centro del enemigo en algún momento. */
 function reach(e: EnemySpawn): { from: number; to: number } {
-  if (e.kind === 'hedgehog' || e.kind === 'crab') return { from: e.minX, to: e.maxX };
-  if (e.kind === 'frog') return { from: e.x, to: e.x };
-  return { from: e.x - BEE_DRIFT, to: e.x + BEE_DRIFT };
+  return spawnReach(e);
 }
+
+describe('layoutEnemies con la franja de edad', () => {
+  const RULES: EnemyRules = { perLevel: ENEMIES_PER_LEVEL, kinds: [{ kind: 'hedgehog', fromLevel: 1 }, { kind: 'bee', fromLevel: 7 }, { kind: 'trex', fromLevel: 10 }] };
+  const layout = (level: number, seed: number, band?: AgeBand): EnemySpawn[] => layoutEnemies(RULES, level, course(level), seeded(seed), band);
+
+  it('con 3-4 años: cuatro como mucho y sin el que llega en el 10', () => {
+    for (const level of LEVEL_NUMBERS) {
+      for (const seed of SEEDS) {
+        const enemies = layout(level, seed, 'small');
+        expect(enemies).toHaveLength(Math.min(SMALL_MAX, ENEMIES_PER_LEVEL[level - 1]!));
+        expect(enemies.some((e) => e.kind === 'trex')).toBe(false);
+      }
+    }
+  });
+
+  it('con 5 años o más, y sin franja, salen todos y con la misma semilla el mismo reparto', () => {
+    for (const seed of SEEDS) {
+      const all = layout(12, seed);
+      expect(all).toHaveLength(ENEMIES_PER_LEVEL[11]!);
+      expect(layout(12, seed, 'medium')).toEqual(all);
+      expect(layout(12, seed, 'big')).toEqual(all);
+    }
+    expect(SEEDS.some((seed) => layout(12, seed).some((e) => e.kind === 'trex'))).toBe(true);
+  });
+});
 
 describe('layoutEnemies', () => {
   it('nivel 1: exactamente dos enemigos y son erizos', () => {
@@ -61,6 +89,8 @@ describe('layoutEnemies', () => {
     }
   });
 
+  // Son cientos de miles de comprobaciones: `expect` y su mensaje solo se usan al fallar, o la prueba tarda
+  // segundos y en un equipo cargado pasa del límite.
   it('respeta las zonas seguras de la salida, la bandera, los bloques, los escalones, las plataformas y los pinchos', () => {
     for (const level of LEVEL_NUMBERS) {
       const c = course(level);
@@ -73,7 +103,7 @@ describe('layoutEnemies', () => {
             const left = z.x - z.width / 2 - BLOCK_CLEAR;
             const right = z.x + z.width / 2 + BLOCK_CLEAR;
             const clear = r.to + HALF_BODY <= left || r.from - HALF_BODY >= right;
-            expect(clear, `nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] junto a la zona ${z.x}`).toBe(true);
+            if (!clear) expect.fail(`nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] junto a la zona ${z.x}`);
           }
         }
       }
@@ -89,7 +119,7 @@ describe('layoutEnemies', () => {
           const r = reach(e);
           for (const z of zones) {
             const clear = r.to + HALF_BODY <= z.from || r.from - HALF_BODY >= z.to;
-            expect(clear, `nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] sobre o bajo [${z.from}, ${z.to}]`).toBe(true);
+            if (!clear) expect.fail(`nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] sobre o bajo [${z.from}, ${z.to}]`);
           }
         }
       }
@@ -106,7 +136,7 @@ describe('layoutEnemies', () => {
           const r = reach(e);
           for (const z of zones) {
             const clear = r.to + HALF_BODY <= z.from || r.from - HALF_BODY >= z.to;
-            expect(clear, `nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] junto a los pinchos [${z.from}, ${z.to}]`).toBe(true);
+            if (!clear) expect.fail(`nivel ${level}: ${e.kind} en [${r.from}, ${r.to}] junto a los pinchos [${z.from}, ${z.to}]`);
           }
         }
       }
@@ -213,5 +243,41 @@ describe('enemigos del río', () => {
         }
       }
     });
+  });
+});
+
+describe('enemigos de la isla', () => {
+  /** Las reglas de `docs/MUNDO-3.md`: pterosaurios desde el 3, volcancito desde el 5 y tiranosaurio desde el 7. */
+  const ISLA_RULES = {
+    perLevel: [2, 3, 4, 5, 6, 7, 7, 8, 8, 9, 9, 10],
+    kinds: [
+      { kind: 'hedgehog' as const, fromLevel: 1 },
+      { kind: 'ptero' as const, fromLevel: 3 },
+      { kind: 'volcano' as const, fromLevel: 5 },
+      { kind: 'trex' as const, fromLevel: 7 },
+    ],
+  };
+  const open: Course = { startX: 0, flagX: 12000, keepClear: Array.from({ length: 12 }, (_, i) => ({ x: 1200 + i * 850, width: 84 })) };
+
+  it('cada uno cabe en su tramo con su medio cuerpo, también la fila de pterosaurios y el tiranosaurio', () => {
+    const tight: Course = { startX: 0, flagX: 3000, keepClear: [{ x: 1300, width: 84 }, { x: 1700, width: 84 }] };
+    for (const c of [open, tight]) {
+      for (const seed of SEEDS) {
+        for (const e of layoutEnemies(ISLA_RULES, 7, c, seeded(seed))) {
+          const r = spawnReach(e);
+          expect(r.from - r.half, e.kind).toBeGreaterThanOrEqual(e.stretch.from - 0.001);
+          expect(r.to + r.half, e.kind).toBeLessThanOrEqual(e.stretch.to + 0.001);
+          if (e.kind === 'ptero') expect([2, 3]).toContain(e.of);
+        }
+      }
+    }
+  });
+
+  it('salen por orden: pterosaurios desde el 3, volcancito desde el 5 y tiranosaurio desde el 7; una fila cuenta como uno', () => {
+    const kinds = (level: number): Set<string> => new Set(SEEDS.flatMap((seed) => layoutEnemies(ISLA_RULES, level, open, seeded(seed)).map((e) => e.kind)));
+    expect([...kinds(3)].sort()).toEqual(['hedgehog', 'ptero']);
+    expect([...kinds(5)].sort()).toEqual(['hedgehog', 'ptero', 'volcano']);
+    expect([...kinds(7)].sort()).toEqual(['hedgehog', 'ptero', 'trex', 'volcano']);
+    for (const seed of SEEDS) expect(layoutEnemies(ISLA_RULES, 7, open, seeded(seed))).toHaveLength(7);
   });
 });

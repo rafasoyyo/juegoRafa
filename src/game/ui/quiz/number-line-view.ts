@@ -119,11 +119,16 @@ export class NumberLineView extends ViewBase implements QuizView {
     for (let i = 1; i <= j.count; i++) {
       if (!this.alive) return;
       const to = this.xOf(j.start + i * j.size);
-      this.scene.tweens.add({ targets: frog, y: LINE_Y - 8 - 70, duration: 200, yoyo: true, ease: 'Quad.easeOut' });
+      void this.tween({ targets: frog, y: LINE_Y - 8 - 70, duration: 200, yoyo: true, ease: 'Quad.easeOut' });
       await this.tween({ targets: frog, x: to, duration: 400, ease: 'Linear' });
       audio.sfx('tick', { index: i });
     }
     await this.sleep(300);
+  }
+
+  /** La rana vuelve a la salida. */
+  protected override restoreHelp(): void {
+    if (this.frog && this.scn.jumps) this.frog.setPosition(this.xOf(this.scn.jumps.start), LINE_Y - 8);
   }
 
   async hint(kind: HintKind, ctx: HintContext): Promise<void> {
@@ -140,14 +145,14 @@ export class NumberLineView extends ViewBase implements QuizView {
   private async hopAlong(_kind: HintKind, _ctx: HintContext): Promise<void> {
     // Un saltito por marca desde el principio hasta el sitio del número, contando.
     const s = this.scn;
-    const ball = this.scene.add.circle(this.xOf(s.from), LINE_Y - 24, 16, COLORS.coral);
+    const ball = this.temp(this.scene.add.circle(this.xOf(s.from), LINE_Y - 24, 16, COLORS.coral));
     this.host.top.add(ball);
     let k = 0;
     for (let n = s.from; n <= s.target; n += s.step) {
       if (!this.alive) return;
       const p: Point = { x: this.xOf(n), y: LINE_Y - 24 };
       await this.tween({ targets: ball, x: p.x, duration: 220, ease: 'Sine.easeInOut' });
-      this.scene.tweens.add({ targets: ball, y: p.y - 30, duration: 110, yoyo: true });
+      void this.tween({ targets: ball, y: p.y - 30, duration: 110, yoyo: true });
       audio.sfx('tick', { index: ++k });
       await this.sleep(160);
     }

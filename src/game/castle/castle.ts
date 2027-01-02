@@ -6,7 +6,9 @@
  */
 
 import type { QuizKind } from '../../learning/quiz';
-import { challengeZone, FLAG_TILES_FROM_END, START_TILE, type AmbientId, type ChallengeData, type ChallengeKind, type LevelData } from '../levels/types';
+import type { LevelFeature } from '../features/registry';
+import { challengeZone } from '../levels/challenge-shapes';
+import { FLAG_TILES_FROM_END, START_TILE, type AmbientId, type ChallengeData, type ChallengeKind, type LevelData } from '../levels/types';
 
 /**
  * Un reto del castillo: uno del recorrido (`challenge`) o una pregunta de la bandera de una de las
@@ -19,6 +21,26 @@ export interface CastleDef {
   ambient: AmbientId;
   /** Retos en orden: los del recorrido se juegan antes de la bandera y las preguntas, en ella. */
   steps: readonly CastleStep[];
+  /** Novedades del recorrido, como las de un nivel: por ejemplo, la gravedad baja. */
+  features?: readonly LevelFeature[];
+  /**
+   * Textura de la medalla (con `-l` detrás, la grande del final del castillo). Sin ella, la medalla de
+   * siempre (`medal`).
+   */
+  medal?: string;
+  /** Textura del castillo en el mapa, al final de su recorrido y en su prueba. Sin ella, el castillo de siempre (`castle`). */
+  icon?: string;
+}
+
+/** Textura del castillo de un mundo. */
+export function castleTexture(castle: CastleDef | undefined): string {
+  return castle?.icon ?? 'castle';
+}
+
+/** Textura de la medalla de un castillo, pequeña o grande. */
+export function medalTexture(castle: CastleDef | undefined, large = false): string {
+  const key = castle?.medal ?? 'medal';
+  return large ? `${key}-l` : key;
 }
 
 /** Baldosas libres tras la salida y antes de la bandera (las de `validate.ts`). */
@@ -53,5 +75,5 @@ export function castleCourse(castle: CastleDef, id = 'castillo'): LevelData {
     return { kind, x, show: 'tenframe', reverse: false, demo: false };
   });
   const end = challenges.length > 0 ? cursor - CASTLE_GAP + FLAG_CLEAR : START_TILE + EMPTY_RUN;
-  return { id, ambient: castle.ambient, length: end + FLAG_TILES_FROM_END, steps: [], platforms: [], blocks: [], spikes: [], challenges };
+  return { id, ambient: castle.ambient, length: end + FLAG_TILES_FROM_END, steps: [], platforms: [], blocks: [], spikes: [], challenges, ...(castle.features ? { features: [...castle.features] } : {}) };
 }

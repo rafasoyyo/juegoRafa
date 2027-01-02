@@ -152,7 +152,7 @@ export class ShareView extends ViewBase implements QuizView {
       const to = this.worldSpot(id, Math.min(k, PLATE_SPOTS.length - 1));
       if (!to) continue;
       const from = this.basketTop();
-      const g = this.cookieAt(from.x, from.y, 0.55);
+      const g = this.temp(this.cookieAt(from.x, from.y, 0.55));
       this.host.top.add(g);
       ghosts.push(g);
       await this.tween({ targets: g, x: to.x, y: to.y, duration: 320, ease: 'Sine.easeInOut' });
@@ -161,7 +161,7 @@ export class ShareView extends ViewBase implements QuizView {
     await this.sleep(700);
     for (const g of ghosts) {
       const from = this.basketTop();
-      this.scene.tweens.add({ targets: g, x: from.x, y: from.y, alpha: 0, duration: 380, ease: 'Sine.easeInOut', onComplete: () => g.destroy() });
+      void this.tween({ targets: g, x: from.x, y: from.y, alpha: 0, duration: 380, ease: 'Sine.easeInOut' }).then(() => g.destroy());
     }
     await this.sleep(420);
   }

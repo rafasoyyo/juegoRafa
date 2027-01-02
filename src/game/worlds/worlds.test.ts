@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { QUIZ_KINDS } from '../../learning/quiz';
 import { courseFor, enemyCount, freeStretches } from '../enemies/enemy-layout';
 import { AMBIENTS } from '../levels/ambients';
+import type { ChallengeKind } from '../levels/types';
 import { ARCOIRIS } from './arcoiris';
 import { estimateDuration } from '../levels/duration';
 import { toWorld } from '../levels/parse';
 import { validateLevel } from '../levels/validate';
+import { borrowedRivals, challengeGrade, difficultyErrors } from './difficulty';
 import { clampLevel, levelData, UPCOMING, WORLDS, worldDef } from './registry';
 
 /** Reglas que cumple el contenido de cualquier mundo registrado, con las tablas de su definición. */
@@ -45,22 +47,102 @@ describe.each(WORLDS.map((w) => [w.id, w] as const))('mundo %s', (_id, world) =>
   });
 });
 
-describe('registro de mundos', () => {
-  it('ids distintos y un botón del selector por mundo, más los huecos', () => {
-    expect(new Set(WORLDS.map((w) => w.id)).size).toBe(WORLDS.length);
-    expect(WORLDS.length + UPCOMING.length).toBe(4);
+describe('dificultad que sube', () => {
+  /** Los tres primeros no llevan la opción, pero nadie puede tener menos que ellos. */
+  const FIRST = 3;
+
+  it('la llevan todos los mundos publicados desde el 4, y los tres primeros no', () => {
+    for (const w of WORLDS.slice(0, FIRST)) expect(w.risingDifficulty, w.id).toBeUndefined();
+    for (const w of WORLDS.slice(FIRST)) if (!w.gate?.devOnly) expect(w.risingDifficulty, w.id).toBe(true);
   });
 
-  it('selector: 123, el río, formas y Aa', () => {
-    expect(WORLDS.map((w) => w.id)).toEqual(['arcoiris', 'rio']);
-    expect(WORLDS[0]!.selector.label).toBe('123');
-    expect(WORLDS[1]!.selector.icon).toBe('icon-ten-frame');
-    expect(UPCOMING.map((b) => b.icon ?? b.label)).toEqual(['icon-shapes', 'Aa']);
+  it('ni los rivales, ni los fosos ni los retos bajan, y los rivales son propios', () => {
+    WORLDS.forEach((w, i) => {
+      if (!w.risingDifficulty) return;
+      expect(difficultyErrors(w, WORLDS.slice(0, i).filter((e, j) => j < FIRST || e.risingDifficulty))).toEqual([]);
+      expect(borrowedRivals(w, WORLDS), w.id).toEqual([]);
+      expect(w.enemies.kinds.some((k) => k.fromLevel === 1), w.id).toBe(true);
+    });
+  });
+
+  it('los mundos 1 a 3 no dan grado a sus retos', () => {
+    for (const w of WORLDS.slice(0, FIRST)) for (const c of w.levels.flatMap((l) => l.challenges)) expect(challengeGrade(w, c.kind, 12)).toBeUndefined();
+  });
+});
+
+describe('registro de mundos', () => {
+  it('ids distintos', () => {
+    expect(new Set(WORLDS.map((w) => w.id)).size).toBe(WORLDS.length);
+  });
+
+  it('selector: el arcoíris, el río, el dinosaurio (la isla) y la hoguera (la prehistoria)', () => {
+    // Los que vengan después van detrás; cada mundo comprueba lo suyo en su carpeta.
+    expect(WORLDS.slice(0, 3).map((w) => w.id)).toEqual(['arcoiris', 'rio', 'isla']);
+    expect(WORLDS[0]!.selector.icon).toBe('icon-rainbow');
+    expect(WORLDS[1]!.selector.icon).toBe('icon-river');
+    expect(WORLDS[2]!.selector.icon).toBe('icon-dino');
+    const icons = [...WORLDS.map((w) => w.selector), ...UPCOMING].map((b) => b.icon ?? b.label);
+    expect(new Set(icons).size).toBe(icons.length);
+    expect(icons).toContain('icon-campfire');
   });
 
   it('el río se abre con 6 años o al llegar al nivel 12 del mundo 1, sin interruptor de desarrollo', () => {
     expect(worldDef('rio').gate).toEqual({ openAge: 6, after: { world: 'arcoiris', level: 12 } });
     expect(WORLDS[0]!.gate).toBeUndefined();
+  });
+
+  it('los 12 tramos de la isla siguen la tabla de docs/MUNDO-3.md: retos, paisajes y novedades', () => {
+    const isla = worldDef('isla');
+    expect(isla.levelCount).toBe(12);
+    const K: Partial<Record<ChallengeKind, string>> = { footprints: 'A', door: 'B', brachio: 'C', geyser: 'D' };
+    const mix = isla.levels.map((l) => l.challenges.map((c) => K[c.kind] ?? '-').sort().join(''));
+    expect(mix).toEqual(['AAA', 'AAA', 'AAA', 'AABB', 'BBBB', 'AABB', 'AACC', 'BBCC', 'ABCCD', 'BBCCD', 'ABCDD', 'ABCCD']);
+    expect(isla.levels.map((l) => l.ambient)).toEqual([
+      'playa-negra', 'helechos', 'geiseres', 'huellas', 'cascada-templada', 'pantano', 'cuellos-largos', 'columnas', 'yacimiento', 'cristales', 'rios-lava', 'borde-crater',
+    ]);
+    // Lalo hace la demostración la primera vez que sale cada reto, y solo entonces.
+    const demos = isla.levels.flatMap((l, i) => l.challenges.filter((c) => c.demo).map((c) => [i + 1, c.kind]));
+    expect(demos).toEqual([[1, 'footprints'], [4, 'door'], [7, 'brachio'], [9, 'geyser']]);
+    for (const [n, kind] of demos as [number, string][]) expect(isla.levels[n - 1]!.challenges.find((c) => c.kind === kind)!.demo).toBe(true);
+    // Primeros escalones en el 2, primeros charcos de lava en el 4, primeras plataformas en el 5 y charcos
+    // anchos (de 2 baldosas) desde el 7, más en el 11.
+    const first = (has: (l: (typeof isla.levels)[number]) => boolean): number => isla.levels.findIndex(has) + 1;
+    expect(first((l) => l.steps.length > 0)).toBe(2);
+    expect(first((l) => l.spikes.length > 0)).toBe(4);
+    expect(first((l) => l.platforms.length > 0)).toBe(5);
+    expect(first((l) => l.spikes.some((z) => z.width === 2))).toBe(7);
+    const wide = isla.levels.map((l) => l.spikes.filter((z) => z.width === 2).length);
+    expect(Math.max(...wide.slice(0, 10))).toBeLessThan(wide[10]!);
+    // Pterosaurios desde el 3, volcancito desde el 5 y tiranosaurio desde el 7.
+    expect(isla.enemies.kinds.filter((k) => ['ptero', 'volcano', 'trex'].includes(k.kind)).map((k) => [k.kind, k.fromLevel])).toEqual([
+      ['ptero', 3],
+      ['volcano', 5],
+      ['trex', 7],
+    ]);
+  });
+
+  it('la isla: todos sus fosos son charcos de lava y el nido del cráter es su castillo', () => {
+    const isla = worldDef('isla');
+    for (const l of isla.levels) expect(AMBIENTS[l.ambient].pit, l.id).toBe('lava');
+    expect(AMBIENTS[isla.castle!.ambient].pit).toBe('lava');
+    expect(isla.castle!.icon).toBe('nest');
+    for (const w of ['arcoiris', 'rio'] as const) {
+      for (const l of worldDef(w).levels) expect(AMBIENTS[l.ambient].pit ?? 'spikes', l.id).toBe('spikes');
+      expect(worldDef(w).castle?.icon).toBeUndefined();
+    }
+  });
+
+  it('la isla tiene el huevo de 12 manchas en el mapa y su final es la eclosión', () => {
+    const isla = worldDef('isla');
+    expect(isla.map.goal?.kind).toBe('egg');
+    expect(isla.finale).toBe('hatch');
+    expect(worldDef('arcoiris').finale).toBe('rain');
+  });
+
+  it('pruebas de la bandera de la isla: una propia en cada nivel y el repaso en el 12', () => {
+    const isla = worldDef('isla');
+    const kinds = Array.from({ length: 12 }, (_, i) => isla.quizFor(i + 1));
+    expect(kinds).toEqual(['dino-shadows', 'shape-things', 'stego-plates', 'turned-shapes', 'nest', 'odd-egg', 'fossil', 'skin-mosaic', 'growing-neck', 'roll-or-not', 'hidden-triangles', 'island-review']);
   });
 
   it('el mundo 1 no tiene retos del recorrido', () => {
@@ -80,8 +162,8 @@ describe('registro de mundos', () => {
   it('los 12 tramos del río siguen la tabla de docs/MUNDO-2.md: retos, paisajes y novedades', () => {
     const rio = worldDef('rio');
     expect(rio.levelCount).toBe(12);
-    const K = { count: 'A', bridge: 'B', boat: 'C' } as const;
-    const mix = rio.levels.map((l) => l.challenges.map((c) => K[c.kind]).sort().join(''));
+    const K: Partial<Record<ChallengeKind, string>> = { count: 'A', bridge: 'B', boat: 'C' };
+    const mix = rio.levels.map((l) => l.challenges.map((c) => K[c.kind] ?? '-').sort().join(''));
     expect(mix).toEqual(['AAA', 'AAA', 'AAA', 'AABB', 'BBBB', 'AABB', 'AACC', 'BBCC', 'ABBCC', 'BBBCC', 'ABBCC', 'ABBCC']);
     expect(rio.levels.map((l) => l.ambient)).toEqual([
       'manantial', 'arroyo', 'cascada', 'molino', 'canaveral', 'lago', 'embarcadero', 'puente', 'huertas', 'lluvia', 'puerto', 'desembocadura',
@@ -125,7 +207,7 @@ describe('mapa del arcoíris', () => {
   const map = ARCOIRIS.map;
 
   it('tiene arco y paisaje con paradas ordenadas, dentro del camino y de ambientes que existen', () => {
-    expect(map.rainbow).toBeDefined();
+    expect(map.goal?.kind).toBe('rainbow');
     const skyline = map.skyline ?? [];
     expect(skyline.length).toBeGreaterThan(1);
     for (let i = 1; i < skyline.length; i++) expect(skyline[i]!.x).toBeGreaterThan(skyline[i - 1]!.x);
@@ -147,7 +229,7 @@ describe('mapa del arcoíris', () => {
   });
 
   it('el arco queda por encima de los nodos, sin que ninguno lo tape', () => {
-    const { center, radius } = map.rainbow!;
+    const { center, size: radius } = map.goal!;
     // Los pies del arco están a la altura de su centro; los nodos (radio de 64 px del artboard) más abajo.
     for (const [, y] of map.nodes.slice(0, ARCOIRIS.levelCount)) expect(y - 64).toBeGreaterThan(center[1] - radius);
     for (const [x, y] of map.nodes.slice(7, ARCOIRIS.levelCount)) {
@@ -156,6 +238,6 @@ describe('mapa del arcoíris', () => {
   });
 
   it('los demás mundos no tienen arco', () => {
-    for (const w of WORLDS.filter((w) => w.id !== ARCOIRIS.id)) expect(w.map.rainbow).toBeUndefined();
+    for (const w of WORLDS.filter((w) => w.id !== ARCOIRIS.id)) expect(w.map.goal?.kind).not.toBe('rainbow');
   });
 });

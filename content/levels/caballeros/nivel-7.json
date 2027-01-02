@@ -1,0 +1,35 @@
+{
+  "ambient": "vinedos",
+  "length": 205,
+  "steps": [],
+  "platforms": [
+    { "x": 88.9, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 15.2, "row": "low" },
+    { "x": 16.4, "row": "low" },
+    { "x": 52.6, "row": "high" },
+    { "x": 53.8, "row": "high" },
+    { "x": 90.3, "row": "low", "on": "platform" },
+    { "x": 91.5, "row": "low", "on": "platform" },
+    { "x": 108, "row": "high" },
+    { "x": 109.2, "row": "low" },
+    { "x": 110.4, "row": "high" },
+    { "x": 147.4, "row": "low" },
+    { "x": 148.6, "row": "low" },
+    { "x": 193.1, "row": "high" },
+    { "x": 194.3, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 42.8, "width": 2 },
+    { "x": 100.1, "width": 1 },
+    { "x": 136.6, "width": 2 },
+    { "x": 183.5, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "split-shield", "x": 31.2 },
+    { "kind": "feast-cake", "x": 68.4, "demo": true },
+    { "kind": "split-shield", "x": 126.1 },
+    { "kind": "feast-cake", "x": 164.1 }
+  ]
+}
