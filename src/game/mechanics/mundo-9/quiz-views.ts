@@ -7,6 +7,7 @@ import type Phaser from 'phaser';
 import type { Question } from '../../../learning/quiz/types';
 import type { Detail, Scene, Spot } from '../../../learning/quiz/worlds/mundo-9/kinds';
 import { audio } from '../../audio/audio-engine';
+import { COLORS } from '../../config';
 import { bakePiece } from '../../ui/bake';
 import { drawExtraVisual } from '../../ui/quiz/art';
 import { ViewBase, type DrawResult, type Point, type QuizView, type SceneSlot, type ViewHost } from '../../ui/quiz/view';
@@ -21,7 +22,11 @@ abstract class SceneView extends ViewBase {
     const { scene, host } = this;
     const cx = host.width / 2;
     const v = q.prompt.items[0]!;
-    const model = drawExtraVisual(scene, v, Math.min(host.usefulW * 0.5, 440), 270);
+    // Una cuenta o una frase va en su tarjeta blanca, como en las pruebas sin vista.
+    const skill = v.type === 'operation' || v.type === 'word';
+    const w = skill ? Math.min(host.usefulW, 860) : Math.min(host.usefulW * 0.5, 440);
+    if (skill) host.layer.add(painted(scene, `tarjeta-${Math.round(w)}`, w, 270, (g) => g.fillStyle(COLORS.shadow).fillRoundedRect(-w / 2, -127, w, 262, 30).fillStyle(COLORS.white).fillRoundedRect(-w / 2, -135, w, 262, 30)).setPosition(cx, MODEL_Y));
+    const model = drawExtraVisual(scene, v, skill ? w - 48 : w, skill ? 230 : 270);
     if (model) host.layer.add(model.setPosition(cx, MODEL_Y));
     return { slots: new Map(), anchor: { x: cx, y: MODEL_Y } };
   }
@@ -281,7 +286,7 @@ class SpotDifferenceView extends SceneView implements QuizView {
   private data: Extract<Scene, { kind: 'spot-difference' }> | null = null;
   private k = 1;
   private xs: [number, number] = [0, 0];
-  private readonly cy = 420;
+  private readonly cy = 440;
 
   private at(detail: Detail, side: 0 | 1): Point & { size: number } {
     const d = DETAIL_AT[detail];
@@ -299,7 +304,7 @@ class SpotDifferenceView extends SceneView implements QuizView {
     this.data = data;
     const { scene, host } = this;
     const cx = host.width / 2;
-    this.k = Math.min(1.4, (host.usefulW - 90) / (2 * (PICTURE.w + 28)));
+    this.k = Math.min(1.34, (host.usefulW - 90) / (2 * (PICTURE.w + 28)));
     const gap = (PICTURE.w / 2 + 14) * this.k + 16;
     this.xs = [cx - gap, cx + gap];
     host.layer.add([
@@ -314,7 +319,7 @@ class SpotDifferenceView extends SceneView implements QuizView {
     for (const id of host.state().used) this.found(id);
     // Cuántos hay que encontrar: una lupa por cambio.
     const n = data.gone.length + data.changed.length;
-    for (let i = 0; i < n; i++) host.layer.add(art.drawRing(scene, cx + (i - (n - 1) / 2) * 58, 166, 50));
+    for (let i = 0; i < n; i++) host.layer.add(art.drawRing(scene, cx + (i - (n - 1) / 2) * 58, 166, 54));
     return { slots, anchor: { x: this.xs[1], y: this.cy } };
   }
 

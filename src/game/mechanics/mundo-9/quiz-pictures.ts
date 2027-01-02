@@ -12,35 +12,38 @@ type G = Phaser.GameObjects.Graphics;
 export const painted = (scene: Phaser.Scene, id: string, w: number, h: number, draw: (g: G) => void): Phaser.GameObjects.Image => bakeShared(scene, `renacimiento-${id}`, { x: -w / 2, y: -h / 2, width: w, height: h }, draw);
 
 /** Camino que se aleja: tamaño natural. */
-export const ROAD = { w: 760, h: 380 } as const;
+export const ROAD = { w: 760, h: 380, zoom: 1 } as const;
+export const SMALL_ROAD = { w: 420, h: 380, zoom: 1.35 } as const;
+type RoadSize = { readonly w: number; readonly h: number; readonly zoom: number };
 /** De cerca a lejos: el pie de la cosa (desde arriba) y su tamaño. */
 const DEPTH = [{ y: 366, size: 196 }, { y: 250, size: 108 }, { y: 158, size: 58 }] as const;
 
 /** Sitio y tamaño de una cosa del camino, desde su centro. Lo lejano se junta hacia el medio. */
-export function roadSpot({ depth, x }: Pick<OnRoad, 'depth' | 'x'>): { x: number; y: number; size: number } {
-  const { y, size } = DEPTH[depth]!;
+export function roadSpot({ depth, x }: Pick<OnRoad, 'depth' | 'x'>, road: RoadSize = ROAD): { x: number; y: number; size: number } {
+  const { y, size: natural } = DEPTH[depth]!;
+  const size = natural * road.zoom;
   const spread = [1, 0.74, 0.5][depth]!;
-  return { x: (x - 0.5) * (ROAD.w - 150) * spread, y: y - size * 0.45 - ROAD.h / 2, size };
+  return { x: (x - 0.5) * (road.w - 150) * spread, y: y - size * 0.45 - road.h / 2, size };
 }
 
-export function roadScene(scene: Phaser.Scene, items: readonly OnRoad[], id = 'camino'): Phaser.GameObjects.Container {
-  const { w, h } = ROAD;
+export function roadScene(scene: Phaser.Scene, items: readonly OnRoad[], id = 'camino', road: RoadSize = ROAD): Phaser.GameObjects.Container {
+  const { w, h } = road;
   const back = painted(scene, id, w, h, (g) => {
     const [l, t] = [-w / 2, -h / 2];
     g.fillStyle(0xbfdfe2).fillRoundedRect(l, t, w, h, 18);
     g.fillStyle(0xf6e3b4).fillRect(l, t + 70, w, 50);
-    g.fillStyle(0xa9c0a0).fillEllipse(-210, t + 136, 420, 90).fillEllipse(230, t + 132, 460, 74);
+    g.fillStyle(0xa9c0a0).fillEllipse(-w * 0.27, t + 136, w * 0.5, 90).fillEllipse(w * 0.27, t + 132, w * 0.44, 74);
     g.fillStyle(art.SAGE).fillRoundedRect(l, t + 120, w, h - 120, { tl: 0, tr: 0, bl: 18, br: 18 });
     // El camino se estrecha: es lo que dice qué está lejos.
-    g.fillStyle(0xe3c893).fillPoints([{ x: -26, y: t + 120 }, { x: 26, y: t + 120 }, { x: 300, y: h / 2 }, { x: -300, y: h / 2 }] as Phaser.Math.Vector2[], true);
+    g.fillStyle(0xe3c893).fillPoints([{ x: -26, y: t + 120 }, { x: 26, y: t + 120 }, { x: w * 0.395, y: h / 2 }, { x: -w * 0.395, y: h / 2 }] as Phaser.Math.Vector2[], true);
     g.fillStyle(0xcfae74);
     for (let k = 0; k < 6; k++) {
       const u = (k + 1) / 7;
-      g.fillEllipse(Math.sin(k * 2.3) * 200 * u * u, t + 130 + (h - 150) * u * u, 60 * u + 8, 9 * u + 2);
+      g.fillEllipse(Math.sin(k * 2.3) * w * 0.26 * u * u, t + 130 + (h - 150) * u * u, 60 * u + 8, 9 * u + 2);
     }
   });
   const things = [...items].sort((a, b) => b.depth - a.depth).map((item) => {
-    const { x, y, size } = roadSpot(item);
+    const { x, y, size } = roadSpot(item, road);
     return art.cell(scene, item.art, size, x, y);
   });
   return scene.add.container(0, 0, [back, ...things]);
@@ -67,7 +70,7 @@ export function pictureScene(scene: Phaser.Scene, gone: readonly Detail[] = [], 
     g.fillStyle(art.BRASS).fillRoundedRect(-w / 2 - 9, -h / 2 - 9, w + 18, h + 16, 7);
     g.fillStyle(0x8fc3d6).fillRect(-w / 2, -h / 2, w, h);
     g.fillStyle(0xcfe3d8).fillRect(-w / 2, -10, w, 90);
-    g.fillStyle(0xa9c0a0).fillEllipse(150, 62, 300, 110);
+    g.fillStyle(0xa9c0a0).fillEllipse(74, 62, 150, 90);
     g.fillStyle(art.SAGE).fillRect(-w / 2, 62, w, h / 2 - 62);
     g.fillStyle(art.SAGE_DARK, 0.4).fillEllipse(-110, 126, 130, 14).fillEllipse(140, 140, 84, 12);
   });
@@ -100,14 +103,14 @@ export function lookScene(scene: Phaser.Scene, arts: readonly string[], viewers:
   const wide = arts.length > 1 || hidden ? 300 : 170;
   const table = painted(scene, `mesa-${wide}`, 560, 340, (g) => {
     g.fillStyle(art.WOOD_LIGHT).fillRoundedRect(-wide / 2, TABLE_Y, wide, 16, 5);
-    g.fillStyle(art.WOOD_DARK).fillRect(-wide / 2 + 14, TABLE_Y + 16, 14, 54).fillRect(wide / 2 - 28, TABLE_Y + 16, 14, 54);
+    g.fillStyle(art.WOOD_DARK).fillRect(-wide / 2 + 14, TABLE_Y + 16, 14, 34).fillRect(wide / 2 - 28, TABLE_Y + 16, 14, 34);
     if (!hidden) return;
     // El muro tapa lo que hay detrás.
-    g.fillStyle(art.TILE_DARK).fillRect(-4, TABLE_Y - 182, 24, 182);
-    g.fillStyle(art.TILE_RED).fillRect(-10, TABLE_Y - 182, 22, 182);
-    g.fillStyle(art.OCHRE).fillRect(-16, TABLE_Y - 192, 42, 14);
+    g.fillStyle(art.TILE_DARK).fillRect(-4, TABLE_Y - 170, 24, 170);
+    g.fillStyle(art.TILE_RED).fillRect(-10, TABLE_Y - 170, 22, 170);
+    g.fillStyle(art.OCHRE).fillRect(-16, TABLE_Y - 180, 42, 14);
   });
-  const SIZE = 128;
+  const SIZE = 148;
   // El pie de las cosas queda a 0,4 casillas de su centro.
   const y = TABLE_Y - SIZE * 0.4;
   const parts: Part[] = [table];
@@ -116,15 +119,17 @@ export function lookScene(scene: Phaser.Scene, arts: readonly string[], viewers:
   if (hidden) parts.push(art.cell(scene, hidden, SIZE, 88, y));
   const side = wide / 2 + 76;
   for (const who of viewers) {
-    if (who === 'lalo') parts.push(art.cell(scene, 'lalo', 104, 0, -118), gaze(scene, 'lalo', 0, -66, 0, -28));
-    else if (who === 'fox') parts.push(art.cell(scene, 'fox', 128, -side, TABLE_Y + 6), gaze(scene, `fox-${wide}`, -side + 50, TABLE_Y - 24, xs[0]! - 52, y + 6));
-    else parts.push(art.cell(scene, 'inventora', 132, side, TABLE_Y + 4), gaze(scene, `inv-${wide}`, side - 46, TABLE_Y - 30, 52, y + 6));
+    if (who === 'lalo') parts.push(art.cell(scene, 'lalo', 116, 0, -100), gaze(scene, 'lalo', 0, -48, 0, -22));
+    else if (who === 'fox') parts.push(art.cell(scene, 'fox', 150, -side, TABLE_Y - 4), gaze(scene, `fox-${wide}`, -side + 50, TABLE_Y - 24, xs[0]! - 52, y + 6));
+    else parts.push(art.cell(scene, 'inventora', 150, side, TABLE_Y - 2), gaze(scene, `inv-${wide}`, side - 46, TABLE_Y - 30, 52, y + 6));
   }
-  if (!drawing) return { parts, w: viewers.includes('fox') ? 2 * side + 130 : wide + 30, h: 340 };
-  const shift = -92;
-  for (const p of parts) (p as Phaser.GameObjects.Image).x += shift;
-  parts.push(framed(scene, drawing, 178).setPosition(side + 78, -10));
-  return { parts, w: 2 * (side + 172), h: 340 };
+  // Sin Lalo arriba sobra el techo.
+  const [top, bottom] = [viewers.includes('lalo') ? -152 : TABLE_Y - 184, TABLE_Y + 50];
+  const shift = drawing ? -92 : 0;
+  for (const p of parts as Phaser.GameObjects.Image[]) p.setPosition(p.x + shift, p.y - (top + bottom) / 2);
+  if (!drawing) return { parts, w: viewers.includes('fox') ? 2 * side + 130 : wide + 30, h: bottom - top };
+  parts.push(framed(scene, drawing, 196).setPosition(side + 88, 0));
+  return { parts, w: 2 * (side + 188), h: bottom - top };
 }
 
 /** Cómo ve Rufo la jarra: desde lo alto de una torre, desde el pie, de lejos o con un muro en medio. */

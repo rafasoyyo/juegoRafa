@@ -1,41 +1,41 @@
 {
   "ambient": "colinas-cipreses",
-  "length": 155.02,
+  "length": 158.22,
   "steps": [],
   "platforms": [],
   "blocks": [
     { "x": 12.7, "row": "low" },
     { "x": 13.9, "row": "low" },
     { "x": 15.1, "row": "low" },
-    { "x": 59.74, "row": "low" },
     { "x": 60.94, "row": "low" },
     { "x": 62.14, "row": "low" },
     { "x": 63.34, "row": "low" },
-    { "x": 92.48, "row": "low" },
-    { "x": 93.68, "row": "high" },
-    { "x": 94.88, "row": "low" },
-    { "x": 124.02, "row": "low" },
-    { "x": 125.22, "row": "low" },
-    { "x": 126.42, "row": "low" },
-    { "x": 127.62, "row": "low" },
-    { "x": 137.12, "row": "high" },
-    { "x": 138.32, "row": "high" },
-    { "x": 139.52, "row": "high" }
+    { "x": 64.54, "row": "low" },
+    { "x": 94.48, "row": "low" },
+    { "x": 95.68, "row": "high" },
+    { "x": 96.88, "row": "low" },
+    { "x": 126.82, "row": "low" },
+    { "x": 128.02, "row": "low" },
+    { "x": 129.22, "row": "low" },
+    { "x": 130.42, "row": "low" },
+    { "x": 140.32, "row": "high" },
+    { "x": 141.52, "row": "high" },
+    { "x": 142.72, "row": "high" }
   ],
   "spikes": [],
   "challenges": [
-    { "kind": "paint-studio", "x": 47.1, "demo": true },
-    { "kind": "paint-studio", "x": 79.84 },
-    { "kind": "paint-studio", "x": 111.38 }
+    { "kind": "paint-studio", "x": 47.9, "demo": true },
+    { "kind": "paint-studio", "x": 81.44 },
+    { "kind": "paint-studio", "x": 113.78 }
   ],
   "bocetos": [
-    { "x": 22.5, "dibujo": 1 },
-    { "x": 52.5, "dibujo": 2 },
-    { "x": 71.0, "dibujo": 6 },
-    { "x": 99.0, "dibujo": 8 },
-    { "x": 124.5, "dibujo": 4 }
+    { "x": 23.0, "dibujo": 1 },
+    { "x": 53.0, "dibujo": 2 },
+    { "x": 72.5, "dibujo": 6 },
+    { "x": 101.0, "dibujo": 8 },
+    { "x": 127.0, "dibujo": 4 }
   ],
   "pintor": [
-    { "x": 26.7 }
+    { "x": 27.1 }
   ]
 }

@@ -5,7 +5,7 @@ import type { Light, QUIZ_KINDS, Visual } from '../../../learning/quiz/worlds/mu
 import { bakeShared } from '../../ui/bake';
 import type { QuizLooks, VisualDrawers } from '../view-entry';
 import * as art from './art';
-import { lookScene, painted, PICTURE, pictureScene, ROAD, roadScene, viewScene } from './quiz-pictures';
+import { lookScene, painted, PICTURE, pictureScene, roadScene, SMALL_ROAD, viewScene } from './quiz-pictures';
 import { blueprintView, clothesLineView, nearFarView, spotDifferenceView } from './quiz-views';
 
 type Part = Phaser.GameObjects.GameObject;
@@ -42,7 +42,7 @@ function inWater(scene: Phaser.Scene, part: Phaser.GameObjects.Image): Part[] {
   return [back, part.setAlpha(0.92)];
 }
 
-const LAMP: Readonly<Record<Light, readonly [number, number]>> = { izq: [-104, 4], der: [104, 4], alto: [0, -100] };
+const LAMP: Readonly<Record<Light, readonly [number, number]>> = { izq: [-98, -6], der: [98, -6], alto: [0, -106] };
 
 /** Sombra en el suelo, al otro lado de la luz. */
 const shadowOf = (scene: Phaser.Scene, light: Light): Phaser.GameObjects.Image =>
@@ -66,12 +66,14 @@ export const QUIZ_VISUALS: VisualDrawers<Visual> = {
   },
   'renacimiento-row': (scene, v, w, h) => {
     const signs = (name: string): boolean => name.startsWith('signo-') && name !== 'signo-hueco';
-    const widths = v.arts.map((name) => (signs(name) ? 74 : 112));
+    // Las cosas vistas desde arriba son redondas y pequeñas: se juntan y se agrandan.
+    const [step, side] = v.on === 'plan' ? [92, 142] : [112, 108];
+    const widths = v.arts.map((name) => (signs(name) ? 74 : step));
     const total = widths.reduce((a, b) => a + b, 0);
     let x = -total / 2;
     const parts: Part[] = v.arts.map((name, i) => {
       x += widths[i]!;
-      return art.cell(scene, name, signs(name) ? 92 : 108, x - widths[i]! / 2, 0);
+      return art.cell(scene, name, signs(name) ? 92 : side, x - widths[i]! / 2, 0);
     });
     if (v.on === 'plan') parts.unshift(painted(scene, `prado-${v.arts.length}`, total + 24, 132, (g) => g.fillStyle(0xdce6c8).fillRoundedRect(-total / 2 - 12, -66, total + 24, 132, 16)));
     if (v.on === 'suelo') parts.unshift(painted(scene, `suelo-${v.arts.length}`, total + 24, 132, (g) => g.fillStyle(art.SAGE).fillRoundedRect(-total / 2 - 12, 42, total + 24, 12, 6)));
@@ -89,9 +91,9 @@ export const QUIZ_VISUALS: VisualDrawers<Visual> = {
       });
       return fit(scene, [place, art.cell(scene, v.art, 128, 0, -46)], 240, 220, w, h, 1.6);
     }
-    const side = 190;
-    // La media casilla lleva su eje a 26 de 84 de ancho del borde: se vuelve sobre el espejo.
-    const off = (side * 16) / 84;
+    const side = 210;
+    // La media casilla empieza a 18 de 84 del borde izquierdo: vuelta, su corte cae sobre el espejo.
+    const off = (side * 24) / 84;
     const wing = v.art.startsWith('mariposa');
     const half = art.cell(scene, v.art, side, -off, 0).setFlipX(true);
     const glass = painted(scene, `espejo-${wing}`, 250, 200, (g) => {
@@ -118,17 +120,18 @@ export const QUIZ_VISUALS: VisualDrawers<Visual> = {
   'renacimiento-shadow': (scene, v, w, h) => {
     const parts: Part[] = [painted(scene, 'suelo-sombra', 280, 200, (g) => g.fillStyle(art.OCHRE_DARK).fillRoundedRect(-134, 54, 268, 8, 4))];
     if (v.show === 'sombra') parts.push(shadowOf(scene, v.light));
-    parts.push(art.cell(scene, v.art, 128, 0, 0));
-    if (v.show === 'luz') parts.push(art.cell(scene, 'lampara', 96, ...LAMP[v.light]));
+    parts.push(art.cell(scene, v.art, 148, 0, -8));
+    if (v.show === 'luz') parts.push(art.cell(scene, 'lampara', 112, ...LAMP[v.light]));
     // Con la luz en alto se necesita más sitio por arriba.
-    return fit(scene, [scene.add.container(0, 32, parts)], 280, 222, w, h, 1.5);
+    return fit(scene, [scene.add.container(0, 36, parts)], 250, 206, w, h, 1.5);
   },
   'renacimiento-look': (scene, v, w, h) => {
     const { parts, w: nw, h: nh } = lookScene(scene, v.arts, v.viewers, v.hidden, v.drawing);
     return fit(scene, parts, nw, nh, w, h, 1.3);
   },
   'renacimiento-view': (scene, v, w, h) => fit(scene, viewScene(scene, v.from), 250, 210, w, h, 1.3),
-  'renacimiento-road': (scene, v, w, h) => fit(scene, [roadScene(scene, v.items)], ROAD.w, ROAD.h, w, h, 1, false),
+  // Dos cosas en un camino, para elegir el cuadro: casi cuadrado, y más grandes.
+  'renacimiento-road': (scene, v, w, h) => fit(scene, [roadScene(scene, v.items, 'camino-cuadro', SMALL_ROAD)], SMALL_ROAD.w, SMALL_ROAD.h, w, h, 1, false),
   'renacimiento-picture': (scene, v, w, h) => fit(scene, [pictureScene(scene, v.gone, v.changed)], PICTURE.w + 28, PICTURE.h + 34, w, h, 1.2, false),
   // Los sitios que se tocan dentro de la escena los dibuja la vista.
   'renacimiento-item': (scene) => scene.add.container(0, 0),
