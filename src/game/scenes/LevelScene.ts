@@ -41,7 +41,8 @@ import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike }
 import { blocksBoost, boostedJump, FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
 import { POWER_ART, powerKey, PowerView } from '../power/power-views';
 import { Paving } from '../power/paving';
-import { fasterJump, feetAbove, foldZones, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
+import { TileSteps } from '../power/tile-steps';
+import { fasterJump, feetAbove, foldZones, landsOn, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
 import { foxBodyFit } from '../fox-body';
 import { stepCount } from '../physics-steps';
 import { activeAge, saveActive } from '../profile/active';
@@ -216,6 +217,7 @@ export class LevelScene extends Phaser.Scene {
   private powerWorking = false;
   /** Losas sobre los fosos y el salto del poder que corre (`drive`). */
   private paving?: Paving;
+  private tileSteps?: TileSteps;
   private faster: { from?: Readonly<JumpProfile>; jump: Readonly<JumpProfile> } = { jump: NORMAL_JUMP };
   /** Lo que llevan de retraso los rivales cuando van despacio, en ms. */
   private rivalLag = 0;
@@ -252,6 +254,11 @@ export class LevelScene extends Phaser.Scene {
   private pressed = { left: false, right: false, jump: false };
   private grounded = false;
   private legsHidden = false;
+  /** Lo que sube el dibujo de Rufo al ir montado, en px. */
+  private lifted = 0;
+  /** Rebotes seguidos con el escudo, y si el salto en curso es un rebote: soltar el botón no lo corta. */
+  private bounces = 0;
+  private bouncing = false;
   private blockImages: Phaser.Physics.Arcade.Image[] = [];
 
   private home!: RoundButton;
@@ -298,7 +305,11 @@ export class LevelScene extends Phaser.Scene {
     this.prizes = [];
     this.power = undefined;
     this.powerWorking = false;
+    this.lifted = 0;
+    this.bounces = 0;
+    this.bouncing = false;
     this.paving = undefined;
+    this.tileSteps = undefined;
     this.rivalLag = 0;
     this.friend = this.castle ? undefined : this.def.friends?.[this.level - 1];
     this.hideouts = undefined;
@@ -455,7 +466,7 @@ export class LevelScene extends Phaser.Scene {
     if (!knocked) this.spikeRebound = false;
     if (!knocked) this.fox.setVelocityX(dir * this.jump.run);
     // Parado en el borde de un foso casi sobre el hueco: se desliza hacia el suelo firme.
-    if (!knocked && !this.held && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2 && !this.paving?.under(body.x, body.width)) {
+    if (!knocked && !this.held && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2 && !this.paving?.under(body.x, body.width) && !this.tileSteps?.under(body.x, body.width)) {
       const nudge = lipNudge(body.x, body.width, hazards);
       if (nudge !== 0) this.fox.setVelocityX(nudge * LIP_NUDGE_SPEED);
     }
@@ -474,11 +485,13 @@ export class LevelScene extends Phaser.Scene {
       this.lastGrounded = -Infinity;
     }
     // Salto variable: soltar pronto = salto más corto (no recorta el saltito del rebote).
-    if (!knocked && !input.jump && body.velocity.y < -VARIABLE_JUMP_MIN) this.fox.setVelocityY(body.velocity.y * VARIABLE_JUMP_CUT);
+    if (this.bouncing && body.velocity.y >= 0) this.bouncing = false;
+    if (!knocked && !this.bouncing && !input.jump && body.velocity.y < -VARIABLE_JUMP_MIN) this.fox.setVelocityY(body.velocity.y * VARIABLE_JUMP_CUT);
 
     const free = !knocked && !this.held;
     this.updatePower(delta, grounded, free, input.jump, pressed && !canJump);
     this.paving?.update(body, this.powerActs);
+    this.tileSteps?.update(delta, this.powerActs);
     this.hideouts?.update(time, this.fox.x, body.bottom);
     this.updateFeatures(time, delta, free && input.left, free && input.right, free && input.jump);
 
@@ -561,6 +574,9 @@ export class LevelScene extends Phaser.Scene {
       hideLegs: (hidden) => {
         this.legsHidden = hidden;
       },
+      lift: (px) => {
+        this.lifted = px;
+      },
       spendBlock: (index) => {
         this.blockImages[index]?.setData('used', true).setTexture('block-used');
       },
@@ -625,6 +641,7 @@ export class LevelScene extends Phaser.Scene {
   /** Estira o aplasta el dibujo de Rufo sin cambiar su caja física (ver `fox-body.ts`). */
   private scaleFox(sx: number, sy: number): void {
     this.fox.setScale(sx, sy);
+    this.fox.setDisplayOrigin(this.fox.width / 2, this.fox.height + this.lifted / sy);
     const fit = foxBodyFit(sx, sy, this.fox.displayOriginX, this.fox.displayOriginY);
     this.fox.body.setSize(fit.width, fit.height, false).setOffset(fit.offsetX, fit.offsetY);
   }
@@ -744,9 +761,15 @@ export class LevelScene extends Phaser.Scene {
    * invencible se atraviesan y solo hacen su gesto al entrar en contacto.
    */
   private checkEnemies(time: number): void {
-    if (powerPhase(time, this.powerStartedAt) !== 'off') {
+    const shielded = this.shielded;
+    if (shielded || powerPhase(time, this.powerStartedAt) !== 'off') {
       const touching = new Set(this.touchingEnemies());
-      for (const enemy of touching) if (!this.contacts.has(enemy)) enemy.gesture();
+      for (const enemy of touching) {
+        if (this.contacts.has(enemy)) continue;
+        enemy.gesture();
+        const { body } = this.fox;
+        if (shielded && enemy.boxes().some((b) => landsOn(body.velocity.y, body.bottom, b.y, b.h))) this.bounceUp(JUMP_SPEED);
+      }
       this.contacts = touching;
       return;
     }
@@ -754,6 +777,28 @@ export class LevelScene extends Phaser.Scene {
     if (time < this.protectedUntil) return;
     const enemy = this.firstTouchingEnemy();
     if (enemy) this.onEnemyHit(enemy, time);
+  }
+
+  /** El escudo del poder está bajo los pies: ni rivales ni pinchos quitan galletas. */
+  private get shielded(): boolean {
+    return this.power?.rule.bounces === true && this.powerActs;
+  }
+
+  /** Rebote del escudo, con una nota más aguda que el anterior. */
+  private bounceUp(speed: number): void {
+    this.fox.setVelocityY(-speed);
+    this.bouncing = true;
+    this.lastGrounded = -Infinity;
+    this.jumpBufferedAt = -Infinity;
+    audio.sfx('rebound', { index: this.bounces });
+    this.bounces += 1;
+  }
+
+  /** Da un respiro si lo que protegía a Rufo se acaba tocando a un rival. */
+  private protectFromContact(time: number): void {
+    if (this.touchingEnemies().length === 0) return;
+    this.protectedUntil = time + PROTECT_MS;
+    this.hitAt = time;
   }
 
   /** Pinchazo de un enemigo: brinco corto hacia el lado contrario al enemigo. */
@@ -841,6 +886,12 @@ export class LevelScene extends Phaser.Scene {
       // Agua del puente o del lago: rebote fuera por donde entró, sin galleta ni parpadeo.
       const side = exitSide(zone, this.lastSafeX, this.fox.x);
       this.knock(time, side, reboundVelocity(zone, side, this.fox.x, this.jump.gravity), 'bump', false);
+      this.spikeRebound = true;
+      return;
+    }
+    if (this.shielded) {
+      // El escudo bota en las puntas sin quitarle a Rufo ni el impulso ni el mando: sigue hacia donde iba.
+      this.bounceUp(this.jump.speed);
       this.spikeRebound = true;
       return;
     }
@@ -965,6 +1016,7 @@ export class LevelScene extends Phaser.Scene {
     const clock = new PowerClock(rule, foldZones(this.world));
     this.power = { rule, view, clock };
     if (rule.paves) this.paving = new Paving(this, this.fox, this.world.spikes);
+    if (rule.tiles) this.tileSteps = new TileSteps(this, this.fox);
     // Tras la física, como lo que Rufo lleva puesto.
     const place = (): void => view.place(this.fox, this.faceLeft, this.now, clock, !this.grounded, this.powerWorking);
     this.events.on(Phaser.Scenes.Events.POST_UPDATE, place);
@@ -976,16 +1028,30 @@ export class LevelScene extends Phaser.Scene {
     const { power } = this;
     if (!power?.clock.active) return;
     const { clock, rule, view } = power;
-    if (clock.tick(this.fox.x, delta, grounded, free)) {
+    const shielded = this.shielded;
+    const over = clock.tick(this.fox.x, delta, grounded, free, this.lifted > 0);
+    // Se acaba o se pliega con un rival encima: no lo pincha en el fotograma siguiente.
+    if (shielded && !this.shielded) this.protectFromContact(this.now);
+    if (over) {
       view.stop();
       this.powerWorking = false;
       audio.sfx('power-off');
       return;
     }
     const { body } = this.fox;
+    if (this.shielded && grounded && free) {
+      // Con el salto pulsado, al pisar vuelve a salir hacia arriba; si no, se acaba la cadena.
+      if (!held) this.bounces = 0;
+      else if (!this.wasGrounded) this.bounceUp(this.jump.speed);
+    }
     if (rule.stomp && grounded && !this.wasGrounded && this.fallSpeed > 300) this.stomp(rule.stomp);
+    if (airJump && free && this.powerActs && this.tileSteps) {
+      this.tileSteps.place();
+      this.jumpBufferedAt = -Infinity;
+      this.fallSpeed = 0;
+    }
     const vy = !grounded && free ? clock.air({ vy: body.velocity.y, feet: feetAbove(body.bottom), held, pressed: airJump, jump: this.jump.speed }) : undefined;
-    const working = vy !== undefined || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
+    const working = vy !== undefined || (this.tileSteps?.under(body.x, body.width) ?? false) || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
     if (vy !== undefined) {
       if (airJump || !this.powerWorking) audio.sfx('float');
       if (airJump) this.jumpBufferedAt = -Infinity;
@@ -1056,10 +1122,7 @@ export class LevelScene extends Phaser.Scene {
     if (phase === 'off' && this.powerWas !== 'off') {
       audio.sfx('power-off');
       this.clearGlow();
-      if (this.touchingEnemies().length > 0) {
-        this.protectedUntil = time + PROTECT_MS;
-        this.hitAt = time;
-      }
+      this.protectFromContact(time);
     }
     this.powerWas = phase;
     if (phase !== 'off') this.glow(time, phase);

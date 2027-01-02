@@ -107,7 +107,8 @@ export class MapScene extends Phaser.Scene {
     if (this.inFinale) {
       markSeen(session, 'final', this.def.id);
       saveActive();
-      this.unlocking = WORLDS.filter((w) => opensAfter(w, this.def.id, activeAge(), DRAFTS_OPEN)).map((w) => w.id);
+      // Con todo abierto no hay candados que saltar.
+      if (!session.openAll) this.unlocking = WORLDS.filter((w) => opensAfter(w, this.def.id, activeAge(), DRAFTS_OPEN)).map((w) => w.id);
     }
     this.build(this.scale.width);
     onResize(this, () => this.rebuild());
@@ -548,6 +549,14 @@ export class MapScene extends Phaser.Scene {
       bubble.fillStyle(COLORS.white).fillCircle(bx, by, 30).fillTriangle(bx - 22, by + 12, bx - 8, by + 26, bx - 34, by + 32);
       this.add.image(bx - 6, by, 'lalo').setDisplaySize(30, 34);
       digits(this, bx + 14, by + 2, '?', 30, '#FF6B5E');
+      return;
+    }
+
+    if (status === 'open') {
+      // Abierto sin que le toque: blanco, sin halo ni estrellas.
+      this.nodeButtons.push(
+        new RoundButton(this, p.x, p.y, { width: 96, color: COLORS.white, shadowColor: COLORS.shadow, label: String(level), labelSize: 54, onTap: play }),
+      );
       return;
     }
 

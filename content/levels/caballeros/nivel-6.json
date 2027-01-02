@@ -1,0 +1,40 @@
+{
+  "ambient": "posada-noche",
+  "length": 200,
+  "steps": [
+    { "x": 62.4, "width": 3, "height": 1 },
+    { "x": 151.5, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 106.9, "width": 3, "height": 1 },
+    { "x": 111.9, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 15.2, "row": "low" },
+    { "x": 16.4, "row": "high" },
+    { "x": 17.6, "row": "low" },
+    { "x": 53.7, "row": "high" },
+    { "x": 54.9, "row": "high" },
+    { "x": 63.9, "row": "high", "on": "step" },
+    { "x": 90.8, "row": "low" },
+    { "x": 92, "row": "low" },
+    { "x": 113.3, "row": "low", "on": "platform" },
+    { "x": 114.5, "row": "low", "on": "platform" },
+    { "x": 143.4, "row": "high" },
+    { "x": 144.6, "row": "high" },
+    { "x": 153, "row": "high", "on": "step" },
+    { "x": 188.1, "row": "low" },
+    { "x": 189.3, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 44.9, "width": 2 },
+    { "x": 99.4, "width": 1 },
+    { "x": 179.3, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "drawbridge", "x": 32.7 },
+    { "kind": "split-shield", "x": 79.5 },
+    { "kind": "drawbridge", "x": 130.6 },
+    { "kind": "split-shield", "x": 169.1 }
+  ]
+}

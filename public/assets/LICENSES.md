@@ -64,13 +64,16 @@ Licencia: la del repositorio.
 | `svg/icon-glasses.svg` | lienzo de diseño |
 | `svg/icon-home.svg` | lienzo de diseño |
 | `svg/icon-lock.svg` | lienzo de diseño |
+| `svg/icon-lock-open.svg` | derivado: `icon-lock` abierto |
 | `svg/icon-map.svg` | lienzo de diseño |
 | `svg/icon-next-white.svg` | flechas del lienzo |
 | `svg/icon-no-hat.svg` | lienzo de diseño |
 | `svg/icon-play-white.svg` | derivado: triángulo de jugar |
 | `svg/icon-replay.svg` | lienzo de diseño |
 | `svg/icon-replay-white.svg` | derivado: `icon-replay` en blanco y más grueso |
-| `svg/icon-shapes.svg` | lienzo de diseño |
+| `svg/icon-rainbow.svg` | propio: arcoíris entre dos nubes, icono del mundo del arcoíris, en la paleta del lienzo |
+| `svg/icon-river.svg` | propio: río que baja de la montaña, icono del mundo del río, en la paleta del lienzo |
+| `svg/icon-dino.svg` | propio: dinosaurio de cuello largo y volcán, icono del mundo de la isla, en la paleta del lienzo |
 | `svg/icon-speaker.svg` | lienzo de diseño |
 | `svg/frog.svg` | propio: rana saltarina (enemigo del río), en la paleta y el estilo del lienzo |
 | `svg/crab.svg` | propio: cangrejo que anda de lado (enemigo del río), en la paleta y el estilo del lienzo |
@@ -86,13 +89,12 @@ Licencia: la del repositorio.
 | `svg/medal-footprint.svg` | propio: medalla de la huella del castillo de la isla (mundo 3), con la huella de tres dedos de un dinosaurio, en los colores de los grabados de la isla |
 | `svg/nest.svg` | propio: nido del cráter con el huevo de manchas, castillo de la isla (mundo 3) en el mapa, al final de su recorrido y en su prueba, en los colores de la isla |
 | `svg/icon-campfire.svg` | propio: hoguera, icono del mundo de la prehistoria, en la paleta del lienzo |
-| `svg/icon-ten-frame.svg` | propio: marco de diez (2×5 casillas con 7 fichas), icono del mundo del río, en la paleta del lienzo |
 | `svg/icon-speaker-off.svg` | derivado de `icon-speaker.svg`: mismo altavoz con un aspa en lugar de las ondas (silencio) |
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
 | `svg/lalo.svg` | lienzo de diseño |
 | `svg/icon-album.svg`, `svg/icon-den.svg` | propios: botones del álbum de amigos y de la madriguera |
-| `svg/friends/<mundo>/*.svg` | propios: los 72 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
-| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg` | propios: el poder de cada mundo |
+| `svg/friends/<mundo>/*.svg` | propios: los 96 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
+| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg`, `svg/power/azulejo.svg`, `svg/power/escudo.svg` | propios: el poder de cada mundo |
 | `svg/den/*.svg` | propios: los muebles de la madriguera (camas, lámparas, plantas, alfombras y juguetes) |
 | `svg/snail.svg` | derivado: caracol propio (distractor de la prueba de la bandera), en la paleta y el estilo del lienzo |
 | `svg/star-empty.svg` | lienzo de diseño |
@@ -178,11 +180,27 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 
 ### Mundo 7: los árabes
 
-Todavía no hay ninguno.
+| Archivo | Origen |
+| --- | --- |
+| `svg/arabes-sabia.svg`, `svg/arabes-mercader.svg`, `svg/arabes-guia.svg` | propios: la sabia, el mercader de las pesas y las monedas y el guía de la caravana |
+| `svg/arabes-camello.svg`, `svg/arabes-camello-madera.svg`, `svg/arabes-camellos.svg` | propios: el camello del reto de la caravana, el de madera del castillo y los que pasan a lo lejos |
+| `svg/arabes-jerbo.svg`, `svg/arabes-langosta.svg`, `svg/arabes-langosta-alas.svg`, `svg/arabes-escorpion.svg`, `svg/arabes-brasero.svg`, `svg/arabes-ascuas.svg`, `svg/arabes-halcon.svg`, `svg/arabes-pavo.svg`, `svg/arabes-pavo-abanico.svg` | propios: los rivales del mundo 7, con sus dibujos de aviso |
+| `svg/arabes-datil.svg`, `svg/arabes-naranja.svg`, `svg/arabes-cesta.svg`, `svg/arabes-saco.svg`, `svg/arabes-jarra.svg`, `svg/arabes-farol.svg`, `svg/arabes-noria.svg`, `svg/arabes-caballo.svg`, `svg/arabes-caballo-barro.svg`, `svg/arabes-estrella8.svg` | propios: lo que se cuenta, se vende y se lee en los retos y las pruebas del mundo 7 |
+| `svg/arabes-palmera.svg`, `svg/arabes-naranjo.svg`, `svg/arabes-cipres.svg`, `svg/arabes-noria-alta.svg`, `svg/arabes-jaima.svg`, `svg/arabes-muralla.svg`, `svg/arabes-puesto.svg`, `svg/arabes-puesto-azul.svg`, `svg/arabes-calleja.svg`, `svg/arabes-arcada.svg`, `svg/arabes-arcada-verde.svg`, `svg/arabes-taller.svg`, `svg/arabes-horno.svg`, `svg/arabes-surtidor.svg`, `svg/arabes-observatorio.svg`, `svg/arabes-telas.svg`, `svg/arabes-fardo.svg` | propios: los adornos de los paisajes y del mapa del mundo 7 |
+| `svg/arabes-casa-sabios.svg`, `svg/arabes-medalla.svg`, `svg/arabes-icono.svg` | propios: el castillo del mundo 7 (la casa de los sabios), su medalla y el icono del selector |
 
 ### Mundo 8: los caballeros
 
-Todavía no hay ninguno.
+| Archivo | Origen |
+|---|---|
+| `svg/caballeros-escudero.svg`, `svg/caballeros-caballo.svg`, `svg/caballeros-caballo-salta.svg` | propios: el escudero y el caballo de los tramos a caballo, también en el salto |
+| `svg/caballeros-comensal-1.svg`, `svg/caballeros-comensal-2.svg`, `svg/caballeros-comensal-3.svg`, `svg/caballeros-comensal-4.svg`, `svg/caballeros-dama.svg`, `svg/caballeros-cocinera.svg` | propios: los invitados del banquete, la dama que dirige el torneo y la cocinera |
+| `svg/caballeros-pintor.svg`, `svg/caballeros-lienzo.svg` | propios: el pintor viajero del final y su lienzo con la cúpula |
+| `svg/caballeros-carnero.svg`, `svg/caballeros-libelula.svg`, `svg/caballeros-muneco.svg`, `svg/caballeros-paca.svg`, `svg/caballeros-cometa.svg`, `svg/caballeros-armadura.svg`, `svg/caballeros-yelmo.svg`, `svg/caballeros-pica.svg` | propios: los rivales del mundo 8 y sus piezas sueltas, con la paca que también adorna el campo |
+| `svg/caballeros-manzana.svg`, `svg/caballeros-jarra.svg` | propios: lo que se reparte y se cuenta en las pruebas del mundo 8 |
+| `svg/caballeros-estandarte-1.svg`, `svg/caballeros-estandarte-2.svg`, `svg/caballeros-estandarte-3.svg`, `svg/caballeros-estandarte-4.svg`, `svg/caballeros-estandarte-5.svg`, `svg/caballeros-estandarte-6.svg`, `svg/caballeros-estandarte-7.svg`, `svg/caballeros-estandarte-8.svg`, `svg/caballeros-estandarte-9.svg`, `svg/caballeros-estandarte-10.svg`, `svg/caballeros-estandarte-11.svg`, `svg/caballeros-estandarte-12.svg` | propios: los 12 estandartes de la mesa redonda, sin escudos reales |
+| `svg/caballeros-casa.svg`, `svg/caballeros-casa-teja.svg`, `svg/caballeros-molino.svg`, `svg/caballeros-tienda.svg`, `svg/caballeros-tienda-verde.svg`, `svg/caballeros-roble.svg`, `svg/caballeros-roble-niebla.svg`, `svg/caballeros-roble-otono.svg`, `svg/caballeros-pino.svg`, `svg/caballeros-puente.svg`, `svg/caballeros-posada.svg`, `svg/caballeros-farol.svg`, `svg/caballeros-vides.svg`, `svg/caballeros-ruina.svg`, `svg/caballeros-telas.svg`, `svg/caballeros-carretes.svg`, `svg/caballeros-hogar.svg`, `svg/caballeros-cazuelas.svg`, `svg/caballeros-almenas.svg`, `svg/caballeros-torre.svg`, `svg/caballeros-torre-tejado.svg`, `svg/caballeros-banderola.svg`, `svg/caballeros-vidriera.svg` | propios: los adornos de los 12 paisajes, del mapa y de la sala del banquete |
+| `svg/caballeros-castillo.svg`, `svg/caballeros-medalla.svg`, `svg/caballeros-icono.svg` | propios: el castillo del mundo 8, su medalla del escudo y el icono del selector |
 
 ### Mundo 9: el Renacimiento
 

@@ -15,6 +15,7 @@ import {
   foldZones,
   freeTrack,
   GLIDE_FALL,
+  landsOn,
   PAVE_REACH,
   paveState,
   pickPowerBlock,
@@ -23,6 +24,8 @@ import {
   PowerClock,
   powerRule,
   WORLD_POWER_MS,
+  TILE_STEP_W,
+  tileStepFeet,
   type PowerEffect,
 } from './world-power';
 
@@ -97,6 +100,34 @@ describe('efectos', () => {
     expect(at(1050, false, true, GROUND_TOP + 30)).toBe(false);
   });
 
+  it('azulejo: sale a la altura de los pies, sin pasar del tope ni quedarse dentro de un foso', () => {
+    expect(tileStepFeet(150)).toBe(150);
+    expect(tileStepFeet(FLY_CAP + 80)).toBe(FLY_CAP);
+    expect(tileStepFeet(-30)).toBe(0);
+    // Más ancho que lo que Rufo pisa, y más corto que un foso: no es un puente.
+    expect(TILE_STEP_W).toBeLessThan(2 * TILE);
+    // No cambia la velocidad en el aire por su cuenta.
+    expect(clock('tiles').air({ ...AIR, pressed: true, held: true })).toBeUndefined();
+  });
+
+  it('escudo: rebota si cae encima, y no si lo toca de lado o subiendo', () => {
+    const box = { y: 560, h: 48 };
+    expect(landsOn(400, 575, box.y, box.h)).toBe(true);
+    expect(landsOn(400, GROUND_TOP, box.y, box.h)).toBe(false);
+    expect(landsOn(-400, 575, box.y, box.h)).toBe(false);
+    expect(landsOn(0, 575, box.y, box.h)).toBe(false);
+  });
+
+  it('a caballo se pliega y espera, también el que no cambia el salto', () => {
+    for (const effect of ['bounce', 'calm'] as const) {
+      const c = clock(effect);
+      c.tick(0, 500, true, true, true);
+      expect([c.folded, c.left]).toEqual([true, WORLD_POWER_MS]);
+      c.tick(0, 500, true, true);
+      expect([c.folded, c.left]).toEqual([false, WORLD_POWER_MS - 500]);
+    }
+  });
+
   it('dura su tiempo de juego y, si se acaba en el aire, espera a que pise', () => {
     const c = clock('fly');
     expect(c.tick(0, WORLD_POWER_MS - 1, true, true)).toBe(false);
@@ -145,6 +176,13 @@ describe('ningún poder salta un reto', () => {
     expect(carry(JUMP_SPEED, ledge, fasterJump(NORMAL_JUMP, powerRule('drive').run!).run)).toBeLessThan(before);
     // También con la fuerza de la fresa.
     const berry = boostedJump(NORMAL_JUMP);
+    // Saltando desde un azulejo puesto en lo más alto, justo antes de plegarse (al plegarse desaparece).
+    for (const j of [NORMAL_JUMP, berry]) expect(carry(j.speed, tileStepFeet(Infinity), j.run)).toBeLessThan(before);
+    // El escudo rebota sobre un rival que vuela (el más alto que se alcanza saltando), también corriendo con la fresa.
+    expect(carry(JUMP_SPEED, RISE, RUN_SPEED)).toBeLessThan(before);
+    expect(carry(JUMP_SPEED, RISE * BOOST_HEIGHT, berry.run)).toBeLessThan(before);
+    // Rebotando de uno a otro, en lo más alto al que llega la cometa dragón.
+    expect(carry(JUMP_SPEED, 2 * RISE, RUN_SPEED)).toBeLessThan(before);
     expect(carry(berry.speed, RISE * BOOST_HEIGHT, berry.run)).toBeLessThan(before);
     // Y si además sale de una plataforma, sin llegar ni a media baldosa de la entrada de la zona.
     expect(carry(berry.speed, ledge + RISE * BOOST_HEIGHT, berry.run)).toBeLessThan(before + 0.5 * TILE);

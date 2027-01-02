@@ -1,0 +1,41 @@
+{
+  "ambient": "murallas-rojas",
+  "length": 170.92,
+  "steps": [
+    { "x": 66.46, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 16.3, "row": "low" },
+    { "x": 76.16, "row": "low" },
+    { "x": 77.36, "row": "low" },
+    { "x": 78.56, "row": "low" },
+    { "x": 79.76, "row": "low" },
+    { "x": 126.36, "row": "high" },
+    { "x": 127.56, "row": "high" },
+    { "x": 128.76, "row": "high" },
+    { "x": 153.02, "row": "low" },
+    { "x": 154.22, "row": "low" },
+    { "x": 155.42, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 42.2, "width": 1 },
+    { "x": 86.46, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "souk-scale", "x": 30.5 },
+    { "kind": "coin-gate", "x": 56.9, "demo": true },
+    { "kind": "souk-scale", "x": 101.16 },
+    { "kind": "coin-gate", "x": 142.96 }
+  ],
+  "melodia": [
+    { "x": 113.76, "height": 1.49 },
+    { "x": 115.01, "height": 2.17 },
+    { "x": 116.26, "height": 1.49 },
+    { "x": 117.51, "height": 2.51 },
+    { "x": 118.76, "height": 1.49 }
+  ]
+}

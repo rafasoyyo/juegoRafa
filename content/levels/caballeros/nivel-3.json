@@ -1,0 +1,38 @@
+{
+  "ambient": "prado-torneo",
+  "length": 168,
+  "steps": [
+    { "x": 53.6, "width": 2, "height": 1 },
+    { "x": 55.6, "width": 2, "height": 2 },
+    { "x": 57.6, "width": 2, "height": 1 },
+    { "x": 95.9, "width": 3, "height": 1 },
+    { "x": 154.8, "width": 3, "height": 1 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 15.2, "row": "high" },
+    { "x": 16.4, "row": "low" },
+    { "x": 17.6, "row": "high" },
+    { "x": 43, "row": "low" },
+    { "x": 44.2, "row": "low" },
+    { "x": 52.2, "row": "low" },
+    { "x": 61, "row": "low" },
+    { "x": 67.9, "row": "high" },
+    { "x": 69.1, "row": "high" },
+    { "x": 97.4, "row": "high", "on": "step" },
+    { "x": 106.1, "row": "low" },
+    { "x": 108.5, "row": "low" },
+    { "x": 117.3, "row": "high" },
+    { "x": 118.5, "row": "high" },
+    { "x": 144.2, "row": "low" },
+    { "x": 145.4, "row": "high" },
+    { "x": 146.6, "row": "low" },
+    { "x": 156.3, "row": "high", "on": "step" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "split-shield", "x": 32.6 },
+    { "kind": "split-shield", "x": 85.1 },
+    { "kind": "split-shield", "x": 133.7 }
+  ]
+}

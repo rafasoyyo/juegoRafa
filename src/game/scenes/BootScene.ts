@@ -76,6 +76,7 @@ export class BootScene extends Phaser.Scene {
     svg('icon-replay-white', 'icon-replay-white', 88);
     svg('icon-check-white', 'icon-check-white', 64);
     svg('icon-lock', 'icon-lock', 48);
+    svg('icon-lock-open', 'icon-lock-open', 48);
     svg('icon-speaker', 'icon-speaker', 50);
     svg('icon-speaker-off', 'icon-speaker-off', 50);
     svg('icon-flag', 'icon-flag', 56);
@@ -83,8 +84,9 @@ export class BootScene extends Phaser.Scene {
     svg('icon-no-hat', 'icon-no-hat', 72);
     svg('icon-glasses', 'icon-glasses', 60);
     svg('icon-colors', 'icon-colors', 60);
-    svg('icon-shapes', 'icon-shapes', 96, 48);
-    svg('icon-ten-frame', 'icon-ten-frame', 112, 48);
+    svg('icon-rainbow', 'icon-rainbow', 160);
+    svg('icon-river', 'icon-river', 160);
+    svg('icon-dino', 'icon-dino', 160);
     svg('icon-campfire', 'icon-campfire', 80);
     svg('icon-album', 'icon-album', 96);
     svg('icon-den', 'icon-den', 96);
