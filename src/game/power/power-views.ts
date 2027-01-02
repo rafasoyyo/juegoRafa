@@ -44,6 +44,7 @@ const VIEWS: Readonly<Record<PowerEffect, EffectView>> = {
   tiles: { width: 66, depth: 9.5, place: (img, p, s) => img.setPosition(p.x - p.side * 62, p.y - 84 + Math.sin(p.time / 260) * 7).setAngle(Math.sin(p.time / 420) * 14).setScale(s * (p.working ? 1.15 : 1)) },
   // Tumbado bajo los pies: se ve casi de canto y, al rebotar, enseña la cara.
   bounce: { width: 118, depth: 11.2, place: (img, p, s) => img.setPosition(p.x, p.y - (p.airborne ? 0 : 9) + (p.airborne ? 6 : Math.sin(p.time / 90) * 1.5)).setAngle(p.airborne ? 0 : Math.sin(p.time / 140) * 3).setScale(s, s * (p.airborne ? 0.42 : 0.3)) },
+  paint: { width: 92, depth: 11.2, place: (img, p, s) => img.setPosition(p.x + p.side * 46, p.y - 62 + Math.sin(p.time / 180) * 3).setAngle(p.side * (22 + Math.sin(p.time / 150) * 12)).setScale(s * p.side, s) },
 };
 
 /** Plegado: pequeño y apagado, a la espalda. */

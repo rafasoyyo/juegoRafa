@@ -41,6 +41,7 @@ import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike }
 import { blocksBoost, boostedJump, FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
 import { POWER_ART, powerKey, PowerView } from '../power/power-views';
 import { Paving } from '../power/paving';
+import { Portraits } from '../power/portraits';
 import { TileSteps } from '../power/tile-steps';
 import { fasterJump, feetAbove, foldZones, landsOn, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
 import { foxBodyFit } from '../fox-body';
@@ -218,6 +219,8 @@ export class LevelScene extends Phaser.Scene {
   /** Losas sobre los fosos y el salto del poder que corre (`drive`). */
   private paving?: Paving;
   private tileSteps?: TileSteps;
+  /** Retratos del poder `paint`. */
+  private portraits?: Portraits;
   private faster: { from?: Readonly<JumpProfile>; jump: Readonly<JumpProfile> } = { jump: NORMAL_JUMP };
   /** Lo que llevan de retraso los rivales cuando van despacio, en ms. */
   private rivalLag = 0;
@@ -310,6 +313,7 @@ export class LevelScene extends Phaser.Scene {
     this.bouncing = false;
     this.paving = undefined;
     this.tileSteps = undefined;
+    this.portraits = undefined;
     this.rivalLag = 0;
     this.friend = this.castle ? undefined : this.def.friends?.[this.level - 1];
     this.hideouts = undefined;
@@ -434,7 +438,7 @@ export class LevelScene extends Phaser.Scene {
     const grounded = body.blocked.down || body.touching.down;
     const rivals = this.power?.clock.active ? (this.power.rule.rivals ?? 1) : 1;
     if (rivals !== 1) this.rivalLag += delta * (1 - rivals);
-    for (const enemy of this.enemies) enemy.update(time - this.rivalLag);
+    for (const enemy of this.enemies) if (!this.portraits?.has(enemy)) enemy.update(time - this.rivalLag);
     this.now = time;
     this.grounded = grounded;
     this.settlePrizes();
@@ -745,7 +749,7 @@ export class LevelScene extends Phaser.Scene {
   private firstTouchingEnemy(): EnemyView | undefined {
     const body = this.fox.body;
     const fox = { x: body.x, y: body.y, w: body.width, h: body.height };
-    for (const e of this.enemies) for (const b of e.boxes()) if (overlaps(fox, b)) return e;
+    for (const e of this.enemies) if (!this.portraits?.has(e)) for (const b of e.boxes()) if (overlaps(fox, b)) return e;
     return undefined;
   }
 
@@ -753,7 +757,7 @@ export class LevelScene extends Phaser.Scene {
   private touchingEnemies(): EnemyView[] {
     const body = this.fox.body;
     const fox = { x: body.x, y: body.y, w: body.width, h: body.height };
-    return this.enemies.filter((e) => e.boxes().some((b) => overlaps(fox, b)));
+    return this.enemies.filter((e) => !this.portraits?.has(e) && e.boxes().some((b) => overlaps(fox, b)));
   }
 
   /**
@@ -761,6 +765,7 @@ export class LevelScene extends Phaser.Scene {
    * invencible se atraviesan y solo hacen su gesto al entrar en contacto.
    */
   private checkEnemies(time: number): void {
+    if (this.powerActs) this.portraits?.paint(this.enemies, this.fox.body);
     const shielded = this.shielded;
     if (shielded || powerPhase(time, this.powerStartedAt) !== 'off') {
       const touching = new Set(this.touchingEnemies());
@@ -1017,6 +1022,7 @@ export class LevelScene extends Phaser.Scene {
     this.power = { rule, view, clock };
     if (rule.paves) this.paving = new Paving(this, this.fox, this.world.spikes);
     if (rule.tiles) this.tileSteps = new TileSteps(this, this.fox);
+    if (rule.paints) this.portraits = new Portraits(this);
     // Tras la física, como lo que Rufo lleva puesto.
     const place = (): void => view.place(this.fox, this.faceLeft, this.now, clock, !this.grounded, this.powerWorking);
     this.events.on(Phaser.Scenes.Events.POST_UPDATE, place);

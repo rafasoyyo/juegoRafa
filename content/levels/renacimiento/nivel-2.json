@@ -1,0 +1,42 @@
+{
+  "ambient": "camino-carros",
+  "length": 157.62,
+  "steps": [
+    { "x": 22.6, "width": 3, "height": 1 },
+    { "x": 61.14, "width": 4, "height": 1 },
+    { "x": 101.88, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 24.1, "row": "low", "on": "step" },
+    { "x": 51.24, "row": "high" },
+    { "x": 52.44, "row": "low" },
+    { "x": 53.64, "row": "high" },
+    { "x": 63.14, "row": "low", "on": "step" },
+    { "x": 90.78, "row": "low" },
+    { "x": 91.98, "row": "low" },
+    { "x": 93.18, "row": "low" },
+    { "x": 94.38, "row": "low" },
+    { "x": 130.52, "row": "low" },
+    { "x": 131.72, "row": "low" },
+    { "x": 132.92, "row": "low" },
+    { "x": 140.92, "row": "high" },
+    { "x": 142.12, "row": "high" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "paint-studio", "x": 40.1 },
+    { "kind": "paint-studio", "x": 79.64 },
+    { "kind": "paint-studio", "x": 119.38 }
+  ],
+  "bocetos": [
+    { "x": 21.0, "dibujo": 7 },
+    { "x": 49.0, "dibujo": 8 },
+    { "x": 70.5, "dibujo": 1 },
+    { "x": 100.5, "dibujo": 5 },
+    { "x": 126.5, "dibujo": 9 }
+  ]
+}

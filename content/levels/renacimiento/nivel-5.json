@@ -1,0 +1,45 @@
+{
+  "ambient": "talleres",
+  "length": 185.2,
+  "steps": [
+    { "x": 84.3, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 129.9, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 85.8, "row": "low", "on": "step" },
+    { "x": 101.4, "row": "high" },
+    { "x": 102.6, "row": "high" },
+    { "x": 103.8, "row": "high" },
+    { "x": 131.3, "row": "low", "on": "platform" },
+    { "x": 132.5, "row": "low", "on": "platform" },
+    { "x": 167.3, "row": "low" },
+    { "x": 168.5, "row": "high" },
+    { "x": 169.7, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 48.3, "width": 3 },
+    { "x": 93.6, "width": 1 },
+    { "x": 140.2, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "mirror-bridge", "x": 29.4 },
+    { "kind": "mirror-bridge", "x": 72.5 },
+    { "kind": "mirror-bridge", "x": 118.1 },
+    { "kind": "mirror-bridge", "x": 155.0 }
+  ],
+  "alas": [
+    { "inicio": 42.2, "fin": 56.8 }
+  ],
+  "bocetos": [
+    { "x": 20.5, "dibujo": 10 },
+    { "x": 59.5, "dibujo": 9 },
+    { "x": 89.0, "dibujo": 11 },
+    { "x": 125.0, "dibujo": 14 },
+    { "x": 146.0, "dibujo": 8 }
+  ]
+}

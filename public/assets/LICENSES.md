@@ -93,8 +93,8 @@ Licencia: la del repositorio.
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
 | `svg/lalo.svg` | lienzo de diseño |
 | `svg/icon-album.svg`, `svg/icon-den.svg` | propios: botones del álbum de amigos y de la madriguera |
-| `svg/friends/<mundo>/*.svg` | propios: los 96 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
-| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg`, `svg/power/azulejo.svg`, `svg/power/escudo.svg` | propios: el poder de cada mundo |
+| `svg/friends/<mundo>/*.svg` | propios: los 108 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
+| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg`, `svg/power/azulejo.svg`, `svg/power/escudo.svg`, `svg/power/pincel.svg` | propios: el poder de cada mundo |
 | `svg/den/*.svg` | propios: los muebles de la madriguera (camas, lámparas, plantas, alfombras y juguetes) |
 | `svg/snail.svg` | derivado: caracol propio (distractor de la prueba de la bandera), en la paleta y el estilo del lienzo |
 | `svg/star-empty.svg` | lienzo de diseño |
@@ -204,7 +204,15 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 
 ### Mundo 9: el Renacimiento
 
-Todavía no hay ninguno.
+| Archivo | Origen |
+|---|---|
+| `svg/renacimiento-inventora.svg`, `svg/renacimiento-pintor.svg`, `svg/renacimiento-aprendiz.svg` | propios: la inventora, el pintor viajero y el aprendiz, personas inventadas |
+| `svg/renacimiento-lagartija.svg`, `svg/renacimiento-tornillo.svg`, `svg/renacimiento-gato.svg`, `svg/renacimiento-paloma.svg`, `svg/renacimiento-leon.svg`, `svg/renacimiento-bote.svg`, `svg/renacimiento-salpicadura.svg` | propios: los rivales del mundo 9, con la pintura que salpica el bote |
+| `svg/renacimiento-alas.svg`, `svg/renacimiento-perchero.svg`, `svg/renacimiento-toldo.svg`, `svg/renacimiento-caballete.svg`, `svg/renacimiento-paleta.svg` | propios: las alas de tela, sus percheros, los toldos de los fosos, el caballete de los bocetos y la paleta |
+| `svg/renacimiento-puente-arco.svg`, `svg/renacimiento-puente-recto.svg`, `svg/renacimiento-detalle-bola.svg`, `svg/renacimiento-detalle-farola.svg`, `svg/renacimiento-detalle-jarron.svg`, `svg/renacimiento-detalle-torre.svg` | propios: las medias pasarelas del reto del reflejo y sus detalles |
+| `svg/renacimiento-objetos.svg`, `svg/renacimiento-pintura.svg`, `svg/renacimiento-cuadros.svg`, `svg/renacimiento-maquinas.svg`, `svg/renacimiento-retratos.svg`, `svg/renacimiento-vistas.svg`, `svg/renacimiento-planos.svg`, `svg/renacimiento-paginas.svg` | propios: las hojas de dibujos de los retos, las pruebas y el cuaderno, sin copiar obras ni máquinas reales |
+| `svg/renacimiento-cipres.svg`, `svg/renacimiento-villa.svg`, `svg/renacimiento-olivo.svg`, `svg/renacimiento-trigo.svg`, `svg/renacimiento-carro.svg`, `svg/renacimiento-pino.svg`, `svg/renacimiento-puerta.svg`, `svg/renacimiento-puesto-pinturas.svg`, `svg/renacimiento-telas.svg`, `svg/renacimiento-puesto-fruta.svg`, `svg/renacimiento-taller.svg`, `svg/renacimiento-casa.svg`, `svg/renacimiento-casa-roja.svg`, `svg/renacimiento-barca.svg`, `svg/renacimiento-farol.svg`, `svg/renacimiento-puente.svg`, `svg/renacimiento-casas-noche.svg`, `svg/renacimiento-seto.svg`, `svg/renacimiento-fuente.svg`, `svg/renacimiento-estatua.svg`, `svg/renacimiento-arcada.svg`, `svg/renacimiento-tejado.svg`, `svg/renacimiento-palomar.svg`, `svg/renacimiento-andamio.svg`, `svg/renacimiento-grua.svg`, `svg/renacimiento-cupula.svg` | propios: los adornos de los 12 paisajes y del mapa |
+| `svg/renacimiento-obrador.svg`, `svg/renacimiento-medalla.svg`, `svg/renacimiento-icono.svg` | propios: el castillo del mundo 9 (el taller de la inventora), su medalla de las alas y el icono del selector |
 
 ### Mundo 10: los inventos
 
