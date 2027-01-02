@@ -1,0 +1,40 @@
+{
+  "ambient": "recuerdo-rio",
+  "length": 166.67,
+  "steps": [
+    { "x": 20.8, "width": 2, "height": 1 },
+    { "x": 22.8, "width": 2, "height": 2 },
+    { "x": 24.8, "width": 2, "height": 1 },
+    { "x": 89.78, "width": 4, "height": 1 },
+    { "x": 137.67, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "high" },
+    { "x": 13.9, "row": "low" },
+    { "x": 51.59, "row": "low" },
+    { "x": 52.79, "row": "low" },
+    { "x": 53.99, "row": "low" },
+    { "x": 55.19, "row": "low" },
+    { "x": 91.78, "row": "low", "on": "step" },
+    { "x": 100.68, "row": "low" },
+    { "x": 101.88, "row": "high" },
+    { "x": 103.08, "row": "low" },
+    { "x": 128.37, "row": "high" },
+    { "x": 129.57, "row": "high" },
+    { "x": 130.77, "row": "high" },
+    { "x": 147.57, "row": "low" },
+    { "x": 148.77, "row": "low" },
+    { "x": 149.97, "row": "low" },
+    { "x": 151.17, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "teach-robot", "x": 40.7 },
+    { "kind": "teach-robot", "x": 69.59 },
+    { "kind": "teach-robot", "x": 117.48 }
+  ],
+  "fotos": [
+    { "x": 80.78, "recuerdo": 2 }
+  ]
+}

@@ -8,14 +8,15 @@ import { RUN_SPEED, TILE } from '../levels/types';
 import { WORLDS } from '../worlds/registry';
 import { BOOST_HEIGHT, boostedJump } from './power';
 import {
+  fasterJump,
   FLY_CAP,
   FLY_RISE,
-  fasterJump,
   FOLD_BEFORE,
   foldZones,
   freeTrack,
   GLIDE_FALL,
   landsOn,
+  MAGNET_MS,
   PAVE_REACH,
   paveState,
   pickPowerBlock,
@@ -23,10 +24,10 @@ import {
   powerBlocks,
   PowerClock,
   powerRule,
-  WORLD_POWER_MS,
   TILE_STEP_W,
   tileStepFeet,
   type PowerEffect,
+  WORLD_POWER_MS,
 } from './world-power';
 
 const SVG = join(__dirname, '../../../public/assets/svg/power');
@@ -149,12 +150,22 @@ describe('efectos', () => {
   });
 
   it('los que no cambian el salto no se pliegan', () => {
-    for (const effect of ['stomp', 'calm'] as const) {
+    for (const effect of ['stomp', 'calm', 'magnet', 'orbit'] as const) {
       const c = clock(effect, [{ from: 0, to: 1000 }]);
       c.tick(500, 100, true, true);
       expect(c.folded).toBe(false);
       expect(c.air({ ...AIR, vy: 600, held: true, pressed: true })).toBeUndefined();
     }
+  });
+});
+
+describe('electroimán', () => {
+  it('alcanza un bloque desde más lejos que un cabezazo, pero no los que ya no se ven cerca', () => {
+    const { magnet } = POWER_RULES.magnet;
+    expect(magnet).toBeGreaterThan(2 * TILE);
+    expect(magnet).toBeLessThan(4 * TILE);
+    // Una fila entera se abre mientras Rufo pasa por debajo, aunque corra.
+    expect((MAGNET_MS / 1000) * RUN_SPEED).toBeLessThan(1.2 * TILE);
   });
 });
 

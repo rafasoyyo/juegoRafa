@@ -1,0 +1,41 @@
+{
+  "ambient": "via-tren",
+  "length": 163.79,
+  "steps": [
+    { "x": 40.93, "width": 2, "height": 1 },
+    { "x": 42.93, "width": 2, "height": 2 },
+    { "x": 97.86, "width": 3, "height": 1 },
+    { "x": 135.99, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "high" },
+    { "x": 15.1, "row": "low" },
+    { "x": 16.3, "row": "high" },
+    { "x": 59.83, "row": "low" },
+    { "x": 61.03, "row": "low" },
+    { "x": 62.23, "row": "low" },
+    { "x": 63.43, "row": "low" },
+    { "x": 88.56, "row": "high" },
+    { "x": 89.76, "row": "high" },
+    { "x": 90.96, "row": "high" },
+    { "x": 99.36, "row": "low", "on": "step" },
+    { "x": 125.49, "row": "low" },
+    { "x": 126.69, "row": "low" },
+    { "x": 127.89, "row": "low" },
+    { "x": 129.09, "row": "low" },
+    { "x": 145.89, "row": "high" },
+    { "x": 147.09, "row": "high" },
+    { "x": 148.29, "row": "high" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "gears", "x": 30.7 },
+    { "kind": "gears", "x": 77.83 },
+    { "kind": "gears", "x": 114.76 }
+  ],
+  "relojes": [
+    { "x": 52.13, "hora": 3 }
+  ]
+}

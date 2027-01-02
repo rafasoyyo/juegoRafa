@@ -1,0 +1,41 @@
+{
+  "ambient": "invernadero-espacial",
+  "length": 165.6,
+  "steps": [
+    { "x": 40.6, "width": 2, "height": 1 },
+    { "x": 42.6, "width": 2, "height": 2 },
+    { "x": 100.0, "width": 3, "height": 1 },
+    { "x": 137.8, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "high" },
+    { "x": 15.1, "row": "low" },
+    { "x": 16.3, "row": "high" },
+    { "x": 62.3, "row": "low" },
+    { "x": 63.5, "row": "low" },
+    { "x": 64.7, "row": "low" },
+    { "x": 65.9, "row": "low" },
+    { "x": 90.7, "row": "high" },
+    { "x": 91.9, "row": "high" },
+    { "x": 93.1, "row": "high" },
+    { "x": 101.5, "row": "low", "on": "step" },
+    { "x": 127.3, "row": "low" },
+    { "x": 128.5, "row": "low" },
+    { "x": 129.7, "row": "low" },
+    { "x": 130.9, "row": "low" },
+    { "x": 147.7, "row": "high" },
+    { "x": 148.9, "row": "high" },
+    { "x": 150.1, "row": "high" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "arrow-robot", "x": 30.7 },
+    { "kind": "arrow-robot", "x": 80.3 },
+    { "kind": "arrow-robot", "x": 116.9 }
+  ],
+  "constelaciones": [
+    { "x": 51.0, "forma": 3 }
+  ]
+}

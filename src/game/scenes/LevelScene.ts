@@ -41,8 +41,11 @@ import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike }
 import { blocksBoost, boostedJump, FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
 import { POWER_ART, powerKey, PowerView } from '../power/power-views';
 import { Paving } from '../power/paving';
+import { Echo } from '../power/echo';
+import { Orbits } from '../power/orbits';
+import { Portraits } from '../power/portraits';
 import { TileSteps } from '../power/tile-steps';
-import { fasterJump, feetAbove, foldZones, landsOn, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
+import { fasterJump, feetAbove, foldZones, landsOn, MAGNET_MS, pickPowerBlock, PowerClock, powerRule, WORLD_POWER_WARN_MS, type PowerRule } from '../power/world-power';
 import { foxBodyFit } from '../fox-body';
 import { stepCount } from '../physics-steps';
 import { activeAge, saveActive } from '../profile/active';
@@ -215,9 +218,15 @@ export class LevelScene extends Phaser.Scene {
   /** Poder del mundo (`power/world-power.ts`): su regla, su reloj y su dibujo. En el castillo no hay. */
   private power?: { rule: PowerRule; clock: PowerClock; view: PowerView };
   private powerWorking = false;
+  /** Hasta cuándo espera el electroimán para abrir otro bloque. */
+  private magnetAt = -Infinity;
   /** Losas sobre los fosos y el salto del poder que corre (`drive`). */
   private paving?: Paving;
   private tileSteps?: TileSteps;
+  /** Retratos del poder `paint`. */
+  private portraits?: Portraits;
+  private echo?: Echo;
+  private orbits?: Orbits;
   private faster: { from?: Readonly<JumpProfile>; jump: Readonly<JumpProfile> } = { jump: NORMAL_JUMP };
   /** Lo que llevan de retraso los rivales cuando van despacio, en ms. */
   private rivalLag = 0;
@@ -305,11 +314,15 @@ export class LevelScene extends Phaser.Scene {
     this.prizes = [];
     this.power = undefined;
     this.powerWorking = false;
+    this.magnetAt = -Infinity;
     this.lifted = 0;
     this.bounces = 0;
     this.bouncing = false;
     this.paving = undefined;
     this.tileSteps = undefined;
+    this.portraits = undefined;
+    this.echo = undefined;
+    this.orbits = undefined;
     this.rivalLag = 0;
     this.friend = this.castle ? undefined : this.def.friends?.[this.level - 1];
     this.hideouts = undefined;
@@ -406,7 +419,7 @@ export class LevelScene extends Phaser.Scene {
       outfit: session.outfit,
       foxSize: FOX_SIZE,
       burrowMouth: { x: burrow.x + 10, y: burrow.y - 40 },
-      lalo: new LaloFlyer(this, () => this.hudLalo),
+      lalo: new LaloFlyer(this, () => this.hudLalo, this.def.suit?.goggles),
       rainbow,
       hop: () => {
         this.fox.setVelocityY(-JUMP_SPEED * 0.75);
@@ -434,7 +447,9 @@ export class LevelScene extends Phaser.Scene {
     const grounded = body.blocked.down || body.touching.down;
     const rivals = this.power?.clock.active ? (this.power.rule.rivals ?? 1) : 1;
     if (rivals !== 1) this.rivalLag += delta * (1 - rivals);
-    for (const enemy of this.enemies) enemy.update(time - this.rivalLag);
+    this.echo?.tick(time, body);
+    for (const enemy of this.enemies) if (!this.caught(enemy)) enemy.update(time - this.rivalLag - (this.echo?.lag(enemy) ?? 0));
+    this.orbits?.update(this.enemies, body, time - this.rivalLag, delta, this.powerActs && !this.finished);
     this.now = time;
     this.grounded = grounded;
     this.settlePrizes();
@@ -522,6 +537,11 @@ export class LevelScene extends Phaser.Scene {
     this.fox.setMaxVelocity(Math.max(MAX_VELOCITY.x, jump.run), jump.maxFall);
   }
 
+  /** Un poder tiene quieto o se ha llevado a este rival: ni sigue su camino ni pincha. */
+  private caught(enemy: EnemyView): boolean {
+    return (this.portraits?.has(enemy) ?? false) || (this.orbits?.has(enemy) ?? false) || (this.echo?.has(enemy) ?? false);
+  }
+
   /** El poder del mundo dura y no está plegado. */
   private get powerActs(): boolean {
     return this.power !== undefined && this.power.clock.active && !this.power.clock.folded;
@@ -549,7 +569,7 @@ export class LevelScene extends Phaser.Scene {
       fox: this.fox,
       world: this.world,
       band: ageBand(activeAge()),
-      lalo: new LaloFlyer(this, () => this.hudLalo),
+      lalo: new LaloFlyer(this, () => this.hudLalo, this.def.suit?.goggles),
       pressed: this.pressed,
       get grounded() {
         return scene.grounded;
@@ -690,7 +710,7 @@ export class LevelScene extends Phaser.Scene {
   private buildChallenges(): void {
     const data = this.world.challenges;
     if (data.length === 0) return;
-    const lalo = new LaloFlyer(this, () => this.hudLalo);
+    const lalo = new LaloFlyer(this, () => this.hudLalo, this.def.suit?.goggles);
     const hooks = {
       lalo,
       reward: (count: number, x: number, y: number) => this.rainCookies(count, x, y),
@@ -745,7 +765,7 @@ export class LevelScene extends Phaser.Scene {
   private firstTouchingEnemy(): EnemyView | undefined {
     const body = this.fox.body;
     const fox = { x: body.x, y: body.y, w: body.width, h: body.height };
-    for (const e of this.enemies) for (const b of e.boxes()) if (overlaps(fox, b)) return e;
+    for (const e of this.enemies) if (!this.caught(e)) for (const b of e.boxes()) if (overlaps(fox, b)) return e;
     return undefined;
   }
 
@@ -753,7 +773,7 @@ export class LevelScene extends Phaser.Scene {
   private touchingEnemies(): EnemyView[] {
     const body = this.fox.body;
     const fox = { x: body.x, y: body.y, w: body.width, h: body.height };
-    return this.enemies.filter((e) => e.boxes().some((b) => overlaps(fox, b)));
+    return this.enemies.filter((e) => !this.caught(e) && e.boxes().some((b) => overlaps(fox, b)));
   }
 
   /**
@@ -761,6 +781,7 @@ export class LevelScene extends Phaser.Scene {
    * invencible se atraviesan y solo hacen su gesto al entrar en contacto.
    */
   private checkEnemies(time: number): void {
+    if (this.powerActs) this.portraits?.paint(this.enemies, this.fox.body);
     const shielded = this.shielded;
     if (shielded || powerPhase(time, this.powerStartedAt) !== 'off') {
       const touching = new Set(this.touchingEnemies());
@@ -1017,8 +1038,14 @@ export class LevelScene extends Phaser.Scene {
     this.power = { rule, view, clock };
     if (rule.paves) this.paving = new Paving(this, this.fox, this.world.spikes);
     if (rule.tiles) this.tileSteps = new TileSteps(this, this.fox);
+    if (rule.paints) this.portraits = new Portraits(this);
+    if (rule.echo) this.echo = new Echo(this, rule.echo);
+    if (rule.orbits) this.orbits = new Orbits();
     // Tras la física, como lo que Rufo lleva puesto.
-    const place = (): void => view.place(this.fox, this.faceLeft, this.now, clock, !this.grounded, this.powerWorking);
+    const place = (): void => {
+      view.place(this.fox, this.faceLeft, this.now, clock, !this.grounded, this.powerWorking);
+      this.echo?.place(this.fox, this.now, this.powerActs, Math.min(1, clock.left / WORLD_POWER_WARN_MS));
+    };
     this.events.on(Phaser.Scenes.Events.POST_UPDATE, place);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.POST_UPDATE, place));
   }
@@ -1045,13 +1072,15 @@ export class LevelScene extends Phaser.Scene {
       else if (!this.wasGrounded) this.bounceUp(this.jump.speed);
     }
     if (rule.stomp && grounded && !this.wasGrounded && this.fallSpeed > 300) this.stomp(rule.stomp);
+    if (rule.magnet && this.powerActs && this.now >= this.magnetAt) this.attract(rule.magnet);
+    if (this.powerActs) this.echo?.act(this.now, delta, body, this.faceLeft ? -1 : 1, this.enemies, this.blockImages, BLOCK_SIZE, this.echoHit);
     if (airJump && free && this.powerActs && this.tileSteps) {
       this.tileSteps.place();
       this.jumpBufferedAt = -Infinity;
       this.fallSpeed = 0;
     }
     const vy = !grounded && free ? clock.air({ vy: body.velocity.y, feet: feetAbove(body.bottom), held, pressed: airJump, jump: this.jump.speed }) : undefined;
-    const working = vy !== undefined || (this.tileSteps?.under(body.x, body.width) ?? false) || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
+    const working = vy !== undefined || this.now < this.magnetAt || (this.orbits?.count ?? 0) > 0 || (this.tileSteps?.under(body.x, body.width) ?? false) || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
     if (vy !== undefined) {
       if (airJump || !this.powerWorking) audio.sfx('float');
       if (airJump) this.jumpBufferedAt = -Infinity;
@@ -1069,6 +1098,23 @@ export class LevelScene extends Phaser.Scene {
     const { x } = this.fox;
     for (const dir of [-1, 1]) this.puffDust(dir);
     for (const block of this.blockImages) if (Math.abs(block.x - x) <= reach) this.openBlock(block);
+  }
+
+  private readonly echoHit = (block: Phaser.Physics.Arcade.Image): void => this.openBlock(block, true);
+
+  /** Electroimán: abre el bloque «?» más cercano, a `reach` px o menos, y su galleta vuela hasta Rufo. */
+  private attract(reach: number): void {
+    let near: Phaser.Physics.Arcade.Image | undefined;
+    let best = reach;
+    for (const block of this.blockImages) {
+      const far = Math.abs(block.x - this.fox.x);
+      if (far > best || block.getData('used')) continue;
+      near = block;
+      best = far;
+    }
+    if (!near || this.finished) return;
+    this.magnetAt = this.now + MAGNET_MS;
+    this.openBlock(near, true);
   }
 
   /** Matas del amigo y todo lo que responde al dedo: Rufo, las plantas, las nubes. */
@@ -1323,7 +1369,7 @@ export class LevelScene extends Phaser.Scene {
     for (let i = 0; i < SPARKLE_POOL; i++) {
       this.sparkles.push(this.add.image(0, 0, 'sparkle').setDepth(12).setActive(false).setVisible(false));
     }
-    this.wear = new FoxWear(this, session.outfit, FOX_SIZE).setDepth(11, 8);
+    this.wear = new FoxWear(this, session.outfit, FOX_SIZE, this.def.suit?.helmet).setDepth(11, 8);
     this.wear.place(this.fox, 'idle');
     // La física mueve a Rufo después de `update`: lo que lleva y las piernas se colocan entonces, o irían un
     // fotograma por detrás al correr.
@@ -1350,7 +1396,7 @@ export class LevelScene extends Phaser.Scene {
   }
 
   /** El bloque «?» da su galleta y lo que esconda, una sola vez. */
-  private openBlock(block: Phaser.Physics.Arcade.Image): void {
+  private openBlock(block: Phaser.Physics.Arcade.Image, pulled = false): void {
     if (this.finished || block.getData('used')) return;
     block.setData('used', true);
     audio.sfx('block');
@@ -1359,7 +1405,8 @@ export class LevelScene extends Phaser.Scene {
     this.tweens.add({ targets: block, y: block.y - 14, duration: 80, yoyo: true });
 
     const cookie = this.add.image(block.x, block.y - BLOCK_SIZE / 2 - 20, 'cookie').setDepth(6);
-    this.tweens.add({ targets: cookie, y: cookie.y - 110, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => cookie.destroy() });
+    if (pulled) this.pullCookie(cookie);
+    else this.tweens.add({ targets: cookie, y: cookie.y - 110, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => cookie.destroy() });
 
     this.blocksHit += 1;
     this.cookies += 1;
@@ -1376,6 +1423,20 @@ export class LevelScene extends Phaser.Scene {
       });
     }
     if (this.features.length > 0) for (const f of this.features) f.onBlock?.(this.blockImages.indexOf(block));
+  }
+
+  /** La galleta que atrae el electroimán va hasta Rufo, aunque se mueva. */
+  private pullCookie(cookie: Phaser.GameObjects.Image): void {
+    const { x, y } = cookie;
+    const trip = { t: 0 };
+    this.tweens.add({
+      targets: trip,
+      t: 1,
+      duration: 420,
+      ease: 'Quad.easeIn',
+      onUpdate: () => cookie.setPosition(x + (this.fox.x - x) * trip.t, y + (this.fox.y - 70 - y) * trip.t).setScale(1 - 0.5 * trip.t),
+      onComplete: () => cookie.destroy(),
+    });
   }
 
   private onGoal(): void {
@@ -1438,7 +1499,7 @@ export class LevelScene extends Phaser.Scene {
     this.progress = { container, fill, fillW: -1, face, barW };
 
     this.counter = cookieCounter(this, 0, 0, 0);
-    const lalo = drawLalo(this, 32, 140);
+    const lalo = drawLalo(this, 32, 140, { goggles: this.def.suit?.goggles });
     this.hudLalo = lalo.list[0] as Phaser.GameObjects.Image;
 
     for (const obj of [this.home, container, this.counter.container, lalo]) fixToCamera(obj.setDepth(HUD_DEPTH));

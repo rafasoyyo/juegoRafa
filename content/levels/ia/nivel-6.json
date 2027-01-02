@@ -1,0 +1,43 @@
+{
+  "ambient": "recuerdo-arcos",
+  "length": 191.88,
+  "steps": [
+    { "x": 129.19, "width": 3, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 48.9, "width": 3, "height": 1.45 },
+    { "x": 53.1, "width": 3, "height": 1.45 },
+    { "x": 57.3, "width": 3, "height": 1.45 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 50.4, "row": "low", "on": "platform" },
+    { "x": 54.6, "row": "low", "on": "platform" },
+    { "x": 58.8, "row": "low", "on": "platform" },
+    { "x": 91.59, "row": "high" },
+    { "x": 92.79, "row": "high" },
+    { "x": 93.99, "row": "high" },
+    { "x": 164.48, "row": "low" },
+    { "x": 165.68, "row": "low" },
+    { "x": 166.88, "row": "low" },
+    { "x": 168.08, "row": "low" },
+    { "x": 175.18, "row": "high" },
+    { "x": 176.38, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 40.8, "width": 2 },
+    { "x": 83.99, "width": 1 },
+    { "x": 138.29, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "fix-robot", "x": 29.2 },
+    { "kind": "teach-robot", "x": 73.9 },
+    { "kind": "fix-robot", "x": 117.59 },
+    { "kind": "teach-robot", "x": 153.89 }
+  ],
+  "fotos": [
+    { "x": 101.39, "recuerdo": 6 }
+  ]
+}

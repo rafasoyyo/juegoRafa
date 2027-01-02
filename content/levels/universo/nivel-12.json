@@ -1,0 +1,47 @@
+{
+  "ambient": "puerta-constelaciones",
+  "length": 235.4,
+  "steps": [],
+  "platforms": [
+    { "x": 162.5, "width": 4, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 163.3, "row": "low", "on": "platform" },
+    { "x": 164.5, "row": "low", "on": "platform" },
+    { "x": 165.7, "row": "low", "on": "platform" },
+    { "x": 215.9, "row": "high" },
+    { "x": 217.1, "row": "low" },
+    { "x": 218.3, "row": "high" },
+    { "x": 219.5, "row": "low" },
+    { "x": 220.7, "row": "high" },
+    { "x": 221.9, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 21.7, "width": 2 },
+    { "x": 55.9, "width": 2.5 },
+    { "x": 84.8, "width": 2 },
+    { "x": 113.2, "width": 3 },
+    { "x": 172.6, "width": 2 },
+    { "x": 206.8, "width": 2.5 }
+  ],
+  "challenges": [
+    { "kind": "shuttle", "x": 37.3 },
+    { "kind": "arrow-robot", "x": 72.0 },
+    { "kind": "ship-lights", "x": 103.6 },
+    { "kind": "asteroids", "x": 137.3 },
+    { "kind": "shuttle", "x": 188.2 }
+  ],
+  "gravedad": [
+    { "demo": 0 }
+  ],
+  "flotantes": [
+    { "x": 85.8, "y": 1.4, "dx": 2.2, "dy": 0 },
+    { "x": 161.3, "y": 1.4, "dx": 0, "dy": 1.1 }
+  ],
+  "constelaciones": [
+    { "x": 122.3, "forma": 3 }
+  ]
+}

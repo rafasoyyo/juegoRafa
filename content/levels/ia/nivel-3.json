@@ -1,0 +1,39 @@
+{
+  "ambient": "recuerdo-volcan",
+  "length": 163.57,
+  "steps": [
+    { "x": 39.69, "width": 2, "height": 1 },
+    { "x": 41.69, "width": 3, "height": 2 },
+    { "x": 116.87, "width": 3, "height": 1 },
+    { "x": 135.87, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 51.49, "row": "high" },
+    { "x": 52.69, "row": "low" },
+    { "x": 53.89, "row": "high" },
+    { "x": 78.98, "row": "low" },
+    { "x": 80.18, "row": "low" },
+    { "x": 81.38, "row": "low" },
+    { "x": 82.58, "row": "low" },
+    { "x": 118.37, "row": "low", "on": "step" },
+    { "x": 126.67, "row": "high" },
+    { "x": 127.87, "row": "high" },
+    { "x": 129.07, "row": "high" },
+    { "x": 145.67, "row": "low" },
+    { "x": 146.87, "row": "low" },
+    { "x": 148.07, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "teach-robot", "x": 29.4 },
+    { "kind": "teach-robot", "x": 68.19 },
+    { "kind": "teach-robot", "x": 106.58 }
+  ],
+  "fotos": [
+    { "x": 90.18, "recuerdo": 3 }
+  ]
+}

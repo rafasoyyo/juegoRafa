@@ -5,6 +5,7 @@
 
 import Phaser from 'phaser';
 import { COLORS } from '../config';
+import { wearGoggles } from '../ui/characters';
 
 const DEPTH = 20;
 const FLY_MS = 650;
@@ -20,6 +21,8 @@ export class LaloFlyer {
     private readonly scene: Phaser.Scene,
     /** Imagen de Lalo del HUD (se oculta mientras vuela). */
     private readonly hudLalo: () => Phaser.GameObjects.Image | undefined,
+    /** Gafas del mundo (`WorldDef.suit`). */
+    private readonly gogglesKey?: string,
   ) {}
 
   get flying(): boolean {
@@ -38,6 +41,7 @@ export class LaloFlyer {
       const from = this.hudPoint();
       this.lalo = this.scene.add.image(from.x, from.y, 'lalo').setDepth(DEPTH);
       this.hudLalo()?.setAlpha(0);
+      if (this.gogglesKey) wearGoggles(this.scene, this.lalo, this.gogglesKey);
     }
     this.scene.tweens.killTweensOf(this.lalo);
     this.flap = this.scene.tweens.add({ targets: this.lalo, scaleY: 0.92, duration: 140, yoyo: true, repeat: -1 });

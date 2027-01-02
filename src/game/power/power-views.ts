@@ -44,6 +44,11 @@ const VIEWS: Readonly<Record<PowerEffect, EffectView>> = {
   tiles: { width: 66, depth: 9.5, place: (img, p, s) => img.setPosition(p.x - p.side * 62, p.y - 84 + Math.sin(p.time / 260) * 7).setAngle(Math.sin(p.time / 420) * 14).setScale(s * (p.working ? 1.15 : 1)) },
   // Tumbado bajo los pies: se ve casi de canto y, al rebotar, enseña la cara.
   bounce: { width: 118, depth: 11.2, place: (img, p, s) => img.setPosition(p.x, p.y - (p.airborne ? 0 : 9) + (p.airborne ? 6 : Math.sin(p.time / 90) * 1.5)).setAngle(p.airborne ? 0 : Math.sin(p.time / 140) * 3).setScale(s, s * (p.airborne ? 0.42 : 0.3)) },
+  paint: { width: 92, depth: 11.2, place: (img, p, s) => img.setPosition(p.x + p.side * 46, p.y - 62 + Math.sin(p.time / 180) * 3).setAngle(p.side * (22 + Math.sin(p.time / 150) * 12)).setScale(s * p.side, s) },
+  magnet: { width: 78, depth: 11.2, place: (img, p, s) => img.setPosition(p.x + p.side * 48, p.y - 84 + Math.sin(p.time / 240) * 5).setAngle(p.side * 12 + Math.sin(p.time / (p.working ? 40 : 300)) * (p.working ? 4 : 3)).setScale(s * (p.working ? 1.12 : 1)) },
+  // Alrededor de la cintura, por detrás: las lunas pasan por él.
+  orbit: { width: 190, depth: 7.8, place: (img, p, s) => img.setPosition(p.x, p.y - 58 + Math.sin(p.time / 260) * 3).setAngle(Math.sin(p.time / 520) * 5).setScale(s * (p.working ? 1.25 + Math.sin(p.time / 110) * 0.04 : 1)) },
+  echo: { width: 58, depth: 11.2, place: (img, p, s) => img.setPosition(p.x - p.side * 46, p.y - 96 + Math.sin(p.time / 240) * 5).setAngle(Math.sin(p.time / 420) * 8).setScale(s * (1 + Math.sin(p.time / 190) * 0.05)) },
 };
 
 /** Plegado: pequeño y apagado, a la espalda. */

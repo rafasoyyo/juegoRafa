@@ -4,6 +4,13 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 ## Próxima versión
 
+- Un mundo nuevo, **El cuaderno del inventor** (mirar y representar: colores, reflejos y puntos de vista), en el Renacimiento, con 12 niveles y un castillo. Se abre al superar el nivel 12 del torneo de la mesa redonda, a cualquier edad. Trae alas de tela para planear, dibujos que se pintan al pasar y un pincel mágico que convierte a los rivales en cuadros.
+- Un mundo nuevo, **El gran reloj** (las horas, las máquinas y lo que pasa después), con los inventos y la revolución industrial: 12 niveles y un castillo. Se abre al superar el nivel 12 del mundo 9. Trae engranajes que abren puertas, puentes que encienden la luz, trenes que salen a su hora, cintas que llevan a Rufo, ruedas que lo suben y un electroimán que abre los bloques «?» al pasar cerca.
+- Un mundo nuevo, **El universo** (orientarse, dar órdenes en orden y deducir), de la base de lanzamiento a la puerta de las constelaciones: 12 niveles y un castillo. Se abre al superar el nivel 12 del mundo 10. Trae gravedad baja para saltar más alto y más despacio, un robot que se mueve con flechas, asteroides que llevan a Rufo, constelaciones que se encienden al saltar y un anillo que pone a los rivales a girar como lunas.
+- El último mundo del viaje, **Los recuerdos del robot** (enseñar con ejemplos, encontrar el error y descubrir la regla), con 12 niveles y un castillo. Se abre al superar el nivel 12 del mundo 11, a cualquier edad. Vuelve a las épocas del viaje con un robot que aprende de Rufo e imita sus saltos, una cámara en cada nivel, un eco de luz que repite sus saltos y un final en la madriguera.
+
+## 1.4.0 (2 de enero de 2027)
+
 - Dos mundos nuevos, con 12 niveles y un castillo cada uno. Cada uno se abre al superar el nivel 12 del mundo anterior, a cualquier edad:
   - **La estrella de azulejos** (sumar, restar y equilibrar), con los árabes: azulejos mágicos para subir por el aire y surtidores que elevan.
   - **El torneo de la mesa redonda** (partes iguales, mitades y dobles), con los caballeros: tramos a caballo para ensartar anillas y un escudo que rebota sobre los rivales.
