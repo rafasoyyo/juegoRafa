@@ -119,8 +119,11 @@ export const RIO: WorldDef = {
   enemies: ENEMIES,
   course: COURSE,
   horizonRainbow: false,
+  friends: ['nutria', 'pato', 'mapache', 'castor', 'libelula', 'cisne', 'garza', 'triton', 'vaca', 'caracol', 'gaviota', 'pelicano'],
+  bush: { leaf: 0x4fae6e, dark: 0x33895a },
+  power: { effect: 'bubble', item: 'pompa' },
   map: MAP,
-  selector: { color: 0xe3f2fd, shadow: 0xb9d9ef, icon: 'icon-ten-frame', iconSize: 104 },
+  selector: { color: 0xe3f2fd, shadow: 0xb9d9ef, icon: 'icon-river', iconSize: 78 },
   // Abierto con 6 años o más; con menos, al llegar al nivel 12 del mundo 1 (hecho o pendiente).
   castle: CASTLE,
   gate: { openAge: 6, after: { world: 'arcoiris', level: 12 } },

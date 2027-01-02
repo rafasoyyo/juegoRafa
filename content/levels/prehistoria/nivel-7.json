@@ -1,0 +1,36 @@
+{
+  "ambient": "ventisca",
+  "length": 187.9,
+  "steps": [
+    { "x": 84.2, "width": 4, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 134.2, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 75.5, "row": "high" },
+    { "x": 76.7, "row": "high" },
+    { "x": 86.2, "row": "high", "on": "step" },
+    { "x": 103.7, "row": "low" },
+    { "x": 104.9, "row": "low" },
+    { "x": 135.7, "row": "low", "on": "platform" },
+    { "x": 136.8, "row": "low", "on": "platform" },
+    { "x": 175.2, "row": "high" },
+    { "x": 176.4, "row": "high" },
+    { "x": 177.7, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 44.5, "width": 2 },
+    { "x": 95.2, "width": 1 },
+    { "x": 166.8, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "mammoth", "x": 25.7, "demo": true },
+    { "kind": "trunk", "x": 61.0 },
+    { "kind": "mammoth", "x": 119.9 },
+    { "kind": "trunk", "x": 152.8 }
+  ]
+}

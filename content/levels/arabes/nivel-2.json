@@ -1,0 +1,44 @@
+{
+  "ambient": "oasis",
+  "length": 176.0,
+  "steps": [
+    { "x": 25.6, "width": 3, "height": 1 },
+    { "x": 74.8, "width": 4, "height": 1 },
+    { "x": 158.0, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 27.1, "row": "low", "on": "step" },
+    { "x": 35.7, "row": "low" },
+    { "x": 36.9, "row": "low" },
+    { "x": 38.1, "row": "low" },
+    { "x": 65.3, "row": "low" },
+    { "x": 66.5, "row": "low" },
+    { "x": 67.7, "row": "low" },
+    { "x": 76.8, "row": "low", "on": "step" },
+    { "x": 118.9, "row": "high" },
+    { "x": 120.1, "row": "high" },
+    { "x": 121.3, "row": "high" },
+    { "x": 148.5, "row": "low" },
+    { "x": 149.7, "row": "low" },
+    { "x": 150.9, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "souk-scale", "x": 52.7 },
+    { "kind": "souk-scale", "x": 92.9 },
+    { "kind": "souk-scale", "x": 135.9 }
+  ],
+  "melodia": [
+    { "x": 13.1, "height": 0.8 },
+    { "x": 14.35, "height": 1.14 },
+    { "x": 15.6, "height": 1.49 },
+    { "x": 16.85, "height": 1.83 },
+    { "x": 18.1, "height": 2.17 },
+    { "x": 105.9, "height": 2.51 },
+    { "x": 107.15, "height": 1.83 },
+    { "x": 108.4, "height": 2.51 },
+    { "x": 109.65, "height": 1.83 },
+    { "x": 110.9, "height": 1.14 }
+  ]
+}

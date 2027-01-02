@@ -69,6 +69,8 @@ function fill(progress: GameState): void {
   session.owned = progress.owned;
   session.outfit = progress.outfit;
   session.seen = progress.seen;
+  session.friends = progress.friends;
+  session.den = progress.den;
 }
 
 /** Elige un perfil guardado y carga su progreso. Devuelve `false` si ya no se puede leer. */

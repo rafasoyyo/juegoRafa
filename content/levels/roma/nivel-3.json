@@ -1,0 +1,35 @@
+{
+  "ambient": "mercado-romano",
+  "length": 169.5,
+  "steps": [
+    { "x": 43.8, "width": 4, "height": 1 },
+    { "x": 98.8, "width": 3, "height": 1 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "high" },
+    { "x": 13.9, "row": "high" },
+    { "x": 15.1, "row": "high" },
+    { "x": 45.2, "row": "high", "on": "step" },
+    { "x": 46.4, "row": "high", "on": "step" },
+    { "x": 56.9, "row": "low" },
+    { "x": 58.1, "row": "low" },
+    { "x": 87.3, "row": "low" },
+    { "x": 88.5, "row": "low" },
+    { "x": 89.7, "row": "low" },
+    { "x": 100.3, "row": "high", "on": "step" },
+    { "x": 110.9, "row": "high" },
+    { "x": 112.1, "row": "high" },
+    { "x": 141.3, "row": "low" },
+    { "x": 142.5, "row": "low" },
+    { "x": 152.1, "row": "high" },
+    { "x": 153.3, "row": "high" },
+    { "x": 154.5, "row": "high" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "legion-rows", "x": 31.7 },
+    { "kind": "legion-rows", "x": 74.7 },
+    { "kind": "legion-rows", "x": 128.7 }
+  ]
+}

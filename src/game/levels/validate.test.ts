@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GRAVITY, JUMP_SPEED } from '../level-course';
-import { challengeZone, GEYSER_STEP, GEYSER_STONE_W, geyserStoneX, RUN_SPEED, TILE, type LevelData } from './types';
+import { challengeZone } from './challenge-shapes';
+import { GEYSER_STEP, GEYSER_STONE_W, geyserStoneX, RUN_SPEED, TILE, type LevelData } from './types';
 import { RULES, validateLevel } from './validate';
 
 /** Nivel corto y válido: salida en la baldosa 6, bandera en la 56. */
