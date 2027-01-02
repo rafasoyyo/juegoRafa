@@ -6,7 +6,8 @@
  */
 
 import { flagTile } from './parse';
-import { CHALLENGE_SHAPES, RUN_SPEED, START_TILE, TILE, type LevelData } from './types';
+import { CHALLENGE_SHAPES } from './challenge-shapes';
+import { RUN_SPEED, START_TILE, TILE, type LevelData } from './types';
 
 /**
  * Segundos extra por cada elemento al jugar con calma: pararse, colocarse, saltar, subir y bajar. Los de
@@ -30,7 +31,9 @@ export function estimateDuration(level: LevelData): Duration {
     CALM_SECONDS.step * level.steps.length +
     CALM_SECONDS.spikes * level.spikes.length +
     level.challenges.reduce((sum, c) => sum + CHALLENGE_SHAPES[c.kind].calmSeconds, 0);
-  return { fastS, calmS };
+  // Las novedades del nivel suman o restan lo suyo.
+  const extra = (level.features ?? []).map((f) => f.shape.seconds?.(f.data, level) ?? { fast: 0, calm: 0 });
+  return { fastS: extra.reduce((s, e) => s + e.fast, fastS), calmS: extra.reduce((s, e) => s + e.calm, calmS) };
 }
 
 /** Límites de duración de un nivel (cada mundo da los suyos en `CourseRules.durationLimits`). */

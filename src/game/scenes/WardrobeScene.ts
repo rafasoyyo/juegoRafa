@@ -4,7 +4,7 @@ import { COLORS, GAME_H, MAX_W } from '../config';
 import { saveActive } from '../profile/active';
 import { ITEMS, itemPrice, withItem, type ColorId, type ItemId, type Outfit, type Slot } from '../outfit';
 import { buyItem, savedShare, session, wearItem } from '../state';
-import { drawFox, itemTexture } from '../ui/characters';
+import { drawFox, itemTexture, ticklish } from '../ui/characters';
 import { furTexture } from '../ui/fox-colors';
 import { digits, fitImage, RoundButton } from '../ui/round-button';
 import { SHOP_GAP, shopGrid } from '../ui/shop-grid';
@@ -122,6 +122,7 @@ export class WardrobeScene extends Phaser.Scene {
     if (!this.celebrating) {
       const fox = drawFox(this, FOX_X, FOX_Y, 'idle', this.shownOutfit(), FOX_SIZE);
       this.tweens.add({ targets: fox, scaleY: 1.025, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      ticklish(this, fox, FOX_SIZE);
     }
     if (this.trying) this.buildBuyButton(this.trying);
   }

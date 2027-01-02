@@ -1,0 +1,34 @@
+{
+  "ambient": "puerto-romano",
+  "length": 159.3,
+  "steps": [],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 47.5, "row": "high" },
+    { "x": 48.7, "row": "high" },
+    { "x": 49.9, "row": "high" },
+    { "x": 59.5, "row": "low" },
+    { "x": 60.7, "row": "low" },
+    { "x": 89.9, "row": "high" },
+    { "x": 91.1, "row": "high" },
+    { "x": 100.7, "row": "low" },
+    { "x": 101.9, "row": "low" },
+    { "x": 103.1, "row": "low" },
+    { "x": 132.3, "row": "low" },
+    { "x": 133.5, "row": "low" },
+    { "x": 143.1, "row": "high" },
+    { "x": 144.3, "row": "high" }
+  ],
+  "spikes": [],
+  "ingeniera": [
+    { "x": 21.2 }
+  ],
+  "challenges": [
+    { "kind": "legion-rows", "x": 34.9, "demo": true },
+    { "kind": "legion-rows", "x": 77.3 },
+    { "kind": "legion-rows", "x": 119.7 }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "ambient": "alfareria",
+  "length": 182.1,
+  "steps": [
+    { "x": 124.9, "width": 4, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 78.3, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 48.2, "row": "high" },
+    { "x": 49.4, "row": "high" },
+    { "x": 50.6, "row": "high" },
+    { "x": 79.7, "row": "low", "on": "platform" },
+    { "x": 80.9, "row": "low", "on": "platform" },
+    { "x": 116.1, "row": "low" },
+    { "x": 117.3, "row": "low" },
+    { "x": 126.3, "row": "high", "on": "step" },
+    { "x": 127.5, "row": "high", "on": "step" },
+    { "x": 164.7, "row": "low" },
+    { "x": 165.9, "row": "low" },
+    { "x": 167.1, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 39.6, "width": 1 },
+    { "x": 89.4, "width": 1 },
+    { "x": 136, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "legion-rows", "x": 29 },
+    { "kind": "arch-stones", "x": 65.7 },
+    { "kind": "legion-rows", "x": 105 },
+    { "kind": "arch-stones", "x": 151.6 }
+  ]
+}
