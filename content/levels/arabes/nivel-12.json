@@ -1,0 +1,51 @@
+{
+  "ambient": "patio-cupula",
+  "length": 248.11,
+  "steps": [],
+  "platforms": [
+    { "x": 78.35, "width": 3, "height": 1.5 },
+    { "x": 83.85, "width": 4, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 85.25, "row": "low", "on": "platform" },
+    { "x": 86.45, "row": "low", "on": "platform" },
+    { "x": 127.01, "row": "low" },
+    { "x": 128.21, "row": "low" },
+    { "x": 129.41, "row": "low" },
+    { "x": 221.71, "row": "low" },
+    { "x": 222.91, "row": "low" },
+    { "x": 224.11, "row": "low" },
+    { "x": 225.31, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 47.0, "width": 2 },
+    { "x": 94.05, "width": 1 },
+    { "x": 118.31, "width": 2 },
+    { "x": 164.11, "width": 2 },
+    { "x": 187.81, "width": 2 },
+    { "x": 232.01, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "caravan", "x": 29.3 },
+    { "kind": "souk-scale", "x": 62.7 },
+    { "kind": "coin-gate", "x": 108.75 },
+    { "kind": "fountain-tiles", "x": 140.61 },
+    { "kind": "caravan", "x": 203.51 }
+  ],
+  "surtidores": [
+    { "x": 77.1, "height": 1.5 },
+    { "x": 82.6, "height": 2.9 }
+  ],
+  "melodia": [
+    { "x": 173.21, "height": 1.49 },
+    { "x": 174.46, "height": 1.83 },
+    { "x": 175.71, "height": 2.17 },
+    { "x": 176.96, "height": 2.51 },
+    { "x": 178.21, "height": 2.17 },
+    { "x": 179.46, "height": 1.83 },
+    { "x": 180.71, "height": 1.49 }
+  ]
+}

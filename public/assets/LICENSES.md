@@ -91,8 +91,8 @@ Licencia: la del repositorio.
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
 | `svg/lalo.svg` | lienzo de diseño |
 | `svg/icon-album.svg`, `svg/icon-den.svg` | propios: botones del álbum de amigos y de la madriguera |
-| `svg/friends/<mundo>/*.svg` | propios: los 72 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
-| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg` | propios: el poder de cada mundo |
+| `svg/friends/<mundo>/*.svg` | propios: los 84 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
+| `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg`, `svg/power/azulejo.svg` | propios: el poder de cada mundo |
 | `svg/den/*.svg` | propios: los muebles de la madriguera (camas, lámparas, plantas, alfombras y juguetes) |
 | `svg/snail.svg` | derivado: caracol propio (distractor de la prueba de la bandera), en la paleta y el estilo del lienzo |
 | `svg/star-empty.svg` | lienzo de diseño |
@@ -175,6 +175,17 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 | `svg/roma-cipres.svg`, `svg/roma-pino.svg`, `svg/roma-olivo.svg`, `svg/roma-casa.svg`, `svg/roma-templo.svg`, `svg/roma-tienda.svg`, `svg/roma-barco.svg`, `svg/roma-puesto.svg`, `svg/roma-horno.svg`, `svg/roma-termas.svg`, `svg/roma-fuente.svg`, `svg/roma-columna.svg`, `svg/roma-anforas.svg`, `svg/roma-arcos.svg`, `svg/roma-obra.svg` | propios: los adornos de los paisajes y del mapa del mundo 6 |
 | `svg/roma-fuente-llena.svg`, `svg/roma-gente.svg`, `svg/roma-jardin.svg` | propios: el final del mundo 6, con la fuente llena, la gente y el jardín de la ciudad |
 | `svg/roma-casa-agua.svg`, `svg/roma-medalla.svg`, `svg/roma-icono.svg` | propios: el castillo del mundo 6 (la casa del agua), su medalla y el icono del selector |
+
+### Mundo 7: Los árabes
+
+| Archivo | Origen |
+| --- | --- |
+| `svg/arabes-sabia.svg`, `svg/arabes-mercader.svg`, `svg/arabes-guia.svg` | propios: la sabia, el mercader de las pesas y las monedas y el guía de la caravana |
+| `svg/arabes-camello.svg`, `svg/arabes-camello-madera.svg`, `svg/arabes-camellos.svg` | propios: el camello del reto de la caravana, el de madera del castillo y los que pasan a lo lejos |
+| `svg/arabes-jerbo.svg`, `svg/arabes-langosta.svg`, `svg/arabes-langosta-alas.svg`, `svg/arabes-escorpion.svg`, `svg/arabes-brasero.svg`, `svg/arabes-ascuas.svg`, `svg/arabes-halcon.svg`, `svg/arabes-pavo.svg`, `svg/arabes-pavo-abanico.svg` | propios: los rivales del mundo 7, con sus dibujos de aviso |
+| `svg/arabes-datil.svg`, `svg/arabes-naranja.svg`, `svg/arabes-cesta.svg`, `svg/arabes-saco.svg`, `svg/arabes-jarra.svg`, `svg/arabes-farol.svg`, `svg/arabes-noria.svg`, `svg/arabes-caballo.svg`, `svg/arabes-caballo-barro.svg`, `svg/arabes-estrella8.svg` | propios: lo que se cuenta, se vende y se lee en los retos y las pruebas del mundo 7 |
+| `svg/arabes-palmera.svg`, `svg/arabes-naranjo.svg`, `svg/arabes-cipres.svg`, `svg/arabes-noria-alta.svg`, `svg/arabes-jaima.svg`, `svg/arabes-muralla.svg`, `svg/arabes-puesto.svg`, `svg/arabes-puesto-azul.svg`, `svg/arabes-calleja.svg`, `svg/arabes-arcada.svg`, `svg/arabes-arcada-verde.svg`, `svg/arabes-taller.svg`, `svg/arabes-horno.svg`, `svg/arabes-surtidor.svg`, `svg/arabes-observatorio.svg`, `svg/arabes-telas.svg`, `svg/arabes-fardo.svg` | propios: los adornos de los paisajes y del mapa del mundo 7 |
+| `svg/arabes-casa-sabios.svg`, `svg/arabes-medalla.svg`, `svg/arabes-icono.svg` | propios: el castillo del mundo 7 (la casa de los sabios), su medalla y el icono del selector |
 
 ### Mundo 7: los árabes
 

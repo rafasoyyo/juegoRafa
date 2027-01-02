@@ -1,0 +1,47 @@
+{
+  "ambient": "observatorio-estrellas",
+  "length": 237.66,
+  "steps": [],
+  "platforms": [
+    { "x": 88.25, "width": 4, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 49.1, "row": "low" },
+    { "x": 50.3, "row": "low" },
+    { "x": 51.5, "row": "low" },
+    { "x": 89.65, "row": "low", "on": "platform" },
+    { "x": 90.85, "row": "low", "on": "platform" },
+    { "x": 180.76, "row": "low" },
+    { "x": 181.96, "row": "low" },
+    { "x": 183.16, "row": "low" },
+    { "x": 184.36, "row": "low" },
+    { "x": 219.76, "row": "high" },
+    { "x": 220.96, "row": "high" },
+    { "x": 222.16, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 40.3, "width": 2 },
+    { "x": 77.6, "width": 2 },
+    { "x": 123.85, "width": 2 },
+    { "x": 146.5, "width": 2 },
+    { "x": 171.96, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "fountain-tiles", "x": 16.7 },
+    { "kind": "souk-scale", "x": 65.8 },
+    { "kind": "caravan", "x": 106.05 },
+    { "kind": "coin-gate", "x": 162.3 },
+    { "kind": "fountain-tiles", "x": 195.66 }
+  ],
+  "surtidores": [
+    { "x": 87.0, "height": 2.9 }
+  ],
+  "melodia": [
+    { "x": 133.05, "height": 1.14 },
+    { "x": 134.3, "height": 2.51 },
+    { "x": 135.55, "height": 1.49 },
+    { "x": 136.8, "height": 2.86 },
+    { "x": 138.05, "height": 1.83 },
+    { "x": 139.3, "height": 3.2 }
+  ]
+}

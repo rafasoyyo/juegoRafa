@@ -41,6 +41,7 @@ import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike }
 import { blocksBoost, boostedJump, FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
 import { POWER_ART, powerKey, PowerView } from '../power/power-views';
 import { Paving } from '../power/paving';
+import { TileSteps } from '../power/tile-steps';
 import { fasterJump, feetAbove, foldZones, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
 import { foxBodyFit } from '../fox-body';
 import { stepCount } from '../physics-steps';
@@ -216,6 +217,7 @@ export class LevelScene extends Phaser.Scene {
   private powerWorking = false;
   /** Losas sobre los fosos y el salto del poder que corre (`drive`). */
   private paving?: Paving;
+  private tileSteps?: TileSteps;
   private faster: { from?: Readonly<JumpProfile>; jump: Readonly<JumpProfile> } = { jump: NORMAL_JUMP };
   /** Lo que llevan de retraso los rivales cuando van despacio, en ms. */
   private rivalLag = 0;
@@ -299,6 +301,7 @@ export class LevelScene extends Phaser.Scene {
     this.power = undefined;
     this.powerWorking = false;
     this.paving = undefined;
+    this.tileSteps = undefined;
     this.rivalLag = 0;
     this.friend = this.castle ? undefined : this.def.friends?.[this.level - 1];
     this.hideouts = undefined;
@@ -455,7 +458,7 @@ export class LevelScene extends Phaser.Scene {
     if (!knocked) this.spikeRebound = false;
     if (!knocked) this.fox.setVelocityX(dir * this.jump.run);
     // Parado en el borde de un foso casi sobre el hueco: se desliza hacia el suelo firme.
-    if (!knocked && !this.held && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2 && !this.paving?.under(body.x, body.width)) {
+    if (!knocked && !this.held && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2 && !this.paving?.under(body.x, body.width) && !this.tileSteps?.under(body.x, body.width)) {
       const nudge = lipNudge(body.x, body.width, hazards);
       if (nudge !== 0) this.fox.setVelocityX(nudge * LIP_NUDGE_SPEED);
     }
@@ -479,6 +482,7 @@ export class LevelScene extends Phaser.Scene {
     const free = !knocked && !this.held;
     this.updatePower(delta, grounded, free, input.jump, pressed && !canJump);
     this.paving?.update(body, this.powerActs);
+    this.tileSteps?.update(delta, this.powerActs);
     this.hideouts?.update(time, this.fox.x, body.bottom);
     this.updateFeatures(time, delta, free && input.left, free && input.right, free && input.jump);
 
@@ -965,6 +969,7 @@ export class LevelScene extends Phaser.Scene {
     const clock = new PowerClock(rule, foldZones(this.world));
     this.power = { rule, view, clock };
     if (rule.paves) this.paving = new Paving(this, this.fox, this.world.spikes);
+    if (rule.tiles) this.tileSteps = new TileSteps(this, this.fox);
     // Tras la física, como lo que Rufo lleva puesto.
     const place = (): void => view.place(this.fox, this.faceLeft, this.now, clock, !this.grounded, this.powerWorking);
     this.events.on(Phaser.Scenes.Events.POST_UPDATE, place);
@@ -984,8 +989,13 @@ export class LevelScene extends Phaser.Scene {
     }
     const { body } = this.fox;
     if (rule.stomp && grounded && !this.wasGrounded && this.fallSpeed > 300) this.stomp(rule.stomp);
+    if (airJump && free && this.powerActs && this.tileSteps) {
+      this.tileSteps.place();
+      this.jumpBufferedAt = -Infinity;
+      this.fallSpeed = 0;
+    }
     const vy = !grounded && free ? clock.air({ vy: body.velocity.y, feet: feetAbove(body.bottom), held, pressed: airJump, jump: this.jump.speed }) : undefined;
-    const working = vy !== undefined || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
+    const working = vy !== undefined || (this.tileSteps?.under(body.x, body.width) ?? false) || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
     if (vy !== undefined) {
       if (airJump || !this.powerWorking) audio.sfx('float');
       if (airJump) this.jumpBufferedAt = -Infinity;
