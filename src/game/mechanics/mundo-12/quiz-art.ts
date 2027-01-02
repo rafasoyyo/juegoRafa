@@ -18,15 +18,25 @@ type Of<T extends Visual['type']> = Extract<Visual, { type: T }>;
 /** Color de las cifras sobre papel. */
 const INK = '#15223F';
 
+/** La cabeza del robot, de `w` px de ancho, con sus ojos: abiertos, o uno a medias cuando duda. */
+function head(scene: S, w: number, sure: boolean): Box {
+  const img = scene.add.image(0, 0, 'ia-robot-cabeza');
+  img.setScale(w / img.width);
+  const eyes = bakeShared(scene, `ia-mirada-${sure}-${Math.round(w)}`, { x: -w / 2, y: -w / 4, width: w, height: w / 2 }, (g) => {
+    g.fillStyle(art.GLOW).fillRoundedRect(w * 0.08, -w * 0.08, w * 0.09, w * 0.17, w * 0.045);
+    if (sure) g.fillRoundedRect(-w * 0.17, -w * 0.08, w * 0.09, w * 0.17, w * 0.045);
+    else g.fillRoundedRect(-w * 0.18, w * 0.01, w * 0.1, w * 0.06, w * 0.03);
+  });
+  return scene.add.container(0, 0, [img, eyes.setY(img.displayHeight * 0.03)]);
+}
+
 /** Luz del robot, de `s` px: llena y quieta cuando está seguro; a medias y con «?» cuando duda. */
 function gauge(scene: S, sure: boolean, s: number): Box {
-  const head = scene.add.image(0, s * 0.1, 'ia-robot-cabeza');
-  head.setScale((s * 0.74) / Math.max(head.width, head.height));
   const level = bakeShared(scene, `ia-nivel-${sure}-${Math.round(s)}`, { x: -s / 2, y: -s * 0.12, width: s, height: s * 0.24 }, (g) => {
     const n = sure ? 5 : 1;
     for (let k = 0; k < 5; k++) g.fillStyle(k < n ? (sure ? art.GOOD : art.PAINT.naranja) : 0xd5d9e2).fillRoundedRect(-s * 0.47 + k * s * 0.19, -s * 0.08, s * 0.16, s * 0.16, s * 0.04);
   }).setY(-s * 0.38);
-  const face = scene.add.container(0, 0, [head, level]);
+  const face = scene.add.container(0, 0, [head(scene, s * 0.74, sure).setY(s * 0.1), level]);
   return sure ? face : face.add(digits(scene, s * 0.38, -s * 0.08, '?', s * 0.34, '#B96616'));
 }
 
@@ -51,8 +61,8 @@ function task(scene: S, t: Extract<Pic, { is: 'task' }>['task'], s: number): Box
     for (const [x, y, r] of [[-0.36, 0.17, 0.035], [-0.1, 0.33, 0.045], [0.12, 0.17, 0.03], [0.36, 0.32, 0.04], [-0.3, 0.35, 0.028], [0.24, 0.2, 0.026]] as const) g.fillCircle(x * s, y * s, r * s);
     // Papeles arrugados.
     for (const [x, y, r] of [[-0.24, 0.04, 0.15], [0.18, 0.02, 0.18]] as const) {
-      g.fillStyle(0xfffcf4).fillPoints(Array.from({ length: 9 }, (_, k) => new Phaser.Math.Vector2(x * s + Math.cos((k * Math.PI) / 4.5) * r * s * (k % 2 ? 0.82 : 1), y * s + Math.sin((k * Math.PI) / 4.5) * r * s * (k % 2 ? 0.82 : 1))), true);
-      g.lineStyle(s * 0.014, 0xcbbd9c).lineBetween((x - r * 0.5) * s, (y - r * 0.2) * s, (x + r * 0.1) * s, (y + r * 0.3) * s).lineBetween((x + r * 0.1) * s, (y + r * 0.3) * s, (x + r * 0.5) * s, (y - r * 0.4) * s);
+      g.fillStyle(0xf3cf73).fillPoints(Array.from({ length: 9 }, (_, k) => new Phaser.Math.Vector2(x * s + Math.cos((k * Math.PI) / 4.5) * r * s * (k % 2 ? 0.82 : 1), y * s + Math.sin((k * Math.PI) / 4.5) * r * s * (k % 2 ? 0.82 : 1))), true);
+      g.lineStyle(s * 0.014, 0xc59a35).lineBetween((x - r * 0.5) * s, (y - r * 0.2) * s, (x + r * 0.1) * s, (y + r * 0.3) * s).lineBetween((x + r * 0.1) * s, (y + r * 0.3) * s, (x + r * 0.5) * s, (y - r * 0.4) * s);
     }
   });
   return scene.add.container(0, 0, [floor]);
@@ -83,6 +93,8 @@ function drawPic(scene: S, { pic: p }: Of<'ia-pic'>, w: number, h: number): Box 
     case 'card':
       return wrap(art.cardFigure(scene, p.card, s * 0.94));
     case 'svg':
+      // El robot, con sus ojos.
+      if (p.key === 'robot-point') return wrap(new art.Robot(scene, 0, h / 2, h * 0.97, 'point').root);
       return wrap(art.picture(scene, `ia-${p.key}`, w, h));
     case 'basket':
       return wrap(art.basket(scene, p.color, Math.min(w, h / 0.84) * 0.96));
@@ -117,6 +129,7 @@ function content(scene: S, v: AnyVisual, w: number, h: number): Part {
 const CARD = 124;
 const GAP = 14;
 const TAG = 62;
+const WORD_TAG = 92;
 const ROBOT = { w: 128, h: 190 } as const;
 /** Ancho de una casilla con una palabra. */
 const WORD_W = 158;
@@ -129,14 +142,16 @@ function drawLesson(scene: S, v: Of<'ia-lesson'>, w: number, h: number): Box {
   const n = v.cells.length;
   const rowW = n * cw + (n - 1) * GAP;
   const nw = ROBOT.w + 26 + rowW;
-  const nh = Math.max(ROBOT.h, CARD + (tags ? TAG + 12 : 0) + 24);
+  // Una palabra necesita una etiqueta más alta.
+  const th = v.cells.some((c) => c.tag?.type === 'word') ? WORD_TAG : TAG;
+  const nh = Math.max(ROBOT.h, CARD + (tags ? th + 12 : 0) + 24);
   const left = -nw / 2;
   const robot = new art.Robot(scene, left + ROBOT.w / 2 - 6, nh / 2 - 6, ROBOT.h - 16, 'point', v.tap || v.doubt ? 'doubt' : 'on');
   if (v.doubt) {
     const think = scene.add.container(0, 0, [art.ruleIcon(scene, [v.doubt[0]!], 42).setX(-34), digits(scene, 0, 0, '?', 34, '#FFE7A3'), art.ruleIcon(scene, [v.doubt[1]!], 42).setX(34)]);
     robot.show(think, 112, 46);
   }
-  const top = tags ? -(TAG + 12) / 2 : 0;
+  const top = tags ? -(th + 12) / 2 : 0;
   const spots = v.cells.map((_, i): At => ({ x: left + ROBOT.w + 26 + cw / 2 + i * (cw + GAP), y: top }));
   const holes: number[] = [];
   const cells = v.cells.map((c, i): Box => {
@@ -147,15 +162,15 @@ function drawLesson(scene: S, v: Of<'ia-lesson'>, w: number, h: number): Box {
       box.add([art.slot(scene, CARD), digits(scene, 0, 0, '?', 64, '#FFE7A3')]);
     }
     if (c.tag !== undefined) {
-      const y = CARD / 2 + 12 + TAG / 2;
-      const below: Phaser.GameObjects.GameObject[] = c.tag ? [art.plate(scene, TAG, undefined, c.tag.type === 'word' ? cw : Math.min(cw, CARD)).setY(y), scene.add.container(0, y, [content(scene, c.tag, (c.tag.type === 'word' ? cw : CARD) * 0.86, TAG * 0.84) as Box])] : [art.slot(scene, TAG).setY(y), digits(scene, 0, y, '?', 38, '#FFE7A3')];
+      const y = CARD / 2 + 12 + th / 2;
+      const below: Phaser.GameObjects.GameObject[] = c.tag ? [art.plate(scene, th, undefined, c.tag.type === 'word' ? cw : Math.min(cw, CARD)).setY(y), scene.add.container(0, y, [content(scene, c.tag, (c.tag.type === 'word' ? cw : CARD) * 0.86, th * 0.84) as Box])] : [art.slot(scene, th).setY(y), digits(scene, 0, y, '?', 38, '#FFE7A3')];
       box.add(below);
       if (c.tag === null && c.pic) holes.push(i);
     }
     if (c.mark) box.add(art.mark(scene, c.mark === 'yes', 38).setPosition(cw / 2 - 8, -CARD / 2 + 8));
     return box;
   });
-  const tall = CARD + (tags ? TAG + 12 : 0);
+  const tall = CARD + (tags ? th + 12 : 0);
   const look = v.look ?? v.cells.flatMap((c, i) => (c.pic ? [i] : []));
   const showRule = (): void => {
     if (!v.rule) return;
@@ -188,14 +203,14 @@ function drawLesson(scene: S, v: Of<'ia-lesson'>, w: number, h: number): Box {
       if (v.tap) {
         const c = cells[id];
         if (c && p.question.answer.form === 'choice') await p.tween({ targets: c, y: c.y - 46, angle: 10, alpha: 0.35, duration: 380, ease: 'Quad.easeOut' });
-      } else if (visual && hole !== undefined) {
+      } else if (visual && hole !== undefined && p.question.answer.form === 'choice') {
         // La respuesta ocupa su hueco.
         const c = v.cells[hole]!;
         const inTag = c.pic !== null;
-        const y = inTag ? CARD / 2 + 12 + TAG / 2 : 0;
+        const y = inTag ? CARD / 2 + 12 + th / 2 : 0;
         const wide = visual.type === 'word' ? cw : inTag ? CARD : cw;
-        const bed = art.plate(scene, inTag ? TAG : CARD, undefined, wide);
-        const put = scene.add.container(0, y, [bed, content(scene, visual, wide * 0.84, (inTag ? TAG : CARD) * 0.82)]).setScale(0);
+        const bed = art.plate(scene, inTag ? th : CARD, undefined, wide);
+        const put = scene.add.container(0, y, [bed, content(scene, visual, wide * 0.84, (inTag ? th : CARD) * 0.82)]).setScale(0);
         cells[hole]!.setScale(1).add(put);
         await p.tween({ targets: put, scale: 1, duration: 300, ease: 'Back.easeOut' });
       }
@@ -261,7 +276,7 @@ const pair = (ok: boolean) => (scene: S, size: number): Part[] => [art.card(scen
 export const QUIZ_LOOKS: QuizLooks<(typeof QUIZ_KINDS)[number]> = {
   'goes-with': { area: area(200), pictogram: pair(true), view: liveView },
   'odd-example': { area: area(200), pictogram: pair(false), view: liveView },
-  'robot-guess': { area: area(190), pictogram: icons(['robot-cabeza', 0, 0, 0.62]), view: liveView },
+  'robot-guess': { area: area(190), pictogram: (scene, size) => [head(scene, size * 0.66, true)], view: liveView },
   'fix-label': { area: area(200), pictogram: (scene, size) => [art.picture(scene, 'ia-obj-gato', size * 0.44).setY(-size * 0.1), art.basket(scene, 'rojo', size * 0.34).setY(size * 0.24)], view: liveView },
   'find-rule': { area: area(220), pictogram: (scene, size) => [art.ruleIcon(scene, [{ is: 'forma', v: 'estrella' }], size * 0.56)], view: liveView },
   'more-examples': { area: area(190), pictogram: icons(['obj-manzana', -0.17, 0, 0.36], ['obj-manzana-abierta', 0.18, 0, 0.36]), view: liveView },
@@ -269,6 +284,6 @@ export const QUIZ_LOOKS: QuizLooks<(typeof QUIZ_KINDS)[number]> = {
   'robot-steps': { area: area(218), pictogram: icons(['obj-semilla', -0.18, 0.05, 0.3], ['obj-flor', 0.16, 0, 0.44]), view: liveView },
   'sort-boxes': { area: area(200), pictogram: (scene, size) => [art.basket(scene, 'azul', size * 0.34).setX(-size * 0.19), art.basket(scene, 'naranja', size * 0.34).setX(size * 0.19)], view: liveView },
   'real-or-picture': { area: area(200), pictogram: icons(['obj-gato', -0.19, 0, 0.38], ['dibujo-gato', 0.19, 0, 0.36]), view: liveView },
-  'kind-choice': { area: area(240), pictogram: icons(['robot-cabeza', -0.16, 0.06, 0.36], ['mayor', 0.2, 0, 0.6]), view: liveView },
-  'robot-review': { area: area(200), pictogram: icons(['robot-cabeza', 0, 0, 0.62]) },
+  'kind-choice': { area: area(240), pictogram: (scene, size) => [head(scene, size * 0.38, true).setPosition(-size * 0.15, size * 0.06), art.picture(scene, 'ia-mayor', size * 0.6).setX(size * 0.2)], view: liveView },
+  'robot-review': { area: area(200), pictogram: (scene, size) => [head(scene, size * 0.66, true)] },
 };

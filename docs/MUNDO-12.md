@@ -60,6 +60,8 @@ De Claude, al programarlo (2 de enero de 2027), que Rafael puede cambiar:
 - **El robot que imita** sale en los niveles 5, 7, 8, 10, 11 y 12: su botón baja un escalón de luz que lleva a un piso alto con bloques.
 - **El robot despierta** en el nivel 1, con Lalo y el arcoíris.
 - **Hasta 165 s con calma** desde el nivel 9, como en los mundos 7 a 10.
+- **Las palabras y frases de la bandera son las que tienen dibujo en el mundo**, para que la pista pueda enseñarlas.
+- **En «Dos cajas», con 7 y 8 años**, la caja compartida es un tercer sitio entre las otras dos.
 - **Sin `devOnly`**: lleva candado hasta superar el nivel 12 del mundo 11, como pidió Rafael para el 7 y el 8. Si el juego se publica sin el mundo 11, el 12 se queda con candado.
 
 ## Dirección de arte
@@ -209,10 +211,10 @@ En siete pruebas, la tercera de las tres preguntas usa cuentas o palabras. Las o
 
 | Nivel | Prueba | 5-6 años | 7-8 años |
 |---|---|---|---|
-| 1 | ¿Con quién va? | la palabra de la misma clase: con un gato y un pez dibujados va «pato», no «sol» ni «pan» | todo en palabras: con «gato» y «pez» va «pájaro», no «barco» ni «mesa» |
+| 1 | ¿Con quién va? | la palabra de la misma clase: con un pez y un pájaro dibujados va «gato», no «llave» ni «flor» | todo en palabras: con «gato» y «pez» va «pájaro», no «barco» ni «llave» |
 | 2 | El que no va | la suma que da otro resultado, con puntos: 2+2 entre 2+3, 4+1 y 3+2 | la división que da otro resultado: 10÷2 entre 8÷2, 12÷3 y 20÷5 |
 | 3 | La respuesta del robot | una máquina de grupos iguales dibujados: 1 plato da 2 galletas y 2 platos dan 4; con 3, salen 6 | una máquina que multiplica o divide, con un ejemplo que dice que no: 2→4 y 3→6 sí, 3→5 no; con el 5, sale 10 |
-| 4 | Corrige la etiqueta | una palabra mal puesta de tres: el barco dice «sol» | dos de cuatro: la manzana dice «pera» y el pájaro dice «gato» |
+| 4 | Corrige la etiqueta | una palabra mal puesta de tres: la casa dice «gato» | dos de cuatro: la manzana dice «pera» y el pájaro dice «gato» |
 | 8 | Los pasos del robot | sin cambios | la frase que sobra entre cuatro: «Clava un clavo» entre los pasos para tener una flor |
 | 9 | Dos cajas | un reparto exacto dibujado: 6 manzanas en dos cajas, 3 en cada una | las tablas de dos números, con una caja compartida: el 10 está en la del 2 y en la del 5 |
 | 11 | ¿Lo decide el robot? | sin cambios | la pregunta que hay que consultar con un adulto: «¿En qué calle vives?» |

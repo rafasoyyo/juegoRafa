@@ -106,7 +106,7 @@ export const SFX: SfxRecipes<(typeof SFX_NAMES)[number]> = {
   // Las hélices del dron.
   'ia-dron': ({ index = 0 }) => ({ layers: [tone(0, 0.34, 'triangle', [[0, 150 + (index % 2) * 14], [0.3, 172]], 0.12, 0.08), { kind: 'noise', start: 0, dur: 0.34, attack: 0.08, gain: 0.05, filterHz: 900, q: 0.7 }] }),
   // Clic de la cámara y su destello.
-  'ia-foto': () => ({ layers: [{ kind: 'noise', start: 0, dur: 0.04, attack: 0.003, gain: 0.24, filterHz: 2900, q: 1.1 }, { kind: 'noise', start: 0.08, dur: 0.05, attack: 0.003, gain: 0.18, filterHz: 1900, q: 1.1 }, tone(0.12, 0.5, 'sine', [[0, 1600], [0.4, 2300]], 0.07, 0.02)] }),
+  'ia-foto': () => ({ layers: [{ kind: 'noise', start: 0, dur: 0.04, attack: 0.006, gain: 0.24, filterHz: 2900, q: 1.1 }, { kind: 'noise', start: 0.08, dur: 0.05, attack: 0.006, gain: 0.18, filterHz: 1900, q: 1.1 }, tone(0.12, 0.5, 'sine', [[0, 1600], [0.4, 2300]], 0.07, 0.02)] }),
   // Botón que se hunde.
   'ia-boton': () => ({ layers: [tone(0, 0.08, 'triangle', [[0, 300], [0.07, 190]], 0.32, 0.005), tone(0.09, 0.3, 'sine', hz('G5'), 0.2, 0.01)] }),
   // Chisporroteo.
@@ -269,4 +269,7 @@ export const SVGS: readonly SvgAsset[] = [
   { file: 'ia-recuerdo-10', width: 160, height: 160 },
   { file: 'ia-recuerdo-11', width: 160, height: 160 },
   { file: 'ia-recuerdo-12', width: 160, height: 160 },
+  { file: 'ia-repaso-huevo', width: 150, height: 150 },
+  { file: 'ia-repaso-mesa', width: 150, height: 150 },
+  { file: 'ia-repaso-cuaderno', width: 150, height: 150 },
 ];

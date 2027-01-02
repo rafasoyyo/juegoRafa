@@ -6,6 +6,7 @@
 
 import type Phaser from 'phaser';
 import { revealQuestion } from '../../../learning/quiz/skills';
+import { resultOf } from '../../../learning/quiz/sums';
 import type { HintKind, Question, Visual } from '../../../learning/quiz/types';
 import { audio } from '../../audio/audio-engine';
 import { COLORS } from '../../config';
@@ -13,7 +14,7 @@ import { bakeShared } from '../../ui/bake';
 import { drawExtraVisual } from '../../ui/quiz/art';
 import type { Counted } from '../../ui/quiz/skills-art';
 import { ViewBase, type DrawResult, type HintContext, type Point, type QuizView, type SceneSlot, type ViewHost } from '../../ui/quiz/view';
-import { mark, paintPanel } from './art';
+import { CREAM_DARK, mark, PAINT, PAPER, plate } from './art';
 import { actOf, scaleOf, type Act, type Play } from './quiz-kit';
 
 /** Centro y alto del modelo con las respuestas debajo, y cuando se toca dentro de él. */
@@ -66,7 +67,7 @@ class LiveView extends ViewBase implements QuizView {
     const parts: Phaser.GameObjects.GameObject[] = [body];
     if (wide) {
       const pw = Math.min(usefulW * 0.94, 760);
-      parts.unshift(bakeShared(this.scene, `ia-panel-cuenta-${Math.round(pw)}`, { x: -pw / 2, y: -h / 2, width: pw, height: h + 8 }, (g) => paintPanel(g, -pw / 2, -h / 2, pw, h)));
+      parts.unshift(bakeShared(this.scene, `ia-panel-cuenta-${Math.round(pw)}`, { x: -pw / 2, y: -h / 2, width: pw, height: h + 8 }, (g) => g.fillStyle(CREAM_DARK).fillRoundedRect(-pw / 2, -h / 2, pw, h + 8, 22).fillStyle(PAPER).fillRoundedRect(-pw / 2 + 6, -h / 2 + 6, pw - 12, h - 8, 18)));
     }
     this.act = wide ? undefined : actOf(body);
     this.k = scaleOf(body);
@@ -96,8 +97,9 @@ class LiveView extends ViewBase implements QuizView {
   private place(id: number, animate: boolean): void {
     const frame = this.act?.frames?.[this.order.indexOf(id)];
     if (!frame || !this.shown) return;
-    const picture = drawExtraVisual(this.scene, this.question.options[id]!.visual, frame.w * this.k, frame.h * this.k);
-    if (!picture) return;
+    const drawing = drawExtraVisual(this.scene, this.question.options[id]!.visual, frame.w * this.k * 0.92, frame.h * this.k * 0.92);
+    if (!drawing) return;
+    const picture = this.scene.add.container(0, 0, [plate(this.scene, frame.w * this.k * 1.18), drawing]);
     picture.setPosition(frame.x * this.k, frame.y * this.k);
     this.shown.add(picture);
     if (!animate) return;
@@ -210,16 +212,31 @@ class LiveView extends ViewBase implements QuizView {
     await this.sleep(STAY_MS);
   }
 
+  /** Cada palabra, con su dibujo encima; cada cuenta, con los puntos que da debajo. */
   private showPictures(): void {
     for (const o of this.question.options) {
       const v = o.visual;
       const button = this.buttons.get(o.id);
-      if (v.type !== 'word' || !button || button.getData('picture')) continue;
-      const picture = drawExtraVisual(this.scene, v.picture, 96, 58);
-      if (!picture) continue;
+      if (!button || button.getData('picture')) continue;
+      const content = button.face.list.at(-1) as Phaser.GameObjects.Container;
+      if (v.type === 'word') {
+        const picture = drawExtraVisual(this.scene, v.picture, 110, 68);
+        if (!picture) continue;
+        content.setScale(0.82).setY(34);
+        button.addContent(picture.setPosition(0, -50));
+      } else if (v.type === 'operation') {
+        content.setScale(0.8).setY(-22);
+        button.addContent(this.dots(resultOf(v)).setPosition(0, 66));
+      } else continue;
       button.setData('picture', true);
-      button.addContent(picture.setPosition(0, -58));
     }
+  }
+
+  private dots(n: number): Phaser.GameObjects.Image {
+    const step = 24;
+    return bakeShared(this.scene, `ia-puntos-${n}`, { x: (-n * step) / 2, y: -11, width: n * step, height: 22 }, (g) => {
+      for (let k = 0; k < n; k++) g.fillStyle(PAINT.azul).fillCircle((k - (n - 1) / 2) * step, 0, 9);
+    });
   }
 
   protected override restoreHelp(): void {

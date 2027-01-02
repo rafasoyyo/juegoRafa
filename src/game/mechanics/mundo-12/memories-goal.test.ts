@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { allMemories, MEMORIES, memoryAt } from './memories-goal';
+import { WORLD_SVGS } from '../data';
+import { allMemories, MEMORIES, memoryAt, TRIP } from './memories-goal';
 
 describe('la pantalla de los recuerdos', () => {
   const all = Array.from({ length: MEMORIES }, (_, i) => i + 1);
@@ -20,5 +21,10 @@ describe('la pantalla de los recuerdos', () => {
     expect(allMemories([])).toBe(false);
     expect(allMemories([...all.slice(1), 13, 2])).toBe(false);
     expect(allMemories(all)).toBe(true);
+  });
+
+  it('el repaso del final tiene sus dibujos cargados', () => {
+    const loaded = WORLD_SVGS.map((a) => a.key ?? a.file);
+    for (const key of TRIP) expect(loaded).toContain(`ia-${key}`);
   });
 });

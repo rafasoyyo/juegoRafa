@@ -21,3 +21,6 @@ export function memoryAt(level: number): { x: number; y: number } | undefined {
 
 /** ¿Han vuelto todos? */
 export const allMemories = (done: readonly number[], count = MEMORIES): boolean => new Set(done.filter((l) => l >= 1 && l <= count)).size >= count;
+
+/** Dibujos del repaso del final: lo que Rufo trajo de cada mundo: río, huevo, hoguera, pirámide, acueducto, estrella, mesa, cuaderno, reloj y constelación. */
+export const TRIP = ['recuerdo-2', 'repaso-huevo', 'recuerdo-4', 'recuerdo-5', 'recuerdo-6', 'recuerdo-7', 'repaso-mesa', 'repaso-cuaderno', 'recuerdo-10', 'recuerdo-11'] as const;

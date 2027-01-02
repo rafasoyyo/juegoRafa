@@ -70,7 +70,7 @@ export function oddExampleQuiz(band: AgeBand, rng: Rng): Question[] {
   return distinctQuestions((i) => {
     if (i === 2 && band !== 'small') {
       const { list, bad } = oddSums(band, rng);
-      const draw = (o: Operation): Visual => operationVisual(o, band, { type: 'dots', value: 1 });
+      const draw = (o: Operation): Visual => operationVisual(o, band, { type: 'shape', shape: 'circle', color: 0x2d6fc4, scale: 1, angle: 0 });
       return choice('odd-example', lesson([cell(null, { mark: 'no' })]), list.map(draw), bad, 'reveal');
     }
     const c = rowWithOdd(band, rng, band === 'small' || i === 0 ? 1 : 3, band === 'small' ? 3 : 4);

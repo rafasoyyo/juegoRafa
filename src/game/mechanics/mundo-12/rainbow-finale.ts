@@ -12,11 +12,10 @@ import type { FinaleDef } from '../../story/finale';
 import { bakePiece, bakeShared } from '../../ui/bake';
 import { drawFox } from '../../ui/characters';
 import * as art from './art';
+import { TRIP } from './memories-goal';
 import { bigHead, memory } from './memories-goal-view';
 
 const FLOOR = 96;
-/** Lo que trajo de cada mundo: río, huevo, hoguera, pirámide, acueducto, estrella, mesa, cuaderno, reloj y constelación. */
-const TRIP = ['recuerdo-2', 'repaso-huevo', 'recuerdo-4', 'recuerdo-5', 'recuerdo-6', 'recuerdo-7', 'repaso-mesa', 'repaso-cuaderno', 'recuerdo-10', 'recuerdo-11'] as const;
 const TRIP_MS = 430;
 
 const BANDS = [0xf28b82, 0xf7b27a, 0xf9dc7c, 0x9bd48a, 0x8cc4ee, 0xa99be0] as const;
