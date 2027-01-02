@@ -1,0 +1,47 @@
+{
+  "ambient": "callejas-noche",
+  "length": 192.27,
+  "steps": [
+    { "x": 133.21, "width": 3, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 50.55, "width": 5, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 52.45, "row": "low", "on": "platform" },
+    { "x": 53.65, "row": "low", "on": "platform" },
+    { "x": 104.91, "row": "low" },
+    { "x": 106.11, "row": "low" },
+    { "x": 107.31, "row": "low" },
+    { "x": 150.11, "row": "high" },
+    { "x": 151.31, "row": "high" },
+    { "x": 152.51, "row": "high" },
+    { "x": 176.77, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 41.0, "width": 1 },
+    { "x": 82.96, "width": 1 },
+    { "x": 142.41, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "souk-scale", "x": 29.3 },
+    { "kind": "coin-gate", "x": 73.4 },
+    { "kind": "souk-scale", "x": 121.51 },
+    { "kind": "coin-gate", "x": 166.71 }
+  ],
+  "surtidores": [
+    { "x": 49.3, "height": 2.9 },
+    { "x": 56.8, "height": 2.9 }
+  ],
+  "melodia": [
+    { "x": 91.06, "height": 3.2 },
+    { "x": 92.31, "height": 2.86 },
+    { "x": 93.56, "height": 2.51 },
+    { "x": 94.81, "height": 2.17 },
+    { "x": 96.06, "height": 1.83 },
+    { "x": 97.31, "height": 1.49 }
+  ]
+}

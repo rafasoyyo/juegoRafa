@@ -24,6 +24,8 @@ import {
   PowerClock,
   powerRule,
   WORLD_POWER_MS,
+  TILE_STEP_W,
+  tileStepFeet,
   type PowerEffect,
 } from './world-power';
 
@@ -98,6 +100,16 @@ describe('efectos', () => {
     expect(at(1050, false, true, GROUND_TOP + 30)).toBe(false);
   });
 
+  it('azulejo: sale a la altura de los pies, sin pasar del tope ni quedarse dentro de un foso', () => {
+    expect(tileStepFeet(150)).toBe(150);
+    expect(tileStepFeet(FLY_CAP + 80)).toBe(FLY_CAP);
+    expect(tileStepFeet(-30)).toBe(0);
+    // Más ancho que lo que Rufo pisa, y más corto que un foso: no es un puente.
+    expect(TILE_STEP_W).toBeLessThan(2 * TILE);
+    // No cambia la velocidad en el aire por su cuenta.
+    expect(clock('tiles').air({ ...AIR, pressed: true, held: true })).toBeUndefined();
+  });
+
   it('escudo: rebota si cae encima, y no si lo toca de lado o subiendo', () => {
     const box = { y: 560, h: 48 };
     expect(landsOn(400, 575, box.y, box.h)).toBe(true);
@@ -164,6 +176,8 @@ describe('ningún poder salta un reto', () => {
     expect(carry(JUMP_SPEED, ledge, fasterJump(NORMAL_JUMP, powerRule('drive').run!).run)).toBeLessThan(before);
     // También con la fuerza de la fresa.
     const berry = boostedJump(NORMAL_JUMP);
+    // Saltando desde un azulejo puesto en lo más alto, justo antes de plegarse (al plegarse desaparece).
+    for (const j of [NORMAL_JUMP, berry]) expect(carry(j.speed, tileStepFeet(Infinity), j.run)).toBeLessThan(before);
     // El escudo rebota sobre un rival que vuela (el más alto que se alcanza saltando), también corriendo con la fresa.
     expect(carry(JUMP_SPEED, RISE, RUN_SPEED)).toBeLessThan(before);
     expect(carry(JUMP_SPEED, RISE * BOOST_HEIGHT, berry.run)).toBeLessThan(before);
