@@ -45,6 +45,8 @@ export interface PowerRule {
   magnet?: number;
   /** Rebota al caer sobre un rival y al pisar con el salto pulsado; ni rivales ni pinchos quitan galletas. */
   bounces?: boolean;
+  /** Los rivales que toca se quedan quietos, hechos un retrato (`portraits.ts`). */
+  paints?: boolean;
 }
 
 /** Caída con la cometa y subida, bajada y tope (altura de los pies) del escarabajo. */
@@ -79,6 +81,8 @@ export const POWER_RULES = {
   tiles: { folds: true, tiles: true },
   /** Escudo: rebota sobre los rivales y sobre el suelo. */
   bounce: { folds: true, bounces: true },
+  /** Pincel: el rival que toca queda pintado en su marco y ya no molesta. */
+  paint: { folds: false, paints: true },
   /** Electroimán: abre de lejos los bloques por los que pasa. */
   magnet: { folds: false, magnet: 2.9 * TILE },
 } as const satisfies Record<string, PowerRule>;
