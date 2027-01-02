@@ -60,7 +60,7 @@ export class Portraits {
     // El marco se apoya en el suelo si el rival va por él.
     const y = bottom + PAD * 0.5 - h / 2;
     const canvas = drawCanvas(this.scene, w, h).setPosition(x, y).setDepth(BEHIND).setScale(0.3);
-    const splash = drawSplash(this.scene, SPLASH[index % SPLASH.length]!).setPosition(x + w / 2 - 20, y + h / 2 - 22).setDepth(FRONT).setScale(0);
+    const splash = drawSplash(this.scene, SPLASH[index % SPLASH.length]!).setPosition(x + w / 2 - 22, y - h / 2 + 24).setDepth(FRONT).setScale(0);
     this.scene.tweens.add({ targets: canvas, scale: 1, duration: 280, ease: 'Back.easeOut' });
     this.scene.tweens.add({ targets: splash, scale: 1, delay: 120, duration: 260, ease: 'Back.easeOut' });
     audio.sfx('rustle');
