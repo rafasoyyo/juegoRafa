@@ -1,11 +1,11 @@
 # Tasks
 
-Cada grupo es una rama y una PR contra `mundo12`. Los que dicen «en paralelo» se pueden repartir entre agentes en cuanto esté el primer grupo.
+Al final se programa entero en una sola rama, con una PR contra `mundo12`.
 
 ## 1. Borrador del mundo (rama `mundo12-borrador`, primero)
 
 - [ ] 1.1 Traer `dev` a `mundo12` con los cambios comunes ya fusionados. Verificar con `npm test` y `npm run build`.
-- [ ] 1.2 `src/game/worlds/ia/index.ts` con `devOnly`, su puerta sin `openAge`, un nivel de prueba y su alta en `registry.ts`. Verificar con `npx vitest run src/game/worlds` y abriendo el mundo con `npm run dev`.
+- [ ] 1.2 `src/game/worlds/ia/index.ts` con su puerta sin `openAge` ni `devOnly`, un nivel de prueba y su alta en `registry.ts`. Verificar con `npx vitest run src/game/worlds` y abriendo el mundo con `npm run dev`.
 
 ## 2. Reto A: enséñale al robot (rama `mundo12-reto-teach-robot`, en paralelo)
 
@@ -31,6 +31,8 @@ Cada grupo es una rama y una PR contra `mundo12`. Los que dicen «en paralelo» 
 
 - [ ] 6.1 Lectura, validación y duración de `companero` en la parte pura. Verificar con `npx vitest run src/game/levels`, con un caso mal colocado que falla y dice por qué.
 - [ ] 6.2 Comportamiento en el juego. Verificar con `npm run dev` a 844×390 la escena de la spec, que no permite saltarse un reto y que se mueve igual a 60 y a 120 Hz.
+
+- [ ] 6.3 `fotos` en todos los niveles y `despertar` en el 1. Verificar con sus pruebas y, a 844×390, la foto y el despertar.
 
 ## 7. Enemigos (rama `mundo12-enemigos`, en paralelo)
 
@@ -60,6 +62,9 @@ Cada grupo es una rama y una PR contra `mundo12`. Los que dicen «en paralelo» 
 - [ ] 11.3 Música y efectos. Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
 - [ ] 11.4 Escalera de dificultad: rivales y fosos por nivel de `docs/MUNDO-12.md`, y el grado de cada reto. Necesita `escalera-de-dificultad` en `dev`. Verificar con `npx vitest run src/game/worlds`, que comprueba que nada baja y que caben todos los rivales, y jugando los niveles 1, 6 y 12 con perfiles de 4 y de 7 años.
 
+- [ ] 11.5 Amigos escondidos, adornos que responden y poder `echo`. Verificar con `npx vitest run src/game/friends src/game/power src/game/touch` y jugando un nivel con el poder.
+- [ ] 11.6 Voz de Lalo en las 12 pruebas. Verificar con `npx vitest run src/game/audio/lalo-clips.test.ts`.
+
 ## 12. Comprobación final
 
 - [ ] 12.1 Presupuesto de `performance` en el nivel más largo y en uno con la novedad, con la CPU frenada ×4. Verificar anotando media y percentil 95 en la PR.
@@ -69,5 +74,5 @@ Cada grupo es una rama y una PR contra `mundo12`. Los que dicen «en paralelo» 
 ## Workflow follow-up
 
 - Hacer la prueba con niños del reto A antes de cerrar los valores: ¿Un niño de 5 años dice qué tienen en común los ejemplos o elige la tarjeta que más le gusta?
-- Quitar `devOnly` solo cuando el mundo anterior esté abierto y Rafael lo pida.
+- El mundo 11 tiene que entrar en `dev` antes o a la vez que este.
 - Sincronizar y archivar el cambio cuando el mundo esté fusionado.

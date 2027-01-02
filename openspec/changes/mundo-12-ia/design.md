@@ -54,7 +54,16 @@ Las palabras y sus dibujos son una lista cerrada por prueba, sin sinónimos que 
 
 ### El mundo anterior no hace falta para programar
 
-Mientras `universo` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.
+Como los mundos 7 a 10, lleva su puerta de verdad: `after: { world: 'universo', level: 12 }`, sin `openAge` ni `devOnly`. `worldAccess` ya cubre que el universo no esté registrado: en desarrollo y en las previews el mundo se abre, y en el juego publicado se queda con candado. Se prueba con una copia fingida del universo. Para jugarlo publicado, el mundo 11 tiene que entrar antes o a la vez.
+
+### Lo que lo hace distinto de los demás mundos
+
+- **Poder `echo`**: una copia de luz de Rufo va por delante e imita sus saltos, como el robot del mundo. Es el primer poder con el que se juega en dos sitios a la vez. Los rivales que toca se paran unos segundos, no para siempre como con el pincel. No toca el salto, así que no se pliega; los bloques de los retos no son bloques «?» y no le responden.
+- **Cámara de los recuerdos**: la novedad `fotos` da en todos los niveles algo que tocar con sorpresa: una foto de Rufo, con su gorro y su capa, en la época del nivel. Es un dibujo del juego; no usa la cámara del dispositivo. *Descartado:* fotos que se colorean al pasar, que repiten los bocetos del mundo 9.
+- **El robot que imita abre un piso alto**: su botón baja un escalón de luz que lleva a una plataforma con bloques a la que no se llega saltando. El robot repite la posición de Rufo de medio segundo antes, no solo el salto: así basta con saltar en la marca del suelo. *Descartado:* que el robot corra por su cuenta, que obliga a calcular el tiempo.
+- **El robot despierta**: novedad `despertar`, solo en el nivel 1, como la maquinista del 10.
+- **Las mismas tarjetas en todo el mundo**: los retos y las pruebas comparten un juego de cosas y de formas con sus rasgos (clase, color, forma y tamaño) en `src/learning/challenges/robot-cards.ts`. Así una sola prueba automática vigila que no haya dos soluciones.
+- **Final sin paso siguiente**: ningún paso lleva `next`, porque no hay mundo 13.
 
 ## Risks / Trade-offs
 

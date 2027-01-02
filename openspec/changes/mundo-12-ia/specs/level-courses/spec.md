@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Los 12 tramos de la inteligencia artificial
-El mundo 12 SHALL tener 12 niveles con los retos A `teach-robot`, B `fix-robot`, C `predict-robot`, D `secret-rule`: A×3 en el 1, 2 y 3; A×2 y B×2 en el 4 y el 6; B×4 en el 5; C×2 y A×2 en el 7; B×2 y C×2 en el 8; A, B, C×2 y D en el 9 y el 12; B×2, C×2 y D en el 10; A, B, C y D×2 en el 11. Cada nivel SHALL durar de 90 a 150 s con calma.
+El mundo 12 SHALL tener 12 niveles con los retos A `teach-robot`, B `fix-robot`, C `predict-robot`, D `secret-rule`: A×3 en el 1, 2 y 3; A×2 y B×2 en el 4 y el 6; B×4 en el 5; C×2 y A×2 en el 7; B×2 y C×2 en el 8; A, B, C×2 y D en el 9 y el 12; B×2, C×2 y D en el 10; A, B, C y D×2 en el 11. Cada nivel SHALL durar de 90 a 150 s con calma, y hasta 165 s desde el 9.
 
 #### Scenario: Primera vez de cada reto
 - **WHEN** se recorren los niveles en orden

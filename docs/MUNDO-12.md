@@ -52,6 +52,16 @@ Aprobadas por Rafael con el boceto (24 de diciembre de 2026):
 
 De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
 
+De Claude, al programarlo (2 de enero de 2027), que Rafael puede cambiar:
+
+- **Poder: el eco** (`echo`). Una copia de luz de Rufo va por delante y repite sus saltos: abre los bloques «?» que golpea y deja quietos unos segundos a los rivales que toca. No cambia el salto.
+- **Amigos**, del nivel 1 al 12: panda rojo, capibara, iguana, reno, ibis, armadillo, suricata, perezoso, koala, cuco, zarigüeya y panda.
+- **Una cámara en cada nivel**: si Rufo toca su botón saltando, sale una foto suya en esa época, con la ropa que lleve. Es un dibujo del juego: no usa la cámara del móvil ni guarda nada. No da galletas.
+- **El robot que imita** sale en los niveles 5, 7, 8, 10, 11 y 12: su botón baja un escalón de luz que lleva a un piso alto con bloques.
+- **El robot despierta** en el nivel 1, con Lalo y el arcoíris.
+- **Hasta 165 s con calma** desde el nivel 9, como en los mundos 7 a 10.
+- **Sin `devOnly`**: lleva candado hasta superar el nivel 12 del mundo 11, como pidió Rafael para el 7 y el 8. Si el juego se publica sin el mundo 11, el 12 se queda con candado.
+
 ## Dirección de arte
 
 - **Paleta y luz**: cada recuerdo, en dos tonos suaves con un solo color vivo, como una foto que se va coloreando; el observatorio, en azul noche con luces cálidas.
@@ -135,7 +145,7 @@ Un foso con plataformas dibujadas y el robot, que enseña un ejemplo que cumple 
 
 ## Los 12 tramos
 
-Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma.
+Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma, y hasta 165 desde el 9.
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
@@ -230,7 +240,7 @@ Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan 
 
 ## Selector y desbloqueo
 
-El botón del mundo lleva la cara del pequeño robot. Se abre al terminar el nivel 12 del universo (`gate: { after: { world: 'universo', level: 12 } }`, sin `openAge`). Mientras se construye lleva `devOnly: true`.
+El botón del mundo lleva la cara del pequeño robot. Se abre al terminar el nivel 12 del universo (`gate: { after: { world: 'universo', level: 12 } }`, sin `openAge`). No lleva `devOnly`: en desarrollo y en las previews, mientras falte el mundo 11, sale abierto; en el juego publicado, con candado.
 
 ## Prueba con niños
 
@@ -238,7 +248,6 @@ Antes de cerrar los valores, con el reto A jugable: ¿Un niño de 5 años dice q
 
 ## Fuera de este mundo
 
-- La voz grabada: todo se explica con dibujos, animación y Lalo.
 - La dificultad adaptativa y el repaso de lo fallado.
 - Cambiar otros mundos o las piezas comunes: si hace falta algo de ellas, se pide en un cambio aparte contra `dev`.
 - Sincronizar el progreso fuera del dispositivo.
