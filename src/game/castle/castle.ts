@@ -6,6 +6,7 @@
  */
 
 import type { QuizKind } from '../../learning/quiz';
+import type { LevelFeature } from '../features/registry';
 import { challengeZone } from '../levels/challenge-shapes';
 import { FLAG_TILES_FROM_END, START_TILE, type AmbientId, type ChallengeData, type ChallengeKind, type LevelData } from '../levels/types';
 
@@ -20,6 +21,8 @@ export interface CastleDef {
   ambient: AmbientId;
   /** Retos en orden: los del recorrido se juegan antes de la bandera y las preguntas, en ella. */
   steps: readonly CastleStep[];
+  /** Novedades del recorrido, como las de un nivel: por ejemplo, la gravedad baja. */
+  features?: readonly LevelFeature[];
   /**
    * Textura de la medalla (con `-l` detrás, la grande del final del castillo). Sin ella, la medalla de
    * siempre (`medal`).
@@ -72,5 +75,5 @@ export function castleCourse(castle: CastleDef, id = 'castillo'): LevelData {
     return { kind, x, show: 'tenframe', reverse: false, demo: false };
   });
   const end = challenges.length > 0 ? cursor - CASTLE_GAP + FLAG_CLEAR : START_TILE + EMPTY_RUN;
-  return { id, ambient: castle.ambient, length: end + FLAG_TILES_FROM_END, steps: [], platforms: [], blocks: [], spikes: [], challenges };
+  return { id, ambient: castle.ambient, length: end + FLAG_TILES_FROM_END, steps: [], platforms: [], blocks: [], spikes: [], challenges, ...(castle.features ? { features: [...castle.features] } : {}) };
 }

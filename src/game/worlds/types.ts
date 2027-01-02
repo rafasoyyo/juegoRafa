@@ -90,6 +90,12 @@ export interface WorldGate {
   after?: { world: WorldId; level: number };
 }
 
+/** Lo que llevan puesto Rufo y Lalo en un mundo: texturas del casco y de las gafas. */
+export interface WorldSuit {
+  helmet: string;
+  goggles: string;
+}
+
 export interface WorldDef extends WorldShape {
   /** Recorridos en orden (`levels[0]` es el nivel 1). */
   levels: readonly LevelData[];
@@ -127,6 +133,8 @@ export interface WorldDef extends WorldShape {
   bush?: { leaf: number; dark: number };
   /** Poder que sale de un bloque «?» de cada nivel (`power/world-power.ts`). Obligatorio al publicarlo y distinto del de otro mundo. */
   power?: WorldPower;
+  /** Lo que llevan puesto en este mundo, sin tocar el vestidor: el casco de Rufo y las gafas de Lalo (`ui/characters.ts`). */
+  suit?: WorldSuit;
   /** Castillo tras el último nivel: sus retos y su paisaje. Sin él, el mapa acaba en el último nivel. */
   castle?: CastleDef;
 }

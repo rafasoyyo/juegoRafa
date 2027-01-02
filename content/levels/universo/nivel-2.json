@@ -1,0 +1,40 @@
+{
+  "ambient": "estacion-espacial",
+  "length": 164.4,
+  "steps": [
+    { "x": 22.0, "width": 3, "height": 1 },
+    { "x": 86.8, "width": 4, "height": 1 },
+    { "x": 125.6, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 23.5, "row": "low", "on": "step" },
+    { "x": 60.1, "row": "high" },
+    { "x": 61.3, "row": "low" },
+    { "x": 62.5, "row": "high" },
+    { "x": 88.8, "row": "low", "on": "step" },
+    { "x": 97.7, "row": "low" },
+    { "x": 98.9, "row": "low" },
+    { "x": 100.1, "row": "low" },
+    { "x": 101.3, "row": "low" },
+    { "x": 135.5, "row": "high" },
+    { "x": 136.7, "row": "high" },
+    { "x": 137.9, "row": "high" },
+    { "x": 145.3, "row": "low" },
+    { "x": 146.5, "row": "low" },
+    { "x": 147.7, "row": "low" },
+    { "x": 148.9, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "arrow-robot", "x": 38.9 },
+    { "kind": "arrow-robot", "x": 76.9 },
+    { "kind": "arrow-robot", "x": 115.7 }
+  ],
+  "constelaciones": [
+    { "x": 48.8, "forma": 2 }
+  ]
+}

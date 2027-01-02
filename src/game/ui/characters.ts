@@ -38,6 +38,12 @@ const GLASSES_UNITS = 64;
 const NECK_Y: Readonly<Record<FoxPose, number>> = { idle: -51, run: -61, jump: -51, celebrate: -51 };
 const CAPE_UNITS = 96;
 
+/** Casco de un mundo (`WorldDef.suit`): centro de la bola en cada postura y ancho de su caja, en unidades del zorro. */
+const HELMET_Y: Readonly<Record<FoxPose, number>> = { idle: -78, run: -88, jump: -78, celebrate: -80 };
+const HELMET_UNITS = 128;
+/** Centro de la bola en el dibujo del casco, en fracciones. */
+const HELMET_AT = { x: 0.5, y: 0.43 } as const;
+
 /** Textura de un complemento (no «sin nada») para un zorro de `size` px. */
 export function itemTexture(slot: Slot, id: Exclude<ItemId, 'none'>, size: number): string {
   return size >= LARGE_FROM ? `${slot}-${id}-l` : `${slot}-${id}`;
@@ -55,9 +61,10 @@ export class FoxWear {
   private readonly images: readonly Phaser.GameObjects.Image[];
   private readonly cape?: Phaser.GameObjects.Image;
   private readonly glasses?: Phaser.GameObjects.Image;
+  private readonly helmet?: Phaser.GameObjects.Image;
   private readonly hat?: { img: Phaser.GameObjects.Image; id: WornHatId };
 
-  constructor(scene: Phaser.Scene, outfit: Readonly<Outfit>, foxSize: number) {
+  constructor(scene: Phaser.Scene, outfit: Readonly<Outfit>, foxSize: number, helmet?: string) {
     const add = (list: Phaser.GameObjects.Image[], slot: Slot, id: WornHatId | WornGlassesId | WornCapeId): Phaser.GameObjects.Image => {
       const img = scene.add.image(0, 0, itemTexture(slot, id, foxSize));
       list.push(img);
@@ -66,6 +73,8 @@ export class FoxWear {
     if (outfit.cape !== 'none') this.cape = add(this.behind, 'cape', outfit.cape).setOrigin(0.5, 0.05);
     if (outfit.glasses !== 'none') this.glasses = add(this.front, 'glasses', outfit.glasses);
     if (outfit.hat !== 'none') this.hat = { id: outfit.hat, img: add(this.front, 'hat', outfit.hat).setOrigin(0.5, hatFit(outfit.hat).base / 64) };
+    // El casco, de cristal, por encima de todo.
+    if (helmet) this.front.push((this.helmet = scene.add.image(0, 0, helmet).setOrigin(HELMET_AT.x, HELMET_AT.y)));
     this.images = [...this.behind, ...this.front];
   }
 
@@ -97,6 +106,12 @@ export class FoxWear {
       pin(img, fox, off.x * ux * dir, off.y * uy)
         .setRotation(fox.rotation + Phaser.Math.DegToRad(off.angle * dir))
         .setScale(fit.sx * ux * k, fit.sy * uy * k)
+        .setFlipX(faceLeft);
+    }
+    if (this.helmet) {
+      const k = HELMET_UNITS / this.helmet.frame.width;
+      pin(this.helmet, fox, 0, HELMET_Y[pose] * uy)
+        .setScale(ux * k, uy * k)
         .setFlipX(faceLeft);
     }
     return this;
@@ -146,11 +161,38 @@ function pin(img: Phaser.GameObjects.Image, fox: Phaser.GameObjects.Image, lx: n
  * Zorro estático con lo que lleva puesto, para el mapa, la celebración, la tienda y el inicio.
  * (x, y) es el centro de la base de los pies; `size` es el lado del dibujo en px.
  */
-export function drawFox(scene: Phaser.Scene, x: number, y: number, pose: FoxPose, outfit: Readonly<Outfit>, size: number): Phaser.GameObjects.Container {
+export function drawFox(scene: Phaser.Scene, x: number, y: number, pose: FoxPose, outfit: Readonly<Outfit>, size: number, helmet?: string): Phaser.GameObjects.Container {
   const fox = scene.add.image(0, 0, foxTexture(scene, pose, size, outfit.color)).setOrigin(0.5, 1);
   fox.setScale(size / fox.width);
-  const wear = new FoxWear(scene, outfit, size).place(fox, pose);
+  const wear = new FoxWear(scene, outfit, size, helmet).place(fox, pose);
   return scene.add.container(x, y, [...wear.behind, fox, ...wear.front]);
+}
+
+/** Caja de las gafas de Lalo dentro de su dibujo de 80×90. */
+const GOGGLES = { x: 40, y: 38, w: 72 } as const;
+
+/** Gafas de un mundo (`WorldDef.suit`) sobre la imagen de Lalo: van con él, también al volar, y se quitan con él. */
+export function wearGoggles(scene: Phaser.Scene, lalo: Phaser.GameObjects.Image, texture: string): Phaser.GameObjects.Image {
+  const image = scene.add.image(0, 0, texture);
+  const fit = GOGGLES.w / 80 / image.width;
+  const follow = (): void => {
+    const [w, h] = [lalo.displayWidth, lalo.displayHeight];
+    image
+      .setPosition(lalo.x + (GOGGLES.x / 80 - lalo.originX) * w, lalo.y + (GOGGLES.y / 90 - lalo.originY) * h)
+      .setScale(fit * w, (fit * w * lalo.scaleY) / lalo.scaleX)
+      .setFlipX(lalo.flipX)
+      .setDepth(lalo.depth)
+      .setAlpha(lalo.alpha);
+  };
+  follow();
+  const { POST_UPDATE, SHUTDOWN } = Phaser.Scenes.Events;
+  const stop = (): void => void scene.events.off(POST_UPDATE, follow);
+  scene.events.on(POST_UPDATE, follow).once(SHUTDOWN, stop);
+  lalo.once(Phaser.GameObjects.Events.DESTROY, () => {
+    stop();
+    image.destroy();
+  });
+  return image;
 }
 
 /**
@@ -162,10 +204,11 @@ export function drawLalo(
   scene: Phaser.Scene,
   x: number,
   y: number,
-  opts: { question?: boolean } = {},
+  opts: { question?: boolean; goggles?: string } = {},
 ): Phaser.GameObjects.Container {
   const lalo = scene.add.image(0, 0, 'lalo').setOrigin(0, 0);
   const container = scene.add.container(x, y);
+  const goggles = opts.goggles ? wearGoggles(scene, lalo, opts.goggles) : undefined;
 
   let busy = false;
   const blink = (): void => {
@@ -202,7 +245,7 @@ export function drawLalo(
     },
   }).addContent(speakerIcon);
   lalo.setInteractive({ useHandCursor: true }).on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, react);
-  container.add([lalo, speaker]);
+  container.add(goggles ? [lalo, goggles, speaker] : [lalo, speaker]);
   if (opts.question) {
     // «?» amarilla bajo Lalo: avisa de que se le puede tocar. Es un dibujo, no una palabra.
     const badge = scene.add.graphics();

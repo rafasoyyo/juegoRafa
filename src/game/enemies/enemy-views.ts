@@ -38,6 +38,11 @@ export interface EnemyView {
   boxes(): readonly Rect[];
   /** Gesto breve al chocar con el zorro; no cambia su movimiento. */
   gesture(): void;
+  /**
+   * Lo lleva el poder `orbit`: entre su camino (`pull` 0) y el punto (`x`, `y`) de la órbita (`pull` 1). No pincha mientras
+   * tanto. Sin esto, el poder no lo atrapa.
+   */
+  orbit?(timeMs: number, x: number, y: number, pull: number): void;
 }
 
 export function createEnemyView(scene: Phaser.Scene, spawn: EnemySpawn, groundY: number): EnemyView {
