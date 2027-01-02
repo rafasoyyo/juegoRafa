@@ -217,8 +217,8 @@ export function addScenery(
   }
   if (ambient.decor === 'night' || ambient.decor === 'fireflies') {
     touchables.push(scene.add.image(MAX_W * 0.72, 220, 'decor-moon').setScrollFactor(0.03, 1));
-    addStars(scene, worldW * 0.1 + MAX_W);
   }
+  if (ambient.decor === 'night' || ambient.decor === 'fireflies' || ambient.decor === 'stars') addStars(scene, worldW * 0.1 + MAX_W);
   if (ambient.volcano) addVolcano(scene, groundTop);
 
   touchables.push(...addClouds(scene, 120, worldW * 0.3 + MAX_W, 520, 0.3, ambient.cloud));

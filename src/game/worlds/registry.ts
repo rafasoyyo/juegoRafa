@@ -16,10 +16,11 @@ import { PREHISTORIA } from './prehistoria';
 import { RENACIMIENTO } from './renacimiento';
 import { RIO } from './rio';
 import { ROMA } from './roma';
+import { UNIVERSO } from './universo';
 import type { SelectorButton, WorldDef, WorldId } from './types';
 
 /** Mundos jugables, en el orden del selector. El primero es el que se abre por defecto. */
-export const WORLDS: readonly WorldDef[] = [ARCOIRIS, RIO, ISLA, PREHISTORIA, EGIPTO, ROMA, ARABES, CABALLEROS, RENACIMIENTO, INVENTOS, IA];
+export const WORLDS: readonly WorldDef[] = [ARCOIRIS, RIO, ISLA, PREHISTORIA, EGIPTO, ROMA, ARABES, CABALLEROS, RENACIMIENTO, INVENTOS, UNIVERSO, IA];
 
 /** Mundo en el que estaba el progreso guardado antes de que hubiera varios mundos. */
 export const LEGACY_WORLD: WorldId = ARCOIRIS.id;

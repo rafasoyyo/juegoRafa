@@ -15,7 +15,9 @@ export type DecorKind =
   // Los de la isla (`docs/MUNDO-3.md`): helechos, vapor de géiseres, ruinas, luciérnagas, columnas de basalto, cristales y brasas.
   | 'ferns' | 'geysers' | 'ruins' | 'fireflies' | 'basalt' | 'crystals' | 'embers'
   // Sin decoración común: solo lo que diga `plants`.
-  | 'plain';
+  | 'plain'
+  // Solo estrellas, sin luna.
+  | 'stars';
 
 /** Borde superior del suelo: hierba, arena lisa, nieve redondeada o nube festoneada. */
 export type GroundStyle = 'grass' | 'sand' | 'snow' | 'cloud';
@@ -747,6 +749,7 @@ export const DECOR_USES: Readonly<Record<DecorKind, readonly DecorTexture[]>> = 
   crystals: ['decor-crystal'],
   embers: ['decor-basalt', 'decor-ember'],
   plain: [],
+  stars: ['decor-star'],
 };
 
 /** Texturas de decoración dibujadas por código (`ui/decor-art.ts`). */

@@ -150,7 +150,7 @@ describe('efectos', () => {
   });
 
   it('los que no cambian el salto no se pliegan', () => {
-    for (const effect of ['stomp', 'calm', 'magnet'] as const) {
+    for (const effect of ['stomp', 'calm', 'magnet', 'orbit'] as const) {
       const c = clock(effect, [{ from: 0, to: 1000 }]);
       c.tick(500, 100, true, true);
       expect(c.folded).toBe(false);

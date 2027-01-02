@@ -1,0 +1,44 @@
+{
+  "ambient": "crateres-luna",
+  "length": 175.0,
+  "steps": [
+    { "x": 56.8, "width": 2, "height": 1 },
+    { "x": 58.8, "width": 2, "height": 2 },
+    { "x": 146.2, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 23.3, "row": "high" },
+    { "x": 24.5, "row": "high" },
+    { "x": 25.7, "row": "high" },
+    { "x": 59.8, "row": "low", "on": "step" },
+    { "x": 84.7, "row": "low" },
+    { "x": 85.9, "row": "low" },
+    { "x": 87.1, "row": "low" },
+    { "x": 88.3, "row": "low" },
+    { "x": 119.9, "row": "high" },
+    { "x": 121.1, "row": "high" },
+    { "x": 122.3, "row": "high" },
+    { "x": 147.7, "row": "low", "on": "step" },
+    { "x": 155.9, "row": "low" },
+    { "x": 157.1, "row": "low" },
+    { "x": 158.3, "row": "low" },
+    { "x": 159.5, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 49.6, "width": 1 },
+    { "x": 112.2, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "ship-lights", "x": 39.9, "demo": true },
+    { "kind": "arrow-robot", "x": 74.5 },
+    { "kind": "ship-lights", "x": 102.5 },
+    { "kind": "arrow-robot", "x": 136.5 }
+  ],
+  "gravedad": [
+    { "demo": 1 }
+  ],
+  "constelaciones": [
+    { "x": 12.2, "forma": 4 }
+  ]
+}

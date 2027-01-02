@@ -1,0 +1,39 @@
+{
+  "ambient": "base-lanzamiento",
+  "length": 159.8,
+  "steps": [],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 52.4, "row": "low" },
+    { "x": 53.6, "row": "high" },
+    { "x": 54.8, "row": "low" },
+    { "x": 91.9, "row": "low" },
+    { "x": 93.1, "row": "low" },
+    { "x": 94.3, "row": "low" },
+    { "x": 95.5, "row": "low" },
+    { "x": 103.4, "row": "high" },
+    { "x": 104.6, "row": "high" },
+    { "x": 105.8, "row": "high" },
+    { "x": 131.6, "row": "high" },
+    { "x": 132.8, "row": "low" },
+    { "x": 134.0, "row": "high" },
+    { "x": 141.9, "row": "low" },
+    { "x": 143.1, "row": "low" },
+    { "x": 144.3, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "arrow-robot", "x": 41.5, "demo": true },
+    { "kind": "arrow-robot", "x": 81.0 },
+    { "kind": "arrow-robot", "x": 120.7 }
+  ],
+  "despegue": [
+    { "x": 25.5 }
+  ],
+  "constelaciones": [
+    { "x": 62.2, "forma": 1 }
+  ]
+}

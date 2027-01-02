@@ -130,6 +130,7 @@ const DECOR_ICON: Record<DecorKind, string | null> = {
   crystals: 'decor-crystal',
   embers: 'decor-basalt',
   plain: null,
+  stars: 'decor-star',
 };
 
 /** Decoraciones que van grandes y al fondo de la miniatura (sol, luna, picos y arcoíris). */

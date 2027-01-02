@@ -224,7 +224,7 @@ export class QuizScene extends Phaser.Scene {
     // El cielo del nivel, salvo en las pruebas con `plainSky` («¿Te acuerdas?»): ahí delataría el paisaje que se pregunta.
     const sky = skyKey(this.recap.ambient as AmbientId);
     addSky(this, !AREAS[this.kind].plainSky && this.textures.exists(sky) ? sky : 'sky');
-    this.lalo = drawLalo(this, 32, 24, { question: true });
+    this.lalo = drawLalo(this, 32, 24, { question: true, goggles: this.def.suit?.goggles });
     // Tocar a Lalo le hace leer la ayuda al niño y abre el bocadillo del adulto (la demostración se repite desde ahí).
     const laloImg = this.lalo.list[0] as Phaser.GameObjects.Image;
     laloImg.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, () => {
