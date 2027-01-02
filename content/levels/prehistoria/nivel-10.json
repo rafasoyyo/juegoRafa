@@ -1,0 +1,38 @@
+{
+  "ambient": "cantera-silex",
+  "length": 221.6,
+  "steps": [
+    { "x": 119.4, "width": 4, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 158.4, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 73.0, "row": "high" },
+    { "x": 74.2, "row": "high" },
+    { "x": 121.4, "row": "high", "on": "step" },
+    { "x": 159.8, "row": "low", "on": "platform" },
+    { "x": 161.0, "row": "low", "on": "platform" },
+    { "x": 204.2, "row": "high" },
+    { "x": 205.3, "row": "high" },
+    { "x": 206.6, "row": "high" },
+    { "x": 210.2, "row": "low" },
+    { "x": 211.3, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 37.2, "width": 2 },
+    { "x": 110.4, "width": 2 },
+    { "x": 149.4, "width": 2 },
+    { "x": 195.7, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "hand-door", "x": 25.7 },
+    { "kind": "mammoth", "x": 53.7 },
+    { "kind": "ice-floes", "x": 86.2 },
+    { "kind": "hand-door", "x": 137.9 },
+    { "kind": "mammoth", "x": 176.9 }
+  ]
+}

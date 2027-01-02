@@ -1,0 +1,37 @@
+{
+  "ambient": "rampa-obra",
+  "length": 226.1,
+  "steps": [
+    { "x": 143.8, "width": 3, "height": 1 },
+    { "x": 146.8, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 74.2, "row": "high" },
+    { "x": 75.4, "row": "high" },
+    { "x": 76.6, "row": "high" },
+    { "x": 148.3, "row": "low", "on": "step" },
+    { "x": 164.5, "row": "low" },
+    { "x": 165.7, "row": "low" },
+    { "x": 166.9, "row": "low" },
+    { "x": 210.1, "row": "high" },
+    { "x": 211.3, "row": "high" },
+    { "x": 212.5, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 48.5, "width": 2 },
+    { "x": 83.2, "width": 2 },
+    { "x": 116.5, "width": 2 },
+    { "x": 155.9, "width": 2 },
+    { "x": 201.5, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "temple-slabs", "x": 25.1 },
+    { "kind": "sign-door", "x": 64.1 },
+    { "kind": "nile-boat", "x": 98.9 },
+    { "kind": "scribe-bridge", "x": 132.2 },
+    { "kind": "temple-slabs", "x": 178.1 }
+  ]
+}

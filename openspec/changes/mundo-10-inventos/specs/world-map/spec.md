@@ -3,14 +3,18 @@
 ## ADDED Requirements
 
 ### Requirement: Apertura de los inventos
-Mientras el mundo 10 esté en construcción, su botón SHALL temblar en el juego publicado como el de un mundo que aún no existe. Terminado, SHALL abrirse cuando el nivel 12 del Renacimiento esté hecho o pendiente, para todas las edades, y mostrar un candado hasta entonces. Su botón SHALL llevar un reloj con un engranaje.
+El mundo 10 SHALL abrirse cuando el nivel 12 del Renacimiento esté hecho o pendiente, para todas las edades, y mostrar un candado hasta entonces. Si el Renacimiento no está en esa versión del juego publicado, SHALL seguir con candado. Su botón SHALL llevar un reloj con un engranaje.
 
 #### Scenario: Con 8 años y sin terminar
-- **WHEN** un perfil de 8 años que no ha terminado el nivel 12 del Renacimiento toca el botón, con el mundo ya terminado
+- **WHEN** un perfil de 8 años que no ha terminado el nivel 12 del Renacimiento toca el botón
 - **THEN** tiembla con candado y el mapa no cambia
 
+#### Scenario: Una versión sin el mundo 9
+- **WHEN** el juego publicado lleva el mundo 10 pero aún no el Renacimiento
+- **THEN** el botón del mundo 10 muestra un candado a todas las edades y no falla nada
+
 #### Scenario: Al terminar
-- **WHEN** un perfil termina el nivel 12 del Renacimiento, con el mundo ya terminado
+- **WHEN** un perfil termina el nivel 12 del Renacimiento
 - **THEN** el botón se abre y muestra su mapa
 
 ### Requirement: Meta del mapa de los inventos

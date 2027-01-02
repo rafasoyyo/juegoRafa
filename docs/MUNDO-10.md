@@ -54,6 +54,20 @@ Aprobadas con el boceto:
 
 De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
 
+De Claude, al programarlo (2 de enero de 2027), que Rafael puede cambiar:
+
+- **Poder: el electroimán** (`magnet`). Al pasar cerca de los bloques «?», se abren solos y las galletas vuelan hasta Rufo. No cambia el salto.
+- **Amigos**, del nivel 1 al 12: hámster, poni, correcaminos, paloma, alpaca, chinchilla, ornitorrinco, canguro, tucán, colibrí, lémur y chimpancé.
+- **Un reloj con campana en cada nivel**: si Rufo la toca saltando, las agujas van a la hora de ese nivel y da tantas campanadas como horas. No da galletas.
+- **La maquinista** espera en el nivel 1 y enseña el gran reloj parado.
+- **Cintas** en los niveles 5, 6, 9, 10, 11 y 12, y **ruedas** en el 8, 10, 11 y 12.
+- **Hasta 165 s con calma** desde el nivel 9, como en los mundos 7 y 8.
+- **Sin `devOnly`**: lleva candado hasta superar el nivel 12 del mundo 9, como pidió Rafael para el 7 y el 8. Si el juego se publica sin el mundo 9, el 10 se queda con candado.
+- **La cinta de la fábrica monta dos juguetes**, una vagoneta o un barco, para que no se repita siempre el mismo.
+- **Pruebas que se tocan en el dibujo**: en varias, la respuesta se toca dentro de la máquina o del balancín, no en tarjetas aparte.
+- **Con 7-8 años**: en «qué se mueve» hay huecos donde el empujón se para, el circuito tiene tres cables que se cruzan y la tercera pregunta de causa y efecto une dos frases.
+- **El toro de hierro** mide y corre lo justo (88 px por segundo) para saltarlo parado y de frente.
+
 ## Dirección de arte
 
 - **Paleta y luz**: cobre, ladrillo, verde de hierro y vapor blanco, con luces cálidas al caer la tarde.
@@ -136,7 +150,7 @@ Un canal con placas que llevan piezas dibujadas y un panel con los pasos para mo
 
 ## Los 12 tramos
 
-Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma.
+Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma, y hasta 165 desde el 9.
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
@@ -233,7 +247,7 @@ Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan 
 
 ## Selector y desbloqueo
 
-El botón del mundo lleva un reloj con un engranaje. Se abre al terminar el nivel 12 del Renacimiento (`gate: { after: { world: 'renacimiento', level: 12 } }`, sin `openAge`). Mientras se construye lleva `devOnly: true`.
+El botón del mundo lleva un reloj con un engranaje. Se abre al terminar el nivel 12 del Renacimiento (`gate: { after: { world: 'renacimiento', level: 12 } }`, sin `openAge`). No lleva `devOnly`: en desarrollo y en las previews, mientras falte el mundo 9, sale abierto; en el juego publicado, con candado.
 
 ## Prueba con niños
 
@@ -241,7 +255,6 @@ Antes de cerrar los valores, con el reto A jugable: ¿Un niño de 5 años entien
 
 ## Fuera de este mundo
 
-- La voz grabada: todo se explica con dibujos, animación y Lalo.
 - La dificultad adaptativa y el repaso de lo fallado.
 - Cambiar otros mundos o las piezas comunes: si hace falta algo de ellas, se pide en un cambio aparte contra `dev`.
 - Sincronizar el progreso fuera del dispositivo.

@@ -1,0 +1,40 @@
+{
+  "ambient": "estacion",
+  "length": 177.06,
+  "steps": [
+    { "x": 84.33, "width": 3, "height": 2 },
+    { "x": 148.26, "width": 3, "height": 1 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 16.3, "row": "low" },
+    { "x": 75.23, "row": "high" },
+    { "x": 76.43, "row": "high" },
+    { "x": 77.63, "row": "high" },
+    { "x": 118.76, "row": "low" },
+    { "x": 119.96, "row": "low" },
+    { "x": 121.16, "row": "low" },
+    { "x": 122.36, "row": "low" },
+    { "x": 149.76, "row": "low", "on": "step" },
+    { "x": 157.96, "row": "low" },
+    { "x": 159.16, "row": "low" },
+    { "x": 160.36, "row": "low" },
+    { "x": 161.56, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 40.53, "width": 1 },
+    { "x": 111.06, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "gears", "x": 30.5 },
+    { "kind": "light-bridge", "x": 55.23, "demo": true },
+    { "kind": "gears", "x": 101.03 },
+    { "kind": "light-bridge", "x": 136.56 }
+  ],
+  "relojes": [
+    { "x": 67.73, "hora": 4 }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "ambient": "mina",
+  "length": 162.59,
+  "steps": [
+    { "x": 22.0, "width": 3, "height": 1 },
+    { "x": 84.66, "width": 4, "height": 1 },
+    { "x": 123.79, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 23.5, "row": "low", "on": "step" },
+    { "x": 57.63, "row": "high" },
+    { "x": 58.83, "row": "low" },
+    { "x": 60.03, "row": "high" },
+    { "x": 86.66, "row": "low", "on": "step" },
+    { "x": 95.56, "row": "low" },
+    { "x": 96.76, "row": "low" },
+    { "x": 97.96, "row": "low" },
+    { "x": 99.16, "row": "low" },
+    { "x": 133.69, "row": "high" },
+    { "x": 134.89, "row": "high" },
+    { "x": 136.09, "row": "high" },
+    { "x": 143.49, "row": "low" },
+    { "x": 144.69, "row": "low" },
+    { "x": 145.89, "row": "low" },
+    { "x": 147.09, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "gears", "x": 38.9 },
+    { "kind": "gears", "x": 74.43 },
+    { "kind": "gears", "x": 113.56 }
+  ],
+  "relojes": [
+    { "x": 49.93, "hora": 2 }
+  ]
+}

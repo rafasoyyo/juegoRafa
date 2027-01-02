@@ -1,0 +1,43 @@
+{
+  "ambient": "puente-hierro",
+  "length": 210.6,
+  "steps": [
+    { "x": 192.6, "width": 3, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 54.0, "width": 5, "height": 2.8 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 55.3, "row": "low", "on": "platform" },
+    { "x": 56.5, "row": "low", "on": "platform" },
+    { "x": 57.7, "row": "low", "on": "platform" },
+    { "x": 136.4, "row": "high" },
+    { "x": 137.6, "row": "high" },
+    { "x": 138.8, "row": "high" },
+    { "x": 182.2, "row": "low" },
+    { "x": 183.4, "row": "low" },
+    { "x": 184.6, "row": "low" },
+    { "x": 185.8, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 41.2, "width": 2 },
+    { "x": 93.1, "width": 1 },
+    { "x": 127.6, "width": 2 },
+    { "x": 173.4, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "light-bridge", "x": 29.4 },
+    { "kind": "steam-train", "x": 72.8 },
+    { "kind": "light-bridge", "x": 115.8 },
+    { "kind": "steam-train", "x": 153.1 }
+  ],
+  "ruedas": [
+    { "x": 51.7, "radius": 1.4, "dir": 1 }
+  ],
+  "relojes": [
+    { "x": 101.2, "hora": 8 }
+  ]
+}
