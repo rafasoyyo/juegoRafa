@@ -191,6 +191,7 @@ class NearFarView extends SceneView implements QuizView {
   }
 
   async onCorrect(id: number): Promise<void> {
+    if (!this.data) return;
     const p = this.at(id);
     this.ring(p, Math.max(70, p.size));
     await this.sleep(450);
@@ -287,6 +288,9 @@ class SpotDifferenceView extends SceneView implements QuizView {
   private k = 1;
   private xs: [number, number] = [0, 0];
   private readonly cy = 440;
+  /** Las lupas de arriba, una por cambio; se llenan al encontrarlo. */
+  private tally: Phaser.GameObjects.Image[] = [];
+  private finds = 0;
 
   private at(detail: Detail, side: 0 | 1): Point & { size: number } {
     const d = DETAIL_AT[detail];
@@ -316,10 +320,10 @@ class SpotDifferenceView extends SceneView implements QuizView {
       const p = this.at(this.detailOf(o.id), 1);
       slots.set(o.id, { x: p.x, y: p.y, w: 96, h: 96, radius: 48, ghost: true });
     }
-    for (const id of host.state().used) this.found(id);
-    // Cuántos hay que encontrar: una lupa por cambio.
     const n = data.gone.length + data.changed.length;
-    for (let i = 0; i < n; i++) host.layer.add(art.drawRing(scene, cx + (i - (n - 1) / 2) * 58, 166, 54));
+    this.tally = Array.from({ length: n }, (_, i) => art.drawRing(scene, cx + (i - (n - 1) / 2) * 58, 166, 54));
+    host.layer.add(this.tally);
+    for (const id of host.state().used) this.found(id);
     return { slots, anchor: { x: this.xs[1], y: this.cy } };
   }
 
@@ -328,6 +332,8 @@ class SpotDifferenceView extends SceneView implements QuizView {
       const p = this.at(this.detailOf(id), side);
       this.ring(p, Math.max(64, p.size));
     }
+    const at = this.tally[this.finds++];
+    if (at) this.host.layer.add(painted(this.scene, 'lupa-llena', 40, 40, (g) => g.fillStyle(art.LIGHT).fillCircle(0, 0, 17)).setPosition(at.x, at.y));
     this.buttons.get(id)?.disableInteractive();
   }
 
@@ -353,7 +359,8 @@ class SpotDifferenceView extends SceneView implements QuizView {
   }
 
   async onCorrect(id: number): Promise<void> {
-    this.found(id);
+    if (!this.data) return;
+    if (this.question.answer.form === 'choice') this.found(id);
     audio.sfx('renacimiento-pincel');
     await this.sleep(650);
   }

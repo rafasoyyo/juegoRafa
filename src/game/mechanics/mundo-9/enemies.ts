@@ -5,7 +5,7 @@ import { asoma, filaEnOndas, patrulla, patrullaConParada, rueda, type Motion } f
 /** Los que se saltan, en px/s. */
 export const LIZARD_SPEED = 78;
 export const LION_SPEED = 38;
-export const CAT_SPEED = 120;
+export const CAT_SPEED = 108;
 
 /** Lagartija: corre pegada al suelo; se salta. */
 export const LIZARD = patrulla({ box: { w: 66, h: 24 }, half: 60, speed: LIZARD_SPEED, travel: 130 });
@@ -25,4 +25,4 @@ export const PAINT_POT = asoma({ box: { w: 40, h: 104 }, half: 56, hideMs: 1900,
 export const CLOCK_LION = patrullaConParada({ box: { w: 70, h: 46 }, half: 72, speed: LION_SPEED, travel: 110, walkMs: 2300, stopMs: 2100 });
 
 /** Gato de los tejados: se agacha, mueve la cola y corre hasta el otro lado. Quieto no pincha. */
-export const ROOF_CAT = rueda({ box: { w: 62, h: 34 }, half: 62, speed: CAT_SPEED, travel: 150, restMs: 1500, warnMs: 900 });
+export const ROOF_CAT = rueda({ box: { w: 58, h: 30 }, half: 62, speed: CAT_SPEED, travel: 150, restMs: 1500, warnMs: 900 });
