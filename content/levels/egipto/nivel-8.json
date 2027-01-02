@@ -1,0 +1,39 @@
+{
+  "ambient": "templo-columnas",
+  "length": 196.7,
+  "steps": [],
+  "platforms": [
+    { "x": 53.5, "width": 4.4, "height": 2.5 },
+    { "x": 137.6, "width": 4.4, "height": 2.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 54.5, "row": "low", "on": "platform" },
+    { "x": 55.7, "row": "low", "on": "platform" },
+    { "x": 56.9, "row": "low", "on": "platform" },
+    { "x": 96.8, "row": "high" },
+    { "x": 98, "row": "high" },
+    { "x": 138.6, "row": "low", "on": "platform" },
+    { "x": 139.8, "row": "low", "on": "platform" },
+    { "x": 141, "row": "low", "on": "platform" },
+    { "x": 181.9, "row": "low" },
+    { "x": 183.1, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 39.7, "width": 2 },
+    { "x": 89.2, "width": 1 },
+    { "x": 123.8, "width": 2 },
+    { "x": 173.3, "width": 2 }
+  ],
+  "empujables": [
+    { "x": 49.8, "tope": 52.3, "alto": 1 },
+    { "x": 133.9, "tope": 136.4, "alto": 1 }
+  ],
+  "challenges": [
+    { "kind": "scribe-bridge", "x": 28.1 },
+    { "kind": "nile-boat", "x": 71.6 },
+    { "kind": "scribe-bridge", "x": 112.2 },
+    { "kind": "nile-boat", "x": 155.7 }
+  ]
+}

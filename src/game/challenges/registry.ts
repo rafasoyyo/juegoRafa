@@ -1,11 +1,11 @@
 /**
  * Registro de los tipos de reto del recorrido (spec `world-isolation`): una entrada por tipo con todo lo
  * que `LevelScene` necesita para montarlo. La parte pura (su zona y su tiempo de calma) está en
- * `CHALLENGE_SHAPES` (`levels/types.ts`). Para añadir un tipo: su lógica en `src/learning/challenges/`, su
- * vista aquí al lado y una entrada en cada uno de los dos registros; ninguna escena cambia.
+ * `CHALLENGE_SHAPES` (`levels/challenge-shapes.ts`). Para añadir un tipo: su lógica en `src/learning/challenges/`, su
+ * vista aquí al lado y una entrada en cada uno de los dos registros; ninguna escena cambia. Los mundos 4 en
+ * adelante dan de alta los suyos en su carpeta (`src/game/mechanics/mundo-N/`).
  */
 
-import Phaser from 'phaser';
 import { boatChallenge, type BoatChallenge } from '../../learning/challenges/boat';
 import { brachioChallenge, type BrachioChallenge } from '../../learning/challenges/brachio';
 import { bridgeChallenge, type BridgeChallenge } from '../../learning/challenges/bridge';
@@ -13,46 +13,18 @@ import { caveDoorChallenge, type CaveDoorChallenge } from '../../learning/challe
 import { countChallenge, countRange } from '../../learning/challenges/count-blocks';
 import { footprintsChallenge, type FootprintsChallenge } from '../../learning/challenges/footprints';
 import { geyserChallenge, type GeyserChallenge } from '../../learning/challenges/geyser';
-import type { AgeBand } from '../../learning/quiz/types';
-import type { Rng } from '../../learning/quiz/rng';
-import { BOAT_LAKE, GEYSER_LAKE, TILE, type ChallengeData, type ChallengeKind, type WorldSpike } from '../levels/types';
+import { BOAT_LAKE, GEYSER_LAKE, TILE, type ChallengeKind, type WorldSpike } from '../levels/types';
 import { BoatChallengeView } from './boat-challenge-view';
 import { BrachioChallengeView } from './brachio-challenge-view';
 import { BridgeChallengeView, bridgeHole } from './bridge-challenge-view';
 import { CaveDoorChallengeView } from './cave-door-challenge-view';
-import type { ChallengeHooks, ChallengeView } from './challenge-view';
 import { CountChallengeView } from './count-challenge-view';
 import { FootprintsChallengeView } from './footprints-challenge-view';
 import { GeyserChallengeView } from './geyser-challenge-view';
+import { WORLD_CHALLENGE_MECHANICS } from '../mechanics/views';
+import { each, mechanic, type ChallengeMechanic, type WorldChallenge } from './mechanic';
 
-/** Un reto del nivel, en px del mundo. */
-export type WorldChallenge = ChallengeData & { index: number };
-type Fox = Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
-
-/**
- * Mecánica de un tipo de reto con su plan `P` (los valores que salen de la franja de edad y cambian en
- * cada partida). Se declaran como métodos para que una entrada con su plan concreto quepa en el registro.
- */
-export interface ChallengeMechanic<P = unknown> {
-  /**
-   * Prepara el plan de los retos de este tipo de un nivel: devuelve la función que da el plan de cada
-   * uno, en orden. Lo que comparten los retos del mismo nivel (p. ej. no repetir respuestas) vive aquí.
-   */
-  planner(band: AgeBand, rng: Rng): (data: WorldChallenge) => P;
-  /** Agua o lava del reto antes de resolverlo, para el suelo y los enemigos. */
-  holes(x: number, plan: P): WorldSpike[];
-  view(scene: Phaser.Scene, fox: Fox, data: WorldChallenge, plan: P, hooks: ChallengeHooks): ChallengeView;
-}
-
-/** Mantiene el tipo del plan dentro de la entrada y lo borra hacia fuera (la escena solo lo devuelve a la misma entrada). */
-function mechanic<P>(m: ChallengeMechanic<P>): ChallengeMechanic {
-  return m as ChallengeMechanic;
-}
-
-/** Plan sin estado compartido: cada reto sale solo de la franja y el azar. */
-function each<P>(make: (band: AgeBand, rng: Rng) => P): (band: AgeBand, rng: Rng) => () => P {
-  return (band, rng) => () => make(band, rng);
-}
+export type { ChallengeMechanic, WorldChallenge };
 
 const lake = (width: number) => (x: number): WorldSpike[] => [{ index: -1, x, width: width * TILE }];
 
@@ -98,4 +70,5 @@ export const CHALLENGE_MECHANICS: Readonly<Record<ChallengeKind, ChallengeMechan
     holes: lake(GEYSER_LAKE),
     view: (scene, fox, c, plan, hooks) => new GeyserChallengeView(scene, fox, c, plan, hooks),
   }),
+  ...WORLD_CHALLENGE_MECHANICS,
 };

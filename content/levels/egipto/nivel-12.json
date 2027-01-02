@@ -1,0 +1,39 @@
+{
+  "ambient": "pie-piramide",
+  "length": 222.8,
+  "steps": [
+    { "x": 72.2, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 152.7, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 73.7, "row": "high", "on": "step" },
+    { "x": 109.1, "row": "high" },
+    { "x": 110.3, "row": "high" },
+    { "x": 148.7, "row": "low" },
+    { "x": 149.9, "row": "low" },
+    { "x": 154.1, "row": "low", "on": "platform" },
+    { "x": 155.3, "row": "low", "on": "platform" },
+    { "x": 208, "row": "high" },
+    { "x": 209.2, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 46.9, "width": 2 },
+    { "x": 81.3, "width": 2 },
+    { "x": 113.1, "width": 1 },
+    { "x": 162.8, "width": 1 },
+    { "x": 169.9, "width": 2 },
+    { "x": 203.2, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "nile-boat", "x": 29.3 },
+    { "kind": "sign-door", "x": 62.6 },
+    { "kind": "scribe-bridge", "x": 97 },
+    { "kind": "temple-slabs", "x": 124.8 },
+    { "kind": "nile-boat", "x": 185.6 }
+  ]
+}

@@ -195,14 +195,16 @@ export function rockBox(x: number, rock: number, groundY: number): Rect {
 
 /**
  * Tiranosaurio: camina de un lado a otro de su tramo y cada pocos pasos se para a rugir. Mientras ruge
- * está quieto y se le salta por encima.
+ * está quieto, pero se le salta por encima en cualquier momento.
  */
-export const TREX_SPEED = 55;
+export const TREX_SPEED = 40;
 export const TREX_WALK_MS = 2600;
 export const TREX_ROAR_MS = 1800;
 export const TREX_PATROL_MAX = 360;
-/** Caja del tronco y las patas: más baja que el dibujo (la cabeza queda fuera) para que se pueda saltar. */
-export const TREX_BOX = { w: 120, h: 96 } as const;
+/** Tamaño del dibujo: más bajo que Rufo, para que se vea que se puede saltar. */
+export const TREX_ART = { w: 185, h: 90 } as const;
+/** Caja del tronco y las patas (la cabeza y la cola quedan fuera), con margen para saltarla (`jump-margin.ts`). */
+export const TREX_BOX = { w: 72, h: 48 } as const;
 
 export type TrexPose = 'walk' | 'roar';
 
