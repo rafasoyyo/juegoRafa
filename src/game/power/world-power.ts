@@ -41,6 +41,8 @@ export interface PowerRule {
   paves?: boolean;
   /** Al saltar en el aire pone un azulejo bajo los pies (`tile-steps.ts`). */
   tiles?: boolean;
+  /** Abre solos, uno a uno, los bloques «?» que tenga a esta distancia o menos, y sus galletas van hacia Rufo. */
+  magnet?: number;
   /** Rebota al caer sobre un rival y al pisar con el salto pulsado; ni rivales ni pinchos quitan galletas. */
   bounces?: boolean;
   /** Los rivales que toca se quedan quietos, hechos un retrato (`portraits.ts`). */
@@ -81,6 +83,8 @@ export const POWER_RULES = {
   bounce: { folds: true, bounces: true },
   /** Pincel: el rival que toca queda pintado en su marco y ya no molesta. */
   paint: { folds: false, paints: true },
+  /** Electroimán: abre de lejos los bloques por los que pasa. */
+  magnet: { folds: false, magnet: 2.9 * TILE },
 } as const satisfies Record<string, PowerRule>;
 
 export type PowerEffect = keyof typeof POWER_RULES;
@@ -105,6 +109,9 @@ export function paveState(pit: WorldSpike, on: boolean, driving: boolean, x: num
   if (over) return on || (driving && bottom <= GROUND_TOP + 1);
   return driving && x < pit.x + pit.width + PAVE_REACH && x + width > pit.x - PAVE_REACH;
 }
+
+/** Entre un bloque y el siguiente que abre el electroimán, en ms. */
+export const MAGNET_MS = 150;
 
 /** Lo que aguanta cada azulejo del aire, en ms, y su ancho. */
 export const TILE_MS = 1300;

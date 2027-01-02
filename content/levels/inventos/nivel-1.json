@@ -1,0 +1,39 @@
+{
+  "ambient": "molino-agua",
+  "length": 158.99,
+  "steps": [],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 53.73, "row": "low" },
+    { "x": 54.93, "row": "high" },
+    { "x": 56.13, "row": "low" },
+    { "x": 90.76, "row": "low" },
+    { "x": 91.96, "row": "low" },
+    { "x": 93.16, "row": "low" },
+    { "x": 94.36, "row": "low" },
+    { "x": 102.26, "row": "high" },
+    { "x": 103.46, "row": "high" },
+    { "x": 104.66, "row": "high" },
+    { "x": 130.79, "row": "high" },
+    { "x": 131.99, "row": "low" },
+    { "x": 133.19, "row": "high" },
+    { "x": 141.09, "row": "low" },
+    { "x": 142.29, "row": "low" },
+    { "x": 143.49, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "gears", "x": 42.5, "demo": true },
+    { "kind": "gears", "x": 79.53 },
+    { "kind": "gears", "x": 119.56 }
+  ],
+  "relojes": [
+    { "x": 64.33, "hora": 1 }
+  ],
+  "maquinista": [
+    { "x": 23.5 }
+  ]
+}

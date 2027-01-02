@@ -93,7 +93,7 @@ Licencia: la del repositorio.
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
 | `svg/lalo.svg` | lienzo de diseño |
 | `svg/icon-album.svg`, `svg/icon-den.svg` | propios: botones del álbum de amigos y de la madriguera |
-| `svg/friends/<mundo>/*.svg` | propios: los 108 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
+| `svg/friends/<mundo>/*.svg` | propios: los 120 amigos escondidos, compuestos por `scripts/make-friends.mjs` |
 | `svg/power/cometa.svg`, `svg/power/pompa.svg`, `svg/power/patas.svg`, `svg/power/antorcha.svg`, `svg/power/escarabajo.svg`, `svg/power/carro.svg`, `svg/power/azulejo.svg`, `svg/power/escudo.svg`, `svg/power/pincel.svg` | propios: el poder de cada mundo |
 | `svg/den/*.svg` | propios: los muebles de la madriguera (camas, lámparas, plantas, alfombras y juguetes) |
 | `svg/snail.svg` | derivado: caracol propio (distractor de la prueba de la bandera), en la paleta y el estilo del lienzo |
@@ -216,7 +216,18 @@ proyecto, con la licencia del repositorio, salvo que se diga otra cosa.
 
 ### Mundo 10: los inventos
 
-Todavía no hay ninguno.
+| Archivo | Origen |
+|---|---|
+| `svg/inventos-electricista.svg`, `svg/inventos-jefe.svg`, `svg/inventos-maquinista.svg`, `svg/inventos-relojero.svg` | propios: la maquinista, el jefe de estación, el relojero y la electricista |
+| `svg/inventos-carretilla.svg`, `svg/inventos-llave.svg`, `svg/inventos-martillo.svg`, `svg/inventos-polilla-alas.svg`, `svg/inventos-polilla.svg`, `svg/inventos-raton.svg`, `svg/inventos-toro.svg`, `svg/inventos-valvula.svg`, `svg/inventos-vapor.svg` | propios: los rivales del mundo 10 y sus piezas sueltas |
+| `svg/inventos-locomotora.svg`, `svg/inventos-reloj.svg`, `svg/inventos-trencito-azul.svg`, `svg/inventos-trencito-roja.svg`, `svg/inventos-trencito-verde.svg`, `svg/inventos-vagon.svg` | propios: el tren de vapor, los trenes de las pruebas y el reloj de calle |
+| `svg/inventos-pieza-bandera.svg`, `svg/inventos-pieza-cabina.svg`, `svg/inventos-pieza-caja.svg`, `svg/inventos-pieza-casco.svg`, `svg/inventos-pieza-chimenea.svg`, `svg/inventos-pieza-ruedas.svg`, `svg/inventos-pieza-techo.svg`, `svg/inventos-pieza-vela.svg`, `svg/inventos-puesta-bandera.svg`, `svg/inventos-puesta-cabina.svg`, `svg/inventos-puesta-caja.svg`, `svg/inventos-puesta-casco.svg`, `svg/inventos-puesta-chimenea.svg`, `svg/inventos-puesta-ruedas.svg`, `svg/inventos-puesta-techo.svg`, `svg/inventos-puesta-vela.svg` | propios: las piezas de los juguetes de la cinta, sueltas y montadas |
+| `svg/inventos-obj-arbolito.svg`, `svg/inventos-obj-bufanda.svg`, `svg/inventos-obj-campana.svg`, `svg/inventos-obj-carro.svg`, `svg/inventos-obj-casa.svg`, `svg/inventos-obj-domino.svg`, `svg/inventos-obj-fuego.svg`, `svg/inventos-obj-gallina.svg`, `svg/inventos-obj-harina.svg`, `svg/inventos-obj-hervidor.svg`, `svg/inventos-obj-hoja.svg`, `svg/inventos-obj-huevo.svg`, `svg/inventos-obj-interruptor.svg`, `svg/inventos-obj-lluvia.svg`, `svg/inventos-obj-luna.svg`, `svg/inventos-obj-mano.svg`, `svg/inventos-obj-oveja.svg`, `svg/inventos-obj-ovillo.svg`, `svg/inventos-obj-pan.svg`, `svg/inventos-obj-paraguas.svg`, `svg/inventos-obj-pelota.svg`, `svg/inventos-obj-piedra.svg`, `svg/inventos-obj-pila.svg`, `svg/inventos-obj-pollito.svg`, `svg/inventos-obj-rueda.svg`, `svg/inventos-obj-saco.svg`, `svg/inventos-obj-silba.svg`, `svg/inventos-obj-sol.svg`, `svg/inventos-obj-trigo.svg`, `svg/inventos-obj-vaso.svg`, `svg/inventos-obj-vela-1.svg`, `svg/inventos-obj-vela-2.svg`, `svg/inventos-obj-vela-3.svg`, `svg/inventos-obj-vela-4.svg`, `svg/inventos-obj-volcado.svg` | propios: las cosas de las historias de las pruebas del mundo 10 |
+| `svg/inventos-cielo-manana.svg`, `svg/inventos-cielo-mediodia.svg`, `svg/inventos-cielo-noche.svg`, `svg/inventos-cielo-tarde.svg` | propios: los cuatro momentos del día |
+| `svg/inventos-castillo.svg`, `svg/inventos-icono.svg`, `svg/inventos-medalla.svg` | propios: la torre del reloj, su medalla del engranaje y el icono del selector |
+| `svg/inventos-cohete.svg`, `svg/inventos-estrellita.svg` | propios: el cohete y la estrellita del final |
+| `svg/inventos-andamio.svg`, `svg/inventos-arbol-otono.svg`, `svg/inventos-arbol.svg`, `svg/inventos-barcaza.svg`, `svg/inventos-central.svg`, `svg/inventos-chimenea.svg`, `svg/inventos-ciudad.svg`, `svg/inventos-crisol.svg`, `svg/inventos-dinamo.svg`, `svg/inventos-engranajes.svg`, `svg/inventos-esclusa.svg`, `svg/inventos-estacion.svg`, `svg/inventos-farol-mina.svg`, `svg/inventos-farola.svg`, `svg/inventos-flores.svg`, `svg/inventos-grua.svg`, `svg/inventos-helecho.svg`, `svg/inventos-horno.svg`, `svg/inventos-invernadero.svg`, `svg/inventos-mina.svg`, `svg/inventos-molino.svg`, `svg/inventos-puente.svg`, `svg/inventos-rollos.svg`, `svg/inventos-senal.svg`, `svg/inventos-taller.svg`, `svg/inventos-telares.svg`, `svg/inventos-torre-cables.svg`, `svg/inventos-tren-campo.svg`, `svg/inventos-vagoneta.svg` | propios: los adornos de los doce paisajes y del mapa del mundo 10 |
+| `svg/power/electroiman.svg` | propio: el electroimán, poder del mundo 10 |
 
 ### Mundo 11: el universo
 
