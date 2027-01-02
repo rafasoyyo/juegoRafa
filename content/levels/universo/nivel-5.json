@@ -1,0 +1,43 @@
+{
+  "ambient": "cara-oculta",
+  "length": 174.9,
+  "steps": [
+    { "x": 46.9, "width": 3, "height": 2 },
+    { "x": 145.2, "width": 2, "height": 1 },
+    { "x": 147.2, "width": 2, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 48.4, "row": "low", "on": "step" },
+    { "x": 109.3, "row": "high" },
+    { "x": 110.5, "row": "high" },
+    { "x": 111.7, "row": "high" },
+    { "x": 112.9, "row": "high" },
+    { "x": 146.2, "row": "low", "on": "step" },
+    { "x": 148.2, "row": "low", "on": "step" },
+    { "x": 155.8, "row": "low" },
+    { "x": 157.0, "row": "low" },
+    { "x": 158.2, "row": "low" },
+    { "x": 159.4, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 38.8, "width": 2 },
+    { "x": 83.6, "width": 2 },
+    { "x": 119.5, "width": 2.5 }
+  ],
+  "challenges": [
+    { "kind": "ship-lights", "x": 29.2 },
+    { "kind": "ship-lights", "x": 63.5 },
+    { "kind": "ship-lights", "x": 99.2 },
+    { "kind": "ship-lights", "x": 135.6 }
+  ],
+  "gravedad": [
+    { "demo": 0 }
+  ],
+  "constelaciones": [
+    { "x": 73.1, "forma": 5 }
+  ]
+}

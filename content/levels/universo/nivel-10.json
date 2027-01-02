@@ -1,0 +1,46 @@
+{
+  "ambient": "nebulosa",
+  "length": 225.8,
+  "steps": [],
+  "platforms": [
+    { "x": 86.7, "width": 4, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 87.5, "row": "low", "on": "platform" },
+    { "x": 88.7, "row": "low", "on": "platform" },
+    { "x": 89.9, "row": "low", "on": "platform" },
+    { "x": 206.3, "row": "high" },
+    { "x": 207.5, "row": "low" },
+    { "x": 208.7, "row": "high" },
+    { "x": 209.9, "row": "low" },
+    { "x": 211.1, "row": "high" },
+    { "x": 212.3, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 49.3, "width": 2 },
+    { "x": 96.8, "width": 2.5 },
+    { "x": 131.9, "width": 2 },
+    { "x": 160.05, "width": 2.5 },
+    { "x": 197.7, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "ship-lights", "x": 29.2 },
+    { "kind": "shuttle", "x": 64.9 },
+    { "kind": "asteroids", "x": 109.9 },
+    { "kind": "ship-lights", "x": 147.5 },
+    { "kind": "shuttle", "x": 179.1 }
+  ],
+  "gravedad": [
+    { "demo": 0 }
+  ],
+  "flotantes": [
+    { "x": 85.5, "y": 1.4, "dx": 0, "dy": 1.1 },
+    { "x": 161.3, "y": 1.4, "dx": 2.2, "dy": 0 }
+  ],
+  "constelaciones": [
+    { "x": 38.8, "forma": 4 }
+  ]
+}
