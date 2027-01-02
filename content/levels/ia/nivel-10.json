@@ -1,0 +1,42 @@
+{
+  "ambient": "recuerdo-reloj",
+  "length": 246.1,
+  "steps": [],
+  "platforms": [
+    { "x": 67.6, "width": 4, "height": 2.8 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 69.0, "row": "low", "on": "platform" },
+    { "x": 70.2, "row": "low", "on": "platform" },
+    { "x": 105.1, "row": "high" },
+    { "x": 106.3, "row": "high" },
+    { "x": 193.0, "row": "low" },
+    { "x": 194.2, "row": "low" },
+    { "x": 195.4, "row": "low" },
+    { "x": 229.4, "row": "low" },
+    { "x": 230.6, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 49.1, "width": 2 },
+    { "x": 96.6, "width": 2 },
+    { "x": 140.6, "width": 1 },
+    { "x": 184.5, "width": 2 },
+    { "x": 220.9, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "predict-robot", "x": 29.1 },
+    { "kind": "fix-robot", "x": 85.1 },
+    { "kind": "secret-rule", "x": 117.3 },
+    { "kind": "predict-robot", "x": 164.5 },
+    { "kind": "fix-robot", "x": 209.4 }
+  ],
+  "companero": [
+    { "x": 57.1, "width": 8, "boton": 62.1 }
+  ],
+  "fotos": [
+    { "x": 148.4, "recuerdo": 10 }
+  ]
+}

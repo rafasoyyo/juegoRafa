@@ -100,7 +100,7 @@ El workflow calcula el número, prueba, compila y publica. Después crea la etiq
 
 ## Hoja de ruta
 
-Hechos: los mundos 1 a 11 con sus castillos, la tienda de Rufo y los perfiles locales. Pendientes: el mundo 12, auth y progreso en Firestore, panel de padres (candado, límite de tiempo, idioma) y voz grabada. El detalle está en [docs/PROPUESTA.md](docs/PROPUESTA.md).
+Hechos: los doce mundos con sus castillos, la tienda de Rufo y los perfiles locales. Pendientes: auth y progreso en Firestore, panel de padres (candado, límite de tiempo, idioma) y voz grabada. El detalle está en [docs/PROPUESTA.md](docs/PROPUESTA.md).
 
 ## Privacidad y licencias
 

@@ -1,0 +1,45 @@
+{
+  "ambient": "recuerdo-azulejos",
+  "length": 220.48,
+  "steps": [
+    { "x": 176.08, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 102.69, "width": 4, "height": 2.8 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 58.2, "row": "high" },
+    { "x": 59.4, "row": "high" },
+    { "x": 60.6, "row": "high" },
+    { "x": 104.09, "row": "low", "on": "platform" },
+    { "x": 105.29, "row": "low", "on": "platform" },
+    { "x": 177.58, "row": "low", "on": "step" },
+    { "x": 185.78, "row": "low" },
+    { "x": 186.98, "row": "low" },
+    { "x": 188.18, "row": "low" },
+    { "x": 189.38, "row": "low" },
+    { "x": 203.78, "row": "high" },
+    { "x": 204.98, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 49.5, "width": 2 },
+    { "x": 84.99, "width": 1 },
+    { "x": 150.19, "width": 2 },
+    { "x": 196.08, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "predict-robot", "x": 29.3, "demo": true },
+    { "kind": "teach-robot", "x": 74.8 },
+    { "kind": "predict-robot", "x": 120.39 },
+    { "kind": "teach-robot", "x": 165.89 }
+  ],
+  "companero": [
+    { "x": 92.19, "width": 8, "boton": 97.19 }
+  ],
+  "fotos": [
+    { "x": 141.39, "recuerdo": 7 }
+  ]
+}

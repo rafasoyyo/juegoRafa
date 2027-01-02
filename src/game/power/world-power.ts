@@ -49,6 +49,8 @@ export interface PowerRule {
   paints?: boolean;
   /** Los rivales que se acercan giran a su alrededor como lunas hasta que se acaba (`orbits.ts`). */
   orbits?: boolean;
+  /** Una copia de luz va a esta distancia por delante: abre los bloques que golpea y deja quietos a los rivales (`echo.ts`). */
+  echo?: number;
 }
 
 /** Caída con la cometa y subida, bajada y tope (altura de los pies) del escarabajo. */
@@ -89,6 +91,8 @@ export const POWER_RULES = {
   magnet: { folds: false, magnet: 2.9 * TILE },
   /** Anillo de gravedad: los rivales que se acercan giran como lunas. */
   orbit: { folds: false, orbits: true },
+  /** Eco: una copia de luz repite sus saltos un poco más adelante. */
+  echo: { folds: false, echo: 2.3 * TILE },
 } as const satisfies Record<string, PowerRule>;
 
 export type PowerEffect = keyof typeof POWER_RULES;

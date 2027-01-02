@@ -1,0 +1,41 @@
+{
+  "ambient": "recuerdo-talleres",
+  "length": 236.29,
+  "steps": [
+    { "x": 207.69, "width": 3, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 126.79, "width": 4, "height": 1.45 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 128.19, "row": "low", "on": "platform" },
+    { "x": 129.39, "row": "low", "on": "platform" },
+    { "x": 164.29, "row": "high" },
+    { "x": 165.49, "row": "high" },
+    { "x": 166.69, "row": "high" },
+    { "x": 217.19, "row": "low" },
+    { "x": 218.39, "row": "low" },
+    { "x": 219.59, "row": "low" },
+    { "x": 220.79, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 39.09, "width": 2 },
+    { "x": 74.89, "width": 1 },
+    { "x": 118.79, "width": 2 },
+    { "x": 155.79, "width": 2 },
+    { "x": 200.69, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "teach-robot", "x": 29.1 },
+    { "kind": "secret-rule", "x": 51.59, "demo": true },
+    { "kind": "predict-robot", "x": 98.79 },
+    { "kind": "fix-robot", "x": 144.29 },
+    { "kind": "predict-robot", "x": 180.69 }
+  ],
+  "fotos": [
+    { "x": 82.69, "recuerdo": 9 }
+  ]
+}
