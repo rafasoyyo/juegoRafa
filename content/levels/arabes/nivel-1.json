@@ -1,0 +1,47 @@
+{
+  "ambient": "dunas",
+  "length": 168.45,
+  "steps": [],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 66.75, "row": "low" },
+    { "x": 67.95, "row": "low" },
+    { "x": 69.15, "row": "low" },
+    { "x": 70.35, "row": "low" },
+    { "x": 97.15, "row": "low" },
+    { "x": 98.35, "row": "high" },
+    { "x": 99.55, "row": "low" },
+    { "x": 139.55, "row": "low" },
+    { "x": 140.75, "row": "low" },
+    { "x": 141.95, "row": "low" },
+    { "x": 143.15, "row": "low" },
+    { "x": 150.55, "row": "high" },
+    { "x": 151.75, "row": "high" },
+    { "x": 152.95, "row": "high" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "souk-scale", "x": 39.9, "demo": true },
+    { "kind": "souk-scale", "x": 84.75 },
+    { "kind": "souk-scale", "x": 127.15 }
+  ],
+  "melodia": [
+    { "x": 52.7, "height": 0.8 },
+    { "x": 53.95, "height": 1.49 },
+    { "x": 55.2, "height": 2.17 },
+    { "x": 56.45, "height": 1.49 },
+    { "x": 57.7, "height": 2.17 },
+    { "x": 58.95, "height": 2.86 },
+    { "x": 107.35, "height": 2.17 },
+    { "x": 108.6, "height": 1.49 },
+    { "x": 109.85, "height": 0.8 },
+    { "x": 111.1, "height": 1.49 },
+    { "x": 112.35, "height": 2.17 }
+  ],
+  "sabia": [
+    { "x": 23.0 }
+  ]
+}

@@ -5,6 +5,7 @@
  */
 
 import type { LevelData } from '../levels/types';
+import { ARABES } from './arabes';
 import { ARCOIRIS } from './arcoiris';
 import { EGIPTO } from './egipto';
 import { ISLA } from './isla';
@@ -14,7 +15,7 @@ import { ROMA } from './roma';
 import type { SelectorButton, WorldDef, WorldId } from './types';
 
 /** Mundos jugables, en el orden del selector. El primero es el que se abre por defecto. */
-export const WORLDS: readonly WorldDef[] = [ARCOIRIS, RIO, ISLA, PREHISTORIA, EGIPTO, ROMA];
+export const WORLDS: readonly WorldDef[] = [ARCOIRIS, RIO, ISLA, PREHISTORIA, EGIPTO, ROMA, ARABES];
 
 /** Mundo en el que estaba el progreso guardado antes de que hubiera varios mundos. */
 export const LEGACY_WORLD: WorldId = ARCOIRIS.id;

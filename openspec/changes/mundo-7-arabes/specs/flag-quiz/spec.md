@@ -67,7 +67,7 @@ La prueba del nivel 5 del mundo 7 (`join-baskets`) SHALL plantear, de 3 a 4 año
 - **THEN** las dos primeras preguntas son distintas y plantean: sumar hasta 10 con dibujos
 
 ### Requirement: Prueba «¿Cuántos hay debajo?»
-La prueba del nivel 6 del mundo 7 (`hidden-dates`) SHALL plantear, de 3 a 4 años: hay 3 y tapo 1; de 5 a 6: cuántos hay tapados, hasta 8; de 7 a 8: cuántos hay tapados, hasta 15. Cada pregunta SHALL tener una sola solución y entenderse sin leer.
+La prueba del nivel 6 del mundo 7 (`hidden-dates`) SHALL plantear, de 3 a 4 años: hay 2 o 3 y alguno está tapado; de 5 a 6: cuántos hay tapados, hasta 8; de 7 a 8: cuántos hay tapados, hasta 15. Cada pregunta SHALL tener una sola solución y entenderse sin leer.
 
 #### Scenario: Perfil de 6 años
 - **WHEN** un perfil de 6 años llega a la bandera del nivel 6
@@ -95,7 +95,7 @@ La prueba del nivel 9 del mundo 7 (`double-lamp`) SHALL plantear, de 3 a 4 años
 - **THEN** las tres preguntas son distintas y plantean: el doble, hasta 10
 
 ### Requirement: Prueba «El cuento del zoco»
-La prueba del nivel 10 del mundo 7 (`market-story`) SHALL plantear, de 3 a 4 años: qué pasa: vienen o se van; de 5 a 6: elegir el dibujo que cuenta la suma; de 7 a 8: elegir la operación que cuenta el dibujo. Cada pregunta SHALL tener una sola solución y entenderse sin leer.
+La prueba del nivel 10 del mundo 7 (`market-story`) SHALL plantear, de 3 a 4 años: qué pasa: vienen o se van; de 5 a 6: elegir el dibujo que cuenta la suma; de 7 a 8: elegir la operación escrita que cuenta el dibujo. Cada pregunta SHALL tener una sola solución y entenderse sin leer.
 
 #### Scenario: Perfil de 6 años
 - **WHEN** un perfil de 6 años llega a la bandera del nivel 10
@@ -114,3 +114,21 @@ La prueba del nivel 12 del mundo 7 (`garden-review`) SHALL hacer una pregunta de
 #### Scenario: Tres pruebas distintas
 - **WHEN** el niño llega a la bandera del nivel 12 del mundo 7
 - **THEN** cada pregunta es de una prueba distinta de los niveles 1 a 11
+
+### Requirement: Las cuentas de los árabes se ven moverse
+En «Uno más», «Los que se van», «Se juntan las cestas» y «El cuento del zoco», lo que llega SHALL verse llegar y lo que se va, irse, una y otra vez. La pista SHALL repetirlo despacio y contar uno a uno los que quedan.
+
+#### Scenario: Se van dos camellos
+- **WHEN** el niño falla «Los que se van»
+- **THEN** los camellos se marchan otra vez, despacio, y los que se quedan se iluminan uno a uno
+
+### Requirement: Se responde tocando la escena
+En «La estrella que falta», de 3 a 4 años, SHALL tocarse el azulejo distinto en la propia pared. En «El tablero», desde los 5 años, SHALL tocarse la casilla a la que llega el caballo; al acertar, el caballo SHALL saltar hasta ella casilla a casilla.
+
+#### Scenario: Acertar en el tablero
+- **WHEN** un perfil de 6 años toca la casilla correcta
+- **THEN** el caballo va saltando hasta ella
+
+#### Scenario: Fallar en el tablero
+- **WHEN** toca otra casilla dos veces
+- **THEN** el caballo hace el camino despacio, con el número de cada salto, y vuelve a su sitio

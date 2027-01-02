@@ -1,0 +1,50 @@
+{
+  "ambient": "jardin-surtidores",
+  "length": 237.47,
+  "steps": [],
+  "platforms": [
+    { "x": 49.11, "width": 4, "height": 2.85 },
+    { "x": 55.61, "width": 4, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 51.11, "row": "low", "on": "platform" },
+    { "x": 57.01, "row": "low", "on": "platform" },
+    { "x": 58.21, "row": "low", "on": "platform" },
+    { "x": 152.81, "row": "low" },
+    { "x": 154.01, "row": "low" },
+    { "x": 155.21, "row": "low" },
+    { "x": 194.47, "row": "low" },
+    { "x": 195.67, "row": "low" },
+    { "x": 196.87, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 38.66, "width": 2 },
+    { "x": 95.06, "width": 1 },
+    { "x": 116.31, "width": 2 },
+    { "x": 161.81, "width": 1 },
+    { "x": 185.87, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "coin-gate", "x": 29.2 },
+    { "kind": "caravan", "x": 77.46 },
+    { "kind": "fountain-tiles", "x": 128.91 },
+    { "kind": "coin-gate", "x": 176.41 },
+    { "kind": "caravan", "x": 210.97 }
+  ],
+  "surtidores": [
+    { "x": 47.86, "height": 2.9 },
+    { "x": 54.36, "height": 2.9 },
+    { "x": 60.86, "height": 2.9 }
+  ],
+  "melodia": [
+    { "x": 103.06, "height": 0.8 },
+    { "x": 104.31, "height": 1.49 },
+    { "x": 105.56, "height": 2.17 },
+    { "x": 106.81, "height": 3.2 },
+    { "x": 108.06, "height": 2.17 },
+    { "x": 109.31, "height": 1.49 }
+  ]
+}

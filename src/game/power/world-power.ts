@@ -39,6 +39,8 @@ export interface PowerRule {
   run?: number;
   /** Cubre con losas los fosos por los que pasa. */
   paves?: boolean;
+  /** Al saltar en el aire pone un azulejo bajo los pies (`tile-steps.ts`). */
+  tiles?: boolean;
 }
 
 /** Caída con la cometa y subida, bajada y tope (altura de los pies) del escarabajo. */
@@ -69,6 +71,8 @@ export const POWER_RULES = {
   },
   /** Carro: corre más y los fosos se cubren de losas a su paso. */
   drive: { folds: true, run: 1.25, paves: true },
+  /** Azulejo mágico: al saltar en el aire, un azulejo bajo los pies; Rufo sube por la escalera que se hace. */
+  tiles: { folds: true, tiles: true },
 } as const satisfies Record<string, PowerRule>;
 
 export type PowerEffect = keyof typeof POWER_RULES;
@@ -89,6 +93,13 @@ export function paveState(pit: WorldSpike, on: boolean, driving: boolean, x: num
   if (over) return on || (driving && bottom <= GROUND_TOP + 1);
   return driving && x < pit.x + pit.width + PAVE_REACH && x + width > pit.x - PAVE_REACH;
 }
+
+/** Lo que aguanta cada azulejo del aire, en ms, y su ancho. */
+export const TILE_MS = 1300;
+export const TILE_STEP_W = 124;
+
+/** Altura de los pies en el azulejo que sale con ellos a `feet`: nunca tan arriba que Rufo se meta tras los botones, ni dentro de un foso. */
+export const tileStepFeet = (feet: number): number => Math.max(0, Math.min(FLY_CAP, feet));
 
 /** Poder de un mundo: su efecto y el dibujo del objeto, `public/assets/svg/power/<item>.svg`. */
 export interface WorldPower {

@@ -1,0 +1,47 @@
+{
+  "ambient": "zoco",
+  "length": 185.84,
+  "steps": [
+    { "x": 123.78, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 41.21, "width": 4, "height": 1.9 },
+    { "x": 132.98, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 42.61, "row": "low", "on": "platform" },
+    { "x": 43.81, "row": "low", "on": "platform" },
+    { "x": 90.42, "row": "low" },
+    { "x": 91.62, "row": "low" },
+    { "x": 92.82, "row": "low" },
+    { "x": 125.28, "row": "low", "on": "step" },
+    { "x": 167.94, "row": "high" },
+    { "x": 169.14, "row": "high" },
+    { "x": 170.34, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 51.41, "width": 1 },
+    { "x": 116.58, "width": 1 },
+    { "x": 160.24, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "coin-gate", "x": 29.3 },
+    { "kind": "coin-gate", "x": 66.11 },
+    { "kind": "coin-gate", "x": 107.02 },
+    { "kind": "coin-gate", "x": 150.68 }
+  ],
+  "surtidores": [
+    { "x": 39.96, "height": 2 }
+  ],
+  "melodia": [
+    { "x": 76.57, "height": 0.8 },
+    { "x": 77.82, "height": 1.83 },
+    { "x": 79.07, "height": 0.8 },
+    { "x": 80.32, "height": 2.17 },
+    { "x": 81.57, "height": 0.8 },
+    { "x": 82.82, "height": 2.51 }
+  ]
+}

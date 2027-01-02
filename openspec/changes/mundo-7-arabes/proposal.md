@@ -12,6 +12,8 @@ El agua de Roma lleva a Rufo a un jardín andalusí. A la cúpula de la casa de 
 - **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso, con cuentas escritas en dos niveles y primeras lecturas en otros dos, desde los 5 años.
 - **Contenido**: 12 niveles, 12 paisajes, el mapa con la meta de 12 piezas (estrella de azulejos de 12 puntas), el final y el castillo «La casa de los sabios».
+- **Variedad**, añadida al programarlo (2 de enero de 2027, Rafael pidió que no resultara aburrido ni repetitivo): cuerdas que suenan, surtidores de cuatro formas, pruebas en las que se ve moverse lo que llega o se va y otras que se responden tocando la escena.
+- **Amigos y poder**: 12 amigos escondidos y el azulejo mágico.
 - **Apertura** al acabar el nivel 12 de Roma, sin atajo por edad.
 
 Habilidad educativa: ver «La idea» en `docs/MUNDO-7.md`. Las primeras lecturas tocan además las letras.
@@ -28,7 +30,9 @@ Ninguna.
 
 - `course-challenges`: los retos del mundo, por edad y con sus pistas.
 - `level-courses`: la escalera de dificultad, los 12 tramos y sus paisajes.
-- `platformer-level`: surtidores que elevan.
+- `platformer-level`: surtidores que elevan, cuerdas que suenan y la sabia.
+- `hidden-friends`: los 12 amigos del mundo.
+- `world-powers`: el azulejo mágico.
 - `level-enemies`: seis enemigos propios y ninguno de otro mundo.
 - `flag-quiz`: once pruebas y el repaso.
 - `world-map`: mapa, meta, final y apertura.
@@ -40,7 +44,7 @@ Ninguna.
 
 **Propio del mundo** (nadie más lo toca): `src/game/worlds/arabes/`, `content/levels/arabes/`, y los archivos nuevos con su prefijo en `src/learning/`, `src/game/challenges/`, `src/game/enemies/` y `public/assets/svg/`.
 
-**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-7/` y `src/learning/quiz/worlds/mundo-7/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
+**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-7/` y `src/learning/quiz/worlds/mundo-7/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. El poder nuevo toca además `src/game/power/` y el punto de `LevelScene` que lo usa; los amigos, `scripts/make-friends.mjs`, y las frases, `scripts/voz-de-lalo/`.
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con surtidores que elevan.
 

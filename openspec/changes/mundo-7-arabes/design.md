@@ -52,7 +52,26 @@ El reto C del castillo usa la misma lógica y la misma pieza; solo cambia el dib
 
 ### Nombres reservados
 
-Ambientes: `dunas`, `oasis`, `camino-caravanas`, `murallas-rojas`, `zoco`, `callejas-noche`, `huerta-norias`, `patio-naranjos`, `taller-azulejos`, `jardin-surtidores`, `observatorio-estrellas`, `patio-cupula`. Pruebas: `one-more`, `scale-equal`, `pay-exact`, `camels-left`, `join-baskets`, `hidden-dates`, `missing-tile`, `chess-path`, `double-lamp`, `market-story`, `make-number` y `garden-review`. Meta: `tile-star`. Texturas, SVG y efectos llevan el prefijo `arabes-`. Nadie más usa estos nombres.
+Ambientes: `dunas`, `oasis`, `camino-caravanas`, `murallas-rojas`, `zoco`, `callejas-noche`, `huerta-norias`, `patio-naranjos`, `taller-azulejos`, `jardin-surtidores`, `observatorio-estrellas`, `patio-cupula`. Pruebas: `one-more`, `scale-equal`, `pay-exact`, `camels-left`, `join-baskets`, `hidden-dates`, `missing-tile`, `chess-path`, `double-lamp`, `market-story`, `make-number` y `garden-review`. Meta: `arabes-star` (el registro pide el prefijo del mundo) y final, `arabes-dome`. Texturas, SVG y efectos llevan el prefijo `arabes-`. Nadie más usa estos nombres.
+
+### Que no se repita (2 de enero de 2027)
+
+Rafael pidió que el mundo resulte divertido y no repetitivo, también frente a los seis anteriores. Lo que se cambió sobre el diseño, sin tocar lo aprobado:
+
+- **Cuerdas que suenan** (`melodia`): adornos colgados con una nota cada uno, y una melodía distinta en cada cuerda. Son un juguete: ni premio ni castigo.
+- **Surtidores de cuatro formas**: uno con plataforma, dos a los lados de un balcón, una escalera de agua y una ola.
+- **Retos que no se ven iguales**: el puesto vende algo distinto en cada puerta, la caravana repite su función hasta que se acierta, con 7-8 años la manada se esconde en la jaima, y cada azulejo bueno deja encendido su chorro.
+- **Pruebas que se mueven o se tocan**: cuatro cuentan un cuento animado y dos se responden en la propia escena.
+
+*Alternativa descartada:* un quinto reto. Pide otra regla que aprender y ya hay cuatro.
+
+### El azulejo mágico
+
+Es el salto en el aire de la pompa con otra idea: deja un suelo de verdad, en el que se puede aterrizar, y permite hacer escaleras. Son tres zonas estáticas que se reutilizan, sin crear objetos. Se pliega junto a los retos, como los demás poderes. *Alternativa descartada:* una alfombra voladora, que es un tópico y vuela como el escarabajo.
+
+### La cámara se adelanta en la balanza
+
+A 844×390, el botón de saltar tapa un plato desde los primeros bloques. En las pistas y al acertar, la cámara se corre 280 px y vuelve.
 
 ### El mundo anterior no hace falta para programar
 
