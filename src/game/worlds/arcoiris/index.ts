@@ -129,6 +129,6 @@ export const ARCOIRIS: WorldDef = {
   bush: { leaf: 0x49ab52, dark: 0x2f8742 },
   power: { effect: 'glide', item: 'cometa' },
   map: MAP,
-  selector: { color: 0xffe9e6, shadow: 0xf2c4bd, label: '123' },
+  selector: { color: 0xffe9e6, shadow: 0xf2c4bd, icon: 'icon-rainbow', iconSize: 78 },
   castle: CASTLE,
 };

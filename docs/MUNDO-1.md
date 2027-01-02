@@ -14,7 +14,7 @@ Desde su madriguera en la colina, junto al prado, Rufo ve un arcoíris muy lejos
 - Las pruebas de la bandera, una por nivel.
 - Las estrellas y las galletas (desde `estrellas-por-objetivos`, las estrellas salen de las galletas y de la prueba de la bandera, como en todos los mundos: ver `docs/PROPUESTA.md`).
 - Los pinchos desde el nivel 7, el erizo y la abeja.
-- El selector de mundos, con el botón 123 para este mundo.
+- El selector de mundos, con el botón del arcoíris para este mundo.
 
 ## Decisiones
 
@@ -94,7 +94,7 @@ Mientras el río no esté abierto en el juego publicado (paso 9 del plan del mun
 
 - El castillo del mundo 1 está sobre una nube, al pie del arcoíris, como parada propia del mapa después del nivel 12, igual que el del mundo 2.
 - Tiene 5 preguntas de las pruebas del mundo 1 (por ejemplo contar, comparar, serie, repartir y balanza), con la misma escalera de fallos.
-- Da siempre la **medalla del arcoíris**, que aparece en el botón 123 del selector.
+- Da siempre la **medalla del arcoíris**, que aparece en el botón del arcoíris del selector.
 - Se monta con la pieza reutilizable del castillo del plan del mundo 2, así que va después de ella.
 
 ## Fuera de alcance

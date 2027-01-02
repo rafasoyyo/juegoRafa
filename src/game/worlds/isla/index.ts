@@ -154,7 +154,7 @@ export const ISLA: WorldDef = {
   bush: { leaf: 0x3f9e62, dark: 0x2a7a4c },
   power: { effect: 'stomp', item: 'patas' },
   map: MAP,
-  selector: { color: 0xe4f4e8, shadow: 0xbfe0c6, icon: 'icon-shapes', iconSize: 88 },
+  selector: { color: 0xe4f4e8, shadow: 0xbfe0c6, icon: 'icon-dino', iconSize: 78 },
   castle: CASTLE,
   // Abierta con 7 años o más; con menos, al llegar al nivel 12 del río.
   gate: { openAge: 7, after: { world: 'rio', level: 12 } },
