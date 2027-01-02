@@ -288,6 +288,11 @@ export function paintScreen(g: G, x: number, y: number, w: number, h: number): v
   g.fillStyle(METAL_DARK).fillRoundedRect(x, y + 5, w, h, 18).fillStyle(METAL).fillRoundedRect(x, y, w, h, 18).fillStyle(NIGHT).fillRoundedRect(x + 9, y + 9, w - 18, h - 18, 12);
 }
 
+/** Tarjeta clara con marco metálico, para las cuentas y las palabras. */
+export function paintCard(g: G, x: number, y: number, w: number, h: number): void {
+  g.fillStyle(METAL_DARK).fillRoundedRect(x, y + 6, w, h, 18).fillStyle(METAL).fillRoundedRect(x, y, w, h, 18).fillStyle(PALE).fillRoundedRect(x + 8, y + 8, w - 16, h - 16, 12);
+}
+
 /** Bloque azul de la estación, con la cara clara. */
 export function drawBlock(scene: Phaser.Scene): Phaser.GameObjects.Image {
   const s = BLOCK_SIZE;
