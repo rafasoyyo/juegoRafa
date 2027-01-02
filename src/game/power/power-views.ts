@@ -41,6 +41,8 @@ const VIEWS: Readonly<Record<PowerEffect, EffectView>> = {
   calm: { width: 74, depth: 11.2, glow: true, place: (img, p, s) => img.setPosition(p.x + p.side * 50, p.y - 66).setAngle(p.side * 14 + Math.sin(p.time / 120) * 2).setScale(s * (1 + Math.sin(p.time / 70) * 0.03), s) },
   fly: { width: 150, depth: 11.2, hidesLegs: true, place: (img, p, s) => img.setPosition(p.x, p.y - 20 + Math.sin(p.time / 160) * 2).setAngle(p.airborne ? -p.side * 5 : 0).setScale(s * (p.airborne ? 1 + Math.sin(p.time / 22) * 0.05 : 1), s) },
   drive: { width: 138, depth: 11.2, hidesLegs: true, place: (img, p, s) => img.setPosition(p.x, p.y - 42 + (p.airborne ? 0 : Math.sin(p.time / 45) * (p.working ? 2 : 0))).setAngle(p.airborne ? -p.side * 6 : 0).setScale(s * p.side, s) },
+  // Tumbado bajo los pies: se ve casi de canto y, al rebotar, enseña la cara.
+  bounce: { width: 118, depth: 11.2, place: (img, p, s) => img.setPosition(p.x, p.y - (p.airborne ? 0 : 9) + (p.airborne ? 6 : Math.sin(p.time / 90) * 1.5)).setAngle(p.airborne ? 0 : Math.sin(p.time / 140) * 3).setScale(s, s * (p.airborne ? 0.42 : 0.3)) },
 };
 
 /** Plegado: pequeño y apagado, a la espalda. */

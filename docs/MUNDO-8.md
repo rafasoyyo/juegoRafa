@@ -53,6 +53,14 @@ Aprobadas con el documento y el boceto:
 
 De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
 
+De Claude, al programarlo (2 de enero de 2027), que Rafael puede cambiar:
+
+- **Anillas de torneo** en los tramos a caballo: Rufo las ensarta al pasar y el poste muestra una cinta por cada una. No dan galletas.
+- **Tramos a caballo** en los niveles 5, 8, 10, 11 y 12. Sus fosos son anchos también en el 5.
+- **Poder: el escudo que rebota** (`bounce`). Rufo cae sobre un rival y sale hacia arriba; ni rivales ni pinchos le quitan galletas.
+- **Amigos**, del nivel 1 al 12: cerdo, topo, grillo, lince, culebra, gineta, estornino, petirrojo, gusano de seda, cangrejo de río, armiño y dragoncito.
+- **Hasta 165 s con calma** desde el nivel 10, como en Roma.
+
 ## Dirección de arte
 
 - **Paleta y luz**: madera, piedra gris, verdes de bosque y telas de color vivo, con luz de mañana.

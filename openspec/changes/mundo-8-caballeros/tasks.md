@@ -32,6 +32,8 @@ Cada grupo es una rama y una PR contra `mundo8`. Los que dicen «en paralelo» s
 - [ ] 6.1 Lectura, validación y duración de `caballo` en la parte pura. Verificar con `npx vitest run src/game/levels`, con un caso mal colocado que falla y dice por qué.
 - [ ] 6.2 Comportamiento en el juego. Verificar con `npm run dev` a 844×390 la escena de la spec, que no permite saltarse un reto y que se mueve igual a 60 y a 120 Hz.
 
+- [ ] 6.3 Anillas de torneo: `ringsFor` con una prueba de que todas se alcanzan a caballo, y las cintas del poste. Verificar además a 844×390 con cero y con todas.
+
 ## 7. Enemigos (rama `mundo8-enemigos`, en paralelo)
 
 - [ ] 7.1 `dummy`, `hay-bale`, `dragon-kite`: valores, dibujo y alta, con su arte en `LICENSES.md`. Verificar con `npx vitest run src/game/enemies` y viendo cada aviso a 844×390.
@@ -58,6 +60,8 @@ Cada grupo es una rama y una PR contra `mundo8`. Los que dicen «en paralelo» s
 - [ ] 11.2 12 recorridos en `content/levels/caballeros/` según la tabla de `docs/MUNDO-8.md`, con una prueba propia que compara retos, paisajes y novedades con ella. Verificar con `npx vitest run src/game/worlds/caballeros`.
 - [ ] 11.3 Música y efectos. Verificar con `npx vitest run src/game/audio` y escuchando un nivel.
 - [ ] 11.4 Escalera de dificultad: rivales y fosos por nivel de `docs/MUNDO-8.md`, y el grado de cada reto. Necesita `escalera-de-dificultad` en `dev`. Verificar con `npx vitest run src/game/worlds`, que comprueba que nada baja y que caben todos los rivales, y jugando los niveles 1, 6 y 12 con perfiles de 4 y de 7 años.
+
+- [ ] 11.5 Doce amigos, el escudo que rebota y el paisaje que responde al dedo. Verificar con `npx vitest run src/game/friends src/game/power` y viendo el rebote en un nivel.
 
 ## 12. Comprobación final
 

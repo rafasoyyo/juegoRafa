@@ -13,6 +13,9 @@ import { ProfilesScene } from './game/scenes/ProfilesScene';
 import { QuizScene } from './game/scenes/QuizScene';
 import { TitleScene } from './game/scenes/TitleScene';
 import { WardrobeScene } from './game/scenes/WardrobeScene';
+import { fixTexturePick } from './game/ui/texture-pick';
+
+fixTexturePick(Phaser.Renderer.WebGL.WebGLRenderer.prototype);
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,

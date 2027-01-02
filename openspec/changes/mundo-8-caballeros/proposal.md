@@ -7,7 +7,8 @@ Va a haber un gran torneo, pero los invitados no han llegado. Rufo recorre el re
 ## What Changes
 
 - **Retos**: A, «El escudo partido», B, «El puente levadizo», C, «La tarta del banquete», D, «El tablero gigante», cada uno con tres franjas de edad y su escalera de fallos.
-- **Novedad de juego**: tramos a caballo.
+- **Novedad de juego**: tramos a caballo, con anillas de torneo que Rufo ensarta al pasar.
+- **Amigos y poder**: 12 animales escondidos propios y un poder que no tiene ningún otro mundo, el escudo que rebota.
 - **Rivales propios**: carnero, libélula, muñeco giratorio, bala de paja, cometa dragón, armadura andante, sobre movimientos comunes. No salen el erizo ni la abeja.
 - **Dificultad que sube**: rivales, fosos y grado de cada reto crecen del nivel 1 al 12.
 - **Pruebas de la bandera**: once tipos nuevos y un repaso. En seis, la tercera pregunta lleva una cuenta o algo que leer a partir de 5 años.
@@ -35,12 +36,14 @@ Ninguna.
 - `world-castle`: el castillo y su medalla.
 - `visual-style`: la paleta.
 - `game-audio`: música y efectos.
+- `hidden-friends`: los 12 amigos.
+- `world-powers`: el escudo que rebota.
 
 ## Impact
 
 **Propio del mundo** (nadie más lo toca): `src/game/worlds/caballeros/`, `content/levels/caballeros/`, y los archivos nuevos con su prefijo en `src/learning/`, `src/game/challenges/`, `src/game/enemies/` y `public/assets/svg/`.
 
-**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-8/` y `src/learning/quiz/worlds/mundo-8/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. Ninguna escena cambia.
+**Compartido** (spec `world-isolation`): solo sus carpetas de altas (`src/game/mechanics/mundo-8/` y `src/learning/quiz/worlds/mundo-8/`, que `altas-por-mundo` deja creadas y vacías), una línea en `worlds/registry.ts` y su apartado de `LICENSES.md`. La escena del nivel cambia en dos puntos comunes y pequeños: una novedad puede levantar el dibujo de Rufo sin mover su cuerpo (`FeatureHost.lift`) y el poder `bounce` responde al tocar a un rival. Ninguna otra escena cambia.
 
 **Rendimiento** (spec `performance`): afecta. Escenario y retos se hornean; se miden el nivel más largo y uno con tramos a caballo.
 
