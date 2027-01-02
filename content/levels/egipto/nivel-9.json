@@ -1,0 +1,38 @@
+{
+  "ambient": "jardin-templo",
+  "length": 216,
+  "steps": [],
+  "platforms": [
+    { "x": 50.5, "width": 4.4, "height": 2.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "high" },
+    { "x": 13.9, "row": "high" },
+    { "x": 51.5, "row": "low", "on": "platform" },
+    { "x": 52.7, "row": "low", "on": "platform" },
+    { "x": 53.9, "row": "low", "on": "platform" },
+    { "x": 97.6, "row": "low" },
+    { "x": 98.8, "row": "low" },
+    { "x": 158.4, "row": "high" },
+    { "x": 159.6, "row": "high" },
+    { "x": 160.8, "row": "high" },
+    { "x": 201.2, "row": "low" },
+    { "x": 202.4, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 37.7, "width": 1 },
+    { "x": 89, "width": 2 },
+    { "x": 149.8, "width": 2 },
+    { "x": 192.6, "width": 2 }
+  ],
+  "empujables": [
+    { "x": 46.8, "tope": 49.3, "alto": 1 }
+  ],
+  "challenges": [
+    { "kind": "sign-door", "x": 28.1 },
+    { "kind": "temple-slabs", "x": 65.6, "demo": true },
+    { "kind": "nile-boat", "x": 113 },
+    { "kind": "scribe-bridge", "x": 138.2 },
+    { "kind": "nile-boat", "x": 175 }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "ambient": "cantera-caliza",
+  "length": 178.8,
+  "steps": [
+    { "x": 135.2, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 46.8, "width": 4, "height": 1.5 },
+    { "x": 90.1, "width": 4.4, "height": 2.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 48.2, "row": "low", "on": "platform" },
+    { "x": 49.4, "row": "low", "on": "platform" },
+    { "x": 76.6, "row": "high" },
+    { "x": 77.8, "row": "high" },
+    { "x": 91.1, "row": "low", "on": "platform" },
+    { "x": 92.3, "row": "low", "on": "platform" },
+    { "x": 93.5, "row": "low", "on": "platform" },
+    { "x": 127.4, "row": "low" },
+    { "x": 128.6, "row": "low" },
+    { "x": 136.7, "row": "high", "on": "step" },
+    { "x": 164, "row": "high" },
+    { "x": 165.2, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 39.7, "width": 1 },
+    { "x": 119.8, "width": 1 }
+  ],
+  "empujables": [
+    { "x": 86.4, "tope": 88.9, "alto": 1 }
+  ],
+  "challenges": [
+    { "kind": "scribe-bridge", "x": 28.1 },
+    { "kind": "scribe-bridge", "x": 64.5 },
+    { "kind": "scribe-bridge", "x": 108.2 },
+    { "kind": "scribe-bridge", "x": 151.9 }
+  ]
+}

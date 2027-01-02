@@ -1,0 +1,44 @@
+{
+  "ambient": "invernadero-cristal",
+  "length": 241.13,
+  "steps": [],
+  "platforms": [
+    { "x": 168.03, "width": 4, "height": 1.45 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 49.33, "row": "low" },
+    { "x": 50.53, "row": "low" },
+    { "x": 51.73, "row": "low" },
+    { "x": 169.43, "row": "low", "on": "platform" },
+    { "x": 170.63, "row": "low", "on": "platform" },
+    { "x": 206.43, "row": "low" },
+    { "x": 207.63, "row": "low" },
+    { "x": 208.83, "row": "low" },
+    { "x": 210.03, "row": "low" },
+    { "x": 224.43, "row": "high" },
+    { "x": 225.63, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 39.33, "width": 2 },
+    { "x": 89.73, "width": 2 },
+    { "x": 133.43, "width": 1 },
+    { "x": 159.83, "width": 2 },
+    { "x": 216.73, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "gears", "x": 29.3 },
+    { "kind": "factory-belt", "x": 66.23, "demo": true },
+    { "kind": "steam-train", "x": 105.43 },
+    { "kind": "light-bridge", "x": 148.13 },
+    { "kind": "steam-train", "x": 185.73 }
+  ],
+  "cintas": [
+    { "x": 47.53, "width": 6, "dir": 1 }
+  ],
+  "relojes": [
+    { "x": 126.43, "hora": 9 }
+  ]
+}

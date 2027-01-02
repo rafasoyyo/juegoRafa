@@ -10,8 +10,16 @@ import { castleCourse, castleTexture } from '../castle/castle';
 import { courseFor, emptyEnemyCounts, layoutEnemies, type EnemyKind } from '../enemies/enemy-layout';
 import { overlaps } from '../enemies/enemy-motion';
 import { createEnemyView, type EnemyView } from '../enemies/enemy-views';
-import { BLOCK_SIZE, COYOTE_MS, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE } from '../level-course';
+import type { FeatureHost, FeatureView } from '../features/feature-view';
+import { addFriend, friendFile, friendKey, FRIEND_TEXTURE, hasFriend, type FriendId } from '../friends/friends';
+import { HideoutView } from '../friends/hideout-view';
+import { hideouts } from '../friends/hideouts';
+import { jumpAt } from '../features/registry';
+import { FEATURE_VIEWS } from '../features/views';
+import { BLOCK_SIZE, COYOTE_MS, GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY, PLATFORM_BODY, SCALE, VARIABLE_JUMP_CUT, VARIABLE_JUMP_MIN } from '../level-course';
 import { AMBIENTS, type Ambient } from '../levels/ambients';
+import { challengeZone } from '../levels/challenge-shapes';
+import { NORMAL_JUMP, type JumpProfile } from '../levels/jump';
 import { toWorld } from '../levels/parse';
 import {
   CONES_PER_TILE,
@@ -22,6 +30,7 @@ import {
   PIT_DEPTH,
   PIT_TIP,
   pitUnder,
+  reboundLocked,
   reboundVelocity,
   SPIKE_CONE_H,
   SPIKE_PLATE_H,
@@ -29,13 +38,20 @@ import {
   STEEL,
 } from '../levels/spikes';
 import { RUN_SPEED, TILE, type ChallengeKind, type WorldLevel, type WorldSpike } from '../levels/types';
-import { FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
+import { blocksBoost, boostedJump, FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, pickFruitBlock, powerPhase, type PowerPhase } from '../power/power';
+import { POWER_ART, powerKey, PowerView } from '../power/power-views';
+import { Paving } from '../power/paving';
+import { Portraits } from '../power/portraits';
+import { TileSteps } from '../power/tile-steps';
+import { fasterJump, feetAbove, foldZones, landsOn, MAGNET_MS, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
 import { foxBodyFit } from '../fox-body';
 import { stepCount } from '../physics-steps';
 import { activeAge, saveActive } from '../profile/active';
 import { session } from '../state';
 import { Prologue } from '../story/prologue';
 import { markSeen, shouldPlayPrologue } from '../story/story';
+import { challengeGrade } from '../worlds/difficulty';
+import { loadWorld } from '../worlds/load-world';
 import { clampLevel, levelData, showWorld, worldDef } from '../worlds/registry';
 import type { WorldDef, WorldId } from '../worlds/types';
 import type { QuizData } from './QuizScene';
@@ -43,7 +59,10 @@ import { furColors, type FurColors } from '../outfit';
 import { newCapeSway, stepCape } from '../ui/cape-sway';
 import { furTexture } from '../ui/fox-colors';
 import { drawLalo, FOX_UNITS, foxTexture, FoxWear, type FoxPose } from '../ui/characters';
+import { FallingBits } from '../ui/falling-bits';
 import { RoundButton } from '../ui/round-button';
+import { loadSceneSvgs } from '../ui/scene-assets';
+import { Touchables } from '../ui/touchables';
 import { TouchControls } from '../ui/touch-controls';
 import {
   FOOT_RX,
@@ -62,9 +81,8 @@ import {
 } from '../ui/run-cycle';
 import { enter, goTo, onResize } from '../ui/transition';
 import { bakeGraphics } from '../ui/bake';
-import { addScenery, bump, cookieCounter, drawPlatform, drawStep, fixToCamera, type CookieCounter } from '../ui/widgets';
+import { addScenery, bump, cookieCounter, drawIceShards, drawPlatform, drawStep, fixToCamera, type CookieCounter } from '../ui/widgets';
 
-const VARIABLE_JUMP_MIN = 140 * SCALE;
 const BUFFER_MS = 120; // salto aunque se toque un poco antes de aterrizar
 
 const FOX_SIZE = 120;
@@ -98,6 +116,20 @@ const LOST_COOKIE_MS = 600;
 /** Fresa: botecitos cuando se posa (el impulso y el tamaño están en `power.ts`). */
 const FRUIT_HOP = 12;
 const FRUIT_HOP_MS = 260;
+
+/** Cosquillas: lo que dura el meneo de Rufo, su ángulo y lo que se puede fallar al tocarlo, en px. */
+const TICKLE_MS = 620;
+const TICKLE_DEG = 9;
+const TICKLE_PAD = 14;
+/** Pisotón: temblor de la cámara. */
+const STOMP_SHAKE = { ms: 160, strength: 0.006 } as const;
+
+/** Algo que sale de un bloque «?» y espera en el recorrido a que Rufo lo coja. */
+interface Prize {
+  image: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
+  landed: boolean;
+  take(): void;
+}
 
 /** Brillo del modo invencible: colores del tinte, ritmo y destellos (todo al doble en `ending`). */
 const GLOW_COLORS = [0xffd23f, 0xff6b5e, 0xff9ec4, 0x8fd3ff, 0x9be37a] as const;
@@ -167,27 +199,46 @@ export class LevelScene extends Phaser.Scene {
   /** Último punto de suelo fuera de los fosos que pisó Rufo: el rebote va hacia ese lado. */
   private lastSafeX: number | undefined;
   /**
-   * Rebote de los pinchos en el aire: sin tocar ningún control, Rufo sigue el arco hasta aterrizar
-   * fuera del foso aunque ya haya recuperado el control. Mientras sube, la pared del foso no le frena.
+   * Rebote de un foso en el aire: pulse lo que pulse el niño, Rufo sigue el arco hasta aterrizar
+   * fuera del foso. Mientras sube, la pared del foso no le frena.
    */
   private spikeRebound = false;
 
-  /** Superficies del recorrido (suelo, escalones y plataformas), donde se posa la fresa. */
+  /** Superficies del recorrido (suelo, escalones y plataformas), donde se posa lo que sale de los bloques. */
   private surfaces: Phaser.GameObjects.GameObject[] = [];
-  private fruit?: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
-  private fruitLanded = false;
+  private prizes: Prize[] = [];
   /** Tiempo del último fotograma, para fechar lo que pasa en las retrollamadas de la física. */
   private now = 0;
   private powerStartedAt = -Infinity;
   private powerWas: PowerPhase = 'off';
   /** Enemigos que Rufo invencible está tocando, para que hagan el gesto solo al entrar en contacto. */
   private contacts = new Set<EnemyView>();
+  /** Poder del mundo (`power/world-power.ts`): su regla, su reloj y su dibujo. En el castillo no hay. */
+  private power?: { rule: PowerRule; clock: PowerClock; view: PowerView };
+  private powerWorking = false;
+  /** Hasta cuándo espera el electroimán para abrir otro bloque. */
+  private magnetAt = -Infinity;
+  /** Losas sobre los fosos y el salto del poder que corre (`drive`). */
+  private paving?: Paving;
+  private tileSteps?: TileSteps;
+  /** Retratos del poder `paint`. */
+  private portraits?: Portraits;
+  private faster: { from?: Readonly<JumpProfile>; jump: Readonly<JumpProfile> } = { jump: NORMAL_JUMP };
+  /** Lo que llevan de retraso los rivales cuando van despacio, en ms. */
+  private rivalLag = 0;
+  /** Amigo escondido en este nivel y sus matas. */
+  private friend?: FriendId;
+  private hideouts?: HideoutView;
+  private touchables!: Touchables;
+  private tickledAt = -Infinity;
   private sparkles: Phaser.GameObjects.Image[] = [];
   private nextSparkleAt = 0;
   private glowing = false;
 
   /** Retos del recorrido (mundo 2) y Lalo volando para ayudar en ellos. */
   private challenges: ChallengeView[] = [];
+  /** Tramo de cada reto, en baldosas. */
+  private challengeZones: { from: number; to: number }[] = [];
   /** Retos generados para esta partida (con la edad del perfil), antes de dibujarlos. */
   /** Plan de cada reto del nivel; solo lo entiende la entrada de su tipo en `CHALLENGE_MECHANICS`. */
   private plannedChallenges: unknown[] = [];
@@ -199,6 +250,21 @@ export class LevelScene extends Phaser.Scene {
   /** Rufo va en la barca: sin control hasta llegar. */
   private held = false;
   private hudLalo?: Phaser.GameObjects.Image;
+
+  /** Novedades del nivel (`features/`), el salto que toca ahora mismo y lo que ellas leen de cada fotograma. */
+  private features: FeatureView[] = [];
+  private jump: Readonly<JumpProfile> = NORMAL_JUMP;
+  /** Último salto con la fresa y el del tramo del que sale: solo se calcula al cambiar de tramo. */
+  private boosted: { from: Readonly<JumpProfile>; jump: Readonly<JumpProfile> } = { from: NORMAL_JUMP, jump: boostedJump(NORMAL_JUMP) };
+  private pressed = { left: false, right: false, jump: false };
+  private grounded = false;
+  private legsHidden = false;
+  /** Lo que sube el dibujo de Rufo al ir montado, en px. */
+  private lifted = 0;
+  /** Rebotes seguidos con el escudo, y si el salto en curso es un rebote: soltar el botón no lo corta. */
+  private bounces = 0;
+  private bouncing = false;
+  private blockImages: Phaser.Physics.Arcade.Image[] = [];
 
   private home!: RoundButton;
   private progress!: { container: Phaser.GameObjects.Container; fill: Phaser.GameObjects.Graphics; fillW: number; face: Phaser.GameObjects.Image; barW: number };
@@ -241,8 +307,20 @@ export class LevelScene extends Phaser.Scene {
     this.lastSafeX = undefined;
     this.spikeRebound = false;
     this.surfaces = [];
-    this.fruit = undefined;
-    this.fruitLanded = false;
+    this.prizes = [];
+    this.power = undefined;
+    this.powerWorking = false;
+    this.magnetAt = -Infinity;
+    this.lifted = 0;
+    this.bounces = 0;
+    this.bouncing = false;
+    this.paving = undefined;
+    this.tileSteps = undefined;
+    this.portraits = undefined;
+    this.rivalLag = 0;
+    this.friend = this.castle ? undefined : this.def.friends?.[this.level - 1];
+    this.hideouts = undefined;
+    this.tickledAt = -Infinity;
     this.now = 0;
     this.powerStartedAt = -Infinity;
     this.powerWas = 'off';
@@ -255,12 +333,28 @@ export class LevelScene extends Phaser.Scene {
     this.waterHoles = [];
     this.held = false;
     this.hudLalo = undefined;
+    this.features = [];
+    this.jump = NORMAL_JUMP;
+    this.pressed = { left: false, right: false, jump: false };
+    this.grounded = false;
+    this.legsHidden = false;
+    this.blockImages = [];
     this.forcePrologue = data?.prologue === true && !this.castle;
+  }
+
+  preload(): void {
+    loadWorld(this, this.def);
+    const { friend, def } = this;
+    const power = this.castle ? undefined : def.power;
+    loadSceneSvgs(this, [
+      ...(friend ? [{ key: friendKey(def.id, friend), file: friendFile(def.id, friend), width: FRIEND_TEXTURE }] : []),
+      ...(power ? [{ key: powerKey(power), file: `power/${power.item}`, ...POWER_ART }] : []),
+    ]);
   }
 
   create(): void {
     enter(this);
-    audio.playMusic('level');
+    audio.playMusic(this.def.music ?? 'level');
     const worldW = this.world.width;
     this.physics.world.setBounds(0, 0, worldW, GAME_H);
     this.events.on(Phaser.Scenes.Events.UPDATE, this.stepPhysics, this);
@@ -285,9 +379,11 @@ export class LevelScene extends Phaser.Scene {
     // La fresa solo se posa en el recorrido, nunca en el fondo de un foso.
     this.surfaces = [...ground, ...steps, ...platforms];
     this.buildFox();
+    this.buildPower();
     this.buildGoal();
     this.buildEnemies();
     this.buildChallenges();
+    this.buildFeatures();
 
     this.physics.add.collider(this.fox, ground, undefined, () => this.groundIsSolid(), this);
     this.physics.add.collider(this.fox, pitFloors);
@@ -300,6 +396,7 @@ export class LevelScene extends Phaser.Scene {
 
     this.controls = new TouchControls(this);
     this.buildHud();
+    this.buildTouch(scenery.touchables);
     this.layout(this.scale.width, this.scale.height);
     onResize(this, (w, h) => this.layout(w, h));
     if (burrow && !this.castle && shouldPlayPrologue(session, this.def, this.level, this.forcePrologue)) this.playPrologue(burrow, scenery.rainbow);
@@ -342,9 +439,12 @@ export class LevelScene extends Phaser.Scene {
   override update(time: number, delta: number): void {
     const body = this.fox.body;
     const grounded = body.blocked.down || body.touching.down;
-    for (const enemy of this.enemies) enemy.update(time);
+    const rivals = this.power?.clock.active ? (this.power.rule.rivals ?? 1) : 1;
+    if (rivals !== 1) this.rivalLag += delta * (1 - rivals);
+    for (const enemy of this.enemies) if (!this.portraits?.has(enemy)) enemy.update(time - this.rivalLag);
     this.now = time;
-    this.settleFruit();
+    this.grounded = grounded;
+    this.settlePrizes();
 
     if (this.finished) {
       this.fox.setVelocityX(0);
@@ -352,43 +452,55 @@ export class LevelScene extends Phaser.Scene {
         this.fox.setVelocityY(-JUMP_SPEED * 0.5);
         this.nextHopAt = time + 450;
       }
+      this.updateFeatures(time, delta, false, false, false);
       this.animateFox(time, delta, grounded, 0);
       return;
     }
 
     const input = this.controls.read();
-    if (grounded) this.lastGrounded = time;
+    if (grounded) {
+      this.lastGrounded = time;
+      this.applyJump(time);
+    }
     // Agua y pinchos, una vez por fotograma (sin agua, el array de los pinchos tal cual).
     const water = this.water();
     const hazards = water.length > 0 ? this.world.spikes.concat(water) : this.world.spikes;
 
     // Durante el rebote se ignoran las flechas y el salto: si no, volvería a chocar.
-    const knocked = time < this.knockUntil;
+    // En el de un foso, hasta aterrizar fuera.
+    const knocked = reboundLocked(time, this.knockUntil, this.spikeRebound, grounded);
     const dir = knocked || this.held ? 0 : (input.right ? 1 : 0) - (input.left ? 1 : 0);
-    if (this.spikeRebound && grounded && !knocked) this.spikeRebound = false;
-    // Tras el rebote de los pinchos, si el niño no toca nada, Rufo acaba el arco fuera de la zona.
-    const coasting = this.spikeRebound && dir === 0;
-    if (!knocked && !coasting) this.fox.setVelocityX(dir * RUN_SPEED);
+    if (!knocked) this.spikeRebound = false;
+    if (!knocked) this.fox.setVelocityX(dir * this.jump.run);
     // Parado en el borde de un foso casi sobre el hueco: se desliza hacia el suelo firme.
-    if (!knocked && !this.held && !this.spikeRebound && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2) {
+    if (!knocked && !this.held && dir === 0 && grounded && Math.abs(body.bottom - GROUND_TOP) <= 2 && !this.paving?.under(body.x, body.width) && !this.tileSteps?.under(body.x, body.width)) {
       const nudge = lipNudge(body.x, body.width, hazards);
       if (nudge !== 0) this.fox.setVelocityX(nudge * LIP_NUDGE_SPEED);
     }
     if (dir !== 0) this.faceLeft = dir < 0;
 
-    if (input.jump && !this.prevJump && !knocked && !this.held) this.jumpBufferedAt = time;
+    const pressed = input.jump && !this.prevJump && !knocked && !this.held;
+    if (pressed) this.jumpBufferedAt = time;
     this.prevJump = input.jump;
 
     const wantsJump = time - this.jumpBufferedAt <= BUFFER_MS;
     const canJump = time - this.lastGrounded <= COYOTE_MS;
     if (wantsJump && canJump) {
-      this.fox.setVelocityY(-JUMP_SPEED);
+      this.fox.setVelocityY(-this.jump.speed);
       audio.sfx('jump');
       this.jumpBufferedAt = -Infinity;
       this.lastGrounded = -Infinity;
     }
     // Salto variable: soltar pronto = salto más corto (no recorta el saltito del rebote).
-    if (!knocked && !input.jump && body.velocity.y < -VARIABLE_JUMP_MIN) this.fox.setVelocityY(body.velocity.y * 0.6);
+    if (this.bouncing && body.velocity.y >= 0) this.bouncing = false;
+    if (!knocked && !this.bouncing && !input.jump && body.velocity.y < -VARIABLE_JUMP_MIN) this.fox.setVelocityY(body.velocity.y * VARIABLE_JUMP_CUT);
+
+    const free = !knocked && !this.held;
+    this.updatePower(delta, grounded, free, input.jump, pressed && !canJump);
+    this.paving?.update(body, this.powerActs);
+    this.tileSteps?.update(delta, this.powerActs);
+    this.hideouts?.update(time, this.fox.x, body.bottom);
+    this.updateFeatures(time, delta, free && input.left, free && input.right, free && input.jump);
 
     this.tickPower(time);
     this.checkEnemies(time);
@@ -396,6 +508,87 @@ export class LevelScene extends Phaser.Scene {
     for (const c of this.challenges) c.update(this.fox.x);
     this.animateFox(time, delta, grounded, dir);
     this.updateProgress();
+  }
+
+  /**
+   * Salto del tramo en el que está el zorro, con la fuerza de la fresa si dura: cambia solo al pisar, para
+   * que el arco no se corte en el aire.
+   */
+  private applyJump(time: number): void {
+    let jump = this.world.features.length > 0 ? jumpAt(this.world.features, this.fox.x / TILE) : NORMAL_JUMP;
+    if (powerPhase(time, this.powerStartedAt) !== 'off' && !this.nearClosedChallenge()) {
+      if (this.boosted.from !== jump) this.boosted = { from: jump, jump: boostedJump(jump) };
+      jump = this.boosted.jump;
+    } else if (this.power?.rule.run && this.powerActs) {
+      if (this.faster.from !== jump) this.faster = { from: jump, jump: fasterJump(jump, this.power.rule.run) };
+      jump = this.faster.jump;
+    }
+    if (jump === this.jump) return;
+    this.jump = jump;
+    this.fox.setGravityY(jump.gravity - GRAVITY);
+    this.fox.setMaxVelocity(Math.max(MAX_VELOCITY.x, jump.run), jump.maxFall);
+  }
+
+  /** El poder del mundo dura y no está plegado. */
+  private get powerActs(): boolean {
+    return this.power !== undefined && this.power.clock.active && !this.power.clock.folded;
+  }
+
+  /** ¿Está el zorro en un reto cerrado o llegando a él? Con el salto de la fresa se lo saltaría. */
+  private nearClosedChallenge(): boolean {
+    const x = this.fox.x / TILE;
+    return this.challenges.some((c, i) => blocksBoost(this.challengeZones[i]!, x) && (!c.run.solved || c.holes().length > 0));
+  }
+
+  private updateFeatures(time: number, delta: number, left: boolean, right: boolean, jump: boolean): void {
+    if (this.features.length === 0) return;
+    this.pressed.left = left;
+    this.pressed.right = right;
+    this.pressed.jump = jump;
+    for (const f of this.features) f.update(time, delta);
+  }
+
+  private buildFeatures(): void {
+    if (this.world.features.length === 0) return;
+    const scene = this;
+    const host: FeatureHost = {
+      scene,
+      fox: this.fox,
+      world: this.world,
+      band: ageBand(activeAge()),
+      lalo: new LaloFlyer(this, () => this.hudLalo),
+      pressed: this.pressed,
+      get grounded() {
+        return scene.grounded;
+      },
+      get light() {
+        const { power } = scene;
+        return power?.clock.active ? (power.rule.light ?? 1) : 1;
+      },
+      solid: (body) => {
+        this.physics.add.collider(this.fox, body);
+        this.surfaces.push(body);
+        for (const p of this.prizes) this.physics.add.collider(p.image, body);
+      },
+      support: () => {
+        this.lastGrounded = this.now;
+        this.fallSpeed = 0;
+      },
+      carry: (dx, dy) => {
+        this.fox.x += dx;
+        this.fox.y += dy;
+      },
+      hideLegs: (hidden) => {
+        this.legsHidden = hidden;
+      },
+      lift: (px) => {
+        this.lifted = px;
+      },
+      spendBlock: (index) => {
+        this.blockImages[index]?.setData('used', true).setTexture('block-used');
+      },
+    };
+    this.features = this.world.features.map((f) => FEATURE_VIEWS[f.kind]!(host, f.data));
   }
 
   /**
@@ -438,11 +631,13 @@ export class LevelScene extends Phaser.Scene {
     }
     const q = this.squash.amount;
     this.scaleFox(sx * (1 + 0.18 * q), sy * (1 - 0.18 * q));
+    const tickle = time - this.tickledAt;
+    if (tickle < TICKLE_MS) angle += TICKLE_DEG * Math.sin(tickle / 28) * (1 - tickle / TICKLE_MS);
     this.fox.setAngle(angle);
     // El dibujo mira de frente con la cola a la derecha: para ir a la derecha, la cola va detrás.
     this.fox.setFlipX(!this.faceLeft);
     stepCape(this.cape, time, delta, this.fox.body.velocity.x / MAX_VELOCITY.x, grounded ? 0 : vy / MAX_VELOCITY.y);
-    this.drawLegs(pose === 'run', mix, dirSign, this.glowing);
+    this.drawLegs(pose === 'run' && !this.legsHidden && !this.power?.view.hidesLegs, mix, dirSign, this.glowing);
     if (pose === 'run' && mix > 0.5 && time >= this.nextDustAt) {
       this.puffDust(dirSign);
       this.nextDustAt = time + DUST_EVERY_MS;
@@ -453,6 +648,7 @@ export class LevelScene extends Phaser.Scene {
   /** Estira o aplasta el dibujo de Rufo sin cambiar su caja física (ver `fox-body.ts`). */
   private scaleFox(sx: number, sy: number): void {
     this.fox.setScale(sx, sy);
+    this.fox.setDisplayOrigin(this.fox.width / 2, this.fox.height + this.lifted / sy);
     const fit = foxBodyFit(sx, sy, this.fox.displayOriginX, this.fox.displayOriginY);
     this.fox.body.setSize(fit.width, fit.height, false).setOffset(fit.offsetX, fit.offsetY);
   }
@@ -468,7 +664,8 @@ export class LevelScene extends Phaser.Scene {
 
   /** Enemigos al azar en zonas seguras (suelo llano); cambian cada vez que se entra en el nivel. */
   private buildEnemies(): void {
-    const spawns = this.castle ? [] : layoutEnemies(this.def.enemies, this.level, courseFor(this.world));
+    const band = this.def.risingDifficulty ? ageBand(activeAge()) : undefined;
+    const spawns = this.castle ? [] : layoutEnemies(this.def.enemies, this.level, courseFor(this.world), Math.random, band);
     this.enemyCounts = emptyEnemyCounts();
     for (const spawn of spawns) this.enemyCounts[spawn.kind] += 1;
     this.enemies = spawns.map((spawn) => createEnemyView(this, spawn, GROUND_TOP));
@@ -489,7 +686,7 @@ export class LevelScene extends Phaser.Scene {
     this.plannedChallenges = data.map((c) => {
       let plan = planners.get(c.kind);
       if (!plan) {
-        plan = CHALLENGE_MECHANICS[c.kind].planner(band, rng);
+        plan = CHALLENGE_MECHANICS[c.kind].planner(band, rng, challengeGrade(this.def, c.kind, this.castle ? 'castle' : this.level));
         planners.set(c.kind, plan);
       }
       return plan(c);
@@ -513,6 +710,7 @@ export class LevelScene extends Phaser.Scene {
         this.fox.x += dx;
       },
     };
+    this.challengeZones = data.map((c) => challengeZone({ kind: c.kind, x: c.x / TILE }));
     this.challenges = data.map((c, i) => CHALLENGE_MECHANICS[c.kind].view(this, this.fox, c, this.plannedChallenges[i], hooks));
   }
 
@@ -554,7 +752,7 @@ export class LevelScene extends Phaser.Scene {
   private firstTouchingEnemy(): EnemyView | undefined {
     const body = this.fox.body;
     const fox = { x: body.x, y: body.y, w: body.width, h: body.height };
-    for (const e of this.enemies) for (const b of e.boxes()) if (overlaps(fox, b)) return e;
+    for (const e of this.enemies) if (!this.portraits?.has(e)) for (const b of e.boxes()) if (overlaps(fox, b)) return e;
     return undefined;
   }
 
@@ -562,7 +760,7 @@ export class LevelScene extends Phaser.Scene {
   private touchingEnemies(): EnemyView[] {
     const body = this.fox.body;
     const fox = { x: body.x, y: body.y, w: body.width, h: body.height };
-    return this.enemies.filter((e) => e.boxes().some((b) => overlaps(fox, b)));
+    return this.enemies.filter((e) => !this.portraits?.has(e) && e.boxes().some((b) => overlaps(fox, b)));
   }
 
   /**
@@ -570,9 +768,16 @@ export class LevelScene extends Phaser.Scene {
    * invencible se atraviesan y solo hacen su gesto al entrar en contacto.
    */
   private checkEnemies(time: number): void {
-    if (powerPhase(time, this.powerStartedAt) !== 'off') {
+    if (this.powerActs) this.portraits?.paint(this.enemies, this.fox.body);
+    const shielded = this.shielded;
+    if (shielded || powerPhase(time, this.powerStartedAt) !== 'off') {
       const touching = new Set(this.touchingEnemies());
-      for (const enemy of touching) if (!this.contacts.has(enemy)) enemy.gesture();
+      for (const enemy of touching) {
+        if (this.contacts.has(enemy)) continue;
+        enemy.gesture();
+        const { body } = this.fox;
+        if (shielded && enemy.boxes().some((b) => landsOn(body.velocity.y, body.bottom, b.y, b.h))) this.bounceUp(JUMP_SPEED);
+      }
       this.contacts = touching;
       return;
     }
@@ -580,6 +785,28 @@ export class LevelScene extends Phaser.Scene {
     if (time < this.protectedUntil) return;
     const enemy = this.firstTouchingEnemy();
     if (enemy) this.onEnemyHit(enemy, time);
+  }
+
+  /** El escudo del poder está bajo los pies: ni rivales ni pinchos quitan galletas. */
+  private get shielded(): boolean {
+    return this.power?.rule.bounces === true && this.powerActs;
+  }
+
+  /** Rebote del escudo, con una nota más aguda que el anterior. */
+  private bounceUp(speed: number): void {
+    this.fox.setVelocityY(-speed);
+    this.bouncing = true;
+    this.lastGrounded = -Infinity;
+    this.jumpBufferedAt = -Infinity;
+    audio.sfx('rebound', { index: this.bounces });
+    this.bounces += 1;
+  }
+
+  /** Da un respiro si lo que protegía a Rufo se acaba tocando a un rival. */
+  private protectFromContact(time: number): void {
+    if (this.touchingEnemies().length === 0) return;
+    this.protectedUntil = time + PROTECT_MS;
+    this.hitAt = time;
   }
 
   /** Pinchazo de un enemigo: brinco corto hacia el lado contrario al enemigo. */
@@ -618,6 +845,10 @@ export class LevelScene extends Phaser.Scene {
     for (const z of this.world.spikes) {
       if (this.ambient.pit === 'lava') {
         this.buildLavaPool(z);
+        continue;
+      }
+      if (this.ambient.pit === 'ice') {
+        for (const img of drawIceShards(this, z.x, z.width, GROUND_TOP)) img.setDepth(4);
         continue;
       }
       const g = this.add.graphics().setDepth(4);
@@ -662,13 +893,19 @@ export class LevelScene extends Phaser.Scene {
     if (water.includes(zone)) {
       // Agua del puente o del lago: rebote fuera por donde entró, sin galleta ni parpadeo.
       const side = exitSide(zone, this.lastSafeX, this.fox.x);
-      this.knock(time, side, reboundVelocity(zone, side, this.fox.x), 'bump', false);
+      this.knock(time, side, reboundVelocity(zone, side, this.fox.x, this.jump.gravity), 'bump', false);
+      this.spikeRebound = true;
+      return;
+    }
+    if (this.shielded) {
+      // El escudo bota en las puntas sin quitarle a Rufo ni el impulso ni el mando: sigue hacia donde iba.
+      this.bounceUp(this.jump.speed);
       this.spikeRebound = true;
       return;
     }
     const costsCookie = powerPhase(time, this.powerStartedAt) === 'off' && time >= this.protectedUntil;
     const side = exitSide(zone, this.lastSafeX, this.fox.x);
-    this.knock(time, side, reboundVelocity(zone, side, this.fox.x), 'spikes', costsCookie);
+    this.knock(time, side, reboundVelocity(zone, side, this.fox.x, this.jump.gravity), 'spikes', costsCookie);
     if (this.ambient.pit === 'lava') audio.sfx('hiss');
     this.spikeRebound = true;
   }
@@ -719,51 +956,185 @@ export class LevelScene extends Phaser.Scene {
     });
   }
 
-  /** Fresa: sale del bloque hacia arriba y hacia donde mira Rufo, y cae sobre el recorrido. */
-  private spawnFruit(block: Phaser.Physics.Arcade.Image): void {
-    const fruit = this.physics.add.image(block.x, block.y - BLOCK_SIZE / 2, 'strawberry').setOrigin(0.5, 1).setDepth(6);
-    fruit.setDisplaySize(FRUIT_SIZE, FRUIT_SIZE);
-    fruit.setCollideWorldBounds(true);
-    fruit.setVelocity((this.faceLeft ? -1 : 1) * FRUIT_VX, -FRUIT_VY);
-    this.physics.add.collider(fruit, this.surfaces);
-    this.physics.add.overlap(this.fox, fruit, () => this.eatFruit());
-    this.fruit = fruit;
-    this.fruitLanded = false;
+  /** La fresa o el objeto del poder: sale del bloque hacia arriba y hacia donde mira Rufo, y cae sobre el recorrido. */
+  private spawnPrize(block: Phaser.Physics.Arcade.Image, texture: string, take: (x: number, y: number) => void): void {
+    const image = this.physics.add.image(block.x, block.y - BLOCK_SIZE / 2, texture).setOrigin(0.5, 1).setDepth(6);
+    image.setScale(FRUIT_SIZE / Math.max(image.width, image.height));
+    image.setCollideWorldBounds(true);
+    image.setVelocity((this.faceLeft ? -1 : 1) * FRUIT_VX, -FRUIT_VY);
+    const prize: Prize = {
+      image,
+      landed: false,
+      take: () => {
+        if (!image.active || this.finished) return;
+        this.prizes = this.prizes.filter((p) => p !== prize);
+        const { x } = image;
+        const y = image.y - image.displayHeight / 2;
+        this.tweens.killTweensOf(image);
+        image.destroy();
+        this.burst(x, y);
+        take(x, y);
+      },
+    };
+    this.physics.add.collider(image, this.surfaces);
+    this.physics.add.overlap(this.fox, image, () => prize.take());
+    this.prizes.push(prize);
     audio.sfx('fruit');
   }
 
-  /** Cuando la fresa se posa, se queda quieta dando botecitos. */
-  private settleFruit(): void {
-    const fruit = this.fruit;
-    if (!fruit || this.fruitLanded || !fruit.active) return;
-    const body = fruit.body;
+  /** Cuando lo que ha salido de un bloque se posa, se queda quieto dando botecitos. */
+  private settlePrizes(): void {
+    for (const p of this.prizes) if (!p.landed) this.settle(p);
+  }
+
+  private settle(prize: Prize): void {
+    const { image } = prize;
+    const { body } = image;
     if (!(body.blocked.down || body.touching.down)) return;
-    this.fruitLanded = true;
+    prize.landed = true;
     body.setVelocity(0, 0);
     body.setAllowGravity(false);
     body.moves = false;
     // Por seguridad: nunca se queda sobre un foso (las reglas de colocación ya lo evitan).
-    const x = nudgeOffSpikes(fruit.x, this.world.spikes, FRUIT_SIZE / 2);
-    if (x !== fruit.x) body.reset(x, fruit.y);
-    this.tweens.add({ targets: fruit, y: fruit.y - FRUIT_HOP, duration: FRUIT_HOP_MS, ease: 'Quad.easeOut', yoyo: true, repeat: -1, repeatDelay: 120 });
+    const x = nudgeOffSpikes(image.x, this.world.spikes, FRUIT_SIZE / 2);
+    if (x !== image.x) body.reset(x, image.y);
+    this.tweens.add({ targets: image, y: image.y - FRUIT_HOP, duration: FRUIT_HOP_MS, ease: 'Quad.easeOut', yoyo: true, repeat: -1, repeatDelay: 120 });
   }
 
-  /** Rufo come la fresa: destello y modo invencible. No toca el contador. */
-  private eatFruit(): void {
-    const fruit = this.fruit;
-    if (!fruit?.active || this.finished) return;
-    this.fruit = undefined;
-    const { x } = fruit;
-    const y = fruit.y - fruit.displayHeight / 2;
-    this.tweens.killTweensOf(fruit);
-    fruit.destroy();
+  /** Corro de destellos alrededor de (x, y). */
+  private burst(x: number, y: number): void {
     for (let k = 0; k < 8; k++) {
       const a = (k / 8) * Math.PI * 2;
       this.sparkleAt(x, y, GLOW_COLORS[k % GLOW_COLORS.length]!, Math.cos(a) * 60, Math.sin(a) * 60, SPARKLE_LIFE_MS);
     }
+  }
+
+  /** Rufo come la fresa: modo invencible. No toca el contador. */
+  private eatFruit(): void {
     this.powerStartedAt = this.now;
     this.contacts = new Set(this.touchingEnemies());
     audio.sfx('power');
+  }
+
+  private buildPower(): void {
+    const power = this.castle ? undefined : this.def.power;
+    if (!power) return;
+    const rule = powerRule(power.effect);
+    const view = new PowerView(this, power);
+    const clock = new PowerClock(rule, foldZones(this.world));
+    this.power = { rule, view, clock };
+    if (rule.paves) this.paving = new Paving(this, this.fox, this.world.spikes);
+    if (rule.tiles) this.tileSteps = new TileSteps(this, this.fox);
+    if (rule.paints) this.portraits = new Portraits(this);
+    // Tras la física, como lo que Rufo lleva puesto.
+    const place = (): void => view.place(this.fox, this.faceLeft, this.now, clock, !this.grounded, this.powerWorking);
+    this.events.on(Phaser.Scenes.Events.POST_UPDATE, place);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.POST_UPDATE, place));
+  }
+
+  /** Poder del mundo en este fotograma, sobre la velocidad ya decidida. `airJump`: acaba de pulsar saltar sin poder hacerlo. */
+  private updatePower(delta: number, grounded: boolean, free: boolean, held: boolean, airJump: boolean): void {
+    const { power } = this;
+    if (!power?.clock.active) return;
+    const { clock, rule, view } = power;
+    const shielded = this.shielded;
+    const over = clock.tick(this.fox.x, delta, grounded, free, this.lifted > 0);
+    // Se acaba o se pliega con un rival encima: no lo pincha en el fotograma siguiente.
+    if (shielded && !this.shielded) this.protectFromContact(this.now);
+    if (over) {
+      view.stop();
+      this.powerWorking = false;
+      audio.sfx('power-off');
+      return;
+    }
+    const { body } = this.fox;
+    if (this.shielded && grounded && free) {
+      // Con el salto pulsado, al pisar vuelve a salir hacia arriba; si no, se acaba la cadena.
+      if (!held) this.bounces = 0;
+      else if (!this.wasGrounded) this.bounceUp(this.jump.speed);
+    }
+    if (rule.stomp && grounded && !this.wasGrounded && this.fallSpeed > 300) this.stomp(rule.stomp);
+    if (rule.magnet && this.powerActs && this.now >= this.magnetAt) this.attract(rule.magnet);
+    if (airJump && free && this.powerActs && this.tileSteps) {
+      this.tileSteps.place();
+      this.jumpBufferedAt = -Infinity;
+      this.fallSpeed = 0;
+    }
+    const vy = !grounded && free ? clock.air({ vy: body.velocity.y, feet: feetAbove(body.bottom), held, pressed: airJump, jump: this.jump.speed }) : undefined;
+    const working = vy !== undefined || this.now < this.magnetAt || (this.tileSteps?.under(body.x, body.width) ?? false) || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
+    if (vy !== undefined) {
+      if (airJump || !this.powerWorking) audio.sfx('float');
+      if (airJump) this.jumpBufferedAt = -Infinity;
+      this.fox.setVelocityY(vy);
+      // Bajando así no se aplasta al pisar.
+      this.fallSpeed = 0;
+    }
+    this.powerWorking = working;
+  }
+
+  /** Pisotón: el suelo tiembla y los bloques «?» a `reach` px o menos dan su galleta. */
+  private stomp(reach: number): void {
+    audio.sfx('stomp');
+    this.cameras.main.shake(STOMP_SHAKE.ms, STOMP_SHAKE.strength);
+    const { x } = this.fox;
+    for (const dir of [-1, 1]) this.puffDust(dir);
+    for (const block of this.blockImages) if (Math.abs(block.x - x) <= reach) this.openBlock(block);
+  }
+
+  /** Electroimán: abre el bloque «?» más cercano, a `reach` px o menos, y su galleta vuela hasta Rufo. */
+  private attract(reach: number): void {
+    let near: Phaser.Physics.Arcade.Image | undefined;
+    let best = reach;
+    for (const block of this.blockImages) {
+      const far = Math.abs(block.x - this.fox.x);
+      if (far > best || block.getData('used')) continue;
+      near = block;
+      best = far;
+    }
+    if (!near || this.finished) return;
+    this.magnetAt = this.now + MAGNET_MS;
+    this.openBlock(near, true);
+  }
+
+  /** Matas del amigo y todo lo que responde al dedo: Rufo, las plantas, las nubes. */
+  private buildTouch(scenery: readonly Phaser.GameObjects.Image[]): void {
+    const colors = this.def.bush ?? { leaf: this.ambient.grass, dark: this.ambient.grassDark };
+    const bits = new FallingBits(this, 6);
+    const { friend, def } = this;
+    const spots = friend ? hideouts(this.world) : [];
+    if (friend && spots.length > 0) {
+      this.hideouts = new HideoutView(this, spots, colors, bits, {
+        texture: friendKey(def.id, friend),
+        owned: hasFriend(session, def.id, friend),
+        found: () => {
+          if (addFriend(session, def.id, friend)) saveActive();
+        },
+        sparkle: (x, y) => this.burst(x, y),
+      });
+    }
+    const plain = { shape: 'leaf', colors: [this.ambient.hill, this.ambient.grass], size: 22, count: 5 } as const;
+    this.touchables = new Touchables(this, [...scenery, ...(this.hideouts?.images ?? [])], bits, plain);
+    this.input.on(Phaser.Input.Events.POINTER_DOWN, (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
+      // En los mandos y en los botones se juega: lo de detrás no responde.
+      if (over.length > 0) return;
+      if (this.tickled(p.x, p.y)) return;
+      if (!this.controls.covers(p.x, p.y)) this.touchables.touch(p.x, p.y);
+    });
+  }
+
+  /** Cosquillas: si el toque cae en Rufo, se ríe y se menea sin dejar de moverse. */
+  private tickled(x: number, y: number): boolean {
+    if (this.controls.covers(x, y)) return false;
+    const cam = this.cameras.main;
+    const { fox } = this;
+    const dx = Math.abs(x + cam.scrollX - fox.x);
+    const dy = fox.y - (y + cam.scrollY);
+    if (dx > fox.displayWidth / 2 + TICKLE_PAD || dy < -TICKLE_PAD || dy > fox.displayHeight + TICKLE_PAD) return false;
+    if (this.now - this.tickledAt < TICKLE_MS) return true;
+    this.tickledAt = this.now;
+    audio.sfx('giggle');
+    this.burst(fox.x, fox.y - fox.displayHeight * 0.6);
+    return true;
   }
 
   /**
@@ -776,10 +1147,7 @@ export class LevelScene extends Phaser.Scene {
     if (phase === 'off' && this.powerWas !== 'off') {
       audio.sfx('power-off');
       this.clearGlow();
-      if (this.touchingEnemies().length > 0) {
-        this.protectedUntil = time + PROTECT_MS;
-        this.hitAt = time;
-      }
+      this.protectFromContact(time);
     }
     this.powerWas = phase;
     if (phase !== 'off') this.glow(time, phase);
@@ -948,13 +1316,16 @@ export class LevelScene extends Phaser.Scene {
   }
 
   /** Bloques «?» apoyados en la superficie que tienen debajo (suelo, escalón o plataforma). */
-  /** Uno de ellos, al azar en cada partida, esconde la fresa; por fuera es igual que los demás. */
+  /** Uno de ellos, al azar en cada partida, esconde la fresa, y otro, el poder del mundo; por fuera son iguales que los demás. */
   private buildBlocks(): Phaser.Physics.Arcade.StaticGroup {
     const group = this.physics.add.staticGroup();
     const fruitAt = pickFruitBlock(this.world.blocks.length);
+    const powerAt = this.def.power && !this.castle ? pickPowerBlock(this.world, this.def.power.effect, fruitAt) : -1;
     this.world.blocks.forEach((b, i) => {
       const block = group.create(b.x, b.bottom - BLOCK_SIZE / 2, 'block') as Phaser.Physics.Arcade.Image;
       if (i === fruitAt) block.setData('fruit', true);
+      if (i === powerAt) block.setData('power', true);
+      this.blockImages.push(block);
     });
     return group;
   }
@@ -1000,7 +1371,12 @@ export class LevelScene extends Phaser.Scene {
   }
 
   private onBlockCollision(block: Phaser.Physics.Arcade.Image): void {
-    if (this.finished || !this.fox.body.touching.up || block.getData('used')) return;
+    if (this.fox.body.touching.up) this.openBlock(block);
+  }
+
+  /** El bloque «?» da su galleta y lo que esconda, una sola vez. */
+  private openBlock(block: Phaser.Physics.Arcade.Image, pulled = false): void {
+    if (this.finished || block.getData('used')) return;
     block.setData('used', true);
     audio.sfx('block');
     audio.sfx('cookie');
@@ -1008,14 +1384,38 @@ export class LevelScene extends Phaser.Scene {
     this.tweens.add({ targets: block, y: block.y - 14, duration: 80, yoyo: true });
 
     const cookie = this.add.image(block.x, block.y - BLOCK_SIZE / 2 - 20, 'cookie').setDepth(6);
-    this.tweens.add({ targets: cookie, y: cookie.y - 110, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => cookie.destroy() });
+    if (pulled) this.pullCookie(cookie);
+    else this.tweens.add({ targets: cookie, y: cookie.y - 110, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => cookie.destroy() });
 
     this.blocksHit += 1;
     this.cookies += 1;
     this.counter.setValue(this.cookies);
     this.layout(this.scale.width, this.scale.height);
     bump(this, this.counter.container);
-    if (block.getData('fruit')) this.spawnFruit(block);
+    if (block.getData('fruit')) this.spawnPrize(block, 'strawberry', () => this.eatFruit());
+    const { power } = this;
+    if (block.getData('power') && power) {
+      this.spawnPrize(block, powerKey(this.def.power!), () => {
+        power.clock.take();
+        power.view.start();
+        audio.sfx('power');
+      });
+    }
+    if (this.features.length > 0) for (const f of this.features) f.onBlock?.(this.blockImages.indexOf(block));
+  }
+
+  /** La galleta que atrae el electroimán va hasta Rufo, aunque se mueva. */
+  private pullCookie(cookie: Phaser.GameObjects.Image): void {
+    const { x, y } = cookie;
+    const trip = { t: 0 };
+    this.tweens.add({
+      targets: trip,
+      t: 1,
+      duration: 420,
+      ease: 'Quad.easeIn',
+      onUpdate: () => cookie.setPosition(x + (this.fox.x - x) * trip.t, y + (this.fox.y - 70 - y) * trip.t).setScale(1 - 0.5 * trip.t),
+      onComplete: () => cookie.destroy(),
+    });
   }
 
   private onGoal(): void {
@@ -1025,6 +1425,8 @@ export class LevelScene extends Phaser.Scene {
     this.powerWas = 'off';
     this.contacts.clear();
     this.clearGlow();
+    this.power?.clock.stop();
+    this.power?.view.stop();
     audio.stopMusic(300);
     audio.sfx('goal');
     this.fox.setVelocity(0, Math.min(this.fox.body.velocity.y, 0));
@@ -1041,8 +1443,8 @@ export class LevelScene extends Phaser.Scene {
         bees: this.enemyCounts.bee,
         cookies: this.cookies,
         blocksHit: this.blocksHit,
-        blocksTotal: this.world.blocks.length,
-        cookiesTotal: this.world.blocks.length + this.challenges.reduce((sum, c) => sum + c.cookieReward(), 0),
+        blocksTotal: this.world.blocksTotal,
+        cookiesTotal: this.world.blocksTotal + this.challenges.reduce((sum, c) => sum + c.cookieReward(), 0),
       } satisfies QuizData),
     );
   }

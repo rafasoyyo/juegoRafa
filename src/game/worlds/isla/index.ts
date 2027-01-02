@@ -118,7 +118,7 @@ const MAP: WorldMap = {
     [2240, 330],
   ],
   // El huevo, arriba, sobre los niveles del medio del camino.
-  egg: { center: [1480, 220], size: 240 },
+  goal: { kind: 'egg', center: [1480, 220], size: 240 },
   decor: [
     // El gran volcán, al final del camino, con el nido en el cráter.
     { at: [2240, 830], key: 'decor-volcano', size: 1000 },
@@ -150,8 +150,11 @@ export const ISLA: WorldDef = {
   horizonRainbow: false,
   // Al pintar la última mancha: el huevo se abre en el nido del cráter.
   finale: 'hatch',
+  friends: ['tortuga', 'estegosaurio', 'dimetrodon', 'triceratops', 'plesiosaurio', 'espinosaurio', 'diplodocus', 'paquicefalo', 'arqueopterix', 'parasaurolofo', 'anquilosaurio', 'velociraptor'],
+  bush: { leaf: 0x3f9e62, dark: 0x2a7a4c },
+  power: { effect: 'stomp', item: 'patas' },
   map: MAP,
-  selector: { color: 0xe4f4e8, shadow: 0xbfe0c6, icon: 'icon-shapes', iconSize: 88 },
+  selector: { color: 0xe4f4e8, shadow: 0xbfe0c6, icon: 'icon-dino', iconSize: 78 },
   castle: CASTLE,
   // Abierta con 7 años o más; con menos, al llegar al nivel 12 del río.
   gate: { openAge: 7, after: { world: 'rio', level: 12 } },

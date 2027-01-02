@@ -1,0 +1,49 @@
+{
+  "ambient": "patio-naranjos",
+  "length": 207.92,
+  "steps": [],
+  "platforms": [
+    { "x": 76.61, "width": 3, "height": 1 },
+    { "x": 82.11, "width": 3, "height": 2 },
+    { "x": 87.61, "width": 4, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 89.01, "row": "low", "on": "platform" },
+    { "x": 90.21, "row": "low", "on": "platform" },
+    { "x": 145.52, "row": "low" },
+    { "x": 146.72, "row": "low" },
+    { "x": 147.92, "row": "low" },
+    { "x": 188.82, "row": "low" },
+    { "x": 190.02, "row": "low" },
+    { "x": 191.22, "row": "low" },
+    { "x": 192.42, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 39.06, "width": 2 },
+    { "x": 97.91, "width": 1 },
+    { "x": 136.72, "width": 2 },
+    { "x": 180.02, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "coin-gate", "x": 29.4 },
+    { "kind": "caravan", "x": 54.86 },
+    { "kind": "coin-gate", "x": 112.71 },
+    { "kind": "caravan", "x": 162.22 }
+  ],
+  "surtidores": [
+    { "x": 75.36, "height": 1 },
+    { "x": 80.86, "height": 2 },
+    { "x": 86.36, "height": 2.9 }
+  ],
+  "melodia": [
+    { "x": 123.27, "height": 0.8 },
+    { "x": 124.52, "height": 2.17 },
+    { "x": 125.77, "height": 1.14 },
+    { "x": 127.02, "height": 2.51 },
+    { "x": 128.27, "height": 1.49 },
+    { "x": 129.52, "height": 2.86 }
+  ]
+}

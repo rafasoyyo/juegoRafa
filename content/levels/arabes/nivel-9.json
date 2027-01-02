@@ -1,0 +1,45 @@
+{
+  "ambient": "taller-azulejos",
+  "length": 224.31,
+  "steps": [],
+  "platforms": [
+    { "x": 50.85, "width": 4, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 52.25, "row": "low", "on": "platform" },
+    { "x": 53.45, "row": "low", "on": "platform" },
+    { "x": 98.05, "row": "high" },
+    { "x": 99.25, "row": "high" },
+    { "x": 100.45, "row": "high" },
+    { "x": 205.21, "row": "low" },
+    { "x": 206.41, "row": "low" },
+    { "x": 207.61, "row": "low" },
+    { "x": 208.81, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 41.2, "width": 1 },
+    { "x": 89.25, "width": 2 },
+    { "x": 132.55, "width": 2 },
+    { "x": 171.11, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "souk-scale", "x": 29.4 },
+    { "kind": "fountain-tiles", "x": 65.65, "demo": true },
+    { "kind": "caravan", "x": 114.75 },
+    { "kind": "coin-gate", "x": 161.45 },
+    { "kind": "caravan", "x": 186.91 }
+  ],
+  "surtidores": [
+    { "x": 49.6, "height": 2.9 }
+  ],
+  "melodia": [
+    { "x": 141.75, "height": 2.86 },
+    { "x": 143.0, "height": 2.17 },
+    { "x": 144.25, "height": 1.49 },
+    { "x": 145.5, "height": 2.17 },
+    { "x": 146.75, "height": 2.86 }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "ambient": "cupula",
+  "length": 242.64,
+  "steps": [
+    { "x": 179.84, "width": 2, "height": 1 },
+    { "x": 181.84, "width": 2, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 84.14, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 86.14, "row": "low", "on": "platform" },
+    { "x": 133.34, "row": "high" },
+    { "x": 134.54, "row": "low" },
+    { "x": 135.74, "row": "high" },
+    { "x": 136.94, "row": "high" },
+    { "x": 216.24, "row": "low" },
+    { "x": 217.44, "row": "high" },
+    { "x": 218.64, "row": "low" },
+    { "x": 219.84, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 47.5, "width": 2 },
+    { "x": 78.54, "width": 3 },
+    { "x": 90.74, "width": 3.5 },
+    { "x": 125.64, "width": 1 },
+    { "x": 171.64, "width": 2 },
+    { "x": 226.54, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "flying-machine", "x": 29.3 },
+    { "kind": "paint-studio", "x": 63.2 },
+    { "kind": "mirror-bridge", "x": 113.94 },
+    { "kind": "canvases", "x": 148.14 },
+    { "kind": "flying-machine", "x": 197.54 }
+  ],
+  "alas": [
+    { "inicio": 74.04, "fin": 98.24 }
+  ],
+  "bocetos": [
+    { "x": 20.0, "dibujo": 1 },
+    { "x": 68.5, "dibujo": 2 },
+    { "x": 101.0, "dibujo": 3 },
+    { "x": 135.0, "dibujo": 4 },
+    { "x": 170.0, "dibujo": 7 },
+    { "x": 211.0, "dibujo": 15 }
+  ]
+}

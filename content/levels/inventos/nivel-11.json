@@ -1,0 +1,46 @@
+{
+  "ambient": "ciudad-iluminada",
+  "length": 250.33,
+  "steps": [],
+  "platforms": [
+    { "x": 87.73, "width": 4, "height": 2.8 }
+  ],
+  "blocks": [
+    { "x": 48.7, "row": "low" },
+    { "x": 49.9, "row": "low" },
+    { "x": 51.1, "row": "low" },
+    { "x": 89.13, "row": "low", "on": "platform" },
+    { "x": 90.33, "row": "low", "on": "platform" },
+    { "x": 135.43, "row": "low" },
+    { "x": 136.63, "row": "low" },
+    { "x": 190.13, "row": "low" },
+    { "x": 191.33, "row": "low" },
+    { "x": 234.43, "row": "high" },
+    { "x": 235.63, "row": "high" },
+    { "x": 236.83, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 40.1, "width": 2 },
+    { "x": 75.13, "width": 2 },
+    { "x": 125.43, "width": 2 },
+    { "x": 146.63, "width": 2 },
+    { "x": 181.53, "width": 2 },
+    { "x": 225.83, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "factory-belt", "x": 16.7 },
+    { "kind": "gears", "x": 65.2 },
+    { "kind": "steam-train", "x": 105.33 },
+    { "kind": "light-bridge", "x": 162.23 },
+    { "kind": "factory-belt", "x": 202.43 }
+  ],
+  "cintas": [
+    { "x": 133.53, "width": 5, "dir": 1 }
+  ],
+  "ruedas": [
+    { "x": 85.43, "radius": 1.4, "dir": 1 }
+  ],
+  "relojes": [
+    { "x": 174.63, "hora": 11 }
+  ]
+}

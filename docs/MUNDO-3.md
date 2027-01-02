@@ -173,7 +173,7 @@ Mientras el mundo 4 no exista, el final se queda en el paso 2.
 
 ### El castillo: el nido del cráter
 
-La pieza `world-castle` del río, con 5 retos seguidos: uno de cada reto A, B y C y dos preguntas de las pruebas de la bandera de la isla. Siempre da la **medalla de la huella**, que aparece en el botón de formas del selector. Se abre al terminar el nivel 12, se puede volver a jugar y no da estrellas.
+La pieza `world-castle` del río, con 5 retos seguidos: uno de cada reto A, B y C y dos preguntas de las pruebas de la bandera de la isla. Siempre da la **medalla de la huella**, que aparece en el botón del dinosaurio del selector. Se abre al terminar el nivel 12, se puede volver a jugar y no da estrellas.
 
 ### Tiranosaurio, pterosaurios y volcancitos
 
@@ -181,12 +181,12 @@ Se suman al erizo, la abeja, la rana y el cangrejo y siguen sus reglas: tocarlos
 
 - **Pterosaurios** (desde el nivel 3): vuelan en fila de dos o tres, en ondas regulares, siempre igual de altas. Se pasa por debajo cuando suben.
 - **Volcancito** (desde el nivel 5): un volcán pequeño en el suelo que lanza una piedra grande hacia arriba; la piedra sube y vuelve a caer en el mismo volcán, siempre en vertical. Antes de lanzarla tiembla y echa humo. Se salta el volcancito mientras la piedra está arriba.
-- **Tiranosaurio** (desde el nivel 7): con proporciones reales, pero sin sangre ni gestos de ataque. Camina de un lado a otro de un tramo y cada pocos pasos se para a rugir (un rugido grave y corto que se oye venir, nunca de golpe). Mientras ruge está quieto y se le salta por encima.
+- **Tiranosaurio** (desde el nivel 7): con proporciones reales, pero sin sangre ni gestos de ataque. Camina de un lado a otro de un tramo y cada pocos pasos se para a rugir (un rugido grave y corto que se oye venir, nunca de golpe). Mientras ruge está quieto. Se le salta por encima parado, de frente o cuando se aleja: su dibujo es más bajo que Rufo para que se vea que se puede.
 - Nunca se colocan junto a un reto, para que el niño piense con calma.
 
 ### Selector y desbloqueo
 
-El botón de formas (triángulo y círculo), el tercero del selector, deja de temblar. La isla se abre según la edad del perfil:
+El botón del dinosaurio y el volcán, el tercero del selector, deja de temblar. La isla se abre según la edad del perfil:
 
 - **7 años o más**: abierta desde el principio.
 - **3 a 6 años**: con candado hasta completar el nivel 12 del río. Al tocarlo, el botón tiembla como ahora.
