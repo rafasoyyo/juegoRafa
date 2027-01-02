@@ -5,14 +5,18 @@
  * TypeScript puro (sin Phaser).
  */
 
-import type { QuizKind } from '../../learning/quiz';
+import type { TrackId } from '../audio/score';
+import type { QuizKind, QuizSkills } from '../../learning/quiz';
 import type { CastleDef } from '../castle/castle';
-import type { FlagId } from '../flags';
+import type { FriendId } from '../friends/friends';
 import type { EnemyRules } from '../enemies/enemy-layout';
 import type { DurationLimits } from '../levels/duration';
 import type { LevelData } from '../levels/types';
+import type { GoalPlace } from '../map/goal-kinds';
 import type { SkyStop } from '../map/map-sky';
+import type { WorldPower } from '../power/world-power';
 import type { WorldId, WorldShape } from '../state';
+import type { FinaleKind } from '../story/finale-kinds';
 
 export type { WorldId };
 
@@ -47,11 +51,10 @@ export interface WorldMap {
    */
   skyline?: readonly SkyStop[];
   /**
-   * Arcoíris de gajos, uno por nivel, que se pintan al hacer los niveles (`map/rainbow-arc.ts`): centro de
-   * su base en el artboard, radio exterior y grosor de cada una de sus 6 bandas (estos dos, en px del
-   * artboard escalados con el alto, para que sea un semicírculo en cualquier pantalla).
+   * Meta: un dibujo con una pieza por nivel, que aparece al hacerlo (`map/goals.ts`). Sin ella, el mapa solo
+   * tiene su camino.
    */
-  rainbow?: { center: readonly [number, number]; radius: number; band: number };
+  goal?: GoalPlace;
   /** Pantallas de ancho que mide el camino. */
   screens: number;
   /** Posición de cada nivel (`nodes[0]` es el nivel 1) y, tras el último, la del castillo si lo hay. */
@@ -76,12 +79,13 @@ export interface SelectorButton {
 }
 
 /**
- * Cuándo se abre un mundo desde el selector. Sin puerta, siempre. Con interruptor apagado, nunca
- * (se ve como un mundo que aún no existe). Si no, con la edad `openAge` o más, o al llegar (hecho o
+ * Cuándo se abre un mundo desde el selector. Sin puerta, siempre. Con `devOnly`, solo con
+ * `npm run dev` y en las previews (`drafts.ts`), donde se abre sin candado: en el juego publicado se ve como un mundo que aún no existe (es el interruptor del mundo en
+ * construcción, en su propia definición). Si no, con la edad `openAge` o más, o al llegar (hecho o
  * pendiente) al nivel `after.level` del mundo `after.world`.
  */
 export interface WorldGate {
-  flag?: FlagId;
+  devOnly?: boolean;
   openAge?: number;
   after?: { world: WorldId; level: number };
 }
@@ -91,7 +95,16 @@ export interface WorldDef extends WorldShape {
   levels: readonly LevelData[];
   /** Tipo de prueba de la bandera de cada nivel (siempre el mismo). */
   quizFor(level: number): QuizKind;
+  /** Cuentas y lectura que admite la tercera pregunta de sus pruebas. Sin él, ninguna. */
+  quizSkills?: QuizSkills;
   enemies: EnemyRules;
+  /**
+   * Dificultad que sube (`difficulty.ts`), obligatoria desde el mundo 4 al publicarlo: sus retos reciben un grado
+   * según el nivel, con 3-4 años hay un tope de enemigos y las pruebas vigilan que nada baje.
+   */
+  risingDifficulty?: true;
+  /** Melodía de sus niveles y de su castillo. Sin ella, la de siempre (`level`). */
+  music?: TrackId;
   course: CourseRules;
   /** Arcoíris del horizonte que crece de nivel en nivel (`horizon-rainbow.ts`). */
   horizonRainbow: boolean;
@@ -101,14 +114,19 @@ export interface WorldDef extends WorldShape {
    */
   prologue?: boolean;
   /**
-   * Final al volver al mapa con todos los niveles jugados, una vez por perfil (`story/finale.ts`): la
-   * lluvia sobre la montaña hace nacer el río. Abre con una animación los mundos cuya puerta depende de
-   * terminar este (`gate.after`).
+   * Final al volver al mapa con todos los niveles jugados, una vez por perfil (`story/finales.ts`). Abre con
+   * una animación los mundos cuya puerta depende de terminar este (`gate.after`).
    */
-  finale?: boolean;
+  finale?: FinaleKind;
   map: WorldMap;
   selector: SelectorButton;
   gate?: WorldGate;
+  /** Amigo escondido en cada nivel, en orden (`friends/`). Obligatorio al publicarlo, sin repetir los de otro mundo. */
+  friends?: readonly FriendId[];
+  /** Colores de las matas donde se esconden; sin ellos, los del suelo. */
+  bush?: { leaf: number; dark: number };
+  /** Poder que sale de un bloque «?» de cada nivel (`power/world-power.ts`). Obligatorio al publicarlo y distinto del de otro mundo. */
+  power?: WorldPower;
   /** Castillo tras el último nivel: sus retos y su paisaje. Sin él, el mapa acaba en el último nivel. */
   castle?: CastleDef;
 }

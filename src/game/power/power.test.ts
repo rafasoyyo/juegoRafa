@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { loseCookie, pickFruitBlock, POWER_MS, POWER_WARN_MS, powerPhase } from './power';
+import { MIN_FIRM_BEFORE } from '../../learning/challenges/bridge';
+import { BLOCK_SIZE, GROUND_TOP } from '../level-course';
+import { challengeZone } from '../levels/challenge-shapes';
+import { airSeconds, NORMAL_JUMP, reachOf } from '../levels/jump';
+import { toWorld } from '../levels/parse';
+import { maxGapJump } from '../levels/spikes';
+import { BRIDGE_FIRM, TILE, type ChallengeKind } from '../levels/types';
+import { WORLDS } from '../worlds/registry';
+import { blocksBoost, BOOST_CLEAR, boostedJump, loseCookie, pickFruitBlock, POWER_MS, POWER_WARN_MS, powerPhase } from './power';
 
 /** Generador con semilla (mulberry32) para repetir las elecciones. */
 function seeded(seed: number): () => number {
@@ -88,5 +96,52 @@ describe('powerPhase', () => {
 
   it('está apagado antes de empezar', () => {
     expect(powerPhase(start - 1, start)).toBe('off');
+  });
+});
+
+describe('boostedJump', () => {
+  const lift = (j: { speed: number; gravity: number }): number => j.speed ** 2 / (2 * j.gravity);
+
+  it('corre 1,25 veces más y sube 1,5 veces más, con la misma gravedad', () => {
+    const boosted = boostedJump(NORMAL_JUMP);
+    expect(boosted.run / NORMAL_JUMP.run).toBeCloseTo(1.25);
+    expect(lift(boosted) / lift(NORMAL_JUMP)).toBeCloseTo(1.5);
+    expect(boosted.gravity).toBe(NORMAL_JUMP.gravity);
+    expect(reachOf(boosted)).toBeGreaterThan(reachOf(NORMAL_JUMP));
+  });
+
+  it('se aplica sobre el salto de un tramo con novedad', () => {
+    const floaty = { ...NORMAL_JUMP, gravity: NORMAL_JUMP.gravity * 0.7 };
+    expect(lift(boostedJump(floaty)) / lift(floaty)).toBeCloseTo(1.5);
+    expect(airSeconds(boostedJump(floaty))).toBeGreaterThan(airSeconds(floaty));
+  });
+});
+
+describe('la fresa no salta un reto', () => {
+  it('pierde su fuerza desde un poco antes del reto hasta su final', () => {
+    const zone = { from: 20, to: 30 };
+    expect([20 - BOOST_CLEAR - 0.1, 20 - BOOST_CLEAR, 25, 30, 30.1].map((x) => blocksBoost(zone, x))).toEqual([false, true, true, true, false]);
+  });
+
+  /** Borde izquierdo de lo que corta el paso: los puentes empiezan siempre con tramos firmes. */
+  const firm: Partial<Record<ChallengeKind, number>> = { bridge: MIN_FIRM_BEFORE * BRIDGE_FIRM, footprints: MIN_FIRM_BEFORE * BRIDGE_FIRM };
+
+  it.each(WORLDS.map((w) => [w.id, w] as const))('%s: un salto dado justo antes, desde lo más alto que haya cerca, cae antes de llegar', (_id, world) => {
+    const boosted = boostedJump(NORMAL_JUMP);
+    for (const level of world.levels) {
+      const { steps, platforms, blocks } = toWorld(level);
+      const tops = [
+        ...steps.map((s) => ({ from: s.x, to: s.x + s.width, top: s.top })),
+        ...platforms.map((p) => ({ from: p.x, to: p.x + p.width, top: p.top })),
+        ...blocks.map((b) => ({ from: b.x - BLOCK_SIZE / 2, to: b.x + BLOCK_SIZE / 2, top: b.bottom - BLOCK_SIZE })),
+      ];
+      for (const c of level.challenges) {
+        const limit = (challengeZone(c).from - BOOST_CLEAR) * TILE;
+        const free = (c.x + (firm[c.kind] ?? 0)) * TILE - limit;
+        const near = tops.filter((t) => t.from <= limit + TILE && t.to >= limit - 10 * TILE);
+        const drop = Math.max(0, ...near.map((t) => GROUND_TOP - t.top));
+        expect(maxGapJump(drop, boosted), `${level.id} ${c.kind} en ${c.x}`).toBeLessThan(free);
+      }
+    }
   });
 });

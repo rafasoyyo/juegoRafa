@@ -4,6 +4,8 @@ import Phaser from 'phaser';
 import { audio } from '../../audio/audio-engine';
 import { COLORS } from '../../config';
 import type { Dir, GridCell, HintKind, Question, SceneData } from '../../../learning/quiz/types';
+import { PLAIN_OUTFIT, withItem } from '../../outfit';
+import { session } from '../../state';
 import { drawFox } from '../characters';
 import { fitImage } from '../round-button';
 import { drawArrowStrip, SNOW, SNOW_SHADOW } from './art';
@@ -78,7 +80,7 @@ export class TracksView extends ViewBase implements QuizView {
 
     // Rufo en la salida.
     const from = this.center(s.start);
-    this.rufo = drawFox(sc, from.x, from.y + 40, 'idle', 'none', 84);
+    this.rufo = drawFox(sc, from.x, from.y + 40, 'idle', withItem(PLAIN_OUTFIT, 'color', session.outfit.color), 84);
     this.host.top.add(this.rufo);
 
     if (s.showStrip) {
@@ -131,14 +133,19 @@ export class TracksView extends ViewBase implements QuizView {
   async hint(_kind: HintKind, _ctx: HintContext): Promise<void> {
     const s = this.scn;
     const from = this.center(s.start);
-    const ghost = drawFox(this.scene, from.x, from.y + 40, 'idle', 'none', 84).setAlpha(0.5);
+    const ghost = this.temp(drawFox(this.scene, from.x, from.y + 40, 'idle', withItem(PLAIN_OUTFIT, 'color', session.outfit.color), 84).setAlpha(0.5));
     this.host.top.add(ghost);
     const half = s.path.slice(0, Math.max(1, Math.ceil(s.path.length / 2)));
     await this.walkPath(ghost, half, 0.5);
     await this.sleep(700);
     if (!this.alive) return;
-    this.scene.tweens.add({ targets: [ghost, ...this.prints], alpha: 0, duration: 350, onComplete: () => ghost.destroy() });
+    void this.tween({ targets: [ghost, ...this.prints], alpha: 0, duration: 350 }).then(() => ghost.destroy());
     await this.sleep(380);
+    this.restoreHelp();
+  }
+
+  /** Se borran las huellas del fantasma. */
+  protected override restoreHelp(): void {
     for (const p of this.prints) p.destroy();
     this.prints = [];
   }

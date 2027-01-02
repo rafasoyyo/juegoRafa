@@ -84,14 +84,14 @@ y SHALL hacer que el candado tiemble.
 - **THEN** el candado tiembla y el mapa sigue abierto
 
 ### Requirement: Selector de mundos
-El mapa SHALL mostrar abajo un selector con 4 mundos en este orden: números (`123`), el río (con un marco de diez como icono), formas y letras (`Aa`), con el mundo mostrado resaltado. Tocar un mundo abierto SHALL abrir su mapa. Tocar un mundo con candado o que aún no existe SHALL hacer que su botón tiemble sin cambiar el mapa. Formas y letras SHALL mostrarse como mundos que aún no existen.
+El mapa SHALL mostrar abajo un selector con 4 mundos en este orden: números (`123`), el río (con un marco de diez como icono), formas y la prehistoria (con una hoguera como icono), con el mundo mostrado resaltado. Tocar un mundo abierto SHALL abrir su mapa. Tocar un mundo con candado o que aún no existe SHALL hacer que su botón tiemble sin cambiar el mapa. La prehistoria SHALL mostrarse como un mundo que aún no existe.
 
 #### Scenario: Orden del selector
 - **WHEN** se abre el mapa en un móvil horizontal de 844×390
-- **THEN** abajo se ven, de izquierda a derecha, `123`, el marco de diez, las formas y `Aa`, sin tapar las estrellas de los niveles
+- **THEN** abajo se ven, de izquierda a derecha, `123`, el marco de diez, las formas y la hoguera, sin tapar las estrellas de los niveles
 
 #### Scenario: Mundo no disponible
-- **WHEN** el niño toca formas o `Aa`
+- **WHEN** el niño toca la hoguera
 - **THEN** el botón tiembla y el mapa no cambia
 
 #### Scenario: Cambiar de mundo
@@ -109,6 +109,19 @@ botón con la cara del zorro que abre la pantalla de mi personaje.
 #### Scenario: Ver las galletas
 - **WHEN** el niño abre el mapa con 9 galletas
 - **THEN** arriba se ve una galleta con pepitas de chocolate junto al número 9
+
+### Requirement: Aviso de que hay algo que comprar
+Con galletas suficientes para algún complemento que el niño no tiene, el botón de mi personaje del mapa
+SHALL llevar el dibujo de una galleta y dar un saltito de vez en cuando. Si no alcanzan para ninguno o
+ya los tiene todos, SHALL verse quieto y sin galleta.
+
+#### Scenario: Alcanza para un gorro
+- **WHEN** el niño abre el mapa con 12 galletas y solo tiene la gorra azul
+- **THEN** el botón con la cara del zorro lleva una galleta y salta de vez en cuando
+
+#### Scenario: No alcanza
+- **WHEN** el niño abre el mapa con 5 galletas
+- **THEN** el botón con la cara del zorro está quieto y sin galleta
 
 ### Requirement: Progreso solo durante la sesión
 El progreso, las galletas y los gorros SHALL mantenerse mientras la aplicación siga abierta y MAY
@@ -172,7 +185,7 @@ Un mundo en construcción SHALL estar detrás de un interruptor que solo se acti
 
 #### Scenario: En desarrollo
 - **WHEN** un mundo tiene el interruptor apagado (como en el juego publicado) y un perfil de 8 años lo toca
-- **THEN** el botón tiembla como formas y `Aa`, y el mapa no cambia
+- **THEN** el botón tiembla como el de un mundo que aún no existe, y el mapa no cambia
 
 ### Requirement: Mapa de cada mundo
 Cada mundo SHALL tener su propio mapa, con su camino, sus adornos y sus niveles, y el mapa SHALL abrirse en el último mundo que se jugó en la sesión si sigue abierto para el perfil; si no, en el mundo de los números.
@@ -345,3 +358,42 @@ Con la medalla del arcoíris ganada, el botón 123 del selector SHALL mostrarla 
 #### Scenario: Medalla del arcoíris en el selector
 - **WHEN** el niño ha ganado la medalla del arcoíris y abre cualquier mapa
 - **THEN** el botón 123 muestra la medalla en su esquina
+
+### Requirement: La isla en construcción
+El tercer botón del selector (formas) SHALL abrir el mundo 3, «La isla de los dinosaurios», también en el juego publicado, sin depender de ningún interruptor: con 7 años o más, o al llegar al nivel 12 del río, y con candado en otro caso.
+
+#### Scenario: Juego publicado
+- **WHEN** un niño de 8 años toca el botón de formas en el juego publicado
+- **THEN** se abre el mapa de la isla
+
+#### Scenario: Con 6 años
+- **WHEN** un perfil de 6 años que no ha llegado al nivel 12 del río toca el botón de formas
+- **THEN** el botón tiembla con candado
+
+### Requirement: Huevo de manchas de la isla
+El mapa de la isla SHALL mostrar arriba un huevo con 12 manchas, una por nivel, que siguen un patrón (por filas de abajo arriba y con los colores en serie). La mancha de un nivel SHALL estar pintada cuando el nivel está hecho o pendiente. Al volver al mapa con una mancha nueva, la cámara SHALL ir al huevo, la mancha SHALL aparecer creciendo con una nota y destellos y después Rufo SHALL saltar al nivel siguiente; un toque SHALL acabar la animación. Abrir un perfil con progreso SHALL NOT animar manchas ya pintadas.
+
+#### Scenario: Mancha nueva
+- **WHEN** el niño termina el nivel 3 de la isla con estrellas y vuelve al mapa
+- **THEN** la tercera mancha del huevo aparece creciendo y Rufo salta al nivel 4
+
+### Requirement: Final de la isla
+Al volver al mapa con todos los niveles de la isla hechos o pendientes, una vez por perfil, Rufo SHALL saltar de alegría y SHALL verse una viñeta sin texto: el huevo con sus 12 manchas en el nido del cráter, la mamá dinosaurio que se asoma, el huevo que se mueve, se raja y se abre, y un bebé que da un saltito. Un toque SHALL saltarla. Mientras no exista el mundo 4, el final SHALL acabar ahí.
+
+#### Scenario: Se ve una vez
+- **WHEN** un perfil que ya vio el final de la isla vuelve a abrir su mapa
+- **THEN** el mapa se abre sin la viñeta
+
+### Requirement: Medalla de la huella en el mapa
+El mapa de la isla SHALL mostrar el castillo como la parada siguiente a su último nivel y, ganada su medalla, la medalla de la huella junto a él y en la esquina del botón de formas del selector.
+
+#### Scenario: Medalla en el selector
+- **WHEN** un perfil gana el castillo de la isla y vuelve al mapa
+- **THEN** el botón de formas del selector lleva la medalla de la huella
+
+### Requirement: Mapa del volcán
+El mapa de la isla SHALL tener dos pantallas en las que el camino sube de la playa negra al gran volcán, con el paisaje de cada tramo, el huevo de 12 manchas encima de los niveles del medio sin que ningún nodo lo tape, y el castillo dibujado como el nido del cráter en la cima del volcán. El nido SHALL verse también al final del recorrido del castillo y en su prueba.
+
+#### Scenario: El nido en el cráter
+- **WHEN** se abre el mapa de la isla a 844×390 y se desplaza hasta el final
+- **THEN** el nido queda sobre el cráter, tras el nivel 12, sin que el selector tape las estrellas

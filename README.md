@@ -7,11 +7,15 @@ Juego web de plataformas 2D, de estilo vectorial plano y redondeado, para niños
 ## Características
 
 - **Móvil y táctil primero**, en horizontal (el teclado sirve para desarrollar en escritorio).
-- **Sin texto que el niño deba leer**: las consignas son dibujo, y Lalo señala y guía.
+- **Sin consignas que leer**: las consignas son dibujo, y Lalo señala y guía. A partir del mundo 4, algunas preguntas de la bandera llevan cuentas o palabras para los niños de 5 a 8 años.
 - **Sin derrota**: un fallo es un rebote suave y una pista. Las estrellas van de 0 a 3 y salen de las galletas y de la prueba de la bandera; con 0, una pantalla de ánimo invita a repetir la fase.
-- **Mundo 1 de 12 niveles**, cada uno con su ambiente (prado, bosque, playa, nieve, desierto…), enemigos (erizo y abeja), zonas de pinchos desde el nivel 7 y una fresa que da invencibilidad.
-- **Prueba de la bandera** al final de cada nivel, de 3 preguntas y adaptada a la edad del perfil: contar, comparar, series, formas, letras del nombre, memoria, repartir, ordenar, sumar y restar como algo que pasa, orientarse, equilibrar pesos y simetría.
-- **Galletas y vestidor**: las galletas se gastan en gorros para Rufo.
+- **Tres mundos de 12 niveles**, cada uno con su mapa, sus enemigos y un castillo final con medalla:
+  1. *El camino del arcoíris*: contar.
+  2. *El río de los números*: cómo está hecho un número hasta el 10. Abierto con 6 años o más, o al llegar al nivel 12 del mundo 1.
+  3. *La isla de los dinosaurios*: patrones y formas. Abierto con 7 años o más, o al llegar al nivel 12 del mundo 2.
+- **Retos en el recorrido** de los mundos 2 y 3 (puentes, barcas, puertas de piedra, géiseres…), que nunca atascan: al tercer fallo, Lalo ayuda.
+- **Prueba de la bandera** al final de cada nivel, de 3 preguntas y adaptada a la edad del perfil. Hay 36 tipos: contar, comparar, series, formas, memoria, repartir, la recta numérica, completar el 10, simetría…
+- **Galletas y tienda**: las galletas se gastan en gorros, gafas, capas y colores para Rufo.
 - **Perfiles de niño** con alias y edad, guardados solo en el navegador.
 - **Música y efectos sintetizados**, con un único botón de silencio (el altavoz de Lalo).
 - **PWA**: instalable, a pantalla completa y con juego sin conexión.
@@ -53,7 +57,7 @@ src/
   main.ts            arranque de Phaser y escenas
   game/              motor: escenas, UI, audio, enemigos, niveles, perfiles, estado
   learning/          lógica pedagógica en TypeScript puro (pruebas, puntuación)
-content/levels/      los recorridos de cada mundo en JSON (arcoiris/ = mundo 1)
+content/levels/      los recorridos de cada mundo en JSON (arcoiris/, rio/ e isla/)
 public/              arte SVG, fuentes, iconos (con LICENSES.md)
 scripts/             utilidades (generación de iconos)
 docs/PROPUESTA.md    propuesta educativa y técnica completa
@@ -72,9 +76,31 @@ El proyecto sigue un flujo con [OpenSpec](https://github.com/Fission-AI/OpenSpec
 
 Contenido nuevo (niveles, retos) va como datos en `content/`, sin tocar el motor. Consulta [AGENTS.md](AGENTS.md) para las convenciones.
 
+## Versiones
+
+Lo que trae cada versión está en [CHANGELOG.md](CHANGELOG.md), y su número se ve en la esquina de la pantalla de inicio. Los números los pone GitHub Actions con `scripts/version.mjs`; `package.json` no se cambia a mano.
+
+**Previews.** Cada una lleva la versión de su rama, el nombre de la rama y un contador, por ejemplo `1.0.0-mundo4.57`. Solo existe en la preview: no deja commit ni etiqueta.
+
+**Producción:**
+
+1. Cada PR con algo que se note apunta su novedad en «Próxima versión» del `CHANGELOG.md`.
+2. Fusionar `dev` en `main` por PR. Esto no publica nada.
+3. Lanzar a mano en GitHub Actions, desde `main`, «Despliegue a producción (Firebase)» y elegir en el desplegable qué número sube:
+
+   | Valor | Cuándo | Desde la 1.4.2 queda |
+   | --- | --- | --- |
+   | `mayor` | un cambio grande del juego | 2.0.0 |
+   | `minor` | novedades, como un mundo | 1.5.0 |
+   | `patch` | arreglos | 1.4.3 |
+
+El workflow calcula el número, prueba, compila y publica. Después crea la etiqueta y la versión de GitHub, y deja en `dev` un commit con `package.json` y el `CHANGELOG.md` al día. `main` lo recibe en la siguiente fusión, y sin ella no deja publicar otra versión. Si falla solo el trabajo «registrar», se repite con «Re-run failed jobs».
+
+`npm run deploy` publica desde el ordenador sin poner número: mejor no usarlo para producción.
+
 ## Hoja de ruta
 
-Hechas: fase 0 (esqueleto y despliegue), prototipo jugable, retos, mundo 1 de 12 niveles con mapa, galletas, vestidor y perfiles locales. Pendientes: auth y progreso en Firestore, panel de padres (candado, límite de tiempo, idioma), voz grabada y los mundos 2 a 4. El detalle está en [docs/PROPUESTA.md](docs/PROPUESTA.md).
+Hechos: los mundos 1 a 10 con sus castillos, la tienda de Rufo y los perfiles locales. Pendientes: los mundos 11 y 12, auth y progreso en Firestore, panel de padres (candado, límite de tiempo, idioma) y voz grabada. El detalle está en [docs/PROPUESTA.md](docs/PROPUESTA.md).
 
 ## Privacidad y licencias
 

@@ -1,0 +1,46 @@
+{
+  "ambient": "central-electrica",
+  "length": 245.8,
+  "steps": [],
+  "platforms": [
+    { "x": 53.4, "width": 4, "height": 2.8 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 54.8, "row": "low", "on": "platform" },
+    { "x": 56.0, "row": "low", "on": "platform" },
+    { "x": 103.1, "row": "low" },
+    { "x": 104.3, "row": "low" },
+    { "x": 182.7, "row": "low" },
+    { "x": 183.9, "row": "low" },
+    { "x": 185.1, "row": "low" },
+    { "x": 227.9, "row": "high" },
+    { "x": 229.1, "row": "high" },
+    { "x": 230.3, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 40.8, "width": 2 },
+    { "x": 91.1, "width": 2 },
+    { "x": 140.2, "width": 1 },
+    { "x": 174.1, "width": 2 },
+    { "x": 219.3, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "light-bridge", "x": 29.2 },
+    { "kind": "steam-train", "x": 71.0 },
+    { "kind": "factory-belt", "x": 116.8 },
+    { "kind": "light-bridge", "x": 162.5 },
+    { "kind": "steam-train", "x": 199.2 }
+  ],
+  "cintas": [
+    { "x": 101.2, "width": 5, "dir": -1 }
+  ],
+  "ruedas": [
+    { "x": 51.1, "radius": 1.4, "dir": -1 }
+  ],
+  "relojes": [
+    { "x": 148.1, "hora": 10 }
+  ]
+}

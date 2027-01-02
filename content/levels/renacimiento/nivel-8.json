@@ -1,0 +1,46 @@
+{
+  "ambient": "jardin-setos",
+  "length": 205.5,
+  "steps": [
+    { "x": 97.7, "width": 3, "height": 1 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 99.2, "row": "low", "on": "step" },
+    { "x": 114.8, "row": "high" },
+    { "x": 116.0, "row": "high" },
+    { "x": 117.2, "row": "high" },
+    { "x": 152.1, "row": "low" },
+    { "x": 153.3, "row": "high" },
+    { "x": 154.5, "row": "low" },
+    { "x": 187.6, "row": "low" },
+    { "x": 188.8, "row": "low" },
+    { "x": 190.0, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 46.7, "width": 3 },
+    { "x": 56.7, "width": 3 },
+    { "x": 107.0, "width": 1 },
+    { "x": 143.3, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "mirror-bridge", "x": 29.4 },
+    { "kind": "flying-machine", "x": 79.4 },
+    { "kind": "mirror-bridge", "x": 131.5 },
+    { "kind": "flying-machine", "x": 168.8 }
+  ],
+  "alas": [
+    { "inicio": 42.2, "fin": 63.7 }
+  ],
+  "bocetos": [
+    { "x": 20.5, "dibujo": 12 },
+    { "x": 54.5, "dibujo": 10 },
+    { "x": 93.0, "dibujo": 13 },
+    { "x": 113.5, "dibujo": 3 },
+    { "x": 141.5, "dibujo": 5 },
+    { "x": 182.5, "dibujo": 9 }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "ambient": "fabrica-telas",
+  "length": 191.9,
+  "steps": [
+    { "x": 173.9, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 88.8, "width": 4, "height": 1.45 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 42.6, "row": "low" },
+    { "x": 43.8, "row": "low" },
+    { "x": 45.0, "row": "low" },
+    { "x": 90.2, "row": "low", "on": "platform" },
+    { "x": 91.4, "row": "low", "on": "platform" },
+    { "x": 129.0, "row": "low" },
+    { "x": 130.2, "row": "low" },
+    { "x": 164.9, "row": "high" },
+    { "x": 166.1, "row": "high" },
+    { "x": 167.3, "row": "high" },
+    { "x": 175.4, "row": "low", "on": "step" }
+  ],
+  "spikes": [
+    { "x": 54.9, "width": 1 },
+    { "x": 98.9, "width": 1 },
+    { "x": 157.3, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "light-bridge", "x": 29.2 },
+    { "kind": "light-bridge", "x": 69.5 },
+    { "kind": "light-bridge", "x": 113.5 },
+    { "kind": "light-bridge", "x": 145.7 }
+  ],
+  "cintas": [
+    { "x": 40.8, "width": 6, "dir": 1 },
+    { "x": 127.1, "width": 5, "dir": -1 }
+  ],
+  "relojes": [
+    { "x": 81.9, "hora": 5 }
+  ]
+}

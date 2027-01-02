@@ -8,6 +8,8 @@
  */
 
 import { BLOCK_SIZE, GROUND_TOP, SCALE } from '../level-course';
+import type { LevelFeature } from '../features/registry';
+import { WORLD_AMBIENT_IDS, WORLD_CHALLENGE_KINDS } from '../mechanics/kinds';
 
 /** Una baldosa: el tamaño de un bloque «?». */
 export const TILE = BLOCK_SIZE;
@@ -24,10 +26,13 @@ export const RUN_SPEED = 110 * SCALE;
 
 export { GROUND_TOP };
 
-/** Los 12 paisajes del mundo 1 y, después, los 12 tramos del río (mundo 2). */
+/** Los 12 paisajes del mundo 1, los 12 tramos del río (mundo 2) y, después, los de la isla (mundo 3). */
 export const AMBIENT_IDS = [
   'prado', 'flores', 'bosque', 'otono', 'atardecer', 'noche', 'playa', 'selva', 'montana', 'nieve', 'desierto', 'nubes',
   'manantial', 'arroyo', 'cascada', 'molino', 'canaveral', 'lago', 'embarcadero', 'puente', 'huertas', 'lluvia', 'puerto', 'desembocadura',
+  'playa-negra', 'helechos', 'geiseres', 'huellas', 'cascada-templada', 'pantano', 'cuellos-largos', 'columnas', 'yacimiento', 'cristales', 'rios-lava', 'borde-crater',
+  // Los de los mundos 4 en adelante, en su carpeta.
+  ...WORLD_AMBIENT_IDS,
 ] as const;
 export type AmbientId = (typeof AMBIENT_IDS)[number];
 
@@ -68,18 +73,22 @@ export interface SpikeData {
 }
 
 /**
- * Mecánicas de reto del recorrido (`docs/MUNDO-2.md`): A, «Bloques que cuentan»; B, «El puente de los
- * números», y C, «La barca de diez».
+ * Mecánicas de reto del recorrido. Del río (`docs/MUNDO-2.md`): A, «Bloques que cuentan»; B, «El puente
+ * de los números», y C, «La barca de diez». De la isla (`docs/MUNDO-3.md`): A, «El camino de huellas»
+ * (`footprints`), con la geometría del puente, y B, «La puerta de la cueva» (`door`), con la de los bloques
+ * que cuentan (la losa está donde la compuerta); C, «Paseo en braquiosaurio» (`brachio`), con la de la barca,
+ * y D, «Las piedras del géiser» (`geyser`), un lago de lava con piedras que se cruza saltando. Las de los
+ * mundos 4 en adelante están en `src/game/mechanics/mundo-N/`.
  */
-export const CHALLENGE_KINDS = ['count', 'bridge', 'boat'] as const;
+export const CHALLENGE_KINDS = ['count', 'bridge', 'boat', 'footprints', 'door', 'brachio', 'geyser', ...WORLD_CHALLENGE_KINDS] as const;
 export type ChallengeKind = (typeof CHALLENGE_KINDS)[number];
 export const QUANTITY_SHOWS = ['dots', 'tenframe'] as const;
 export type QuantityShowId = (typeof QUANTITY_SHOWS)[number];
 
 /**
  * Reto del recorrido, siempre sobre el suelo. En `count`, `x` es el centro del bloque central y ocupa de
- * `x + CHALLENGE_ZONE.from` (cartel) a `x + CHALLENGE_ZONE.to` (compuerta). En `bridge`, `x` es el borde
- * izquierdo del puente y en `boat`, el borde izquierdo del lago. Su zona la da `challengeZone`.
+ * `x + CHALLENGE_ZONE.from` (cartel) a `x + CHALLENGE_ZONE.to` (compuerta). En `bridge` y `footprints`,
+ * `x` es el borde izquierdo del puente y en `boat`, `brachio` y `geyser`, el borde izquierdo del lago (o del río). Su zona la da `challengeZone` (`challenge-shapes.ts`).
  */
 export interface ChallengeData {
   kind: ChallengeKind;
@@ -98,9 +107,21 @@ export const CHALLENGE_SIGN_X = -4.5;
 export const CHALLENGE_BLOCK_XS = [-1.5, 0, 1.5] as const;
 export const CHALLENGE_GATE_X = 3;
 
-/** Puente: tramos de 3,5 baldosas (más de lo que alcanza un salto, también desde un bloque). */
-export const BRIDGE_SECTION = 3.5;
+/**
+ * Puente (también el de huellas de la isla): cuatro tramos firmes de `BRIDGE_FIRM` baldosas y un hueco de
+ * `BRIDGE_GAP`, más ancho que el salto más apurado, también desde un bloque.
+ */
 export const BRIDGE_SECTIONS = 5;
+export const BRIDGE_FIRM = 3.25;
+export const BRIDGE_GAP = 4.5;
+export const BRIDGE_LENGTH = (BRIDGE_SECTIONS - 1) * BRIDGE_FIRM + BRIDGE_GAP;
+
+/** Tramo `i` (px del mundo) del puente que empieza en `left` (px) y tiene el hueco en el tramo `gap`. */
+export function bridgeSection(left: number, gap: number, i: number): { x: number; width: number; center: number } {
+  const x = left + (i * BRIDGE_FIRM + (i > gap ? BRIDGE_GAP - BRIDGE_FIRM : 0)) * TILE;
+  const width = (i === gap ? BRIDGE_GAP : BRIDGE_FIRM) * TILE;
+  return { x, width, center: x + width / 2 };
+}
 /** Margen de suelo llano a cada lado del puente, en baldosas. */
 export const BRIDGE_MARGIN = 1;
 /** Centros de los bloques del puente respecto al borde izquierdo del hueco, en baldosas. */
@@ -118,11 +139,26 @@ export const BOAT_BLOCK_XS = [-4.5, -3, -1.5] as const;
 export const BOAT_DOCK = 6;
 export const BOAT_MARGIN = 1;
 
-/** Tramo que ocupa un reto, en baldosas. */
-export function challengeZone(c: { kind: ChallengeKind; x: number }): { from: number; to: number } {
-  if (c.kind === 'boat') return { from: c.x - BOAT_DOCK, to: c.x + BOAT_LAKE + BOAT_MARGIN };
-  if (c.kind === 'bridge') return { from: c.x - BRIDGE_MARGIN, to: c.x + BRIDGE_SECTIONS * BRIDGE_SECTION + BRIDGE_MARGIN };
-  return { from: c.x + CHALLENGE_ZONE.from, to: c.x + CHALLENGE_ZONE.to };
+/** La puerta de la cueva deja sitio tras la losa para el triceratops que la aparta, en baldosas. */
+export const DOOR_EXTRA = 2.5;
+
+/**
+ * Piedras del géiser: un lago de lava de `GEYSER_LAKE` baldosas con `GEYSER_STONE_COUNT` piedras de
+ * `GEYSER_STONE_W` de ancho cada `GEYSER_STEP`. Saltar una piedra hundida (de buena a buena) cabe en un
+ * salto. El tótem está en la orilla de salida y el géiser en la de llegada.
+ */
+export const GEYSER_STONE_COUNT = 6;
+export const GEYSER_STEP = 1.75;
+export const GEYSER_STONE_W = 1.25;
+export const GEYSER_FIRST = 1.25;
+export const GEYSER_LAKE = 11.25;
+export const GEYSER_TOTEM_X = -2.5;
+export const GEYSER_BEFORE = 4;
+export const GEYSER_AFTER = 2.5;
+
+/** Centro de la piedra `i` respecto al borde izquierdo del lago, en baldosas. */
+export function geyserStoneX(i: number): number {
+  return GEYSER_FIRST + i * GEYSER_STEP;
 }
 
 /** Un nivel tal como está en el JSON (en baldosas), con su nombre para los mensajes de error. */
@@ -138,6 +174,8 @@ export interface LevelData {
   spikes: SpikeData[];
   /** Retos del recorrido (opcional en el JSON). */
   challenges: ChallengeData[];
+  /** Novedades de juego (`features/`): cada una con su propia clave en el JSON. */
+  features?: readonly LevelFeature[];
 }
 
 /** Escalón en el mundo: `x` es el borde izquierdo, `height` px sobre el suelo y `top` la `y` de su cara superior. */
@@ -190,6 +228,11 @@ export interface WorldLevel {
   spikes: WorldSpike[];
   /** Retos con `x` (centro del bloque central) en px. */
   challenges: (ChallengeData & { index: number })[];
+  /** Novedades, con sus datos en baldosas, y los bloques «?» que cuentan para las estrellas. */
+  features: readonly LevelFeature[];
+  /** Tramos de las novedades, en px: sin enemigos. */
+  featureZones: readonly { from: number; to: number }[];
+  blocksTotal: number;
 }
 
 /** `y` del mundo de algo que está `height` px sobre el suelo. */

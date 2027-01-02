@@ -98,7 +98,7 @@ cuando el choque resta una galleta.
 
 ### Requirement: Efectos de los botones
 Todo botón que responde a un toque SHALL sonar con un «pop» suave al pulsarlo. Tocar algo bloqueado
-o no disponible (nivel con candado, mundo o categoría bloqueados, gorro sin galletas suficientes)
+o no disponible (nivel con candado, mundo o categoría bloqueados, botón de comprar un gorro sin galletas suficientes)
 SHALL sonar con un «todavía no» amable mientras tiembla. Los botones de mover y saltar del nivel
 SHALL NOT sonar al tocarlos.
 
@@ -111,8 +111,8 @@ SHALL NOT sonar al tocarlos.
 - **THEN** suena el «todavía no» mientras el candado tiembla
 
 #### Scenario: Gorro sin galletas suficientes
-- **WHEN** el niño toca un gorro que cuesta más galletas de las que tiene
-- **THEN** suena el «todavía no» mientras la casilla tiembla
+- **WHEN** el niño toca el botón de comprar un gorro que cuesta más galletas de las que tiene
+- **THEN** suena el «todavía no» mientras el botón tiembla
 
 ### Requirement: Efecto al conseguir un gorro
 Comprar un gorro con galletas SHALL sonar con un efecto de premio, distinto del «pop» de ponerse un
@@ -203,3 +203,33 @@ Al pintarse cada una de las 6 bandas de un gajo del arcoíris del mapa SHALL son
 #### Scenario: Gajo nuevo en silencio
 - **WHEN** se pinta un gajo nuevo con el juego silenciado
 - **THEN** el gajo se pinta igual y no suena nada
+
+### Requirement: Sonidos de piedra de la isla
+Al encajar una losa o una pieza de piedra SHALL sonar un golpe seco y grave, sin rebote. Cada grabado que se enciende SHALL sonar con una nota de campana propia de su forma dentro de la serie, de modo que una serie suene como una melodía que se repite. Los dos SHALL respetar el silencio.
+
+#### Scenario: Serie que suena
+- **WHEN** se encienden las tablillas triángulo, cuadrado, triángulo, cuadrado
+- **THEN** suenan dos notas que se alternan, la misma para cada triángulo y la misma para cada cuadrado
+
+
+
+### Requirement: Avisos de los enemigos de la isla
+El tiranosaurio SHALL sonar con un rugido grave que empieza suave y crece al pararse a rugir, y el volcancito con un retumbo grave al temblar. Los dos SHALL sonar solo si el enemigo está a la vista y SHALL respetar el silencio.
+
+#### Scenario: Rugido fuera de la pantalla
+- **WHEN** un tiranosaurio ruge lejos de la parte del nivel que se ve
+- **THEN** no suena nada
+
+### Requirement: Llamada del braquiosaurio
+Cuando el braquiosaurio se agacha para que suba Rufo SHALL sonar una llamada grave y suave, que sube y baja sin golpe, y SHALL respetar el silencio.
+
+#### Scenario: Se agacha
+- **WHEN** se completa el emblema del braquiosaurio
+- **THEN** suena su llamada grave mientras se agacha
+
+### Requirement: Siseo y vapor del géiser
+Al hundirse una piedra en la lava SHALL sonar un siseo suave que se apaga despacio, sin golpe, y al llegar a la otra orilla, un soplido de vapor que sube. Los dos SHALL respetar el silencio.
+
+#### Scenario: Piedra que se hunde
+- **WHEN** Rufo pisa una piedra mala
+- **THEN** suena un siseo suave mientras se hunde

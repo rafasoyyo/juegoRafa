@@ -14,17 +14,19 @@ import {
   jumpReach,
   LIP_MIN_FOOT,
   lipNudge,
+  maxGapJump,
   nudgeOffSpikes,
   PIT_DEPTH,
   PIT_TIP,
   pitUnder,
   reboundAirTime,
+  reboundLocked,
   reboundTarget,
   reboundVelocity,
   SPIKE_CONE_H,
   SPIKE_PLATE_H,
 } from './spikes';
-import { TILE, type WorldSpike } from './types';
+import { BRIDGE_BLOCK_XS, BRIDGE_GAP, BRIDGE_LENGTH, BRIDGE_SECTIONS, bridgeSection, ROW_BASE, TILE, type WorldSpike } from './types';
 
 /** Zona de 2 baldosas que empieza en x = 1000 px. */
 const WIDE: WorldSpike = { index: 0, x: 1000, width: 2 * TILE };
@@ -212,5 +214,50 @@ describe('zonas de pinchos', () => {
         }
       }
     });
+  });
+});
+
+describe('control durante el rebote', () => {
+  it('en el rebote de un foso no vuelve hasta aterrizar, aunque haya pasado el tiempo del choque', () => {
+    expect(reboundLocked(100, 300, true, false)).toBe(true);
+    expect(reboundLocked(301, 300, true, false)).toBe(true);
+    expect(reboundLocked(560, 300, true, true)).toBe(false);
+  });
+
+  it('justo al despegar, apoyado aún en el fondo, sigue sin control', () => {
+    expect(reboundLocked(10, 300, true, true)).toBe(true);
+  });
+
+  it('tras chocar con un enemigo vuelve a su hora, también en el aire', () => {
+    expect(reboundLocked(299, 300, false, false)).toBe(true);
+    expect(reboundLocked(300, 300, false, false)).toBe(false);
+  });
+
+  it('con el salto normal dura menos de 0,6 s', () => {
+    expect(reboundAirTime()).toBeLessThan(0.6);
+  });
+});
+
+describe('hueco de los puentes', () => {
+  it('es más ancho que el salto más apurado desde el suelo', () => {
+    expect(BRIDGE_GAP * TILE).toBeGreaterThan(maxGapJump());
+  });
+
+  it('tampoco se salta desde encima de los bloques del reto', () => {
+    const top = ROW_BASE.low + TILE;
+    const fromBlock = -(BRIDGE_BLOCK_XS[2] + 0.5) * TILE;
+    expect(fromBlock + BRIDGE_GAP * TILE).toBeGreaterThan(maxGapJump(top));
+  });
+
+  it('los tramos van seguidos y suman el largo del puente, esté donde esté el hueco', () => {
+    for (let gap = 0; gap < BRIDGE_SECTIONS; gap++) {
+      let x = 100;
+      for (let i = 0; i < BRIDGE_SECTIONS; i++) {
+        const s = bridgeSection(100, gap, i);
+        expect(s.x).toBeCloseTo(x);
+        x += s.width;
+      }
+      expect(x - 100).toBeCloseTo(BRIDGE_LENGTH * TILE);
+    }
   });
 });

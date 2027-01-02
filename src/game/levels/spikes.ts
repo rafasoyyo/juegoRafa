@@ -5,7 +5,8 @@
  * en Vitest; `LevelScene`, `BootScene` y `widgets.ts` solo lo llaman.
  */
 
-import { GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY } from '../level-course';
+import { COYOTE_MS, GRAVITY, GROUND_TOP, JUMP_SPEED, KNOCK_VY, MAX_VELOCITY } from '../level-course';
+import { airSeconds, NORMAL_JUMP, type JumpProfile } from './jump';
 import { RUN_SPEED, TILE, type WorldSpike } from './types';
 
 /** Hondura del foso desde la línea del suelo hasta su fondo, en px. */
@@ -24,6 +25,9 @@ export const LIP_MIN_FOOT = 12;
 
 /** Acero de los pinchos, igual en todos los ambientes: cara de luz, cara media y cara de sombra. */
 export const STEEL = { light: 0xe6ecf3, mid: 0xb4bfcc, dark: 0x7f8c9d } as const;
+
+/** Lava de la isla: la de los charcos de los fosos y la del lago del géiser. */
+export const LAVA = { light: 0xffa23f, mid: 0xe8642c, dark: 0xa83a1c } as const;
 
 /** Los pies son el cuerpo del zorro recortado esto por cada lado, en px. */
 export const FOOT_INSET = 12;
@@ -49,13 +53,21 @@ export function airTime(vy: number): number {
  * Segundos en el aire con un impulso vertical `vy` hasta aterrizar `rise` px por encima del despegue
  * (en la bajada). Con `rise` 0 es `airTime`.
  */
-export function airTimeUp(vy: number, rise: number): number {
-  return (vy + Math.sqrt(vy * vy - 2 * GRAVITY * rise)) / GRAVITY;
+export function airTimeUp(vy: number, rise: number, gravity: number = GRAVITY): number {
+  return (vy + Math.sqrt(vy * vy - 2 * gravity * rise)) / gravity;
 }
 
 /** Lo que recorre el zorro en horizontal con un salto normal corriendo, en px. */
 export function jumpReach(): number {
   return RUN_SPEED * airTime(JUMP_SPEED);
+}
+
+/**
+ * El hueco más ancho (px) que se cruza saltando lo más tarde posible desde una superficie `drop` px por
+ * encima de la orilla de llegada: con medio cuerpo asomando en cada borde y el margen de `COYOTE_MS`.
+ */
+export function maxGapJump(drop = 0, jump: JumpProfile = NORMAL_JUMP): number {
+  return jump.run * (COYOTE_MS / 1000 + airSeconds(jump, drop)) + 2 * FOX_HALF_BODY;
 }
 
 /** Tramo de los pies para un cuerpo físico que empieza en `bodyX` y mide `bodyW`. */
@@ -124,17 +136,25 @@ export function reboundTarget(zone: WorldSpike, side: -1 | 1): number {
 }
 
 /** Segundos del rebote: despega desde el fondo (`PIT_TIP` bajo el suelo) y aterriza en el suelo. */
-export function reboundAirTime(): number {
-  return airTimeUp(KNOCK_VY, PIT_TIP);
+export function reboundAirTime(gravity: number = GRAVITY): number {
+  return airTimeUp(KNOCK_VY, PIT_TIP, gravity);
 }
 
 /**
  * Velocidad horizontal del rebote (con signo) para que Rufo, saltando con `KNOCK_VY` desde el fondo del
  * foso, aterrice en `reboundTarget`. Limitada por `MAX_VELOCITY.x`.
  */
-export function reboundVelocity(zone: WorldSpike, side: -1 | 1, foxX: number): number {
+export function reboundVelocity(zone: WorldSpike, side: -1 | 1, foxX: number, gravity: number = GRAVITY): number {
   const distance = Math.abs(reboundTarget(zone, side) - foxX);
-  return side * Math.min(distance / reboundAirTime(), MAX_VELOCITY.x);
+  return side * Math.min(distance / reboundAirTime(gravity), MAX_VELOCITY.x);
+}
+
+/**
+ * ¿Se ignoran las flechas y el salto? Tras un choque, hasta `knockUntil`; si es el rebote de un foso
+ * (`rebounding`), además hasta que Rufo aterrice, para que no pueda volver a caer dentro a medio vuelo.
+ */
+export function reboundLocked(time: number, knockUntil: number, rebounding: boolean, grounded: boolean): boolean {
+  return time < knockUntil || (rebounding && !grounded);
 }
 
 /**

@@ -5,21 +5,26 @@
  */
 
 import type { LevelData } from '../levels/types';
+import { ARABES } from './arabes';
 import { ARCOIRIS } from './arcoiris';
+import { CABALLEROS } from './caballeros';
+import { EGIPTO } from './egipto';
+import { INVENTOS } from './inventos';
+import { ISLA } from './isla';
+import { PREHISTORIA } from './prehistoria';
+import { RENACIMIENTO } from './renacimiento';
 import { RIO } from './rio';
+import { ROMA } from './roma';
 import type { SelectorButton, WorldDef, WorldId } from './types';
 
 /** Mundos jugables, en el orden del selector. El primero es el que se abre por defecto. */
-export const WORLDS: readonly WorldDef[] = [ARCOIRIS, RIO];
+export const WORLDS: readonly WorldDef[] = [ARCOIRIS, RIO, ISLA, PREHISTORIA, EGIPTO, ROMA, ARABES, CABALLEROS, RENACIMIENTO, INVENTOS];
 
 /** Mundo en el que estaba el progreso guardado antes de que hubiera varios mundos. */
 export const LEGACY_WORLD: WorldId = ARCOIRIS.id;
 
 /** Botones del selector de los mundos que aún no existen: tiemblan al tocarlos. */
-export const UPCOMING: readonly SelectorButton[] = [
-  { color: 0xe4f4e8, shadow: 0xbfe0c6, icon: 'icon-shapes', iconSize: 88 },
-  { color: 0xf1ecfb, shadow: 0xd9cfe0, label: 'Aa' },
-];
+export const UPCOMING: readonly SelectorButton[] = [];
 
 /** Definición del mundo `id`; si no existe, el primero. */
 export function worldDef(id: WorldId | undefined): WorldDef {

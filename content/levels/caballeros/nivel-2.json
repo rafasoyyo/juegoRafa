@@ -1,0 +1,35 @@
+{
+  "ambient": "molino-viento",
+  "length": 163,
+  "steps": [
+    { "x": 43.6, "width": 3, "height": 1 },
+    { "x": 90.8, "width": 4.2, "height": 1 },
+    { "x": 140.6, "width": 3, "height": 1 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 15.2, "row": "low" },
+    { "x": 16.4, "row": "low" },
+    { "x": 45.1, "row": "high", "on": "step" },
+    { "x": 53.9, "row": "high" },
+    { "x": 55.1, "row": "high" },
+    { "x": 64.2, "row": "low" },
+    { "x": 65.4, "row": "low" },
+    { "x": 92.3, "row": "high", "on": "step" },
+    { "x": 93.5, "row": "high", "on": "step" },
+    { "x": 103.3, "row": "low" },
+    { "x": 104.5, "row": "low" },
+    { "x": 105.7, "row": "low" },
+    { "x": 131.3, "row": "high" },
+    { "x": 132.5, "row": "high" },
+    { "x": 142.1, "row": "high", "on": "step" },
+    { "x": 151.1, "row": "low" },
+    { "x": 152.3, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "split-shield", "x": 32.6 },
+    { "kind": "split-shield", "x": 80.7 },
+    { "kind": "split-shield", "x": 120.9 }
+  ]
+}

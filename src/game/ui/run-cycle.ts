@@ -39,8 +39,6 @@ export const GHOSTS: readonly { lag: number; alpha: number }[] = [
 ];
 
 export const RUN_COLORS = {
-  leg: 0xf28c28,
-  foot: 0xb85c10,
   speedLine: 0x2b2340,
   dust: 0xfff4e0,
 } as const;
