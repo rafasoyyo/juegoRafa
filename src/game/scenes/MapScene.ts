@@ -243,7 +243,7 @@ export class MapScene extends Phaser.Scene {
     const lastFresh = fresh[fresh.length - 1];
     const fromNode = lastFresh !== undefined && goal ? nodes[lastFresh - 1] : undefined;
     const foxStart = fromNode ? at(fromNode).add(new Phaser.Math.Vector2(0, -48 + 6)) : foxEnd;
-    const fox = drawFox(this, foxStart.x, foxStart.y, 'idle', session.outfit, 104);
+    const fox = drawFox(this, foxStart.x, foxStart.y, 'idle', session.outfit, 104, this.def.suit?.helmet);
     ticklish(this, fox, 104, () => !this.busy && !this.drag?.dragging);
     this.touchables = new Touchables(this, scenery, new FallingBits(this, 5), TOUCH_DROPS['green-leaves']);
     const bob = (): void => {
@@ -267,7 +267,7 @@ export class MapScene extends Phaser.Scene {
     const hud: Phaser.GameObjects.GameObject[] = [];
     const counter = cookieCounter(this, 0, 76, session.cookies);
     counter.container.x = 32 + counter.width / 2;
-    hud.push(counter.container, drawLalo(this, 32, 140));
+    hud.push(counter.container, drawLalo(this, 32, 140, { goggles: this.def.suit?.goggles }));
     const wardrobe = new RoundButton(this, width - 32 - 48, 76, {
       width: 96,
       color: COLORS.white,

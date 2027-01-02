@@ -25,6 +25,8 @@ export const turned = (d: Dir, turns: number): Dir => DIRS[(DIRS.indexOf(d) + tu
 export function rocketWayQuiz(band: AgeBand, rng: Rng): Question[] {
   const ways = rng.shuffle(DIRS);
   const turns = rng.shuffle<-1 | 1 | 2>([1, -1, rng.pick([1, -1, 2] as const)]);
+  // De los pequeños, hacia arriba y hacia abajo al menos una vez.
+  const upDown = rng.shuffle<'up' | 'down'>(['up', 'down', rng.pick(['up', 'down'] as const)]);
   return distinctQuestions((i) => {
     if (band === 'big') {
       const from = ways[i]!;
@@ -33,7 +35,7 @@ export function rocketWayQuiz(band: AgeBand, rng: Rng): Question[] {
     }
     const color = rng.pick(PLANETS);
     if (band === 'small') {
-      const to = rng.pick(['up', 'down'] as const);
+      const to = upDown[i]!;
       return pickOne('rocket-way', rng, { type: 'universo-route', to, color }, to, [to === 'up' ? 'down' : 'up'], arrow, 'rhythm');
     }
     if (i === 2) {

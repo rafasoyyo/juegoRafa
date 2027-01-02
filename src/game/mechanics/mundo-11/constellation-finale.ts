@@ -68,7 +68,7 @@ export const constellationFinale: FinaleDef = ({ scene, card, w, h, at, tween })
   const body = scene.add.image(0, 0, 'universo-cohete').setOrigin(0.5, 1);
   body.setScale(128 / body.height);
   const rocket = scene.add.container(-w / 2 + 66, FLOOR + 10, [flame, body]);
-  const rufo = drawFox(scene, -w / 2 + 146, FLOOR + 26, 'idle', session.outfit, 88);
+  const rufo = drawFox(scene, -w / 2 + 146, FLOOR + 26, 'idle', session.outfit, 88, 'universo-casco');
   const little = scene.add.image(-w / 2 + 66, FLOOR - 64, 'universo-estrellita').setDisplaySize(30, 30).setVisible(false);
   sky.add([rocket, rufo, little]);
 
@@ -92,7 +92,7 @@ export const constellationFinale: FinaleDef = ({ scene, card, w, h, at, tween })
   // Apagado: los ojos tapados con el color de su pantalla.
   const lids = ROBOT.eyes.map(([x, y]) => scene.add.rectangle(robot.x + (x - 62) * u, robot.y + (y - ROBOT.units) * u, ROBOT.lid[0] * u, ROBOT.lid[1] * u, 0x15223f));
   room.add(lids);
-  const guest = drawFox(scene, -96, FLOOR + 34, 'idle', session.outfit, 112);
+  const guest = drawFox(scene, -96, FLOOR + 34, 'idle', session.outfit, 112, 'universo-casco');
   room.add(guest);
 
   return [

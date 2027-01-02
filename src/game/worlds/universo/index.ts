@@ -124,6 +124,11 @@ export const UNIVERSO: WorldDef = {
   map: MAP,
   selector: { color: 0xb9b6ea, shadow: 0x6a66a8, icon: 'universo-icono', iconSize: 78 },
   castle: CASTLE,
+  friends: ['kiwi', 'gecko', 'ajolote', 'tardigrado', 'mofeta', 'pulpo', 'rinoceronte', 'frailecillo', 'cebra', 'medusa', 'oso-hormiguero', 'tapir'],
+  bush: { leaf: 0x6f9fb8, dark: 0x4a6f94 },
+  // Los rivales que se acercan giran alrededor de Rufo como lunas.
+  power: { effect: 'orbit', item: 'orbita' },
+  suit: { helmet: 'universo-casco', goggles: 'universo-gafas' },
   // Se abre al superar el nivel 12 de los inventos, sin atajo por edad.
   gate: { after: { world: 'inventos', level: 12 } },
 };

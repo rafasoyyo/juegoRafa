@@ -16,7 +16,6 @@
     { "x": 110.5, "row": "high" },
     { "x": 111.7, "row": "high" },
     { "x": 112.9, "row": "high" },
-    { "x": 146.2, "row": "low", "on": "step" },
     { "x": 148.2, "row": "low", "on": "step" },
     { "x": 155.8, "row": "low" },
     { "x": 157.0, "row": "low" },

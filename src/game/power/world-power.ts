@@ -47,6 +47,8 @@ export interface PowerRule {
   bounces?: boolean;
   /** Los rivales que toca se quedan quietos, hechos un retrato (`portraits.ts`). */
   paints?: boolean;
+  /** Los rivales que se acercan giran a su alrededor como lunas hasta que se acaba (`orbits.ts`). */
+  orbits?: boolean;
 }
 
 /** Caída con la cometa y subida, bajada y tope (altura de los pies) del escarabajo. */
@@ -85,6 +87,8 @@ export const POWER_RULES = {
   paint: { folds: false, paints: true },
   /** Electroimán: abre de lejos los bloques por los que pasa. */
   magnet: { folds: false, magnet: 2.9 * TILE },
+  /** Anillo de gravedad: los rivales que se acercan giran como lunas. */
+  orbit: { folds: false, orbits: true },
 } as const satisfies Record<string, PowerRule>;
 
 export type PowerEffect = keyof typeof POWER_RULES;

@@ -17,7 +17,7 @@ const LINE = 0xbfe6ff;
 
 // --- Planetas
 
-const RADIUS = [0, 15, 24, 34, 45] as const;
+const RADIUS = [0, 21, 28, 36, 46] as const;
 /** A la misma escala todos: se comparan por su tamaño. */
 const planet = (scene: S, v: Of<'universo-planet'>, w: number, h: number): Box => fit(scene, [art.planet(scene, RADIUS[v.size]!, ...PLANET[v.color], v.rings)], v.rings > 0 ? 190 : 110, 110, w, h, 1.3);
 

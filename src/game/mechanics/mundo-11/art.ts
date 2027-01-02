@@ -228,7 +228,7 @@ export function planet(scene: Phaser.Scene, r: number, color: number, shade: num
         const [x, y] = [Math.cos(a) * rx, Math.sin(a) * ry];
         return [x * 0.97 + y * 0.24, -x * 0.24 + y * 0.97];
       });
-      g.lineStyle(Math.max(2, r * 0.1), 0xf3dda8, front ? 1 : 0.7).strokePoints(V(points));
+      g.lineStyle(Math.max(3, r * 0.1), 0xe3b65c, front ? 1 : 0.7).strokePoints(V(points));
     };
     for (let k = 0; k < rings; k++) ring(k, false);
     g.fillStyle(shade).fillCircle(0, 0, r);

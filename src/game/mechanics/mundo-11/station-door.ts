@@ -13,9 +13,9 @@ import { ARROW_ROBOT } from './sizes';
 const LEFT = 84;
 const RIGHT = (ARROW_ROBOT.after ?? 1) * TILE - 24;
 /** Alto de la puerta y alturas de la pantalla sobre el suelo. */
-const DOOR_H = 290;
+const DOOR_H = 250;
 export const SCREEN_H = 214;
-const SCREEN_UP = 418;
+const SCREEN_UP = 377;
 const RISE_MS = 850;
 
 export class StationDoor {

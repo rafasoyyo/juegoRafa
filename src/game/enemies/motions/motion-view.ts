@@ -60,6 +60,23 @@ export function motionView<S extends Placement & { kind: string }>(motion: Motio
         if (warning && !warned && look.warnSfx) warn(scene, spawn.x, look.warnSfx, 0);
         warned = warning;
       },
+      orbit(timeMs, x, y, pull) {
+        for (let i = 0; i < states.length; i++) {
+          const s = states[i]!;
+          motion.state(timeMs, spawn, i, s);
+          // En una fila, cada uno un poco más allá.
+          const side = (i - (states.length - 1) / 2) * motion.box.w;
+          s.x += (x + side - s.x) * pull;
+          s.up = Math.max(0, s.up) + (groundY - y - motion.box.h / 2 - Math.max(0, s.up)) * pull;
+          // Con esta postura se ven todos, también los que se esconden.
+          s.pose = 'strike';
+          s.progress = 0.5;
+          boxOf(motion, s, groundY, boxes[i]!);
+          art.draw(s, i, groundY - s.up, timeMs);
+          shadows[i]?.setAlpha(0);
+        }
+        warned = false;
+      },
       boxes: () => boxes,
       gesture: () => art.gesture(),
     };

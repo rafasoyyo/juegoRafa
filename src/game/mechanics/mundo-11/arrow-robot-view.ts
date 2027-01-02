@@ -11,6 +11,7 @@ import { CHALLENGE_DEPTH as DEPTH } from '../../challenges/challenge-view';
 import type { ChallengeMechanic } from '../../challenges/mechanic';
 import { pared, type WallStage } from '../../challenges/pieces/pared';
 import type { PieceLook } from '../../challenges/pieces/piece-view';
+import { bakeShared } from '../../ui/bake';
 import * as art from './art';
 import { BlockTrial, type Landing } from './block-trial';
 import { ARROW_ROBOT } from './sizes';
@@ -19,6 +20,9 @@ import { StationDoor } from './station-door';
 const CELL = 42;
 const SLOT = 40;
 const SLOT_STEP = 46;
+/** Flechas del letrero sobre el bloque y su altura. */
+const TAG = 27;
+const TAG_Y = -72;
 const FLY_MS = 480;
 const STEP_MS = 330;
 const SHRUG_MS = 620;
@@ -66,14 +70,24 @@ class RobotLook implements PieceLook {
     this.home = { x: this.grid.robot.x, y: this.grid.robot.y };
     this.grid.robot.setDepth(DEPTH + 3);
     this.batterySize = this.grid.battery!.scaleX;
+    // El letrero del último bloque asoma por delante de la pared.
+    if (n > 1 && plan.options[0]!.length > 1) scene.time.delayedCall(0, () => plan.options.forEach((_, i) => at.block(i).setDepth(DEPTH + 2)));
   }
 
   option(i: number): Phaser.GameObjects.GameObject[] {
     const dirs = this.plan.options[i]!;
     const n = dirs.length;
-    const size = n === 1 ? 46 : n === 3 ? 22 : 17;
-    const faces = dirs.map((d, k) => art.arrow(this.scene, d, size).setPosition((k - (n - 1) / 2) * (size + 1.5), art.FACE_Y));
-    return [art.drawBlock(this.scene), this.trial.hold(i, faces)];
+    if (n === 1) return [art.drawBlock(this.scene), this.trial.hold(i, [art.arrow(this.scene, dirs[0]!, 46).setPosition(0, art.FACE_Y)])];
+    // Varias flechas no caben en la cara: van en un letrero sobre el bloque, y en la cara, el robot que las obedece.
+    const w = n * (TAG + 2) + 14;
+    const tag = bakeShared(this.scene, `universo-letrero-${n}`, { x: -w / 2, y: -25, width: w, height: 52 }, (g) => {
+      g.fillStyle(art.METAL_DARK).fillRoundedRect(-w / 2, -21, w, 46, 12).fillStyle(art.PANEL).fillRoundedRect(-w / 2, -25, w, 46, 12);
+      g.fillStyle(art.NIGHT).fillRoundedRect(-w / 2 + 4, -21, w - 8, 38, 9);
+    }).setPosition(0, TAG_Y);
+    const robot = this.scene.add.image(0, art.FACE_Y, 'universo-robot');
+    robot.setScale(46 / robot.height);
+    const faces = dirs.map((d, k) => art.arrow(this.scene, d, TAG, art.TEAL).setPosition((k - (n - 1) / 2) * (TAG + 2), TAG_Y - 2));
+    return [tag, art.drawBlock(this.scene), robot, this.trial.hold(i, faces)];
   }
 
   private quiet(): void {
