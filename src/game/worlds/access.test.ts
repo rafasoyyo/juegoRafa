@@ -3,6 +3,7 @@ import { completeLevel, createGameState, worldProgress, type GameState } from '.
 import { hasNextWorld, opensAfter, worldAccess } from './access';
 import { ARCOIRIS } from './arcoiris';
 import { ISLA } from './isla';
+import { WORLDS } from './registry';
 import { RIO } from './rio';
 
 /** Pendiente de un perfil antiguo (antes de las estrellas por objetivos ya no se crean). */
@@ -111,5 +112,13 @@ describe('un mundo sin el anterior', () => {
     expect(hasNextWorld(ISLA.id, OFF, worlds)).toBe(false);
     expect(hasNextWorld(ISLA.id, OFF, [...worlds.slice(0, 3), { ...next, gate: { after: next.gate.after } }])).toBe(true);
     expect(hasNextWorld(ISLA.id, ON, worlds.slice(0, 3))).toBe(false);
+  });
+});
+
+describe('todo abierto', () => {
+  it('abre a cualquier edad los mundos terminados, no los que están en construcción', () => {
+    const s = { ...createGameState(), openAll: true };
+    for (const w of WORLDS.filter((d) => !d.gate?.devOnly)) expect(worldAccess(w, s, 3, OFF), w.id).toBe('open');
+    expect(worldAccess({ ...RIO, gate: { ...RIO.gate, devOnly: true } }, s, 8, OFF)).toBe('soon');
   });
 });
