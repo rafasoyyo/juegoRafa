@@ -70,7 +70,7 @@ Programado entero en una sola rama el 2 de enero de 2027; las ramas de cada grup
 ## 13. Comprobación final
 
 - [x] 13.1 Presupuesto de `performance` en el nivel más largo y en uno con la novedad, con la CPU frenada ×4. Verificar anotando media y percentil 95 en la PR.
-- [x] 13.2 Recorrido completo del mundo y del castillo a 844×390 y a 1024×768 en las tres franjas de edad. Verificar con capturas.
+- [ ] 13.2 Recorrido completo del mundo y del castillo a 844×390 y a 1024×768 en las tres franjas de edad. Verificar con capturas.
 - [x] 13.3 `npm test` y `npm run build` pasan.
 
 ## Workflow follow-up
