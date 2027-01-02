@@ -88,6 +88,11 @@ export class TouchControls {
     };
   }
 
+  /** ¿Está (x, y) en la zona de algún mando? */
+  covers(x: number, y: number): boolean {
+    return Object.values(this.zones).some((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
+  }
+
   read(): ControlState {
     const pointers = [this.scene.input.mousePointer, ...this.scene.input.manager.pointers];
     const down = (zone: Zone): boolean =>

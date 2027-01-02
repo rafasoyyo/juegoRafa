@@ -1,6 +1,35 @@
 # Cambios
 
-Qué trae cada versión del juego, la más reciente primero. El número es el de `package.json` y se ve en la esquina de la pantalla de inicio.
+Qué trae cada versión del juego, la más reciente primero. El número es el de `package.json` y se ve en la esquina de la pantalla de inicio. Lo nuevo se apunta en «Próxima versión»; el número y la fecha se ponen solos al publicar.
+
+## Próxima versión
+
+- **El torneo de la mesa redonda** (partes iguales, mitades y dobles), con los caballeros: 12 niveles y un castillo, tramos a caballo en los que se ensartan anillas y un escudo que rebota sobre los rivales. Todavía no se ve en el juego publicado: se abrirá detrás del mundo 7.
+- Las imágenes inclinadas ya no salen recortadas en algunos dispositivos, en ningún mundo.
+
+## 1.3.0 (1 de enero de 2027)
+
+- Tres mundos nuevos, con 12 niveles y un castillo cada uno. Cada uno se abre al superar el nivel 12 del mundo anterior, a cualquier edad:
+  - **La hoguera del clan** (comparar y medir), en la prehistoria.
+  - **La punta de la pirámide** (símbolos y códigos), en Egipto.
+  - **El agua de Roma** (agrupar), con los romanos.
+
+## 1.2.0 (1 de enero de 2027)
+
+- Lalo lee la ayuda con una voz más natural, igual en todos los dispositivos y también sin conexión.
+- El botón «ver otra vez» ya no tapa el texto del bocadillo de Lalo en las tablets.
+
+## 1.1.0 (1 de enero de 2027)
+
+- Las versiones de prueba muestran su propio número en la pantalla de inicio, con la rama y un contador.
+- Rufo ya no se queda rebotando dentro de un foso si el niño no suelta la flecha: siempre acaba el rebote fuera.
+- El tiranosaurio es más pequeño y más lento: se salta parado, de frente y cuando se aleja, también con un toque corto si está parado.
+- En las preguntas de la bandera, al tocar a Lalo una voz le lee la ayuda al niño (de prueba, con la voz del dispositivo).
+- Con la fresa, Rufo también corre más y salta más alto. Cerca de un reto sin resolver salta como siempre, para que no se lo salte.
+- Álbum de amigos: en cada nivel hay un animalito escondido en una de tres matas que se mueven. Al encontrarlo entra en el álbum del mapa; los que faltan se ven en silueta.
+- El mundo responde al tocarlo: Rufo se ríe con las cosquillas, los árboles y las plantas sueltan hojas, flores o dátiles, y Lalo baila cuando se acierta.
+- La madriguera de Rufo: una casa que se decora con las galletas, donde viven los amigos del álbum y se cuelgan las medallas.
+- Un poder en cada mundo, que sale de un bloque «?»: la cometa planea, la pompa da un segundo salto, las patas de dinosaurio abren bloques de un pisotón, la antorcha frena a los rivales y el escarabajo vuela.
 
 ## 1.0.0 (24 de diciembre de 2026)
 

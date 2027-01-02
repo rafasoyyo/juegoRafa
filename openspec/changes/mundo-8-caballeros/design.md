@@ -58,6 +58,22 @@ Con el escudo, «La mitad que falta» repetía el reto A. La vidriera redonda ti
 
 Mientras `arabes` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.
 
+### Las anillas hacen del caballo un juego, no un atajo
+
+Solo con un salto más largo, el tramo a caballo era correr sin nada que hacer. Con las anillas hay algo que lograr en cada metro, sin castigo si se falla. Se calculan con los fosos del tramo (`ringsFor`), así que el JSON sigue siendo `{ inicio, fin }`. *Alternativa descartada:* que dieran galletas; cambiaría el recuento de estrellas de la fase.
+
+### El caballo no guarda estado
+
+Rufo va montado si su `x` está entre `inicio` y `fin`. Retroceder lo baja y volver a entrar lo monta; no puede quedarse a medias. El caballo solo cambia la velocidad del salto, no su altura, y el dibujo de Rufo se levanta cambiando su punto de apoyo: el cuerpo físico es el de siempre.
+
+### El poder es un escudo que rebota
+
+`bounce` es el único poder que juega con los rivales en lugar de esquivarlos. *Alternativas descartadas:* planear (Arcoíris y mundo 9), volar (Egipto) y construir en el aire (mundo 7).
+
+### Un foso de una baldosa a caballo no se nota
+
+Los fosos de los tramos a caballo son anchos también en el nivel 5. El resto del nivel los mantiene estrechos.
+
 ## Risks / Trade-offs
 
 - [Tramos a caballo] → Cambian el alcance del salto y el tamaño del dibujo, no el cuerpo físico de Rufo, para no romper `retos-sin-atajos`.

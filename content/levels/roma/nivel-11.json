@@ -1,0 +1,36 @@
+{
+  "ambient": "foro",
+  "length": 239,
+  "steps": [],
+  "platforms": [
+    { "x": 172, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 60, "row": "high" },
+    { "x": 61.2, "row": "high" },
+    { "x": 62.4, "row": "high" },
+    { "x": 97.7, "row": "high" },
+    { "x": 98.9, "row": "high" },
+    { "x": 173.4, "row": "low", "on": "platform" },
+    { "x": 174.6, "row": "low", "on": "platform" },
+    { "x": 221.6, "row": "high" },
+    { "x": 222.8, "row": "high" },
+    { "x": 224, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 50.4, "width": 2 },
+    { "x": 88.1, "width": 2 },
+    { "x": 133.7, "width": 2 },
+    { "x": 162.9, "width": 2 },
+    { "x": 212, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "road-slabs", "x": 26 },
+    { "kind": "legion-rows", "x": 77.5 },
+    { "kind": "market-cart", "x": 114 },
+    { "kind": "arch-stones", "x": 150.3 },
+    { "kind": "road-slabs", "x": 187.6 }
+  ]
+}

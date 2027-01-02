@@ -3,6 +3,7 @@ import { buyItem, completeLevel, createGameState, currentLevel, levelStatus, ses
 import { ARCOIRIS } from '../worlds/arcoiris';
 import { activateProfile, activeAge, activeAlias, activeProfileId, DEFAULT_ALIAS, saveActive, savedProfiles, startProfile, useStore } from './active';
 import { cleanAlias, isValidProfile, profileId } from './profile-id';
+import { buyDenItem } from '../den/den';
 import { decodeProgress, encodeProgress } from './progress-codec';
 import { createProfile, listProfiles, loadProgress, saveProgress, type KeyValueStore } from './profile-store';
 
@@ -333,5 +334,32 @@ describe('progress-codec: escenas vistas', () => {
   it('lo guardado antes de las escenas no tiene ninguna, y lo dañado se ignora', () => {
     expect(decodeProgress({ cookies: 3, ownedHats: ['cap'], hat: 'cap' }).seen.size).toBe(0);
     expect([...decodeProgress({ seen: ['final:arcoiris', 7, '', null] }).seen]).toEqual(['final:arcoiris']);
+  });
+});
+
+describe('amigos y madriguera guardados', () => {
+  it('van y vuelven, también los de un mundo que esta versión no conoce', () => {
+    const s = createGameState();
+    s.cookies = 50;
+    s.friends.set('rio', new Set(['nutria', 'pato']));
+    s.friends.set('futuro', new Set(['dragon']));
+    expect(buyDenItem(s, 'bed', 'basket')).toBe(true);
+    const back = decodeProgress(JSON.parse(JSON.stringify(encodeProgress(s))));
+    expect(back.friends).toEqual(s.friends);
+    expect(back.den).toEqual(s.den);
+    expect(back.cookies).toBe(30);
+  });
+
+  it('un perfil anterior se abre con el álbum vacío y la madriguera sencilla', () => {
+    const back = decodeProgress({ worlds: { arcoiris: { stars: [[1, 2]], pending: [] } }, cookies: 7 });
+    expect(back.cookies).toBe(7);
+    expect(back.friends.size).toBe(0);
+    expect(back.den).toEqual(createGameState().den);
+  });
+
+  it('lo que no tiene sentido se ignora', () => {
+    const back = decodeProgress({ worlds: {}, cookies: 0, friends: { rio: [3, '', 'pato'], isla: 'x' }, den: { bed: { owned: ['trono'], placed: 'cloud' }, rug: null } });
+    expect(back.friends).toEqual(new Map([['rio', new Set(['pato'])]]));
+    expect(back.den).toEqual(createGameState().den);
   });
 });
