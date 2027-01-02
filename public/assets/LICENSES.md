@@ -70,7 +70,9 @@ Licencia: la del repositorio.
 | `svg/icon-play-white.svg` | derivado: triángulo de jugar |
 | `svg/icon-replay.svg` | lienzo de diseño |
 | `svg/icon-replay-white.svg` | derivado: `icon-replay` en blanco y más grueso |
-| `svg/icon-shapes.svg` | lienzo de diseño |
+| `svg/icon-rainbow.svg` | propio: arcoíris entre dos nubes, icono del mundo del arcoíris, en la paleta del lienzo |
+| `svg/icon-river.svg` | propio: río que baja de la montaña, icono del mundo del río, en la paleta del lienzo |
+| `svg/icon-dino.svg` | propio: dinosaurio de cuello largo y volcán, icono del mundo de la isla, en la paleta del lienzo |
 | `svg/icon-speaker.svg` | lienzo de diseño |
 | `svg/frog.svg` | propio: rana saltarina (enemigo del río), en la paleta y el estilo del lienzo |
 | `svg/crab.svg` | propio: cangrejo que anda de lado (enemigo del río), en la paleta y el estilo del lienzo |
@@ -86,7 +88,6 @@ Licencia: la del repositorio.
 | `svg/medal-footprint.svg` | propio: medalla de la huella del castillo de la isla (mundo 3), con la huella de tres dedos de un dinosaurio, en los colores de los grabados de la isla |
 | `svg/nest.svg` | propio: nido del cráter con el huevo de manchas, castillo de la isla (mundo 3) en el mapa, al final de su recorrido y en su prueba, en los colores de la isla |
 | `svg/icon-campfire.svg` | propio: hoguera, icono del mundo de la prehistoria, en la paleta del lienzo |
-| `svg/icon-ten-frame.svg` | propio: marco de diez (2×5 casillas con 7 fichas), icono del mundo del río, en la paleta del lienzo |
 | `svg/icon-speaker-off.svg` | derivado de `icon-speaker.svg`: mismo altavoz con un aspa en lugar de las ondas (silencio) |
 | `svg/lalo-blink.svg` | derivado de Lalo del lienzo (ojos cerrados) |
 | `svg/lalo.svg` | lienzo de diseño |

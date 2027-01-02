@@ -75,12 +75,12 @@ describe('registro de mundos', () => {
     expect(new Set(WORLDS.map((w) => w.id)).size).toBe(WORLDS.length);
   });
 
-  it('selector: 123, el río, formas (la isla) y la hoguera (la prehistoria)', () => {
+  it('selector: el arcoíris, el río, el dinosaurio (la isla) y la hoguera (la prehistoria)', () => {
     // Los que vengan después van detrás; cada mundo comprueba lo suyo en su carpeta.
     expect(WORLDS.slice(0, 3).map((w) => w.id)).toEqual(['arcoiris', 'rio', 'isla']);
-    expect(WORLDS[0]!.selector.label).toBe('123');
-    expect(WORLDS[1]!.selector.icon).toBe('icon-ten-frame');
-    expect(WORLDS[2]!.selector.icon).toBe('icon-shapes');
+    expect(WORLDS[0]!.selector.icon).toBe('icon-rainbow');
+    expect(WORLDS[1]!.selector.icon).toBe('icon-river');
+    expect(WORLDS[2]!.selector.icon).toBe('icon-dino');
     const icons = [...WORLDS.map((w) => w.selector), ...UPCOMING].map((b) => b.icon ?? b.label);
     expect(new Set(icons).size).toBe(icons.length);
     expect(icons).toContain('icon-campfire');
