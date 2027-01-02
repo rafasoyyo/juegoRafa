@@ -75,7 +75,7 @@ Cada grupo es una rama y una PR contra `mundo8`. Los que dicen «en paralelo» s
 - 11.3: la música y los efectos están y pasan sus pruebas; falta que alguien los escuche.
 - 12.1, a 844×390 con la CPU frenada ×4 (media y percentil 95 por fotograma): nivel 12, 9,0 y 11,2 ms; nivel 10, 8,4 y 10,5 ms; nivel 5, 7,5 y 9,6 ms. El nivel 12 de Roma, en la misma máquina: 8,4 y 10,4 ms.
 - 11.4 y 12.2: los retos, el caballo, los rivales, las pruebas, el mapa, el final y el castillo se comprobaron por partes, colocando a Rufo en cada sitio, no jugando cada nivel de principio a fin. Las pruebas automáticas de la escalera pasan; falta jugar los niveles enteros.
-- Faltan los audios de Lalo de las frases nuevas: mientras tanto suena la voz del dispositivo. Son obligatorios al quitar `devOnly`.
+- Los audios de Lalo de las 13 frases nuevas están hechos con `scripts/voz-de-lalo/generar.py` y comprobados con la transcripción del propio guion; falta que alguien los escuche.
 
 ## Workflow follow-up
 
