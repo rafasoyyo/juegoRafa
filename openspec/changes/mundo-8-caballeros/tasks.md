@@ -77,8 +77,11 @@ Cada grupo es una rama y una PR contra `mundo8`. Los que dicen «en paralelo» s
 - 11.4 y 12.2: los retos, el caballo, los rivales, las pruebas, el mapa, el final y el castillo se comprobaron por partes, colocando a Rufo en cada sitio, no jugando cada nivel de principio a fin. Las pruebas automáticas de la escalera pasan; falta jugar los niveles enteros.
 - Los audios de Lalo de las 13 frases nuevas están hechos con `scripts/voz-de-lalo/generar.py` y comprobados con la transcripción del propio guion; falta que alguien los escuche.
 
+## 13. Apertura (Rafael, 2-1-2027)
+
+- [x] 13.1 Quitar `devOnly`: el mundo se abre al superar el nivel 12 de los árabes, sin atajo por edad. Verificar con `npx vitest run src/game/worlds` y en el navegador, con la versión compilada y un perfil de 8 años: candado con 11 niveles hechos y abierto con 12.
+
 ## Workflow follow-up
 
 - Hacer la prueba con niños del reto A antes de cerrar los valores: ¿Un niño de 5 años ve que las partes tienen que ser iguales o le basta con que haya dos?
-- Quitar `devOnly` solo cuando el mundo anterior esté abierto y Rafael lo pida.
 - Sincronizar y archivar el cambio cuando el mundo esté fusionado.

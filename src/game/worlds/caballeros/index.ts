@@ -132,6 +132,6 @@ export const CABALLEROS: WorldDef = {
   map: MAP,
   selector: { color: 0xa9c4dc, shadow: 0x6f8fae, icon: 'caballeros-icono', iconSize: 78 },
   castle: CASTLE,
-  // En construcción. Al publicarlo se abrirá al superar el nivel 12 de los árabes, sin atajo por edad.
-  gate: { devOnly: true, after: { world: 'arabes', level: 12 } },
+  // Se abre al superar el nivel 12 de los árabes, sin atajo por edad.
+  gate: { after: { world: 'arabes', level: 12 } },
 };

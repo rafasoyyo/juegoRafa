@@ -17,21 +17,27 @@ import { WORLD_SVGS } from '../../mechanics/data';
 import { phrases, pitchOf, type Note } from '../../mechanics/mundo-7/melody';
 import type { Sage } from '../../mechanics/mundo-7/sage';
 import { castleStatus, completeLevel, createGameState, winMedal } from '../../state';
-import { worldAccess } from '../access';
+import { hasNextWorld, opensAfter, worldAccess } from '../access';
 import { ARABES, CASTLE } from '.';
 
 const { levels } = ARABES;
 const [level] = levels;
 
 describe('la puerta', () => {
-  it('en construcción: abierta al desarrollar y en las previews, y fuera de ellas no sale', () => {
-    const state = createGameState();
-    completeLevel(state, 'roma', 12, 1, 0);
-    for (const age of [3, 5, 8, undefined]) {
-      expect(worldAccess(ARABES, state, age, true)).toBe('open');
-      expect(worldAccess(ARABES, state, age, false)).not.toBe('open');
+  it('se abre al superar el nivel 12 de Roma, sin atajo por edad, también en las previews', () => {
+    for (const dev of [false, true]) {
+      const state = createGameState();
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(ARABES, state, age, dev)).toBe('locked');
+      for (let level = 1; level <= 11; level++) completeLevel(state, 'roma', level, 3, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(ARABES, state, age, dev)).toBe('locked');
+      completeLevel(state, 'roma', 12, 1, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(ARABES, state, age, dev)).toBe('open');
     }
-    expect(ARABES.gate).toEqual({ devOnly: true, after: { world: 'roma', level: 12 } });
+  });
+
+  it('el final de Roma abre este mundo, a cualquier edad', () => {
+    expect(hasNextWorld('roma', false)).toBe(true);
+    for (const age of [3, 5, 8, undefined]) expect(opensAfter(ARABES, 'roma', age, false)).toBe(true);
   });
 });
 

@@ -17,7 +17,7 @@ import { WORLD_SVGS } from '../../mechanics/data';
 import { ringsFor, type HorseRide } from '../../mechanics/mundo-8/horse';
 import type { Squire } from '../../mechanics/mundo-8/squire';
 import { castleStatus, completeLevel, createGameState, winMedal } from '../../state';
-import { hasNextWorld, worldAccess } from '../access';
+import { hasNextWorld, opensAfter, worldAccess } from '../access';
 import { WORLDS } from '../registry';
 import { CABALLEROS, CASTLE } from '.';
 
@@ -27,17 +27,20 @@ type Level = (typeof levels)[number];
 const rides = (l: Level): HorseRide[] => (l.features?.find((f) => f.kind === 'caballo')?.data as HorseRide[] | undefined) ?? [];
 
 describe('la puerta de los caballeros', () => {
-  it('en construcción: se prueba en las previews y aún no existe en el juego publicado', () => {
-    for (const age of [3, 5, 8, undefined]) {
-      expect(worldAccess(CABALLEROS, createGameState(), age, true)).toBe('open');
-      expect(worldAccess(CABALLEROS, createGameState(), age, false)).toBe('soon');
+  it('se abre al superar el nivel 12 de los árabes, sin atajo por edad, también en las previews', () => {
+    for (const dev of [false, true]) {
+      const state = createGameState();
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(CABALLEROS, state, age, dev)).toBe('locked');
+      for (let level = 1; level <= 11; level++) completeLevel(state, 'arabes', level, 3, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(CABALLEROS, state, age, dev)).toBe('locked');
+      completeLevel(state, 'arabes', 12, 1, 0);
+      for (const age of [3, 5, 8, undefined]) expect(worldAccess(CABALLEROS, state, age, dev)).toBe('open');
     }
   });
 
-  it('al publicarlo se abrirá al superar el nivel 12 de los árabes, sin atajo por edad', () => {
-    expect(CABALLEROS.gate?.after).toEqual({ world: 'arabes', level: 12 });
-    expect(CABALLEROS.gate?.openAge).toBeUndefined();
-    expect(hasNextWorld('arabes', false)).toBe(false);
+  it('el final de los árabes abre este mundo, a cualquier edad', () => {
+    expect(hasNextWorld('arabes', false)).toBe(true);
+    for (const age of [3, 5, 8, undefined]) expect(opensAfter(CABALLEROS, 'arabes', age, false)).toBe(true);
   });
 });
 

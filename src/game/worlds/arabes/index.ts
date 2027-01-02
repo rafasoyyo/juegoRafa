@@ -135,6 +135,6 @@ export const ARABES: WorldDef = {
   map: MAP,
   selector: { color: 0x7fb4d8, shadow: 0x2456a8, icon: 'arabes-icono', iconSize: 78 },
   castle: CASTLE,
-  // En construcción: fuera de desarrollo y de las previews no sale. Se abrirá al superar el nivel 12 de Roma.
-  gate: { devOnly: true, after: { world: 'roma', level: 12 } },
+  // Se abre al superar el nivel 12 de Roma, sin atajo por edad.
+  gate: { after: { world: 'roma', level: 12 } },
 };

@@ -235,7 +235,7 @@ Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan 
 
 ## Selector y desbloqueo
 
-El botón del mundo lleva un escudo partido en cuartos. Se abre al terminar el nivel 12 de los árabes (`gate: { after: { world: 'arabes', level: 12 } }`, sin `openAge`). Mientras se construye lleva `devOnly: true`.
+El botón del mundo lleva un escudo partido en cuartos. Se abre al terminar el nivel 12 de los árabes (`gate: { after: { world: 'arabes', level: 12 } }`, sin `openAge`). Abierto desde el 2-1-2027.
 
 ## Prueba con niños
 

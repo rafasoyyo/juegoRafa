@@ -4,7 +4,9 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 ## Próxima versión
 
-- **El torneo de la mesa redonda** (partes iguales, mitades y dobles), con los caballeros: 12 niveles y un castillo, tramos a caballo en los que se ensartan anillas y un escudo que rebota sobre los rivales. Todavía no se ve en el juego publicado: se abrirá detrás del mundo 7.
+- Dos mundos nuevos, con 12 niveles y un castillo cada uno. Cada uno se abre al superar el nivel 12 del mundo anterior, a cualquier edad:
+  - **La estrella de azulejos** (sumar, restar y equilibrar), con los árabes: azulejos mágicos para subir por el aire y surtidores que elevan.
+  - **El torneo de la mesa redonda** (partes iguales, mitades y dobles), con los caballeros: tramos a caballo para ensartar anillas y un escudo que rebota sobre los rivales.
 - Las imágenes inclinadas ya no salen recortadas en algunos dispositivos, en ningún mundo.
 
 ## 1.3.0 (1 de enero de 2027)
