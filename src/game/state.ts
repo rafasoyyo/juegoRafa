@@ -6,6 +6,7 @@
  * complementos son del perfil, compartidos por todos los mundos.
  */
 
+import { createDen, type Den } from './den/den';
 import { isItem, ITEMS, itemPrice, SLOTS, START_OUTFIT, withItem, type ItemId, type Outfit, type Slot } from './outfit';
 
 /** Identificador de un mundo (p. ej. `arcoiris`); los mundos se registran en `src/game/worlds/`. */
@@ -40,6 +41,10 @@ export interface GameState {
   outfit: Outfit;
   /** Escenas de historia ya vistas (p. ej. `prologo:arcoiris`): solo una marca por escena. */
   seen: Set<string>;
+  /** Amigos encontrados en cada mundo, por su nombre (`friends/friends.ts`). */
+  friends: Map<WorldId, Set<string>>;
+  /** Muebles de la madriguera: conseguidos y colocados. */
+  den: Den;
 }
 
 export function createWorldProgress(): WorldProgress {
@@ -53,7 +58,7 @@ function startOwned(): Record<Slot, Set<ItemId>> {
 }
 
 export function createGameState(): GameState {
-  return { worlds: new Map(), cookies: 0, owned: startOwned(), outfit: { ...START_OUTFIT }, seen: new Set() };
+  return { worlds: new Map(), cookies: 0, owned: startOwned(), outfit: { ...START_OUTFIT }, seen: new Set(), friends: new Map(), den: createDen() };
 }
 
 /** Progreso del mundo `world`; si aún no tiene, se crea vacío y se guarda en el estado. */

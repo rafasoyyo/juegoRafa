@@ -1,0 +1,42 @@
+{
+  "ambient": "acueducto-obras",
+  "length": 215.1,
+  "steps": [
+    { "x": 50.7, "width": 2, "height": 1 },
+    { "x": 52.7, "width": 2, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 54.7, "width": 4, "height": 2.85 },
+    { "x": 61.3, "width": 4, "height": 2.85 },
+    { "x": 67.9, "width": 4, "height": 2.85 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 60, "row": "low" },
+    { "x": 63.3, "row": "low", "on": "platform" },
+    { "x": 66.6, "row": "low" },
+    { "x": 69.9, "row": "low", "on": "platform" },
+    { "x": 114.8, "row": "high" },
+    { "x": 116, "row": "high" },
+    { "x": 180.5, "row": "low" },
+    { "x": 181.7, "row": "low" },
+    { "x": 198.9, "row": "high" },
+    { "x": 200.1, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 41.6, "width": 2 },
+    { "x": 106.2, "width": 1 },
+    { "x": 143.7, "width": 2 },
+    { "x": 189.3, "width": 2 }
+  ],
+  "caminos": [
+    { "inicio": 50.7, "fin": 71.9, "arriba": [63.3, 69.9], "abajo": [60, 66.6] }
+  ],
+  "challenges": [
+    { "kind": "arch-stones", "x": 29 },
+    { "kind": "market-cart", "x": 86.5 },
+    { "kind": "arch-stones", "x": 131.1 },
+    { "kind": "market-cart", "x": 160.3 }
+  ]
+}

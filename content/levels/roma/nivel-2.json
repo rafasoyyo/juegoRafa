@@ -1,0 +1,33 @@
+{
+  "ambient": "calzada",
+  "length": 167.9,
+  "steps": [
+    { "x": 23, "width": 3, "height": 1 },
+    { "x": 66.2, "width": 4, "height": 1 },
+    { "x": 109.2, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 24.5, "row": "high", "on": "step" },
+    { "x": 54.7, "row": "high" },
+    { "x": 55.9, "row": "high" },
+    { "x": 57.1, "row": "high" },
+    { "x": 67.6, "row": "low", "on": "step" },
+    { "x": 68.8, "row": "low", "on": "step" },
+    { "x": 98.9, "row": "low" },
+    { "x": 100.1, "row": "low" },
+    { "x": 110.7, "row": "low", "on": "step" },
+    { "x": 121.3, "row": "high" },
+    { "x": 122.5, "row": "high" },
+    { "x": 151.7, "row": "low" },
+    { "x": 152.9, "row": "low" }
+  ],
+  "spikes": [],
+  "challenges": [
+    { "kind": "legion-rows", "x": 42.1 },
+    { "kind": "legion-rows", "x": 86.3 },
+    { "kind": "legion-rows", "x": 139.1 }
+  ]
+}
