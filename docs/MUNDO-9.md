@@ -52,6 +52,19 @@ Del documento y del boceto, aprobadas con ellos:
 
 De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
 
+De Claude, al programarlo (2 de enero de 2027), que Rafael puede cambiar:
+
+- **Poder: el pincel mágico** (`paint`). El rival que toca Rufo se queda pintado, quieto y con su marco, como un cuadro, y ya no molesta en lo que queda de nivel. Mientras dura, los rivales no le quitan galletas.
+- **Amigos**, del nivel 1 al 12: alondra, buey, galgo, pavo real, hurón, sapo, vencejo, jilguero, jirafa, gorrión, cobaya y elefante.
+- **Bocetos en caballetes** en los 12 niveles: dibujos a tinta que se pintan de color al pasar Rufo. Solo se ven: no dan galletas ni cortan el paso.
+- **Alas en los niveles 5, 8, 10, 11 y 12.** De los fosos anchos del tramo sale aire caliente que sube a Rufo si planea, y las páginas que coge vuelan detrás de él hechas pájaros de papel. No dan galletas.
+- **El principio se ve en el nivel 1**: al pasar Rufo, el pintor abre la puerta y las páginas salen volando.
+- **El puente del espejo** se enseña en un cuadro con su espejo, encima del camino, y el puente de verdad se levanta después.
+- **El orden de «Cerca y lejos»** cambia de una pregunta a otra con 5-6 años: de cerca a lejos o al revés. Lo dice el cartel.
+- **Las palabras de «El retrato»** con 5-6 años son gestos (risa, susto, enfado) o partes de la cara (boca, nariz, ojo).
+- **La frase de «¿Quién lo ve así?»** se responde con escenas: la veo desde arriba, desde abajo, de lejos o no la veo.
+- **Hasta 165 s con calma** desde el nivel 9, con cinco retos.
+
 ## Dirección de arte
 
 - **Paleta y luz**: ocres, terracota, verde salvia y azul de cielo italiano, con luz dorada.
@@ -64,7 +77,7 @@ De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el 
 
 - En algunos tramos Rufo se pone unas alas de tela al pasar por un perchero. Si mantiene pulsado el salto mientras cae, planea despacio.
 - El tramo acaba en otro perchero, donde las deja. Fuera de él, mantener el salto hace lo de siempre.
-- Sirve para cruzar tejados con huecos anchos y llegar a galletas altas. Al soltar, cae como siempre.
+- Sirve para cruzar huecos anchos y llegar a las páginas altas, subido por el aire caliente que sale de ellos. Al soltar, cae como siempre.
 - Es un dato del recorrido: una lista `alas` con el inicio y el final de cada tramo.
 - **Riesgo**: un niño de 3 o 4 años puede no mantener el botón: en su franja los huecos del tramo llevan debajo un toldo que lo devuelve arriba.
 
@@ -134,7 +147,7 @@ Un patio inundado y un pedestal con un objeto de muestra. Los lienzos asoman de 
 
 ## Los 12 tramos
 
-Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma.
+Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma, y hasta 165 s desde el 9.
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
@@ -162,7 +175,7 @@ Sigue «Rivales y dificultad» de `docs/PLAN-MUNDOS.md`. La forma del nivel es l
 | Rivales | 3 | 4 | 5 | 6 | 6 | 7 | 8 | 9 | 10 | 11 | 11 | 12 |
 | Fosos | 0 | 0 | 0 | 2 | 3 | 3 | 4 | 4 | 5 | 5 | 5 | 6 |
 
-- **Fosos** de una baldosa hasta el nivel 5 y anchos desde el 6.
+- **Fosos** de una baldosa hasta el nivel 5 y anchos desde el 6. En el 5 solo es ancho el que se cruza planeando.
 - **Con 3-4 años**: cuatro rivales como mucho, y no sale el gato de los tejados.
 - **Cada reto sube de grado** sin salirse de los límites de la edad. Grado 1 en el nivel que lo presenta, grado 3 en los niveles 10 a 12 (en el D, 11 y 12) y grado 2 en los demás:
 
@@ -204,10 +217,10 @@ En las pruebas y edades de la tabla, **la tercera pregunta** es de este tipo; la
 | 3 | El reflejo | cuentas | cuántas ventanas hay en dos mitades de 3, contándolas | 2 × 6 ventanas |
 | 4 | Cerca y lejos | lectura | — | leer «el pozo está más lejos» y elegir el cuadro |
 | 5 | Desde la torre | cuentas | — | un huerto visto desde arriba: 3 × 4 árboles |
-| 7 | El retrato | lectura | leer «gorra» y elegir el retrato | leer «con gorra y sin barba» y elegir el retrato |
+| 7 | El retrato | lectura | leer «susto» o «nariz» y elegir el dibujo | leer «con gorra y sin barba» y elegir el retrato |
 | 8 | La trama | cuentas | — | azulejos en filas iguales: 12 ÷ 3 |
 | 9 | El plano | cuentas | para cuántas máquinas hay ruedas, con 6 ruedas dibujadas y 2 por máquina | 8 ÷ 2 ruedas |
-| 10 | ¿Quién lo ve así? | lectura | — | leer «la veo desde arriba» y elegir quién lo dice |
+| 10 | ¿Quién lo ve así? | lectura | — | leer «la veo desde arriba» y elegir la escena |
 | 11 | Encuentra el cambio | lectura | — | leer «ahora falta la bandera» y elegir el cuadro |
 
 - **Cuentas**: siempre junto al dibujo de lo que se cuenta. De 5 a 6 años, grupos iguales y repartos exactos hasta 10, sin signos de multiplicar ni de dividir. De 7 a 8, multiplicar por 2, 3, 4, 5 y 10 y divisiones exactas de esas tablas, con signos.
@@ -232,7 +245,7 @@ Tocarlos es un pinchazo que resta una galleta del nivel, sin bajar de 0. Avisan 
 
 ## Selector y desbloqueo
 
-El botón del mundo lleva un cuaderno con un ala dibujada. Se abre al terminar el nivel 12 de los caballeros (`gate: { after: { world: 'caballeros', level: 12 } }`, sin `openAge`). Mientras se construye lleva `devOnly: true`.
+El botón del mundo lleva un cuaderno con un ala dibujada. Se abre al terminar el nivel 12 de los caballeros (`gate: { after: { world: 'caballeros', level: 12 } }`), sin atajo por edad, también en las vistas previas.
 
 ## Prueba con niños
 
@@ -240,7 +253,7 @@ Antes de cerrar los valores, con el reto A jugable: ¿Un niño de 6 años sabe q
 
 ## Fuera de este mundo
 
-- La voz grabada: todo se explica con dibujos, animación y Lalo.
+- La voz en el recorrido: todo se explica con dibujos, animación y Lalo. En la bandera, Lalo lee la ayuda al tocarlo, como en los demás mundos.
 - La dificultad adaptativa y el repaso de lo fallado.
 - Cambiar otros mundos o las piezas comunes: si hace falta algo de ellas, se pide en un cambio aparte contra `dev`.
 - Sincronizar el progreso fuera del dispositivo.

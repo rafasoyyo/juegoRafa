@@ -1,0 +1,41 @@
+{
+  "ambient": "mercado-colores",
+  "length": 159.48,
+  "steps": [
+    { "x": 67.14, "width": 3, "height": 2 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 16.3, "row": "low" },
+    { "x": 76.94, "row": "low" },
+    { "x": 78.14, "row": "high" },
+    { "x": 79.34, "row": "low" },
+    { "x": 80.54, "row": "high" },
+    { "x": 112.58, "row": "high" },
+    { "x": 113.78, "row": "high" },
+    { "x": 114.98, "row": "high" },
+    { "x": 141.58, "row": "low" },
+    { "x": 142.78, "row": "low" },
+    { "x": 143.98, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 40.54, "width": 1 },
+    { "x": 87.34, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "paint-studio", "x": 30.6 },
+    { "kind": "mirror-bridge", "x": 55.34, "demo": true },
+    { "kind": "paint-studio", "x": 102.14 },
+    { "kind": "mirror-bridge", "x": 129.28 }
+  ],
+  "bocetos": [
+    { "x": 21.5, "dibujo": 1 },
+    { "x": 46.5, "dibujo": 7 },
+    { "x": 75.5, "dibujo": 6 },
+    { "x": 107.5, "dibujo": 3 },
+    { "x": 136.5, "dibujo": 10 }
+  ]
+}

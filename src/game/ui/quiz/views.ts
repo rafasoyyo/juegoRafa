@@ -11,11 +11,13 @@ import { SocksView } from './socks-view';
 import { TenFrameView } from './ten-frame-view';
 import { TracksView } from './tracks-view';
 import { TrainView } from './train-view';
+import type { QuizLook } from '../../mechanics/view-entry';
+import { WORLD_QUIZ_LOOKS } from '../../mechanics/views';
 import type { QuizView, ViewHost } from './view';
 
 /**
  * Vista propia de cada tipo de prueba que la tiene (spec `world-isolation`: una entrada por tipo). Las que
- * no están aquí las dibuja `QuizScene` con sus piezas comunes.
+ * no están aquí ni en su mundo (`src/game/mechanics/`) las dibuja `QuizScene` con sus piezas comunes.
  */
 const QUIZ_VIEWS: Readonly<Partial<Record<QuizKind, (host: ViewHost) => QuizView>>> = {
   share: (host) => new ShareView(host),
@@ -37,5 +39,15 @@ const QUIZ_VIEWS: Readonly<Partial<Record<QuizKind, (host: ViewHost) => QuizView
 
 /** La vista propia del tipo de prueba; `null` si `QuizScene` la dibuja ella misma. */
 export function createView(kind: QuizKind, host: ViewHost): QuizView | null {
-  return QUIZ_VIEWS[kind]?.(host) ?? null;
+  return (QUIZ_VIEWS[kind] ?? worldLook(kind)?.view)?.(host) ?? null;
+}
+
+/** Si el tipo de prueba tiene vista propia. */
+export function hasView(kind: QuizKind): boolean {
+  return (QUIZ_VIEWS[kind] ?? worldLook(kind)?.view) !== undefined;
+}
+
+/** Alta de la prueba en un mundo del 4 en adelante, si es suya. */
+function worldLook(kind: QuizKind): QuizLook | undefined {
+  return (WORLD_QUIZ_LOOKS as Partial<Record<QuizKind, QuizLook>>)[kind];
 }

@@ -1,0 +1,52 @@
+{
+  "ambient": "abrigo-roca",
+  "length": 203.4,
+  "penumbra": {
+    "antorchas": [
+      { "x": 20.5 },
+      { "x": 49.8 },
+      { "x": 69.2 },
+      { "x": 110.6 },
+      { "x": 147.7 },
+      { "x": 174.5 }
+    ],
+    "pinturas": [
+      { "x": 17.1 },
+      { "x": 62.6 },
+      { "x": 130.3 }
+    ]
+  },
+  "steps": [
+    { "x": 95.9, "width": 3, "height": 1 },
+    { "x": 98.9, "width": 4, "height": 2 }
+  ],
+  "platforms": [
+    { "x": 44.1, "width": 4, "height": 1.5 },
+    { "x": 149.4, "width": 4, "height": 1 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 45.5, "row": "low", "on": "platform" },
+    { "x": 46.7, "row": "low", "on": "platform" },
+    { "x": 65.8, "row": "high" },
+    { "x": 67.0, "row": "high" },
+    { "x": 100.9, "row": "high", "on": "step" },
+    { "x": 150.8, "row": "low", "on": "platform" },
+    { "x": 152.0, "row": "low", "on": "platform" },
+    { "x": 190.7, "row": "low" },
+    { "x": 191.9, "row": "low" },
+    { "x": 193.1, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 57.5, "width": 1 },
+    { "x": 139.0, "width": 1 },
+    { "x": 182.2, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "trunk", "x": 30.1 },
+    { "kind": "hand-door", "x": 84.4 },
+    { "kind": "trunk", "x": 120.2 },
+    { "kind": "hand-door", "x": 167.9 }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "ambient": "puente-casas",
+  "length": 202.18,
+  "steps": [
+    { "x": 84.74, "width": 2, "height": 1 },
+    { "x": 86.74, "width": 2, "height": 2 },
+    { "x": 88.74, "width": 2, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 56.0, "width": 5, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "high" },
+    { "x": 13.9, "row": "high" },
+    { "x": 15.1, "row": "high" },
+    { "x": 57.9, "row": "low", "on": "platform" },
+    { "x": 59.1, "row": "low", "on": "platform" },
+    { "x": 97.54, "row": "low" },
+    { "x": 98.74, "row": "low" },
+    { "x": 99.94, "row": "low" },
+    { "x": 148.64, "row": "low" },
+    { "x": 149.84, "row": "high" },
+    { "x": 151.04, "row": "low" },
+    { "x": 152.24, "row": "high" },
+    { "x": 184.28, "row": "low" },
+    { "x": 185.48, "row": "low" },
+    { "x": 186.68, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 47.7, "width": 2 },
+    { "x": 106.74, "width": 1 },
+    { "x": 139.84, "width": 2 },
+    { "x": 176.48, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "flying-machine", "x": 29.4, "demo": true },
+    { "kind": "paint-studio", "x": 74.8 },
+    { "kind": "flying-machine", "x": 121.54 },
+    { "kind": "paint-studio", "x": 166.54 }
+  ],
+  "bocetos": [
+    { "x": 20.5, "dibujo": 6 },
+    { "x": 53.5, "dibujo": 7 },
+    { "x": 82.5, "dibujo": 4 },
+    { "x": 111.5, "dibujo": 8 },
+    { "x": 138.5, "dibujo": 15 },
+    { "x": 171.5, "dibujo": 2 }
+  ]
+}

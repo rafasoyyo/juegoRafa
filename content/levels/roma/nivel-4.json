@@ -1,0 +1,33 @@
+{
+  "ambient": "olivares",
+  "length": 171.2,
+  "steps": [
+    { "x": 78.3, "width": 3, "height": 1 }
+  ],
+  "platforms": [],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 49.4, "row": "high" },
+    { "x": 50.6, "row": "high" },
+    { "x": 79.8, "row": "high", "on": "step" },
+    { "x": 107, "row": "low" },
+    { "x": 108.2, "row": "low" },
+    { "x": 124.4, "row": "high" },
+    { "x": 125.6, "row": "high" },
+    { "x": 153.8, "row": "low" },
+    { "x": 155, "row": "low" },
+    { "x": 156.2, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 40.8, "width": 1 },
+    { "x": 115.8, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "legion-rows", "x": 30.2 },
+    { "kind": "arch-stones", "x": 65.7, "demo": true },
+    { "kind": "legion-rows", "x": 95.9 },
+    { "kind": "arch-stones", "x": 140.7 }
+  ]
+}

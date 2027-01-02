@@ -36,7 +36,7 @@ Al acertar SHALL verse cómo los colores se mezclan, el cuadro se completa y la 
 - **THEN** el bote correcto se vuelca solo, el paso queda libre y el contador de galletas no baja
 
 ### Requirement: El puente del espejo
-El reto B del Renacimiento (`mirror-bridge`) SHALL mostrar un puente adornado del que solo existe la mitad, con un espejo en el centro; los bloques llevan mitades. Golpear el bloque correcto SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
+El reto B del Renacimiento (`mirror-bridge`) SHALL mostrar, en un cuadro encima del camino, un puente adornado del que solo existe la mitad, con un espejo en el centro; los bloques llevan mitades. Golpear el bloque correcto SHALL resolverlo y dejar libre el paso. Nada SHALL exigir leer.
 
 #### Scenario: Resolverlo
 - **WHEN** medio puente tiene una torre junto al espejo y un niño de 5 años golpea la mitad con la torre junto al espejo

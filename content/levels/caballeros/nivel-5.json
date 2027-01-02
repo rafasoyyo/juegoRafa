@@ -1,0 +1,41 @@
+{
+  "ambient": "puente-piedra",
+  "length": 206,
+  "steps": [],
+  "platforms": [
+    { "x": 83.8, "width": 4, "height": 1.5 },
+    { "x": 161.2, "width": 4, "height": 1.5 }
+  ],
+  "blocks": [
+    { "x": 15.2, "row": "high" },
+    { "x": 16.4, "row": "high" },
+    { "x": 45, "row": "low" },
+    { "x": 46.2, "row": "low" },
+    { "x": 47.4, "row": "low" },
+    { "x": 85.2, "row": "low", "on": "platform" },
+    { "x": 86.4, "row": "low", "on": "platform" },
+    { "x": 116, "row": "high" },
+    { "x": 117.2, "row": "high" },
+    { "x": 145.3, "row": "low" },
+    { "x": 146.5, "row": "low" },
+    { "x": 162.6, "row": "low", "on": "platform" },
+    { "x": 163.8, "row": "low", "on": "platform" },
+    { "x": 192.9, "row": "low" },
+    { "x": 194.1, "row": "high" },
+    { "x": 195.3, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 63.1, "width": 2 },
+    { "x": 71.1, "width": 2 },
+    { "x": 153.9, "width": 1 }
+  ],
+  "caballo": [
+    { "inicio": 56.1, "fin": 76.1 }
+  ],
+  "challenges": [
+    { "kind": "drawbridge", "x": 31.2 },
+    { "kind": "drawbridge", "x": 103 },
+    { "kind": "drawbridge", "x": 131.7 },
+    { "kind": "drawbridge", "x": 180.1 }
+  ]
+}

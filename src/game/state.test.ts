@@ -317,3 +317,18 @@ describe('castillo y medalla', () => {
     expect(worldProgress(s, 'arcoiris').medal).toBe(false);
   });
 });
+
+describe('todo abierto', () => {
+  it('abre niveles y castillo sin tocar el progreso; el actual sigue siendo el primero sin jugar', () => {
+    const s = createGameState();
+    completeLevel(s, W.id, 1, 3, 5);
+    s.openAll = true;
+    expect([1, 2, 3, W.levelCount].map((l) => levelStatus(s, W, l))).toEqual(['done', 'current', 'open', 'open']);
+    expect(isUnlocked(s, W, W.levelCount + 1)).toBe(false);
+    expect(castleStatus(s, W)).toBe('open');
+    expect(s.cookies).toBe(5);
+    s.openAll = false;
+    expect([2, 3, W.levelCount].map((l) => levelStatus(s, W, l))).toEqual(['current', 'locked', 'locked']);
+    expect(castleStatus(s, W)).toBe('locked');
+  });
+});
