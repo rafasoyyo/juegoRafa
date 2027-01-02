@@ -42,7 +42,7 @@ import { blocksBoost, boostedJump, FRUIT_SIZE, FRUIT_VX, FRUIT_VY, loseCookie, p
 import { POWER_ART, powerKey, PowerView } from '../power/power-views';
 import { Paving } from '../power/paving';
 import { TileSteps } from '../power/tile-steps';
-import { fasterJump, feetAbove, foldZones, landsOn, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
+import { fasterJump, feetAbove, foldZones, landsOn, MAGNET_MS, pickPowerBlock, PowerClock, powerRule, type PowerRule } from '../power/world-power';
 import { foxBodyFit } from '../fox-body';
 import { stepCount } from '../physics-steps';
 import { activeAge, saveActive } from '../profile/active';
@@ -215,6 +215,8 @@ export class LevelScene extends Phaser.Scene {
   /** Poder del mundo (`power/world-power.ts`): su regla, su reloj y su dibujo. En el castillo no hay. */
   private power?: { rule: PowerRule; clock: PowerClock; view: PowerView };
   private powerWorking = false;
+  /** Hasta cuándo espera el electroimán para abrir otro bloque. */
+  private magnetAt = -Infinity;
   /** Losas sobre los fosos y el salto del poder que corre (`drive`). */
   private paving?: Paving;
   private tileSteps?: TileSteps;
@@ -305,6 +307,7 @@ export class LevelScene extends Phaser.Scene {
     this.prizes = [];
     this.power = undefined;
     this.powerWorking = false;
+    this.magnetAt = -Infinity;
     this.lifted = 0;
     this.bounces = 0;
     this.bouncing = false;
@@ -1045,13 +1048,14 @@ export class LevelScene extends Phaser.Scene {
       else if (!this.wasGrounded) this.bounceUp(this.jump.speed);
     }
     if (rule.stomp && grounded && !this.wasGrounded && this.fallSpeed > 300) this.stomp(rule.stomp);
+    if (rule.magnet && this.powerActs && this.now >= this.magnetAt) this.attract(rule.magnet);
     if (airJump && free && this.powerActs && this.tileSteps) {
       this.tileSteps.place();
       this.jumpBufferedAt = -Infinity;
       this.fallSpeed = 0;
     }
     const vy = !grounded && free ? clock.air({ vy: body.velocity.y, feet: feetAbove(body.bottom), held, pressed: airJump, jump: this.jump.speed }) : undefined;
-    const working = vy !== undefined || (this.tileSteps?.under(body.x, body.width) ?? false) || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
+    const working = vy !== undefined || this.now < this.magnetAt || (this.tileSteps?.under(body.x, body.width) ?? false) || ((rule.stomp ?? rule.run) !== undefined && grounded && body.velocity.x !== 0);
     if (vy !== undefined) {
       if (airJump || !this.powerWorking) audio.sfx('float');
       if (airJump) this.jumpBufferedAt = -Infinity;
@@ -1069,6 +1073,21 @@ export class LevelScene extends Phaser.Scene {
     const { x } = this.fox;
     for (const dir of [-1, 1]) this.puffDust(dir);
     for (const block of this.blockImages) if (Math.abs(block.x - x) <= reach) this.openBlock(block);
+  }
+
+  /** Electroimán: abre el bloque «?» más cercano, a `reach` px o menos, y su galleta vuela hasta Rufo. */
+  private attract(reach: number): void {
+    let near: Phaser.Physics.Arcade.Image | undefined;
+    let best = reach;
+    for (const block of this.blockImages) {
+      const far = Math.abs(block.x - this.fox.x);
+      if (far > best || block.getData('used')) continue;
+      near = block;
+      best = far;
+    }
+    if (!near || this.finished) return;
+    this.magnetAt = this.now + MAGNET_MS;
+    this.openBlock(near, true);
   }
 
   /** Matas del amigo y todo lo que responde al dedo: Rufo, las plantas, las nubes. */
@@ -1350,7 +1369,7 @@ export class LevelScene extends Phaser.Scene {
   }
 
   /** El bloque «?» da su galleta y lo que esconda, una sola vez. */
-  private openBlock(block: Phaser.Physics.Arcade.Image): void {
+  private openBlock(block: Phaser.Physics.Arcade.Image, pulled = false): void {
     if (this.finished || block.getData('used')) return;
     block.setData('used', true);
     audio.sfx('block');
@@ -1359,7 +1378,8 @@ export class LevelScene extends Phaser.Scene {
     this.tweens.add({ targets: block, y: block.y - 14, duration: 80, yoyo: true });
 
     const cookie = this.add.image(block.x, block.y - BLOCK_SIZE / 2 - 20, 'cookie').setDepth(6);
-    this.tweens.add({ targets: cookie, y: cookie.y - 110, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => cookie.destroy() });
+    if (pulled) this.pullCookie(cookie);
+    else this.tweens.add({ targets: cookie, y: cookie.y - 110, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => cookie.destroy() });
 
     this.blocksHit += 1;
     this.cookies += 1;
@@ -1376,6 +1396,20 @@ export class LevelScene extends Phaser.Scene {
       });
     }
     if (this.features.length > 0) for (const f of this.features) f.onBlock?.(this.blockImages.indexOf(block));
+  }
+
+  /** La galleta que atrae el electroimán va hasta Rufo, aunque se mueva. */
+  private pullCookie(cookie: Phaser.GameObjects.Image): void {
+    const { x, y } = cookie;
+    const trip = { t: 0 };
+    this.tweens.add({
+      targets: trip,
+      t: 1,
+      duration: 420,
+      ease: 'Quad.easeIn',
+      onUpdate: () => cookie.setPosition(x + (this.fox.x - x) * trip.t, y + (this.fox.y - 70 - y) * trip.t).setScale(1 - 0.5 * trip.t),
+      onComplete: () => cookie.destroy(),
+    });
   }
 
   private onGoal(): void {

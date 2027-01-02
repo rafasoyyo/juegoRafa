@@ -4,6 +4,8 @@ Qué trae cada versión del juego, la más reciente primero. El número es el de
 
 ## Próxima versión
 
+- Un mundo nuevo, **El gran reloj** (las horas, las máquinas y lo que pasa después), con los inventos y la revolución industrial: 12 niveles y un castillo. Se abre al superar el nivel 12 del mundo 9. Trae engranajes que abren puertas, puentes que encienden la luz, trenes que salen a su hora, cintas que llevan a Rufo, ruedas que lo suben y un electroimán que abre los bloques «?» al pasar cerca.
+
 ## 1.4.0 (2 de enero de 2027)
 
 - Dos mundos nuevos, con 12 niveles y un castillo cada uno. Cada uno se abre al superar el nivel 12 del mundo anterior, a cualquier edad:

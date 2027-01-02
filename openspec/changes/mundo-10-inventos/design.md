@@ -52,9 +52,17 @@ El primero y el segundo ocupan el lugar del erizo y la abeja, que no son de esta
 
 Ambientes: `molino-agua`, `mina`, `via-tren`, `estacion`, `fabrica-telas`, `altos-hornos`, `esclusas`, `puente-hierro`, `invernadero-cristal`, `central-electrica`, `ciudad-iluminada`, `taller-cohete`. Pruebas: `what-moves`, `gear-size`, `day-night`, `oclock`, `before-after`, `circuit`, `spin-way`, `assembly`, `cause-effect`, `train-times`, `levers` y `clock-review`. Meta: `clock`. Texturas, SVG y efectos llevan el prefijo `inventos-`. Nadie más usa estos nombres.
 
-### El mundo anterior no hace falta para programar
+### Sin `devOnly`, y qué pasa si falta el mundo 9
 
-Mientras `renacimiento` no esté en la rama, el mundo se abre en desarrollo sin candado (`mapa-de-doce-mundos`). La puerta real se escribe desde el principio y se prueba con un progreso inventado.
+Como los mundos 7 y 8, lleva su puerta de verdad: `after: { world: 'renacimiento', level: 12 }`, sin `openAge` ni `devOnly`. `worldAccess` ya cubre que el Renacimiento no esté registrado: en desarrollo y en las previews el mundo se abre, y en el juego publicado se queda con candado. Así no se cuela antes de tiempo ni falla; para jugarlo publicado, el mundo 9 tiene que entrar antes o a la vez.
+
+### Lo que lo hace distinto de los demás mundos
+
+- **Poder `magnet`**: los ocho anteriores cambian cómo se mueve Rufo o los rivales. Este trae las galletas. No toca el salto, así que no se pliega. *Descartado:* alas o resortes, que repiten el planeo y el rebote.
+- **Relojes con campana**: la novedad `relojes` da un detalle que tocar en todos los niveles y enseña, sin decirlo, qué hora toca. La lista lleva la posición y la hora.
+- **La maquinista**: novedad `maquinista`, solo en el nivel 1, como el sabio y el escudero.
+- **Pruebas que se tocan o se mueven**: los engranajes giran de verdad, la corriente corre por el cable, la fila de piezas cae y la palanca se inclina al responder.
+- **La rueda no usa cuerpos físicos**: la posición de sus plataformas es una función del tiempo y la novedad lleva a Rufo en los dos ejes. *Descartado:* plataformas de Arcade móviles, que lo sueltan al bajar y dependen de los fotogramas.
 
 ## Risks / Trade-offs
 

@@ -1,0 +1,43 @@
+{
+  "ambient": "esclusas",
+  "length": 210.26,
+  "steps": [
+    { "x": 139.63, "width": 3, "height": 1 }
+  ],
+  "platforms": [
+    { "x": 92.63, "width": 5, "height": 1.45 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 58.5, "row": "high" },
+    { "x": 59.7, "row": "high" },
+    { "x": 60.9, "row": "high" },
+    { "x": 93.93, "row": "low", "on": "platform" },
+    { "x": 95.13, "row": "low", "on": "platform" },
+    { "x": 96.33, "row": "low", "on": "platform" },
+    { "x": 141.13, "row": "low", "on": "step" },
+    { "x": 175.36, "row": "low" },
+    { "x": 176.56, "row": "low" },
+    { "x": 177.76, "row": "low" },
+    { "x": 178.96, "row": "low" },
+    { "x": 193.56, "row": "high" },
+    { "x": 194.76, "row": "high" }
+  ],
+  "spikes": [
+    { "x": 49.7, "width": 2 },
+    { "x": 85.33, "width": 1 },
+    { "x": 148.93, "width": 2 },
+    { "x": 185.76, "width": 1 }
+  ],
+  "challenges": [
+    { "kind": "steam-train", "x": 29.4, "demo": true },
+    { "kind": "gears", "x": 75.2 },
+    { "kind": "steam-train", "x": 119.33 },
+    { "kind": "gears", "x": 164.73 }
+  ],
+  "relojes": [
+    { "x": 104.73, "hora": 7 }
+  ]
+}

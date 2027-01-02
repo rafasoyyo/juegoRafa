@@ -1,0 +1,46 @@
+{
+  "ambient": "taller-cohete",
+  "length": 242.93,
+  "steps": [],
+  "platforms": [
+    { "x": 126.73, "width": 4, "height": 2.8 }
+  ],
+  "blocks": [
+    { "x": 12.7, "row": "low" },
+    { "x": 13.9, "row": "low" },
+    { "x": 15.1, "row": "low" },
+    { "x": 76.13, "row": "low" },
+    { "x": 77.33, "row": "low" },
+    { "x": 78.53, "row": "low" },
+    { "x": 128.13, "row": "low", "on": "platform" },
+    { "x": 129.33, "row": "low", "on": "platform" },
+    { "x": 223.83, "row": "low" },
+    { "x": 225.03, "row": "low" },
+    { "x": 226.23, "row": "low" },
+    { "x": 227.43, "row": "low" }
+  ],
+  "spikes": [
+    { "x": 49.3, "width": 2 },
+    { "x": 87.93, "width": 1 },
+    { "x": 114.13, "width": 2 },
+    { "x": 136.83, "width": 2 },
+    { "x": 172.83, "width": 1 },
+    { "x": 215.23, "width": 2 }
+  ],
+  "challenges": [
+    { "kind": "steam-train", "x": 29.2 },
+    { "kind": "gears", "x": 64.9 },
+    { "kind": "light-bridge", "x": 102.53 },
+    { "kind": "factory-belt", "x": 149.43 },
+    { "kind": "steam-train", "x": 195.13 }
+  ],
+  "cintas": [
+    { "x": 74.83, "width": 5, "dir": 1 }
+  ],
+  "ruedas": [
+    { "x": 124.43, "radius": 1.4, "dir": 1 }
+  ],
+  "relojes": [
+    { "x": 180.73, "hora": 12 }
+  ]
+}
