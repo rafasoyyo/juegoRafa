@@ -60,7 +60,12 @@ export function alienLineup(rng: Rng, clues: readonly Clue[], grade: Grade, coun
     let right = randomAlien(rng);
     for (const c of clues) right = withClue(rng, right, c, true);
     const wrong = Array.from({ length: count - 1 }, (_, i) => {
-      let a = grade === 3 ? right : randomAlien(rng);
+      let a = grade === 3 ? { ...right } : randomAlien(rng);
+      // El tercero cambia además en un rasgo del que no hablan las pistas, o habría dos iguales.
+      if (grade === 3 && i > 0) {
+        const free = rng.pick(TRAITS.filter((t) => !clues.some((c) => c.trait === t)));
+        a = { ...a, [free]: randomAlien(rng)[free] };
+      }
       clues.forEach((c, k) => (a = withClue(rng, a, c, grade !== 1 && k !== i % clues.length)));
       return a;
     });
