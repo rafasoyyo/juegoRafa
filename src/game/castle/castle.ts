@@ -6,7 +6,8 @@
  */
 
 import type { QuizKind } from '../../learning/quiz';
-import { challengeZone, FLAG_TILES_FROM_END, START_TILE, type AmbientId, type ChallengeData, type ChallengeKind, type LevelData } from '../levels/types';
+import { challengeZone } from '../levels/challenge-shapes';
+import { FLAG_TILES_FROM_END, START_TILE, type AmbientId, type ChallengeData, type ChallengeKind, type LevelData } from '../levels/types';
 
 /**
  * Un reto del castillo: uno del recorrido (`challenge`) o una pregunta de la bandera de una de las

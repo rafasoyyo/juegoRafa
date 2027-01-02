@@ -8,13 +8,16 @@
  */
 
 import { flagTile, surfaces, surfacesUnder, toWorld } from './parse';
-import { jumpReach } from './spikes';
-import { challengeZone, GROUND_TOP, RUN_SPEED, START_TILE, STEP_RISE, TILE, type LevelData } from './types';
+import { FEATURE_CLEAR } from '../features/feature';
+import { featureZones, jumpAt } from '../features/registry';
+import { NORMAL_JUMP, reachOf } from './jump';
+import { CHALLENGE_SHAPES, challengeZone } from './challenge-shapes';
+import { GROUND_TOP, RUN_SPEED, START_TILE, STEP_RISE, TILE, type LevelData } from './types';
 
 /** Constantes de las reglas (px salvo que se diga otra cosa). */
 export const RULES = {
-  /** Subida máxima entre superficies: 2 peldaños o 1,5 baldosas (el salto levanta los pies ~193 px). */
-  maxRise: 126,
+  /** Subida máxima entre superficies con el salto normal. */
+  maxRise: NORMAL_JUMP.rise,
   /** Peldaños que puede tener un escalón. */
   stepHeights: [1, 2] as readonly number[],
   /** Altura mínima de una plataforma sobre lo que tiene debajo, en baldosas. */
@@ -48,7 +51,7 @@ export const RULES = {
   /** Margen para despegar y para aterrizar a cada lado de una zona, en baldosas. */
   spikeTakeoff: 0.5,
   /** Lo que recorre un salto normal, en baldosas. */
-  jumpReach: jumpReach() / TILE,
+  jumpReach: reachOf(NORMAL_JUMP) / TILE,
 };
 
 export type Rules = typeof RULES;
@@ -75,14 +78,31 @@ export function validateLevel(level: LevelData, rules: Rules = RULES): string[] 
   const start = START_TILE;
   const flag = flagTile(level);
 
+  // Salto en cada punto: el de las reglas, más lo que cambien las novedades del nivel. En un tramo, el peor.
+  const at = (x: number): { rise: number; reach: number } => {
+    const jump = jumpAt(level.features, x);
+    return { rise: rules.maxRise + jump.rise - NORMAL_JUMP.rise, reach: (rules.jumpReach * reachOf(jump)) / reachOf(NORMAL_JUMP) };
+  };
+  const between = (from: number, to: number): { rise: number; reach: number } => {
+    const a = at(from);
+    const b = at(to);
+    return { rise: Math.min(a.rise, b.rise), reach: Math.min(a.reach, b.reach) };
+  };
+
   // Subidas y tamaños.
   level.steps.forEach((s, i) => {
-    if (!rules.stepHeights.includes(s.height)) err(`steps[${i}]`, `tiene ${n(s.height)} peldaños (debe tener ${rules.stepHeights.join(' o ')})`);
-    if (s.height * STEP_RISE > rules.maxRise) err(`steps[${i}]`, `sube ${n(s.height * STEP_RISE)} px desde el suelo (máximo ${rules.maxRise})`);
+    // Se sube desde el pie, con el salto que hay justo antes.
+    const { rise } = at(s.x - rules.spikeTakeoff);
+    const tall = rise > rules.maxRise && Number.isInteger(s.height) && s.height * STEP_RISE <= rise;
+    if (!tall && !rules.stepHeights.includes(s.height)) err(`steps[${i}]`, `tiene ${n(s.height)} peldaños (debe tener ${rules.stepHeights.join(' o ')})`);
+    if (s.height * STEP_RISE > rise) err(`steps[${i}]`, `sube ${n(s.height * STEP_RISE)} px desde el suelo (máximo ${n(rise)})`);
     if (s.width < rules.minStepWidth) err(`steps[${i}]`, `mide ${n(s.width)} baldosas (mínimo ${rules.minStepWidth})`);
   });
   level.platforms.forEach((p, i) => {
-    if (p.height * TILE > rules.maxRise) err(`platforms[${i}]`, `está ${n(p.height * TILE)} px sobre lo de debajo (máximo ${rules.maxRise})`);
+    // Se atraviesa desde abajo: basta con que haya un sitio desde el que se llegue, bajo ella o a su lado.
+    let rise = 0;
+    for (let x = p.x - rules.spikeTakeoff; x <= p.x + p.width + rules.spikeTakeoff; x += rules.spikeTakeoff) rise = Math.max(rise, at(x).rise);
+    if (p.height * TILE > rise) err(`platforms[${i}]`, `está ${n(p.height * TILE)} px sobre lo de debajo (máximo ${n(rise)})`);
     if (p.height < rules.minPlatformHeight) err(`platforms[${i}]`, `está a ${n(p.height)} baldosas (mínimo ${rules.minPlatformHeight})`);
     if (p.width < rules.minPlatformWidth) err(`platforms[${i}]`, `mide ${n(p.width)} baldosas (mínimo ${rules.minPlatformWidth})`);
   });
@@ -158,11 +178,14 @@ export function validateLevel(level: LevelData, rules: Rules = RULES): string[] 
   const spikes = level.spikes.map((z, i) => ({ name: `spikes[${i}]`, from: z.x, to: z.x + z.width }));
   for (const z of spikes) {
     const width = z.to - z.from;
-    if (width < rules.spikeWidth.min || width > rules.spikeWidth.max) {
-      err(z.name, `mide ${n(width)} baldosas (entre ${rules.spikeWidth.min} y ${rules.spikeWidth.max})`);
+    // El salto tiene que valer al despegar y al aterrizar: un foso ancho no puede salirse de su tramo.
+    const { reach } = between(z.from - rules.spikeTakeoff, z.to + rules.spikeTakeoff);
+    const max = rules.spikeWidth.max + Math.max(0, reach - rules.jumpReach);
+    if (width < rules.spikeWidth.min || width > max) {
+      err(z.name, `mide ${n(width)} baldosas (entre ${rules.spikeWidth.min} y ${n(max)})`);
     }
-    if (width + 2 * rules.spikeTakeoff > rules.jumpReach) {
-      err(z.name, `no se cruza con un salto normal: mide ${n(width)} baldosas más ${n(2 * rules.spikeTakeoff)} de margen y el salto recorre ${n(rules.jumpReach)}`);
+    if (width + 2 * rules.spikeTakeoff > reach) {
+      err(z.name, `no se cruza con un salto normal: mide ${n(width)} baldosas más ${n(2 * rules.spikeTakeoff)} de margen y el salto recorre ${n(reach)}`);
     }
     if (z.from < start || z.to > flag) {
       err(z.name, `está fuera del recorrido (${z.to > flag ? 'más allá de la bandera' : 'antes de la salida'})`);
@@ -200,11 +223,37 @@ export function validateLevel(level: LevelData, rules: Rules = RULES): string[] 
     }
   }
   overlapping(challenges);
+  level.challenges.forEach((c, i) => {
+    const { holds } = CHALLENGE_SHAPES[c.kind];
+    if (holds && !holds(jumpAt(level.features, c.x))) err(`challenges[${i}]`, 'se puede saltar con el salto de este nivel: hazlo más ancho o más alto');
+  });
+
+  // Novedades: dentro del recorrido, lejos de los retos y sin cambiar el salto junto a ellos.
+  const zones = featureZones(level);
+  for (const z of zones) {
+    if (z.everywhere) continue;
+    if (z.from < start || z.to > flag) err(z.name, `está fuera del recorrido (${z.to > flag ? 'más allá de la bandera' : 'antes de la salida'})`);
+    for (const c of challenges) {
+      if (z.from < c.to + FEATURE_CLEAR && c.from - FEATURE_CLEAR < z.to) err(z.name, `está a menos de ${FEATURE_CLEAR} baldosas de ${c.name}: serviría para saltárselo`);
+    }
+  }
+  const local = level.features?.filter((f) => !f.shape.everywhere);
+  if (local?.length) {
+    for (const c of challenges) {
+      for (let x = c.from - FEATURE_CLEAR; x <= c.to + FEATURE_CLEAR; x += 0.5) {
+        const jump = jumpAt(local, x);
+        if (jump.rise === NORMAL_JUMP.rise && Math.abs(reachOf(jump) - reachOf(NORMAL_JUMP)) < 1e-6) continue;
+        err(c.name, `tiene cerca un salto distinto del normal (en ${n(x)}): serviría para saltárselo`);
+        break;
+      }
+    }
+  }
+  for (const f of level.features ?? []) for (const e of f.shape.validate?.(f.data, level) ?? []) err(e.where, e.problem);
 
   // Densidad: nunca más de `maxEmpty` baldosas sin ningún elemento (los pinchos y los retos cuentan).
   let cursor = start;
   let prev = 'la salida';
-  for (const s of [...spans, ...spikes, ...challenges].sort((a, b) => a.from - b.from)) {
+  for (const s of [...spans, ...spikes, ...challenges, ...zones].sort((a, b) => a.from - b.from)) {
     if (s.from - cursor > rules.maxEmpty) err(s.name, `queda a ${n(s.from - cursor)} baldosas vacías de ${prev} (máximo ${n(rules.maxEmpty)})`);
     if (s.to > cursor) {
       cursor = s.to;

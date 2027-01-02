@@ -74,3 +74,10 @@ Desde el nivel 10 del mundo 7 SHALL poder aparecer este enemigo (`water-peacock`
 #### Scenario: Antes de su nivel
 - **WHEN** se juega el nivel 9 del mundo 7
 - **THEN** este enemigo no aparece
+
+### Requirement: Rivales de los árabes fáciles de saltar
+Los rivales del mundo 7 que se saltan SHALL dejar al menos 200 ms de margen para pulsar saltar, también cuando vienen de frente, como los del resto de mundos.
+
+#### Scenario: De frente
+- **WHEN** el jerbo, el escorpión o el pavo vienen hacia Rufo
+- **THEN** hay al menos 200 ms en los que saltar evita el pinchazo

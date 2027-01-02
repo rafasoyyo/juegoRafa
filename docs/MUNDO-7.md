@@ -50,6 +50,17 @@ Aprobadas con el boceto:
 
 De Rafael (28 de diciembre de 2026): **rivales propios** de este mundo desde el nivel 1, en lugar del erizo y la abeja, y **dificultad que sube** de un nivel al siguiente. Los rivales elegidos y los números son una propuesta.
 
+De Claude, al programarlo (2 de enero de 2027), para que no resulte repetitivo; Rafael puede cambiarlas:
+
+- **Cuerdas que suenan** en todos los niveles: campanas, faroles o azulejos colgados que tocan una nota de laúd al rozarlos. Cada cuerda tiene su melodía.
+- **Surtidores de varias formas**: solo (5), a los dos lados de un balcón (6), en escalera (8) y en ola (10).
+- **Poder del mundo: el azulejo mágico** (`tiles`). Cada salto en el aire deja un azulejo bajo los pies, hasta tres. Cerca de un reto se pliega, como los demás.
+- **Doce amigos**, uno por nivel: fénec, avestruz, órix, caracal, macaco, murciélago, abejaruco, ruiseñor, puercoespín, camaleón, guepardo y canario.
+- **Pruebas que se mueven o se tocan**: en los niveles 1, 4, 5 y 10 se ve llegar o irse lo que cambia; en el 7 (3-4 años) y el 8 (desde los 5) se responde tocando la pared o el tablero.
+- **«¿Cuántos hay debajo?» con 3-4 años** usa 2 o 3 dátiles, no siempre 3, para que las tres preguntas sean distintas.
+- **Más palabras para leer**: también FAROL, HORNO, CAMELLO y CABALLO.
+- **Hasta 165 s con calma** desde el nivel 9, el primero con los azulejos de la fuente.
+
 ## Dirección de arte
 
 - **Paleta y luz**: azul cobalto, verde, blanco y barro cocido, con sombras de celosía.
@@ -132,7 +143,7 @@ Un estanque con azulejos que llevan puntos o sumas y una fuente que muestra un n
 
 ## Los 12 tramos
 
-Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma.
+Cada reto se presenta solo, con demostración de Lalo, y después se mezcla con los anteriores. Niveles de 90 a 150 s con calma, y hasta 165 s desde el 9.
 
 | Nivel | Paisaje | Ambiente en los datos | Retos | Prueba de la bandera | Novedad |
 |---|---|---|---|---|---|
